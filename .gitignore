@@ -1,0 +1,21 @@
+# Python / uv
+.venv/
+__pycache__/
+*.py[cod]
+*.egg-info/
+.pytest_cache/
+
+# Data (large raw/external datasets)
+data/raw/
+data/processed/
+data/external/
+data/metadata.csv
+
+# Large intermediate model binaries
+*.pkl
+*.keras
+*.h5
+artifacts/caladcad_2class/
+
+# OS
+.DS_Store
