@@ -1,0 +1,110 @@
+[
+  {
+    "fold": 0,
+    "architecture": "frequency_cnn",
+    "macro_f1": 0.5824788447739268,
+    "accuracy": 0.6936936936936937,
+    "best_epoch": 20,
+    "parameters": 6539,
+    "seconds": 14.593319751
+  },
+  {
+    "fold": 0,
+    "architecture": "spectral_mlp",
+    "macro_f1": 0.5447953216374269,
+    "accuracy": 0.6846846846846847,
+    "best_epoch": 21,
+    "parameters": 5251,
+    "seconds": 10.887363432
+  },
+  {
+    "fold": 0,
+    "architecture": "depthwise_cnn",
+    "macro_f1": 0.5091842375424465,
+    "accuracy": 0.6576576576576577,
+    "best_epoch": 23,
+    "parameters": 1635,
+    "seconds": 13.568798688999998
+  },
+  {
+    "fold": 0,
+    "architecture": "residual_cnn",
+    "macro_f1": 0.6802482144947898,
+    "accuracy": 0.7477477477477478,
+    "best_epoch": 10,
+    "parameters": 13555,
+    "seconds": 14.826541110999997
+  },
+  {
+    "fold": 1,
+    "architecture": "frequency_cnn",
+    "macro_f1": 0.7858108485559466,
+    "accuracy": 0.8703703703703703,
+    "best_epoch": 31,
+    "parameters": 6539,
+    "seconds": 13.920094241000001
+  },
+  {
+    "fold": 1,
+    "architecture": "spectral_mlp",
+    "macro_f1": 0.6799719887955181,
+    "accuracy": 0.8240740740740741,
+    "best_epoch": 31,
+    "parameters": 5251,
+    "seconds": 11.869577809999996
+  },
+  {
+    "fold": 1,
+    "architecture": "depthwise_cnn",
+    "macro_f1": 0.670590800087203,
+    "accuracy": 0.8333333333333334,
+    "best_epoch": 42,
+    "parameters": 1635,
+    "seconds": 16.511041976
+  },
+  {
+    "fold": 1,
+    "architecture": "residual_cnn",
+    "macro_f1": 0.7130499627143921,
+    "accuracy": 0.8055555555555556,
+    "best_epoch": 12,
+    "parameters": 13555,
+    "seconds": 14.01469372999999
+  },
+  {
+    "fold": 2,
+    "architecture": "frequency_cnn",
+    "macro_f1": 0.6790528233151184,
+    "accuracy": 0.7222222222222222,
+    "best_epoch": 22,
+    "parameters": 6539,
+    "seconds": 11.67149533899999
+  },
+  {
+    "fold": 2,
+    "architecture": "spectral_mlp",
+    "macro_f1": 0.5915339672356513,
+    "accuracy": 0.6666666666666666,
+    "best_epoch": 29,
+    "parameters": 5251,
+    "seconds": 10.301636312
+  },
+  {
+    "fold": 2,
+    "architecture": "depthwise_cnn",
+    "macro_f1": 0.4936164027073118,
+    "accuracy": 0.6296296296296297,
+    "best_epoch": 25,
+    "parameters": 1635,
+    "seconds": 12.570975865000008
+  },
+  {
+    "fold": 2,
+    "architecture": "residual_cnn",
+    "macro_f1": 0.5082003582976977,
+    "accuracy": 0.6851851851851852,
+    "best_epoch": 25,
+    "parameters": 13555,
+    "seconds": 15.429828536999992
+  }
+]

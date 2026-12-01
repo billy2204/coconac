@@ -135,3 +135,22 @@ Môi trường Windows/WSL đã chạy được ghi trong `requirements/gpu-wsl.
 
 Để cài đúng các phiên bản đã dùng trong lần huấn luyện GPU này (Linux/WSL):
 `uv pip install -r requirements/gpu-wsl.lock.txt -e .`.
+
+## So sánh kiến trúc bổ sung
+
+Đã so sánh CNN hiện tại với MLP phổ âm thanh, depthwise CNN và residual CNN trên cùng
+3 fold theo trái, cùng augmentation và ngân sách huấn luyện. Macro-F1 CV trung bình:
+CNN hiện tại `0.6824`, residual `0.6338`, MLP `0.6054`, depthwise `0.5578`.
+CNN hiện tại được chọn; retrain/quantize đạt cùng accuracy `77.78%` và macro-F1 `0.6467`
+trên test đã dùng trước đó. Model mặc định vẫn là `artifacts/ensemble/model_int8.tflite`.
+Báo cáo: [reports/architecture_search/evaluation_report.md](reports/architecture_search/evaluation_report.md).
+
+```bash
+# Thực hiện trên Windows qua SSH, Ubuntu WSL và GPU CUDA
+MPLBACKEND=Agg .venv/bin/python scripts/benchmark_architectures.py
+```
+
+Bảng CV dùng kết quả từng model đơn; bước refit dùng ensemble ba seed cố định của
+kiến trúc được chọn. Không dùng ensemble đã huấn luyện trên toàn bộ development để chấm CV.
+Kết quả chỉ áp dụng cho các cấu hình đã thử; không chứng minh các họ kiến trúc khác
+không thể tốt hơn. Muốn xác nhận chất lượng cần dữ liệu mới từ nhiều trái và microphone đích.

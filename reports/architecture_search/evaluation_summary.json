@@ -1,0 +1,938 @@
+{
+  "selection": {
+    "architecture": "frequency_cnn",
+    "epochs": 22,
+    "seeds": [
+      42,
+      17,
+      73
+    ],
+    "cv_means": {
+      "frequency_cnn": 0.6824475055483306,
+      "spectral_mlp": 0.6054337592228655,
+      "depthwise_cnn": 0.5577971467789871,
+      "residual_cnn": 0.6338328451689599
+    },
+    "folds": [
+      {
+        "fold": 0,
+        "train": [
+          "CAL-004",
+          "CAL-006",
+          "CAL-007",
+          "CAL-008",
+          "CAL-010",
+          "CAL-011",
+          "CAL-012",
+          "CAL-013",
+          "CAL-014",
+          "CAL-015",
+          "CAL-016",
+          "CAL-017",
+          "CAL-019",
+          "CAL-022",
+          "CAL-026",
+          "CAL-027",
+          "CAL-030",
+          "CAL-036",
+          "CAL-037",
+          "CAL-038",
+          "CAL-039",
+          "CAL-040",
+          "CAL-041",
+          "CAL-043",
+          "CAL-044",
+          "CAL-045",
+          "CAL-047",
+          "CAL-048",
+          "CAL-049",
+          "CAL-050",
+          "CAL-051",
+          "CAL-053",
+          "CAL-058",
+          "CAL-060",
+          "CAL-061",
+          "CAL-064",
+          "CAL-065",
+          "CAL-068",
+          "CAL-069",
+          "CAL-070",
+          "CAL-072",
+          "CAL-073",
+          "CAL-076",
+          "CAL-078",
+          "CAL-081",
+          "CAL-083",
+          "CAL-084",
+          "CAL-085",
+          "CAL-088",
+          "CAL-091",
+          "CAL-092",
+          "CAL-093",
+          "CAL-094",
+          "CAL-096",
+          "CAL-097",
+          "CAL-099",
+          "CAL-101",
+          "CAL-102",
+          "CAL-103",
+          "CAL-107",
+          "CAL-108",
+          "CAL-109",
+          "CAL-111",
+          "CAL-115",
+          "CAL-120",
+          "CAL-121",
+          "CAL-123",
+          "CAL-124",
+          "CAL-126",
+          "CAL-127",
+          "CAL-128",
+          "CAL-129"
+        ],
+        "validation": [
+          "CAL-002",
+          "CAL-003",
+          "CAL-005",
+          "CAL-018",
+          "CAL-020",
+          "CAL-024",
+          "CAL-025",
+          "CAL-029",
+          "CAL-032",
+          "CAL-033",
+          "CAL-034",
+          "CAL-035",
+          "CAL-042",
+          "CAL-052",
+          "CAL-054",
+          "CAL-055",
+          "CAL-057",
+          "CAL-062",
+          "CAL-063",
+          "CAL-066",
+          "CAL-071",
+          "CAL-074",
+          "CAL-075",
+          "CAL-079",
+          "CAL-082",
+          "CAL-089",
+          "CAL-095",
+          "CAL-098",
+          "CAL-105",
+          "CAL-106",
+          "CAL-110",
+          "CAL-112",
+          "CAL-113",
+          "CAL-117",
+          "CAL-118",
+          "CAL-119",
+          "CAL-122"
+        ]
+      },
+      {
+        "fold": 1,
+        "train": [
+          "CAL-002",
+          "CAL-003",
+          "CAL-004",
+          "CAL-005",
+          "CAL-008",
+          "CAL-010",
+          "CAL-012",
+          "CAL-013",
+          "CAL-015",
+          "CAL-018",
+          "CAL-020",
+          "CAL-024",
+          "CAL-025",
+          "CAL-027",
+          "CAL-029",
+          "CAL-032",
+          "CAL-033",
+          "CAL-034",
+          "CAL-035",
+          "CAL-036",
+          "CAL-037",
+          "CAL-039",
+          "CAL-041",
+          "CAL-042",
+          "CAL-044",
+          "CAL-047",
+          "CAL-048",
+          "CAL-049",
+          "CAL-052",
+          "CAL-053",
+          "CAL-054",
+          "CAL-055",
+          "CAL-057",
+          "CAL-060",
+          "CAL-062",
+          "CAL-063",
+          "CAL-066",
+          "CAL-069",
+          "CAL-070",
+          "CAL-071",
+          "CAL-072",
+          "CAL-074",
+          "CAL-075",
+          "CAL-079",
+          "CAL-082",
+          "CAL-083",
+          "CAL-084",
+          "CAL-088",
+          "CAL-089",
+          "CAL-091",
+          "CAL-092",
+          "CAL-095",
+          "CAL-096",
+          "CAL-098",
+          "CAL-101",
+          "CAL-102",
+          "CAL-105",
+          "CAL-106",
+          "CAL-108",
+          "CAL-109",
+          "CAL-110",
+          "CAL-112",
+          "CAL-113",
+          "CAL-117",
+          "CAL-118",
+          "CAL-119",
+          "CAL-120",
+          "CAL-122",
+          "CAL-123",
+          "CAL-124",
+          "CAL-126",
+          "CAL-127",
+          "CAL-129"
+        ],
+        "validation": [
+          "CAL-006",
+          "CAL-007",
+          "CAL-011",
+          "CAL-014",
+          "CAL-016",
+          "CAL-017",
+          "CAL-019",
+          "CAL-022",
+          "CAL-026",
+          "CAL-030",
+          "CAL-038",
+          "CAL-040",
+          "CAL-043",
+          "CAL-045",
+          "CAL-050",
+          "CAL-051",
+          "CAL-058",
+          "CAL-061",
+          "CAL-064",
+          "CAL-065",
+          "CAL-068",
+          "CAL-073",
+          "CAL-076",
+          "CAL-078",
+          "CAL-081",
+          "CAL-085",
+          "CAL-093",
+          "CAL-094",
+          "CAL-097",
+          "CAL-099",
+          "CAL-103",
+          "CAL-107",
+          "CAL-111",
+          "CAL-115",
+          "CAL-121",
+          "CAL-128"
+        ]
+      },
+      {
+        "fold": 2,
+        "train": [
+          "CAL-002",
+          "CAL-003",
+          "CAL-005",
+          "CAL-006",
+          "CAL-007",
+          "CAL-011",
+          "CAL-014",
+          "CAL-016",
+          "CAL-017",
+          "CAL-018",
+          "CAL-019",
+          "CAL-020",
+          "CAL-022",
+          "CAL-024",
+          "CAL-025",
+          "CAL-026",
+          "CAL-029",
+          "CAL-030",
+          "CAL-032",
+          "CAL-033",
+          "CAL-034",
+          "CAL-035",
+          "CAL-038",
+          "CAL-040",
+          "CAL-042",
+          "CAL-043",
+          "CAL-045",
+          "CAL-050",
+          "CAL-051",
+          "CAL-052",
+          "CAL-054",
+          "CAL-055",
+          "CAL-057",
+          "CAL-058",
+          "CAL-061",
+          "CAL-062",
+          "CAL-063",
+          "CAL-064",
+          "CAL-065",
+          "CAL-066",
+          "CAL-068",
+          "CAL-071",
+          "CAL-073",
+          "CAL-074",
+          "CAL-075",
+          "CAL-076",
+          "CAL-078",
+          "CAL-079",
+          "CAL-081",
+          "CAL-082",
+          "CAL-085",
+          "CAL-089",
+          "CAL-093",
+          "CAL-094",
+          "CAL-095",
+          "CAL-097",
+          "CAL-098",
+          "CAL-099",
+          "CAL-103",
+          "CAL-105",
+          "CAL-106",
+          "CAL-107",
+          "CAL-110",
+          "CAL-111",
+          "CAL-112",
+          "CAL-113",
+          "CAL-115",
+          "CAL-117",
+          "CAL-118",
+          "CAL-119",
+          "CAL-121",
+          "CAL-122",
+          "CAL-128"
+        ],
+        "validation": [
+          "CAL-004",
+          "CAL-008",
+          "CAL-010",
+          "CAL-012",
+          "CAL-013",
+          "CAL-015",
+          "CAL-027",
+          "CAL-036",
+          "CAL-037",
+          "CAL-039",
+          "CAL-041",
+          "CAL-044",
+          "CAL-047",
+          "CAL-048",
+          "CAL-049",
+          "CAL-053",
+          "CAL-060",
+          "CAL-069",
+          "CAL-070",
+          "CAL-072",
+          "CAL-083",
+          "CAL-084",
+          "CAL-088",
+          "CAL-091",
+          "CAL-092",
+          "CAL-096",
+          "CAL-101",
+          "CAL-102",
+          "CAL-108",
+          "CAL-109",
+          "CAL-120",
+          "CAL-123",
+          "CAL-124",
+          "CAL-126",
+          "CAL-127",
+          "CAL-129"
+        ]
+      }
+    ],
+    "selection": "Mean grouped development macro-F1; refit epochs median best fold epoch. Test not used for selection."
+  },
+  "cv_results": [
+    {
+      "fold": 0,
+      "architecture": "frequency_cnn",
+      "macro_f1": 0.5824788447739268,
+      "accuracy": 0.6936936936936937,
+      "best_epoch": 20,
+      "parameters": 6539,
+      "seconds": 14.593319751
+    },
+    {
+      "fold": 0,
+      "architecture": "spectral_mlp",
+      "macro_f1": 0.5447953216374269,
+      "accuracy": 0.6846846846846847,
+      "best_epoch": 21,
+      "parameters": 5251,
+      "seconds": 10.887363432
+    },
+    {
+      "fold": 0,
+      "architecture": "depthwise_cnn",
+      "macro_f1": 0.5091842375424465,
+      "accuracy": 0.6576576576576577,
+      "best_epoch": 23,
+      "parameters": 1635,
+      "seconds": 13.568798688999998
+    },
+    {
+      "fold": 0,
+      "architecture": "residual_cnn",
+      "macro_f1": 0.6802482144947898,
+      "accuracy": 0.7477477477477478,
+      "best_epoch": 10,
+      "parameters": 13555,
+      "seconds": 14.826541110999997
+    },
+    {
+      "fold": 1,
+      "architecture": "frequency_cnn",
+      "macro_f1": 0.7858108485559466,
+      "accuracy": 0.8703703703703703,
+      "best_epoch": 31,
+      "parameters": 6539,
+      "seconds": 13.920094241000001
+    },
+    {
+      "fold": 1,
+      "architecture": "spectral_mlp",
+      "macro_f1": 0.6799719887955181,
+      "accuracy": 0.8240740740740741,
+      "best_epoch": 31,
+      "parameters": 5251,
+      "seconds": 11.869577809999996
+    },
+    {
+      "fold": 1,
+      "architecture": "depthwise_cnn",
+      "macro_f1": 0.670590800087203,
+      "accuracy": 0.8333333333333334,
+      "best_epoch": 42,
+      "parameters": 1635,
+      "seconds": 16.511041976
+    },
+    {
+      "fold": 1,
+      "architecture": "residual_cnn",
+      "macro_f1": 0.7130499627143921,
+      "accuracy": 0.8055555555555556,
+      "best_epoch": 12,
+      "parameters": 13555,
+      "seconds": 14.01469372999999
+    },
+    {
+      "fold": 2,
+      "architecture": "frequency_cnn",
+      "macro_f1": 0.6790528233151184,
+      "accuracy": 0.7222222222222222,
+      "best_epoch": 22,
+      "parameters": 6539,
+      "seconds": 11.67149533899999
+    },
+    {
+      "fold": 2,
+      "architecture": "spectral_mlp",
+      "macro_f1": 0.5915339672356513,
+      "accuracy": 0.6666666666666666,
+      "best_epoch": 29,
+      "parameters": 5251,
+      "seconds": 10.301636312
+    },
+    {
+      "fold": 2,
+      "architecture": "depthwise_cnn",
+      "macro_f1": 0.4936164027073118,
+      "accuracy": 0.6296296296296297,
+      "best_epoch": 25,
+      "parameters": 1635,
+      "seconds": 12.570975865000008
+    },
+    {
+      "fold": 2,
+      "architecture": "residual_cnn",
+      "macro_f1": 0.5082003582976977,
+      "accuracy": 0.6851851851851852,
+      "best_epoch": 25,
+      "parameters": 13555,
+      "seconds": 15.429828536999992
+    }
+  ],
+  "models": {
+    "Keras": {
+      "n_samples": 54,
+      "accuracy": 0.7777777777777778,
+      "macro_f1": 0.6466666666666666,
+      "weighted_f1": 0.77,
+      "confusion_matrix": [
+        [
+          2,
+          1,
+          0
+        ],
+        [
+          2,
+          7,
+          6
+        ],
+        [
+          1,
+          2,
+          33
+        ]
+      ],
+      "classification_report": {
+        "premature": {
+          "precision": 0.4,
+          "recall": 0.6666666666666666,
+          "f1-score": 0.5,
+          "support": 3.0
+        },
+        "mature": {
+          "precision": 0.7,
+          "recall": 0.4666666666666667,
+          "f1-score": 0.56,
+          "support": 15.0
+        },
+        "overmature": {
+          "precision": 0.8461538461538461,
+          "recall": 0.9166666666666666,
+          "f1-score": 0.88,
+          "support": 36.0
+        },
+        "accuracy": 0.7777777777777778,
+        "macro avg": {
+          "precision": 0.6487179487179487,
+          "recall": 0.6833333333333332,
+          "f1-score": 0.6466666666666666,
+          "support": 54.0
+        },
+        "weighted avg": {
+          "precision": 0.7807692307692307,
+          "recall": 0.7777777777777778,
+          "f1-score": 0.77,
+          "support": 54.0
+        }
+      }
+    },
+    "TFLite float32": {
+      "n_samples": 54,
+      "accuracy": 0.7777777777777778,
+      "macro_f1": 0.6466666666666666,
+      "weighted_f1": 0.77,
+      "confusion_matrix": [
+        [
+          2,
+          1,
+          0
+        ],
+        [
+          2,
+          7,
+          6
+        ],
+        [
+          1,
+          2,
+          33
+        ]
+      ],
+      "classification_report": {
+        "premature": {
+          "precision": 0.4,
+          "recall": 0.6666666666666666,
+          "f1-score": 0.5,
+          "support": 3.0
+        },
+        "mature": {
+          "precision": 0.7,
+          "recall": 0.4666666666666667,
+          "f1-score": 0.56,
+          "support": 15.0
+        },
+        "overmature": {
+          "precision": 0.8461538461538461,
+          "recall": 0.9166666666666666,
+          "f1-score": 0.88,
+          "support": 36.0
+        },
+        "accuracy": 0.7777777777777778,
+        "macro avg": {
+          "precision": 0.6487179487179487,
+          "recall": 0.6833333333333332,
+          "f1-score": 0.6466666666666666,
+          "support": 54.0
+        },
+        "weighted avg": {
+          "precision": 0.7807692307692307,
+          "recall": 0.7777777777777778,
+          "f1-score": 0.77,
+          "support": 54.0
+        }
+      }
+    },
+    "TFLite int8": {
+      "n_samples": 54,
+      "accuracy": 0.7777777777777778,
+      "macro_f1": 0.6466666666666666,
+      "weighted_f1": 0.77,
+      "confusion_matrix": [
+        [
+          2,
+          1,
+          0
+        ],
+        [
+          2,
+          7,
+          6
+        ],
+        [
+          1,
+          2,
+          33
+        ]
+      ],
+      "classification_report": {
+        "premature": {
+          "precision": 0.4,
+          "recall": 0.6666666666666666,
+          "f1-score": 0.5,
+          "support": 3.0
+        },
+        "mature": {
+          "precision": 0.7,
+          "recall": 0.4666666666666667,
+          "f1-score": 0.56,
+          "support": 15.0
+        },
+        "overmature": {
+          "precision": 0.8461538461538461,
+          "recall": 0.9166666666666666,
+          "f1-score": 0.88,
+          "support": 36.0
+        },
+        "accuracy": 0.7777777777777778,
+        "macro avg": {
+          "precision": 0.6487179487179487,
+          "recall": 0.6833333333333332,
+          "f1-score": 0.6466666666666666,
+          "support": 54.0
+        },
+        "weighted avg": {
+          "precision": 0.7807692307692307,
+          "recall": 0.7777777777777778,
+          "f1-score": 0.77,
+          "support": 54.0
+        }
+      }
+    },
+    "Current ensemble int8": {
+      "n_samples": 54,
+      "accuracy": 0.7777777777777778,
+      "macro_f1": 0.6466666666666666,
+      "weighted_f1": 0.77,
+      "confusion_matrix": [
+        [
+          2,
+          1,
+          0
+        ],
+        [
+          2,
+          7,
+          6
+        ],
+        [
+          1,
+          2,
+          33
+        ]
+      ],
+      "classification_report": {
+        "premature": {
+          "precision": 0.4,
+          "recall": 0.6666666666666666,
+          "f1-score": 0.5,
+          "support": 3.0
+        },
+        "mature": {
+          "precision": 0.7,
+          "recall": 0.4666666666666667,
+          "f1-score": 0.56,
+          "support": 15.0
+        },
+        "overmature": {
+          "precision": 0.8461538461538461,
+          "recall": 0.9166666666666666,
+          "f1-score": 0.88,
+          "support": 36.0
+        },
+        "accuracy": 0.7777777777777778,
+        "macro avg": {
+          "precision": 0.6487179487179487,
+          "recall": 0.6833333333333332,
+          "f1-score": 0.6466666666666666,
+          "support": 54.0
+        },
+        "weighted avg": {
+          "precision": 0.7807692307692307,
+          "recall": 0.7777777777777778,
+          "f1-score": 0.77,
+          "support": 54.0
+        }
+      }
+    }
+  },
+  "fruit_level": {
+    "New int8": {
+      "n_samples": 18,
+      "accuracy": 0.7777777777777778,
+      "macro_f1": 0.6822222222222222,
+      "weighted_f1": 0.7625925925925926,
+      "confusion_matrix": [
+        [
+          1,
+          0,
+          0
+        ],
+        [
+          1,
+          2,
+          2
+        ],
+        [
+          0,
+          1,
+          11
+        ]
+      ],
+      "classification_report": {
+        "premature": {
+          "precision": 0.5,
+          "recall": 1.0,
+          "f1-score": 0.6666666666666666,
+          "support": 1.0
+        },
+        "mature": {
+          "precision": 0.6666666666666666,
+          "recall": 0.4,
+          "f1-score": 0.5,
+          "support": 5.0
+        },
+        "overmature": {
+          "precision": 0.8461538461538461,
+          "recall": 0.9166666666666666,
+          "f1-score": 0.88,
+          "support": 12.0
+        },
+        "accuracy": 0.7777777777777778,
+        "macro avg": {
+          "precision": 0.6709401709401709,
+          "recall": 0.7722222222222221,
+          "f1-score": 0.6822222222222222,
+          "support": 18.0
+        },
+        "weighted avg": {
+          "precision": 0.777065527065527,
+          "recall": 0.7777777777777778,
+          "f1-score": 0.7625925925925926,
+          "support": 18.0
+        }
+      }
+    },
+    "Current int8": {
+      "n_samples": 18,
+      "accuracy": 0.7777777777777778,
+      "macro_f1": 0.6822222222222222,
+      "weighted_f1": 0.7625925925925926,
+      "confusion_matrix": [
+        [
+          1,
+          0,
+          0
+        ],
+        [
+          1,
+          2,
+          2
+        ],
+        [
+          0,
+          1,
+          11
+        ]
+      ],
+      "classification_report": {
+        "premature": {
+          "precision": 0.5,
+          "recall": 1.0,
+          "f1-score": 0.6666666666666666,
+          "support": 1.0
+        },
+        "mature": {
+          "precision": 0.6666666666666666,
+          "recall": 0.4,
+          "f1-score": 0.5,
+          "support": 5.0
+        },
+        "overmature": {
+          "precision": 0.8461538461538461,
+          "recall": 0.9166666666666666,
+          "f1-score": 0.88,
+          "support": 12.0
+        },
+        "accuracy": 0.7777777777777778,
+        "macro avg": {
+          "precision": 0.6709401709401709,
+          "recall": 0.7722222222222221,
+          "f1-score": 0.6822222222222222,
+          "support": 18.0
+        },
+        "weighted avg": {
+          "precision": 0.777065527065527,
+          "recall": 0.7777777777777778,
+          "f1-score": 0.7625925925925926,
+          "support": 18.0
+        }
+      }
+    }
+  },
+  "quantization": {
+    "file_bytes": 40464,
+    "file_kb": 39.52,
+    "num_tensors": 75,
+    "activation_upper_bound_kb": 44.08,
+    "largest_activation_kb": 6.25,
+    "comparison": {
+      "prediction_agreement": 1.0,
+      "prob_mae": 0.0034230509772896767,
+      "prob_max_abs_diff": 0.021820396184921265
+    },
+    "accuracy_drop_percentage_points": 0.0,
+    "macro_f1_drop": 0.0,
+    "float_tensors": [],
+    "input_dtype": "<class 'numpy.int8'>",
+    "output_dtype": "<class 'numpy.int8'>",
+    "operators": [
+      "ADD",
+      "AVERAGE_POOL_2D",
+      "CONV_2D",
+      "FULLY_CONNECTED",
+      "MAX_POOL_2D",
+      "MUL",
+      "PACK",
+      "RESHAPE",
+      "SHAPE",
+      "SOFTMAX",
+      "STRIDED_SLICE"
+    ],
+    "host_latency_ms": {
+      "float32": 0.06660174074060823,
+      "int8": 0.05602231481481744,
+      "current_ensemble_int8": 0.042415222222513406
+    }
+  },
+  "gates": {
+    "integer_only": true,
+    "flash_under_100kib": true,
+    "accuracy_drop_under_2pp": true,
+    "macro_f1_drop_under_002": true,
+    "improves_current_macro_f1": false
+  },
+  "parameters": 19617,
+  "config": {
+    "audio": {
+      "sample_rate": 16000,
+      "pre_onset_ms": 10.0,
+      "post_onset_ms": 190.0,
+      "window_ms": 200.0,
+      "highpass_hz": 80.0,
+      "highpass_order": 4,
+      "onset_method": "hybrid",
+      "energy_threshold_ratio": 0.15
+    },
+    "augmentation": {
+      "enabled": true,
+      "copies_per_sample": 4,
+      "time_shift_ms": 5,
+      "snr_db_min": 30,
+      "snr_db_max": 45,
+      "gain_db_range": 1.5,
+      "esc50_prob": 0.4
+    },
+    "features": {
+      "n_mfcc": 20,
+      "n_mels": 40,
+      "n_fft": 512,
+      "frame_ms": 25.0,
+      "hop_ms": 10.0,
+      "fmin": 80.0,
+      "fmax": 8000.0,
+      "target_frames": 20,
+      "log_eps": 1e-06
+    },
+    "split": {
+      "train_ratio": 0.7,
+      "val_ratio": 0.15,
+      "test_ratio": 0.15,
+      "seed": 42
+    },
+    "training": {
+      "num_classes": 3,
+      "rf_n_estimators": 200,
+      "svm_c": 1.0,
+      "svm_gamma": "scale",
+      "cnn_channels": [
+        8,
+        16,
+        32
+      ],
+      "dropout_rate": 0.15,
+      "learning_rate": 0.001,
+      "batch_size": 32,
+      "epochs": 80,
+      "early_stopping_patience": 15,
+      "representative_samples": 200,
+      "max_tflite_kb": 100.0,
+      "max_quant_drop_pct": 2.0,
+      "seed": 42
+    },
+    "paths": {
+      "data_dir": "data",
+      "raw_dir": "data/raw",
+      "processed_dir": "data/processed",
+      "external_dir": "data/external",
+      "metadata_csv": "data/metadata.csv",
+      "esc50_dir": "data/external/esc50",
+      "artifacts_dir": "artifacts",
+      "reports_dir": "reports"
+    }
+  },
+  "environment": {
+    "tensorflow": "2.19.1",
+    "gpu": "NVIDIA GeForce RTX 3070"
+  },
+  "limitations": [
+    "Exploratory historical test reused across model development; external confirmation needed.",
+    "Only one premature fruit in test; 18 fruits and 54 recordings total.",
+    "No measured ESP32 latency or arena requirement."
+  ]
+}
