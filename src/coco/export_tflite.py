@@ -31,9 +31,17 @@ def export_tflite_int8(
     out = Path(out_path)
     out.parent.mkdir(parents=True, exist_ok=True)
 
+    if num_rep_samples < 1 or len(X_rep) == 0:
+        raise ValueError("Quantization needs at least one training calibration sample")
+    if not np.isfinite(X_rep).all():
+        raise ValueError("Calibration samples must be finite")
     rng = np.random.default_rng(seed)
     n = min(num_rep_samples, len(X_rep))
-    indices = rng.choice(len(X_rep), size=n, replace=False) if n < len(X_rep) else np.arange(n)
+    indices = (
+        rng.choice(len(X_rep), size=n, replace=False)
+        if n < len(X_rep)
+        else np.arange(n)
+    )
     rep_data = X_rep[indices].astype(np.float32)
 
     def representative_dataset():
@@ -108,7 +116,9 @@ def inspect_tflite_model(tflite_path: str | Path) -> dict[str, Any]:
         num_tensors += 1
         shape = detail.get("shape", [])
         dtype = np.dtype(detail["dtype"])
-        nbytes = int(np.prod(shape)) * dtype.itemsize if len(shape) > 0 else dtype.itemsize
+        nbytes = (
+            int(np.prod(shape)) * dtype.itemsize if len(shape) > 0 else dtype.itemsize
+        )
         # Check whether tensor holds static model weights (constant buffer in flatbuffer)
         name = str(detail.get("name", ""))
         is_weight_or_const = any(

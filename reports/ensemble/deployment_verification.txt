@@ -1,0 +1,2 @@
+PASS: deployed int8 verification vectors match exactly.
+PASS: ESP32 C array bytes match model_int8.tflite exactly.

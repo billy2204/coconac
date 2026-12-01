@@ -14,13 +14,23 @@ from coco.preprocessing import preprocess_file
 
 
 def main() -> None:
-    parser = argparse.ArgumentParser(description="Predict coconut maturity from a WAV recording.")
+    parser = argparse.ArgumentParser(
+        description="Predict coconut maturity from a WAV recording."
+    )
     parser.add_argument("wav_path", type=str, help="Path to input WAV file.")
-    parser.add_argument("--config", type=str, default="configs/default.yaml")
-    parser.add_argument("--model", type=str, default="artifacts/model_int8.tflite")
+    parser.add_argument("--config", type=str, default=None)
+    parser.add_argument(
+        "--model", type=str, default="artifacts/ensemble/model_int8.tflite"
+    )
     args = parser.parse_args()
 
-    cfg = PipelineConfig.from_yaml(args.config)
+    model_path = Path(args.model)
+    config_path = (
+        Path(args.config) if args.config else model_path.parent / "config.yaml"
+    )
+    if not config_path.exists():
+        config_path = Path("configs/default.yaml")
+    cfg = PipelineConfig.from_yaml(config_path)
     class_names = cfg.class_names()
 
     waveform = preprocess_file(args.wav_path, cfg=cfg.audio)
@@ -38,8 +48,14 @@ def main() -> None:
         p = model.predict(X, verbose=0)[0]
         latency_ms = 0.0
 
+    if len(p) != len(class_names):
+        raise ValueError(
+            "Model class count differs from config; provide the matching --config."
+        )
     pred_idx = int(np.argmax(p))
-    print(f"Predicted: {class_names[pred_idx]} (confidence={p[pred_idx]:.3f}, latency={latency_ms:.2f} ms)")
+    print(
+        f"Predicted: {class_names[pred_idx]} (confidence={p[pred_idx]:.3f}, latency={latency_ms:.2f} ms)"
+    )
     for idx, cname in enumerate(class_names):
         print(f"  {cname}: {p[idx]:.4f}")
 

@@ -25,10 +25,19 @@ def build_small_cnn(
     channels: tuple[int, int, int] = (8, 16, 32),
     dropout_rate: float = 0.15,
     learning_rate: float = 1e-3,
+    head: str = "gap",
+    input_mean: float = 0.0,
+    input_std: float = 1.0,
 ) -> tf.keras.Model:
     """Build 3-block 2D CNN (Conv3x3 + BN + ReLU + MaxPool, 8-16-32, GAP, Dense)."""
     inputs = tf.keras.Input(shape=input_shape, name="log_mel_input")
-    x = inputs
+    if head not in {"gap", "spectral", "frequency"}:
+        raise ValueError(f"Unsupported CNN head: {head}")
+    if input_std <= 0:
+        raise ValueError("input_std must be positive")
+    x = tf.keras.layers.Rescaling(
+        1.0 / input_std, offset=-input_mean / input_std, name="input_normalization"
+    )(inputs)
     for idx, ch in enumerate(channels, start=1):
         x = tf.keras.layers.Conv2D(
             filters=ch,
@@ -41,10 +50,22 @@ def build_small_cnn(
         x = tf.keras.layers.ReLU(name=f"relu_{idx}")(x)
         x = tf.keras.layers.MaxPooling2D(pool_size=(2, 2), name=f"pool_{idx}")(x)
 
-    x = tf.keras.layers.GlobalAveragePooling2D(name="gap")(x)
+    if head == "frequency":
+        x = tf.keras.layers.AveragePooling2D(
+            pool_size=(1, int(x.shape[2])), name="time_average"
+        )(x)
+        x = tf.keras.layers.Flatten(name="frequency_flatten")(x)
+    elif head == "spectral":
+        # Preserve frequency location: resonance bands carry maturity information.
+        x = tf.keras.layers.Flatten(name="spectral_flatten")(x)
+        x = tf.keras.layers.Dense(24, activation="relu", name="spectral_embedding")(x)
+    else:
+        x = tf.keras.layers.GlobalAveragePooling2D(name="gap")(x)
     if dropout_rate > 0:
         x = tf.keras.layers.Dropout(dropout_rate, name="dropout")(x)
-    outputs = tf.keras.layers.Dense(num_classes, activation="softmax", name="classifier")(x)
+    outputs = tf.keras.layers.Dense(
+        num_classes, activation="softmax", name="classifier"
+    )(x)
 
     model = tf.keras.Model(inputs=inputs, outputs=outputs, name="coco_small_cnn")
     model.compile(
@@ -116,6 +137,8 @@ def train_cnn(
     epochs: int = 80,
     patience: int = 15,
     seed: int = 42,
+    head: str = "gap",
+    normalize_input: bool = False,
 ) -> tuple[tf.keras.Model, dict[str, list[float]]]:
     """Train the Small 2D CNN with class-weighted cross-entropy and val macro-F1 early stopping."""
     tf.keras.utils.set_random_seed(seed)
@@ -126,6 +149,9 @@ def train_cnn(
         channels=channels,
         dropout_rate=dropout_rate,
         learning_rate=learning_rate,
+        head=head,
+        input_mean=float(X_train.mean()) if normalize_input else 0.0,
+        input_std=max(float(X_train.std()), 1e-6) if normalize_input else 1.0,
     )
     class_weights = compute_balanced_class_weights(y_train, num_classes=num_classes)
     f1_cb = MacroF1EarlyStopping(X_val=X_val, y_val=y_val, patience=patience)
@@ -137,7 +163,12 @@ def train_cnn(
         batch_size=batch_size,
         epochs=epochs,
         class_weight=class_weights,
-        callbacks=[f1_cb],
+        callbacks=[
+            f1_cb,
+            tf.keras.callbacks.ReduceLROnPlateau(
+                monitor="val_loss", factor=0.5, patience=8, min_lr=1e-5
+            ),
+        ],
         verbose=0,
     )
 

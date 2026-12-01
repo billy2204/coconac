@@ -24,6 +24,7 @@ dependencies = [
 ]
 
 [project.optional-dependencies]
+gpu = ["tensorflow[and-cuda]>=2.16,<2.20; platform_system == 'Linux'"]
 dev = [
     "pytest>=8.0",
 ]

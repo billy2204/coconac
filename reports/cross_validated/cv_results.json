@@ -1,0 +1,65 @@
+[
+  {
+    "fold": 0,
+    "head": "gap",
+    "macro_f1": 0.4887858173572459,
+    "accuracy": 0.6486486486486487,
+    "best_epoch": 18
+  },
+  {
+    "fold": 0,
+    "head": "frequency",
+    "macro_f1": 0.5770441045316103,
+    "accuracy": 0.6846846846846847,
+    "best_epoch": 20
+  },
+  {
+    "fold": 0,
+    "head": "spectral",
+    "macro_f1": 0.5915492957746479,
+    "accuracy": 0.6666666666666666,
+    "best_epoch": 10
+  },
+  {
+    "fold": 1,
+    "head": "gap",
+    "macro_f1": 0.746588693957115,
+    "accuracy": 0.7777777777777778,
+    "best_epoch": 27
+  },
+  {
+    "fold": 1,
+    "head": "frequency",
+    "macro_f1": 0.7793880837359097,
+    "accuracy": 0.8425925925925926,
+    "best_epoch": 23
+  },
+  {
+    "fold": 1,
+    "head": "spectral",
+    "macro_f1": 0.8026702418859282,
+    "accuracy": 0.8333333333333334,
+    "best_epoch": 14
+  },
+  {
+    "fold": 2,
+    "head": "gap",
+    "macro_f1": 0.44396344396344395,
+    "accuracy": 0.5925925925925926,
+    "best_epoch": 17
+  },
+  {
+    "fold": 2,
+    "head": "frequency",
+    "macro_f1": 0.6835417507059298,
+    "accuracy": 0.7777777777777778,
+    "best_epoch": 71
+  },
+  {
+    "fold": 2,
+    "head": "spectral",
+    "macro_f1": 0.5807223372440763,
+    "accuracy": 0.7407407407407407,
+    "best_epoch": 32
+  }
+]

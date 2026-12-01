@@ -1,0 +1,26 @@
+............                                                             [100%]
+=============================== warnings summary ===============================
+tests/test_improved_model.py::test_spectral_head_normalization_and_integer_export[spectral]
+tests/test_improved_model.py::test_spectral_head_normalization_and_integer_export[spectral]
+tests/test_improved_model.py::test_spectral_head_normalization_and_integer_export[frequency]
+tests/test_improved_model.py::test_spectral_head_normalization_and_integer_export[frequency]
+tests/test_models_and_tflite.py::test_full_pipeline_end_to_end_and_tflite_verification
+  /home/billy/CoCo/.venv/lib/python3.12/site-packages/tensorflow/lite/python/interpreter.py:457: UserWarning:     Warning: tf.lite.Interpreter is deprecated and is scheduled for deletion in
+      TF 2.20. Please use the LiteRT interpreter from the ai_edge_litert package.
+      See the [migration guide](https://ai.google.dev/edge/litert/migration)
+      for details.
+
+    warnings.warn(_INTERPRETER_DELETION_WARNING)
+
+tests/test_improved_model.py::test_spectral_head_normalization_and_integer_export[spectral]
+tests/test_improved_model.py::test_spectral_head_normalization_and_integer_export[frequency]
+tests/test_models_and_tflite.py::test_full_pipeline_end_to_end_and_tflite_verification
+  /home/billy/CoCo/.venv/lib/python3.12/site-packages/tensorflow/lite/python/convert.py:854: UserWarning: Statistics for quantized inputs were expected, but not specified; continuing anyway.
+    warnings.warn(
+
+tests/test_models_and_tflite.py::test_full_pipeline_end_to_end_and_tflite_verification
+  /home/billy/CoCo/.venv/lib/python3.12/site-packages/sklearn/svm/_base.py:236: FutureWarning: The `probability` parameter was deprecated in 1.9 and will be removed in version 1.11. Use `CalibratedClassifierCV(SVC(), ensemble=False)` instead of `SVC(probability=True)`
+    warnings.warn(
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+12 passed, 9 warnings in 21.03s

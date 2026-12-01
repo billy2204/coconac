@@ -1,0 +1,33 @@
+{
+  "selection": "Development prediction fidelity, class balanced agreement then total agreement then probability MAE. No test selection.",
+  "candidates": [
+    {
+      "name": "clean",
+      "prediction_agreement": 1.0,
+      "prob_mae": 0.0031462996266782284,
+      "prob_max_abs_diff": 0.05949372053146362,
+      "balanced_agreement": 1.0
+    },
+    {
+      "name": "clean_augmented",
+      "prediction_agreement": 0.9969418960244648,
+      "prob_mae": 0.0032439897768199444,
+      "prob_max_abs_diff": 0.04671663045883179,
+      "balanced_agreement": 0.996415770609319
+    },
+    {
+      "name": "balanced",
+      "prediction_agreement": 0.9969418960244648,
+      "prob_mae": 0.0033937818370759487,
+      "prob_max_abs_diff": 0.05281484127044678,
+      "balanced_agreement": 0.996415770609319
+    }
+  ],
+  "selected": {
+    "name": "clean",
+    "prediction_agreement": 1.0,
+    "prob_mae": 0.0031462996266782284,
+    "prob_max_abs_diff": 0.05949372053146362,
+    "balanced_agreement": 1.0
+  }
+}

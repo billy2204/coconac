@@ -1,0 +1,412 @@
+{
+  "models": {
+    "Keras": {
+      "n_samples": 54,
+      "accuracy": 0.7777777777777778,
+      "macro_f1": 0.6466666666666666,
+      "weighted_f1": 0.77,
+      "confusion_matrix": [
+        [
+          2,
+          1,
+          0
+        ],
+        [
+          2,
+          7,
+          6
+        ],
+        [
+          1,
+          2,
+          33
+        ]
+      ],
+      "classification_report": {
+        "premature": {
+          "precision": 0.4,
+          "recall": 0.6666666666666666,
+          "f1-score": 0.5,
+          "support": 3.0
+        },
+        "mature": {
+          "precision": 0.7,
+          "recall": 0.4666666666666667,
+          "f1-score": 0.56,
+          "support": 15.0
+        },
+        "overmature": {
+          "precision": 0.8461538461538461,
+          "recall": 0.9166666666666666,
+          "f1-score": 0.88,
+          "support": 36.0
+        },
+        "accuracy": 0.7777777777777778,
+        "macro avg": {
+          "precision": 0.6487179487179487,
+          "recall": 0.6833333333333332,
+          "f1-score": 0.6466666666666666,
+          "support": 54.0
+        },
+        "weighted avg": {
+          "precision": 0.7807692307692307,
+          "recall": 0.7777777777777778,
+          "f1-score": 0.77,
+          "support": 54.0
+        }
+      }
+    },
+    "TFLite float32": {
+      "n_samples": 54,
+      "accuracy": 0.7777777777777778,
+      "macro_f1": 0.6466666666666666,
+      "weighted_f1": 0.77,
+      "confusion_matrix": [
+        [
+          2,
+          1,
+          0
+        ],
+        [
+          2,
+          7,
+          6
+        ],
+        [
+          1,
+          2,
+          33
+        ]
+      ],
+      "classification_report": {
+        "premature": {
+          "precision": 0.4,
+          "recall": 0.6666666666666666,
+          "f1-score": 0.5,
+          "support": 3.0
+        },
+        "mature": {
+          "precision": 0.7,
+          "recall": 0.4666666666666667,
+          "f1-score": 0.56,
+          "support": 15.0
+        },
+        "overmature": {
+          "precision": 0.8461538461538461,
+          "recall": 0.9166666666666666,
+          "f1-score": 0.88,
+          "support": 36.0
+        },
+        "accuracy": 0.7777777777777778,
+        "macro avg": {
+          "precision": 0.6487179487179487,
+          "recall": 0.6833333333333332,
+          "f1-score": 0.6466666666666666,
+          "support": 54.0
+        },
+        "weighted avg": {
+          "precision": 0.7807692307692307,
+          "recall": 0.7777777777777778,
+          "f1-score": 0.77,
+          "support": 54.0
+        }
+      }
+    },
+    "TFLite int8": {
+      "n_samples": 54,
+      "accuracy": 0.7777777777777778,
+      "macro_f1": 0.6466666666666666,
+      "weighted_f1": 0.77,
+      "confusion_matrix": [
+        [
+          2,
+          1,
+          0
+        ],
+        [
+          2,
+          7,
+          6
+        ],
+        [
+          1,
+          2,
+          33
+        ]
+      ],
+      "classification_report": {
+        "premature": {
+          "precision": 0.4,
+          "recall": 0.6666666666666666,
+          "f1-score": 0.5,
+          "support": 3.0
+        },
+        "mature": {
+          "precision": 0.7,
+          "recall": 0.4666666666666667,
+          "f1-score": 0.56,
+          "support": 15.0
+        },
+        "overmature": {
+          "precision": 0.8461538461538461,
+          "recall": 0.9166666666666666,
+          "f1-score": 0.88,
+          "support": 36.0
+        },
+        "accuracy": 0.7777777777777778,
+        "macro avg": {
+          "precision": 0.6487179487179487,
+          "recall": 0.6833333333333332,
+          "f1-score": 0.6466666666666666,
+          "support": 54.0
+        },
+        "weighted avg": {
+          "precision": 0.7807692307692307,
+          "recall": 0.7777777777777778,
+          "f1-score": 0.77,
+          "support": 54.0
+        }
+      }
+    },
+    "Reference int8": {
+      "n_samples": 54,
+      "accuracy": 0.7407407407407407,
+      "macro_f1": 0.5544309491677913,
+      "weighted_f1": 0.7256710151446994,
+      "confusion_matrix": [
+        [
+          1,
+          2,
+          0
+        ],
+        [
+          2,
+          6,
+          7
+        ],
+        [
+          0,
+          3,
+          33
+        ]
+      ],
+      "classification_report": {
+        "premature": {
+          "precision": 0.3333333333333333,
+          "recall": 0.3333333333333333,
+          "f1-score": 0.3333333333333333,
+          "support": 3.0
+        },
+        "mature": {
+          "precision": 0.5454545454545454,
+          "recall": 0.4,
+          "f1-score": 0.46153846153846156,
+          "support": 15.0
+        },
+        "overmature": {
+          "precision": 0.825,
+          "recall": 0.9166666666666666,
+          "f1-score": 0.868421052631579,
+          "support": 36.0
+        },
+        "accuracy": 0.7407407407407407,
+        "macro avg": {
+          "precision": 0.5679292929292928,
+          "recall": 0.5499999999999999,
+          "f1-score": 0.5544309491677913,
+          "support": 54.0
+        },
+        "weighted avg": {
+          "precision": 0.72003367003367,
+          "recall": 0.7407407407407407,
+          "f1-score": 0.7256710151446994,
+          "support": 54.0
+        }
+      }
+    }
+  },
+  "fruit_level_int8": {
+    "n_samples": 18,
+    "accuracy": 0.7777777777777778,
+    "macro_f1": 0.6822222222222222,
+    "weighted_f1": 0.7625925925925926,
+    "confusion_matrix": [
+      [
+        1,
+        0,
+        0
+      ],
+      [
+        1,
+        2,
+        2
+      ],
+      [
+        0,
+        1,
+        11
+      ]
+    ],
+    "classification_report": {
+      "premature": {
+        "precision": 0.5,
+        "recall": 1.0,
+        "f1-score": 0.6666666666666666,
+        "support": 1.0
+      },
+      "mature": {
+        "precision": 0.6666666666666666,
+        "recall": 0.4,
+        "f1-score": 0.5,
+        "support": 5.0
+      },
+      "overmature": {
+        "precision": 0.8461538461538461,
+        "recall": 0.9166666666666666,
+        "f1-score": 0.88,
+        "support": 12.0
+      },
+      "accuracy": 0.7777777777777778,
+      "macro avg": {
+        "precision": 0.6709401709401709,
+        "recall": 0.7722222222222221,
+        "f1-score": 0.6822222222222222,
+        "support": 18.0
+      },
+      "weighted avg": {
+        "precision": 0.777065527065527,
+        "recall": 0.7777777777777778,
+        "f1-score": 0.7625925925925926,
+        "support": 18.0
+      }
+    }
+  },
+  "quantization": {
+    "file_bytes": 39848,
+    "file_kb": 38.91,
+    "num_tensors": 75,
+    "activation_upper_bound_kb": 44.08,
+    "largest_activation_kb": 6.25,
+    "comparison": {
+      "prediction_agreement": 1.0,
+      "prob_mae": 0.0030413896311074495,
+      "prob_max_abs_diff": 0.02552768588066101
+    },
+    "accuracy_drop_percentage_points": 0.0,
+    "macro_f1_drop": 0.0,
+    "float_tensors": [],
+    "operators": [
+      "ADD",
+      "AVERAGE_POOL_2D",
+      "CONV_2D",
+      "DELEGATE",
+      "FULLY_CONNECTED",
+      "MAX_POOL_2D",
+      "MUL",
+      "PACK",
+      "RESHAPE",
+      "SHAPE",
+      "SOFTMAX",
+      "STRIDED_SLICE"
+    ],
+    "input_dtype": "<class 'numpy.int8'>",
+    "output_dtype": "<class 'numpy.int8'>"
+  },
+  "gates": {
+    "full_integer": true,
+    "flash_under_100kib": true,
+    "accuracy_drop_under_2pp": true,
+    "macro_f1_drop_under_002": true,
+    "improves_reference_macro_f1": true
+  },
+  "seeds": [
+    42,
+    17,
+    73
+  ],
+  "selected_head": "frequency",
+  "refit_epochs": 23,
+  "cv_means": {
+    "gap": 0.5597793184259349,
+    "frequency": 0.67999131299115,
+    "spectral": 0.6583139583015508
+  },
+  "config": {
+    "audio": {
+      "sample_rate": 16000,
+      "pre_onset_ms": 10.0,
+      "post_onset_ms": 190.0,
+      "window_ms": 200.0,
+      "highpass_hz": 80.0,
+      "highpass_order": 4,
+      "onset_method": "hybrid",
+      "energy_threshold_ratio": 0.15
+    },
+    "augmentation": {
+      "enabled": true,
+      "copies_per_sample": 4,
+      "time_shift_ms": 5,
+      "snr_db_min": 30,
+      "snr_db_max": 45,
+      "gain_db_range": 1.5,
+      "esc50_prob": 0.4
+    },
+    "features": {
+      "n_mfcc": 20,
+      "n_mels": 40,
+      "n_fft": 512,
+      "frame_ms": 25.0,
+      "hop_ms": 10.0,
+      "fmin": 80.0,
+      "fmax": 8000.0,
+      "target_frames": 20,
+      "log_eps": 1e-06
+    },
+    "split": {
+      "train_ratio": 0.7,
+      "val_ratio": 0.15,
+      "test_ratio": 0.15,
+      "seed": 42
+    },
+    "training": {
+      "num_classes": 3,
+      "rf_n_estimators": 200,
+      "svm_c": 1.0,
+      "svm_gamma": "scale",
+      "cnn_channels": [
+        8,
+        16,
+        32
+      ],
+      "dropout_rate": 0.15,
+      "learning_rate": 0.001,
+      "batch_size": 32,
+      "epochs": 80,
+      "early_stopping_patience": 15,
+      "representative_samples": 200,
+      "max_tflite_kb": 100.0,
+      "max_quant_drop_pct": 2.0,
+      "seed": 42
+    },
+    "paths": {
+      "data_dir": "data",
+      "raw_dir": "data/raw",
+      "processed_dir": "data/processed",
+      "external_dir": "data/external",
+      "metadata_csv": "data/metadata.csv",
+      "esc50_dir": "data/external/esc50",
+      "artifacts_dir": "artifacts",
+      "reports_dir": "reports"
+    }
+  },
+  "environment": {
+    "tensorflow": "2.19.1",
+    "gpu": "[PhysicalDevice(name='/physical_device:GPU:0', device_type='GPU')]"
+  },
+  "limitations": [
+    "Only 8 premature fruits, one in test.",
+    "Test reused across exploratory iterations; external confirmation set is required.",
+    "No new independent labeled fruit data; augmentation is train only.",
+    "No ESP32 timing or tensor arena measured."
+  ]
+}

@@ -19,3 +19,11 @@ artifacts/caladcad_2class/
 
 # OS
 .DS_Store
+
+# Local tool caches and transfer metadata
+.ruff_cache/
+._*
+*.log
+# Research candidate binaries; selected deployment is artifacts/ensemble/
+artifacts/improved/
+artifacts/cross_validated/

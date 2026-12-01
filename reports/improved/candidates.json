@@ -1,0 +1,36 @@
+[
+  {
+    "name": "reference",
+    "val_macro_f1": 0.6861861861861861,
+    "val_loss": 0.47473543882369995,
+    "params": 6155
+  },
+  {
+    "name": "gap_seed42",
+    "val_macro_f1": 0.6412037037037037,
+    "val_loss": 0.6000179648399353,
+    "params": 6155,
+    "epochs": 39
+  },
+  {
+    "name": "spectral_seed42",
+    "val_macro_f1": 0.7618546365914787,
+    "val_loss": 0.9754325151443481,
+    "params": 13835,
+    "epochs": 50
+  },
+  {
+    "name": "spectral_seed17",
+    "val_macro_f1": 0.7296720061022121,
+    "val_loss": 0.839641273021698,
+    "params": 13835,
+    "epochs": 38
+  },
+  {
+    "name": "spectral_seed73",
+    "val_macro_f1": 0.8609722853248524,
+    "val_loss": 0.496133416891098,
+    "params": 13835,
+    "epochs": 36
+  }
+]
