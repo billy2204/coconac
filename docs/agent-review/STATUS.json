@@ -1,0 +1,58 @@
+{
+  "date": "2026-12-11",
+  "timezone": "Asia/Ho_Chi_Minh",
+  "implementation_revision": "3e92785578bcca115a3a940112e99996d5007048",
+  "hardware": {
+    "chip": "ESP32-S3",
+    "revision": "0.2",
+    "flash_bytes": 16777216,
+    "psram_bytes": 8388608,
+    "microphone_attached": false
+  },
+  "selected_runtime": "full float32; zlib storage only; one-time decompression to PSRAM",
+  "model_raw_sha256": "44f73065c1051204211f5b8ceb00a27323da18be18eb585436cf9175f273f432",
+  "model_raw_bytes": 90428,
+  "model_packed_bytes": 74932,
+  "app_sha256": "463d32350aeca4d1660808dfc1e0160ff3c8a7af3079ada23ba7578369fe15b6",
+  "measured": {
+    "tap_accuracy_historical": 0.7777777777777778,
+    "fruit_accuracy_historical": 0.7777777777777778,
+    "fruit_macro_f1_historical": 0.6822222222222222,
+    "test_records": 54,
+    "test_fruits": 18,
+    "hardware_fixture_class_agreement": "54/54",
+    "float_invoke_median_ms": 186.3,
+    "decompress_ms": 18.187,
+    "arena_reserved_bytes": 65536,
+    "arena_used_bytes": 42028,
+    "float_cache_bytes": 22544,
+    "five_window_replay_ms": 932.123
+  },
+  "not_done": [
+    "real microphone capture and quality gating on ESP32",
+    "complete PCM-to-feature parity test",
+    "real five-to-seven distinct tap fruit validation",
+    "CLAP/YAMNet/student training and evaluation",
+    "independent device-domain confirmation set",
+    "confidence calibration for final model",
+    "web/BLE end-to-end with selected float32 firmware"
+  ],
+  "data": {
+    "source": "Caladcad public dataset imported to WAV",
+    "raw_records": 381,
+    "fruits": 127,
+    "premature_fruits": 8,
+    "mature_fruits": 36,
+    "overmature_fruits": 83,
+    "wav_seconds": 3.0,
+    "sample_rate": 16000,
+    "age_water_meat_fields": "illustrative class-derived values; not measurements"
+  },
+  "web_snapshot": {
+    "origin": "Mac workspace untracked web/",
+    "archive_sha256": "97ae3f9f92e5c0534674907e76284f4bdb273e07b8d084c0526ce6b7ec91af83",
+    "files": 53,
+    "hardware_integration_verified": false
+  },
+  "proposal_status": "Research proposal only; no claimed CLAP or distillation improvement"
+}
