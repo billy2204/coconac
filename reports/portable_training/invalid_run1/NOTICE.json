@@ -1,0 +1,6 @@
+{
+  "valid": false,
+  "reason": "Identical WAV in CAL-040 and CAL-041 crossed CV train/validation boundary in folds1 and2. First run stopped before model test evaluation; its CV and refit were discarded. Candidates/hyperparameters unchanged in corrected run.",
+  "duplicate_sha256": "f286c2969586321edf6c056ed221d88511489e099ce85182a794fd71e26426f0",
+  "test_evaluation_performed": false
+}

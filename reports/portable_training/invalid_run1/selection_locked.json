@@ -1,0 +1,65 @@
+{
+  "ranking": [
+    {
+      "candidate": {
+        "name": "multi_frequency",
+        "events": "multi",
+        "channels": [
+          8,
+          16,
+          32
+        ]
+      },
+      "mean_fruit_macro_f1": 0.8636309473543439,
+      "std_fruit_macro_f1": 0.09009860451784436,
+      "mean_fruit_cross_entropy": 0.5705000758171082,
+      "refit_epochs": 11
+    },
+    {
+      "candidate": {
+        "name": "first_frequency",
+        "events": "first",
+        "channels": [
+          8,
+          16,
+          32
+        ]
+      },
+      "mean_fruit_macro_f1": 0.7538684819869634,
+      "std_fruit_macro_f1": 0.1346309326758771,
+      "mean_fruit_cross_entropy": 0.6557806730270386,
+      "refit_epochs": 8
+    },
+    {
+      "candidate": {
+        "name": "multi_wider",
+        "events": "multi",
+        "channels": [
+          16,
+          24,
+          32
+        ]
+      },
+      "mean_fruit_macro_f1": 0.7518479837850641,
+      "std_fruit_macro_f1": 0.10100751408268521,
+      "mean_fruit_cross_entropy": 0.5741326411565145,
+      "refit_epochs": 6
+    }
+  ],
+  "selected": {
+    "candidate": {
+      "name": "multi_frequency",
+      "events": "multi",
+      "channels": [
+        8,
+        16,
+        32
+      ]
+    },
+    "mean_fruit_macro_f1": 0.8636309473543439,
+    "std_fruit_macro_f1": 0.09009860451784436,
+    "mean_fruit_cross_entropy": 0.5705000758171082,
+    "refit_epochs": 11
+  },
+  "test_opened_for_this_run": false
+}

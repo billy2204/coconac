@@ -49,6 +49,23 @@ def prepare(frame,cfg):
             manifest.append({'fruit':str(r.coconut_id),'label':int(r.label),'source':str(r.filepath),'source_sha256':hashlib.sha256(Path(r.filepath).read_bytes()).hexdigest(),'onset':int(at),'first':j==0})
     return np.array(windows,np.float32),np.array(labels),np.array(fruits),np.array(first,bool),manifest
 
+def duplicate_groups(frame):
+    parent={str(x):str(x) for x in frame.coconut_id.unique()}
+    def root(x):
+        while parent[x]!=x:
+            parent[x]=parent[parent[x]];x=parent[x]
+        return x
+    hashes={};duplicates=[];source_hash={}
+    for row in frame.itertuples():
+        key=str(row.coconut_id);digest=hashlib.sha256(Path(row.filepath).read_bytes()).hexdigest();source_hash[str(row.filepath)]=digest
+        if digest in hashes:
+            other=hashes[digest]
+            if other!=key:
+                a,b=root(key),root(other);parent[max(a,b)]=min(a,b)
+                duplicates.append({'fruits':[other,key],'sha256':digest})
+        else:hashes[digest]=key
+    return {key:root(key) for key in parent},source_hash,duplicates
+
 def features(windows,cfg):
     return np.stack([extract_log_mel(w,cfg=cfg.features) for w in windows])[...,None]
 
@@ -94,12 +111,18 @@ def main():
     verify_no_group_leakage([train,val,test]);dev=pd.concat([train,val],ignore_index=True)
     plan={'candidates':CANDIDATES,'selection':'mean 3-fold development fruit macro-F1 on first portable-v1 window from each of three recordings; tie: mean fruit cross entropy','primary_inference_frontend':'portable-v1 first-event; matches existing chip implementation','extra_event_use':'training only, plus exploratory multi-event test report after lock','augmentation':'four copies, train fold only; shift/noise/gain then peak-normalize; white noise only','weighting':'equal total weight per fruit within class; equal class total weight','folds':3,'fold_seed':42,'training_seed':42,'max_epochs':80,'patience':14,'refit_seeds':[42,17,73],'refit_epochs':'median best epoch of selected candidate across folds','old_test_fruits':sorted(test.coconut_id.unique().tolist()),'no_int8':True,'no_new_microphone_data':True,'historical_test_reused':True}
     assert dev.groupby('coconut_id').label.nunique().max()==1
+    groups,source_hash,duplicates=duplicate_groups(dev)
+    plan['duplicate_grouping']={'connected_by_identical_wav_sha256':duplicates,'independent_split_groups':len(set(groups.values()))}
     write('experiment_plan.json',plan)
     W,Y,F,ISFIRST,manifest=prepare(dev,cfg);X=features(W,cfg);write('development_events.json',manifest)
     print('DEVELOPMENT',len(dev),'recordings',len(W),'event windows',len(set(F)),'fruits',flush=True)
-    fruit=dev.groupby('coconut_id',as_index=False).label.first();results=[];fold_manifest=[]
-    for fold,(ti,vi) in enumerate(StratifiedKFold(3,shuffle=True,random_state=42).split(fruit,fruit.label)):
-        tids=set(fruit.iloc[ti].coconut_id);vids=set(fruit.iloc[vi].coconut_id)
+    fruit=dev.groupby('coconut_id',as_index=False).label.first();fruit['group']=fruit.coconut_id.map(groups)
+    assert fruit.groupby('group').label.nunique().max()==1
+    split_groups=fruit.groupby('group',as_index=False).label.first();results=[];fold_manifest=[]
+    for fold,(ti,vi) in enumerate(StratifiedKFold(3,shuffle=True,random_state=42).split(split_groups,split_groups.label)):
+        train_groups=set(split_groups.iloc[ti]['group']);val_groups=set(split_groups.iloc[vi]['group'])
+        tids=set(fruit[fruit['group'].isin(train_groups)].coconut_id);vids=set(fruit[fruit['group'].isin(val_groups)].coconut_id)
+        th={source_hash[str(p)] for p in dev[dev.coconut_id.isin(tids)].filepath};vh={source_hash[str(p)] for p in dev[dev.coconut_id.isin(vids)].filepath};assert not th&vh
         assert not tids&vids and not (tids|vids)&set(test.coconut_id)
         fold_manifest.append({'fold':fold,'train':sorted(tids),'validation':sorted(vids)})
         validation=np.isin(F,list(vids))&ISFIRST
@@ -148,7 +171,7 @@ def main():
     baseline=tf.lite.Interpreter(model_path='artifacts/ensemble/model_float32.tflite',experimental_op_resolver_type=tf.lite.experimental.OpResolverType.BUILTIN_REF);baseline.allocate_tensors();bi=baseline.get_input_details()[0]['index'];bo=baseline.get_output_details()[0]['index'];bp=[]
     for x in TX[TFIRST]:baseline.set_tensor(bi,x[None]);baseline.invoke();bp.append(baseline.get_tensor(bo)[0].copy())
     bp=np.array(bp)
-    report={'selection':choice,'ranking':ranked,'gpu':[str(g) for g in gpu],'development_fruits':len(set(F)),'development_events':len(W),'test_fruits':len(set(TF)),'test_recordings':int(TFIRST.sum()),'selected_first_event_tap':compute_metrics(TY[TFIRST],tp[TFIRST].argmax(1),cfg.class_names()),'selected_first_event_fruit':evaluate_fruit_level(TF[TFIRST],TY[TFIRST],tp[TFIRST],cfg.class_names()),'baseline_portable_first_event_tap':compute_metrics(TY[TFIRST],bp.argmax(1),cfg.class_names()),'baseline_portable_first_event_fruit':evaluate_fruit_level(TF[TFIRST],TY[TFIRST],bp,cfg.class_names()),'selected_multi_event_fruit_exploratory':evaluate_fruit_level(TF,TY,tp,cfg.class_names()),'model_bytes':len(b),'lossless_bytes':len(zlib.compress(b,9)),'model_sha256':hashlib.sha256(b).hexdigest(),'keras_vs_tflite_max_error':float(np.max(np.abs(kp-tp))),'parameters':model.count_params(),'limitations':['Historically reused 18-fruit test; one premature fruit.','No independent target-microphone recordings.','Extra events are algorithmic candidates, not human-confirmed taps.','CV fold used for early stopping and model selection; not outer unbiased CV.','No new confidence calibration or 5-to-7 tap accuracy claim.','New model not installed on ESP32 by this training script.']}
+    report={'selection':choice,'ranking':ranked,'gpu':[str(g) for g in gpu],'development_fruits':len(set(F)),'development_events':len(W),'split_groups':len(set(groups.values())),'duplicate_groups':duplicates,'test_fruits':len(set(TF)),'test_recordings':int(TFIRST.sum()),'selected_first_event_tap':compute_metrics(TY[TFIRST],tp[TFIRST].argmax(1),cfg.class_names()),'selected_first_event_fruit':evaluate_fruit_level(TF[TFIRST],TY[TFIRST],tp[TFIRST],cfg.class_names()),'baseline_portable_first_event_tap':compute_metrics(TY[TFIRST],bp.argmax(1),cfg.class_names()),'baseline_portable_first_event_fruit':evaluate_fruit_level(TF[TFIRST],TY[TFIRST],bp,cfg.class_names()),'selected_multi_event_fruit_exploratory':evaluate_fruit_level(TF,TY,tp,cfg.class_names()),'model_bytes':len(b),'lossless_bytes':len(zlib.compress(b,9)),'model_sha256':hashlib.sha256(b).hexdigest(),'keras_vs_tflite_max_error':float(np.max(np.abs(kp-tp))),'parameters':model.count_params(),'limitations':['Historically reused 18-fruit test; one premature fruit.','No independent target-microphone recordings.','Extra events are algorithmic candidates, not human-confirmed taps.','One shared WAV joins CAL-040/CAL-041 into one split group; 109 fruit IDs but108 split groups.','CV fold used for early stopping and model selection; not outer unbiased CV.','No new confidence calibration or 5-to-7 tap accuracy claim.','New model not installed on ESP32 by this training script.']}
     report['baseline_original_frontend_historical']=json.loads(Path('reports/esp32s3_float/comparison.json').read_text())['full_float32_fruit']
     write('evaluation_summary.json',report)
     np.savez_compressed(OUT/'verification_vectors.npz',inputs=TX[TFIRST],probabilities=tp[TFIRST],fruits=TF[TFIRST].astype(str),labels=TY[TFIRST])
