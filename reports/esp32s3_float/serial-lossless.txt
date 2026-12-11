@@ -1,0 +1,72 @@
+ESP-ROM:esp32s3-20210327
+Build:Mar 27 2021
+rst:0x15 (USB_UART_CHIP_RESET),boot:0x8 (SPI_FAST_FLASH_BOOT)
+Saved PC:0x40378bc2
+SPIWP:0xee
+mode:DIO, clock div:1
+load:0x3fce2820,len:0x10cc
+load:0x403c8700,len:0xc2c
+load:0x403cb700,len:0x30b0
+entry 0x403c88b8
+COCO_FLOAT_BEGIN raw=0 chip=ESP32-S3 rev=2 flash=16777216 psram=8388608 blob_bytes=74932 model_bytes=90428
+UNPACK status=0 bytes=90428 consumed=74932 inflater_bytes=10992 elapsed_us=18187
+MODEL_SHA256 44f73065c1051204211f5b8ceb00a27323da18be18eb585436cf9175f273f432
+ALLOC arena_reserve=65536 arena_used=42028 free_internal=280120 free_psram=8293932 input_type=1 output_type=1
+VECTOR index=0 out=0.47517118,0.51486343,0.00996548 pred=1 expected=1 max_error=0.000000238
+VECTOR index=1 out=0.44902182,0.53999668,0.01098153 pred=1 expected=1 max_error=0.000000179
+VECTOR index=2 out=0.00239485,0.81787860,0.17972654 pred=1 expected=1 max_error=0.000000060
+VECTOR index=3 out=0.01887821,0.16065893,0.82046288 pred=2 expected=2 max_error=0.000000045
+VECTOR index=4 out=0.00028070,0.00505367,0.99466562 pred=2 expected=2 max_error=0.000000006
+VECTOR index=5 out=0.76236212,0.19514363,0.04249432 pred=0 expected=0 max_error=0.000000015
+VECTOR index=6 out=0.00000230,0.02306351,0.97693419 pred=2 expected=2 max_error=0.000000007
+VECTOR index=7 out=0.00000137,0.00022347,0.99977517 pred=2 expected=2 max_error=0.000000000
+VECTOR index=8 out=0.00001115,0.02658810,0.97340077 pred=2 expected=2 max_error=0.000000004
+VECTOR index=9 out=0.00219886,0.01611050,0.98169065 pred=2 expected=2 max_error=0.000000119
+VECTOR index=10 out=0.00000005,0.00039265,0.99960732 pred=2 expected=2 max_error=0.000000000
+VECTOR index=11 out=0.00000000,0.00000556,0.99999446 pred=2 expected=2 max_error=0.000000000
+VECTOR index=12 out=0.24107185,0.44121346,0.31771475 pred=1 expected=1 max_error=0.000000089
+VECTOR index=13 out=0.00013653,0.05892578,0.94093776 pred=2 expected=2 max_error=0.000000060
+VECTOR index=14 out=0.00013840,0.11781755,0.88204408 pred=2 expected=2 max_error=0.000000060
+VECTOR index=15 out=0.00000005,0.00178300,0.99821699 pred=2 expected=2 max_error=0.000000001
+VECTOR index=16 out=0.00000521,0.00812481,0.99186993 pred=2 expected=2 max_error=0.000000003
+VECTOR index=17 out=0.00000197,0.00136334,0.99863470 pred=2 expected=2 max_error=0.000000002
+VECTOR index=18 out=0.66225493,0.31486332,0.02288176 pred=0 expected=0 max_error=0.000000060
+VECTOR index=19 out=0.03583051,0.95474553,0.00942399 pred=1 expected=1 max_error=0.000000026
+VECTOR index=20 out=0.00094911,0.60528868,0.39376223 pred=1 expected=1 max_error=0.000000179
+VECTOR index=21 out=0.00003084,0.31224447,0.68772477 pred=2 expected=2 max_error=0.000000060
+VECTOR index=22 out=0.00000151,0.00058195,0.99941653 pred=2 expected=2 max_error=0.000000000
+VECTOR index=23 out=0.62145942,0.35342938,0.02511127 pred=0 expected=0 max_error=0.000000060
+VECTOR index=24 out=0.00003259,0.00986508,0.99010229 pred=2 expected=2 max_error=0.000000119
+VECTOR index=25 out=0.00031728,0.00219307,0.99748969 pred=2 expected=2 max_error=0.000000001
+VECTOR index=26 out=0.00000482,0.04724471,0.95275056 pred=2 expected=2 max_error=0.000000026
+VECTOR index=27 out=0.03525007,0.01173586,0.95301408 pred=2 expected=2 max_error=0.000000026
+VECTOR index=28 out=0.00000087,0.02455288,0.97544622 pred=2 expected=2 max_error=0.000000004
+VECTOR index=29 out=0.00000000,0.00004212,0.99995792 pred=2 expected=2 max_error=0.000000000
+VECTOR index=30 out=0.22651678,0.65800589,0.11547729 pred=1 expected=1 max_error=0.000000119
+VECTOR index=31 out=0.02844466,0.10499718,0.86655819 pred=2 expected=2 max_error=0.000000119
+VECTOR index=32 out=0.06393276,0.04888557,0.88718170 pred=2 expected=2 max_error=0.000000075
+VECTOR index=33 out=0.00000002,0.00439966,0.99560034 pred=2 expected=2 max_error=0.000000001
+VECTOR index=34 out=0.00000189,0.00008155,0.99991655 pred=2 expected=2 max_error=0.000000000
+VECTOR index=35 out=0.00000025,0.00043460,0.99956512 pred=2 expected=2 max_error=0.000000001
+VECTOR index=36 out=0.75930393,0.23886065,0.00183549 pred=0 expected=0 max_error=0.000000134
+VECTOR index=37 out=0.14372790,0.85098958,0.00528249 pred=1 expected=1 max_error=0.000000119
+VECTOR index=38 out=0.00039714,0.76965445,0.22994855 pred=1 expected=1 max_error=0.000000149
+VECTOR index=39 out=0.00012498,0.02018823,0.97968674 pred=2 expected=2 max_error=0.000000006
+VECTOR index=40 out=0.00174060,0.03019473,0.96806473 pred=2 expected=2 max_error=0.000000060
+VECTOR index=41 out=0.30687839,0.57910740,0.11401431 pred=1 expected=1 max_error=0.000000119
+VECTOR index=42 out=0.00000399,0.02927651,0.97071952 pred=2 expected=2 max_error=0.000000015
+VECTOR index=43 out=0.00000003,0.00000380,0.99999619 pred=2 expected=2 max_error=0.000000000
+VECTOR index=44 out=0.00000110,0.00121412,0.99878478 pred=2 expected=2 max_error=0.000000002
+VECTOR index=45 out=0.00006678,0.00082080,0.99911249 pred=2 expected=2 max_error=0.000000001
+VECTOR index=46 out=0.00098040,0.03681809,0.96220154 pred=2 expected=2 max_error=0.000000060
+VECTOR index=47 out=0.00000179,0.00541150,0.99458671 pred=2 expected=2 max_error=0.000000010
+VECTOR index=48 out=0.45693970,0.33929491,0.20376542 pred=0 expected=0 max_error=0.000000149
+VECTOR index=49 out=0.00054674,0.01037462,0.98907870 pred=2 expected=2 max_error=0.000000007
+VECTOR index=50 out=0.00001274,0.01284563,0.98714161 pred=2 expected=2 max_error=0.000000119
+VECTOR index=51 out=0.00000002,0.00004400,0.99995601 pred=2 expected=2 max_error=0.000000000
+VECTOR index=52 out=0.00000303,0.00204707,0.99794996 pred=2 expected=2 max_error=0.000000002
+VECTOR index=53 out=0.00000030,0.00360861,0.99639118 pred=2 expected=2 max_error=0.000000004
+FULL_TEST n=54 failures=0 class_failures=0 max_score_error=0.000000238 elapsed_us=10111187
+BENCH raw=0 mhz=240 n=10 min_us=186296 median_us=186300 p95_us=186608 max_us=186608 failures=0
+FLOAT_SESSION raw=0 taps=5 accepted=1 class=2 elapsed_us=932123 cache_bytes=22544
+COCO_FLOAT_DONE raw=0 passed=1

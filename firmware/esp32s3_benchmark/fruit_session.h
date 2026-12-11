@@ -22,18 +22,20 @@ struct FruitResult {
 };
 // Single-owner task API. The future I2S producer must queue immutable windows
 // to this owner; no simultaneous writes to session/interpreter are supported.
-class FruitSession {
+template <typename FeatureType>
+class TypedFruitSession {
  public:
   static constexpr unsigned kCapacity = 7;
-  static constexpr unsigned kFeatureBytes = 800;
-  explicit FruitSession(FruitPolicy policy = {}) : policy_(policy) {}
+  static constexpr unsigned kFeatureCount = 800;
+  static constexpr unsigned kFeatureBytes = kFeatureCount * sizeof(FeatureType);
+  explicit TypedFruitSession(FruitPolicy policy = {}) : policy_(policy) {}
   void begin(uint32_t fruit_id) {
     id_ = fruit_id; count_ = processed_ = last_seq_ = rejected_ = 0;
     has_seq_ = false; state_ = FruitState::Collecting;
     std::memset(features_, 0, sizeof(features_));
     std::memset(scores_, 0, sizeof(scores_));
   }
-  bool enqueue(uint32_t fruit_id, uint32_t sequence, const int8_t* features, bool quality_ok) {
+  bool enqueue(uint32_t fruit_id, uint32_t sequence, const FeatureType* features, bool quality_ok) {
     if (state_ != FruitState::Collecting || fruit_id != id_ || !features ||
         count_ >= kCapacity || (has_seq_ && sequence <= last_seq_)) return false;
     last_seq_ = sequence; has_seq_ = true;
@@ -52,7 +54,7 @@ class FruitSession {
     state_ = FruitState::Collecting;
     return true;
   }
-  const int8_t* next() const {
+  const FeatureType* next() const {
     return state_ == FruitState::Processing && processed_ < count_ ? features_[processed_] : nullptr;
   }
   bool submit(const float* probabilities) {
@@ -95,7 +97,9 @@ class FruitSession {
   unsigned count_=0,processed_=0,rejected_=0;
   bool has_seq_=false;
   FruitState state_=FruitState::Idle;
-  alignas(16) int8_t features_[kCapacity][kFeatureBytes]{};
+  alignas(16) FeatureType features_[kCapacity][kFeatureCount]{};
   float scores_[kCapacity][3]{};
 };
+using FruitSession = TypedFruitSession<int8_t>;
+using FloatFruitSession = TypedFruitSession<float>;
 }

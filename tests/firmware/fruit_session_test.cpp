@@ -81,5 +81,12 @@ int main() {
   assert(s.next()); assert(s.submit(strong)); assert(!s.next());
   s.begin(60); assert(s.finish(60)); s.fail();
   assert(s.result().state==FruitState::Uncertain);
+  FloatFruitSession fs; float fx[800]{};
+  fs.begin(70);
+  for(unsigned i=0;i<5;++i) { fx[799]=float(i)+0.125f; assert(fs.enqueue(70,i,fx,true)); }
+  fx[799]=-999; assert(fs.finish(70));
+  for(unsigned i=0;i<5;++i) { assert(fs.next()[799]==float(i)+0.125f); assert(fs.submit(strong)); }
+  assert(fs.result().class_id==0 && fs.result().taps==5);
+  static_assert(FloatFruitSession::kFeatureBytes==3200,"Float input must stay float32");
   std::puts("fruit_session state/ownership/invalid/overflow/reset/consensus tests passed");
 }
