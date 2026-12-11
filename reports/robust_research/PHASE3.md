@@ -1,0 +1,5 @@
+# Fixed final resonance ablation — development only
+
+No historical test has been opened in this research round. Phase1 ensembles are not consistently better, and CLAP's noise gap remains material. Test one physics-motivated high-resolution representation before closing selection: 4096-point power FFT of the16000Hz200ms event after removing the10ms pre-onset portion, Hann3040, sample256 frequency values (192 linear80..2000Hz,64 log2000..7900Hz), natural log+1e-10 then per-window spectral mean subtraction; append4 normalized quarter-window log energy ratios and crest factor.
+
+Three fixed classifiers, same outer fruit/hash folds: regularized linear logistic(C1), class-balanced RBF prototype network(16 k-means centers/class; train-only standardization, gamma1/dimension, logisticC1), and the same prototype model with2 train-only real-noise/EQ augmented views. All hyperparameters fixed here; no inner validation needed for these closed-form fits. Exportable RBF centers are compact float32 weights; no int8. Class/fruit balancing remains train-only. Select together with prior candidates by the original0.7cleanF1+0.3stressF1 rule; no new search after historical test.
