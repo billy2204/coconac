@@ -96,11 +96,16 @@ def new_model(shape,conf,mean,std):
         m=build_small_cnn(input_shape=shape,channels=tuple(conf['channels']),head='frequency',dropout_rate=.3,learning_rate=.0007,input_mean=float(mean),input_std=float(std))
     else:
         inp=tf.keras.Input(shape=shape);z=tf.keras.layers.Normalization(mean=mean,variance=std**2)(inp)
-        for width in conf['hidden']:
+        for layer_index,width in enumerate(conf['hidden']):
             z=tf.keras.layers.Dense(width,activation='relu',kernel_regularizer=tf.keras.regularizers.L2(.001))(z)
-            z=tf.keras.layers.Dropout(.3)(z)
+            z=tf.keras.layers.Dropout(conf.get('dropouts',[.3]*len(conf['hidden']))[layer_index])(z)
         m=tf.keras.Model(inp,tf.keras.layers.Dense(3,activation='softmax')(z))
-    m.compile(optimizer=tf.keras.optimizers.Adam(.0007 if conf['model']=='cnn' else .0003),loss=tf.keras.losses.CategoricalCrossentropy(label_smoothing=.03))
+    loss=tf.keras.losses.CategoricalCrossentropy(label_smoothing=.03)
+    if conf.get('focal'):
+        def loss(y,p):
+            p=tf.clip_by_value(p,1e-7,1-1e-7);y=.95*y+.05/3
+            return -tf.reduce_sum(y*(1-p)**2*tf.math.log(p),axis=1)
+    m.compile(optimizer=tf.keras.optimizers.Adam(.0007 if conf['model']=='cnn' else .0003),loss=loss)
     return m
 
 def fit(data,trainix,valix,conf,seed,epochs=None,soft_targets=None):

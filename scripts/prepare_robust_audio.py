@@ -38,7 +38,7 @@ def cut(x,onset,sr):
 def feature(w,sr):
     nmel=40 if sr==16000 else 64;nfft=512 if sr==16000 else 1024
     m=librosa.feature.melspectrogram(y=w,sr=sr,n_fft=nfft,hop_length=sr//100,win_length=sr//40,n_mels=nmel,fmin=80,fmax=8000 if sr==16000 else 15000,power=2.0,center=True,pad_mode='constant')
-    return np.log(m+np.float32(1e-6))[:,:20].astype(np.float32)
+    return np.log(m+np.float32(1e-6))[:,:round(len(w)*100/sr)].astype(np.float32)
 
 def noise_bank(role,sr):
     rows=json.loads((REP/'noise_provenance.json').read_text())['recordings'];out=[]
