@@ -1,0 +1,2 @@
+# Preserve raw serial/tool/SDK output byte for byte, including CRLF/trailing spaces.
+*.txt -text -whitespace

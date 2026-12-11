@@ -1,0 +1,14 @@
+ESP-ROM:esp32s3-20210327
+Build:Mar 27 2021
+rst:0x15 (USB_UART_CHIP_RESET),boot:0x8 (SPI_FAST_FLASH_BOOT)
+Saved PC:0x40378bc2
+SPIWP:0xee
+mode:DIO, clock div:1
+load:0x3fce2820,len:0x10cc
+load:0x403c8700,len:0xc2c
+load:0x403cb700,len:0x30b0
+entry 0x403c88b8
+COCO_FLOAT_BEGIN raw=0 chip=ESP32-S3 rev=2 flash=16777216 psram=8388608 blob_bytes=74932 model_bytes=90428
+UNPACK status=0 bytes=90428 consumed=74932 inflater_bytes=10992 elapsed_us=18187
+MODEL_SHA256 44f73065c1051204211f5b8ceb00a27323da18be18eb585436cf9175f273f432
+ALLOC arena_reserve=65536 arena_used=42028 free_internal=280120 free_psram=8293932 input_type=1 output_type=1

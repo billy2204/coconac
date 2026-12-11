@@ -1,0 +1,57 @@
+{
+  "web/src/App.tsx": {
+    "sha256": "13b8ee6cade6438a7e315ac93d3d76f95d358a8d6a9d29ebdb95aa9f76abfd36",
+    "lines": [
+      {
+        "start": 185,
+        "end": 216,
+        "text": "185:     if (reading.qualityFlag !== \"OK\") {\n186:       setLastWarning(reading.qualityFlag);\n187:       return;\n188:     }\n189:     setLastWarning(null);\n190:     setCurrentTaps((prev) => {\n191:       const next = [...prev, { ...reading, tapIdx: prev.length + 1 }];\n192:       const validCount = next.filter(\n193:         (t) => t.qualityFlag === \"OK\" && t.classId !== \"uncertain\"\n194:       ).length;\n195:       if (autoNextN > 0 && validCount >= autoNextN) {\n196:         setTimeout(() => commitCurrentFruit(next), 400);\n197:       }\n198:       return next;\n199:     });\n200:   };\n201: \n202:   const commitCurrentFruit = (tapsSnapshot = currentTaps) => {\n203:     const agg = aggregateFruit(tapsSnapshot);\n204:     if (agg.validCount > 0) {\n205:       const code = `BT-${String(fruitNumber).padStart(3, \"0\")}`;\n206:       const newRec: FruitRecord = {\n207:         id: `${Date.now()}`,\n208:         coconutId: code,\n209:         taps: tapsSnapshot,\n210:         finalClass: agg.finalClass,\n211:         finalConfidence: agg.finalConfidence,\n212:         createdAt: new Date().toISOString(),\n213:         variety: techVariety,\n214:         environment: techEnv,\n215:         groundTruth: techGroundTruth || undefined,\n216:       };"
+      },
+      {
+        "start": 400,
+        "end": 406,
+        "text": "400:       ? CLASS_META[fruitAgg.finalClass]\n401:       : null;\n402: \n403:   const isLowBattery = telemetry.batteryPct < 15;\n404:   const targetTapGoal = autoNextN > 0 ? autoNextN : 3;\n405: \n406:   return ("
+      },
+      {
+        "start": 480,
+        "end": 489,
+        "text": "480:                 <div className=\"card\" style={{ background: \"#fdeaea\", borderColor: \"#e6b8b8\" }}>\n481:                   <strong style={{ color: \"#8c2525\", fontSize: 16 }}>\n482:                     Pin máy đo còn dưới 15%\n483:                   </strong>\n484:                   <span style={{ color: \"#8c2525\", fontSize: 15 }}>\n485:                     Máy gõ có thể yếu đi. Hãy cắm sạc cho máy đo.\n486:                   </span>\n487:                 </div>\n488:               )}\n489: "
+      },
+      {
+        "start": 608,
+        "end": 617,
+        "text": "608:                   </div>\n609:                   <h2 className=\"result-label\" style={{ fontSize: 28 }}>\n610:                     CHỜ TIẾNG GÕ\n611:                   </h2>\n612:                   <p className=\"result-desc\">\n613:                     Đặt máy sát vỏ dừa (3–5 cm) rồi bấm nút gõ trên tay cầm thiết bị.\n614:                   </p>\n615:                 </div>\n616:               )}\n617: "
+      }
+    ]
+  },
+  "web/src/utils/coconut.ts": {
+    "sha256": "10e10a60c3371a25722efd827d74f40c51f0f33e9ec31ea468dc972f87c04c6b",
+    "lines": [
+      {
+        "start": 73,
+        "end": 113,
+        "text": "73: export function aggregateFruit(taps: TapReading[]): {\n74:   finalClass: MaturityClass;\n75:   finalConfidence: number;\n76:   validCount: number;\n77: } {\n78:   const valid = taps.filter(\n79:     (t) => t.qualityFlag === \"OK\" && t.classId !== \"uncertain\"\n80:   );\n81:   if (valid.length === 0) {\n82:     return { finalClass: \"uncertain\", finalConfidence: 0, validCount: 0 };\n83:   }\n84: \n85:   const counts = new Map<MaturityClass, { n: number; sumConf: number }>();\n86:   for (const t of valid) {\n87:     const cur = counts.get(t.classId) ?? { n: 0, sumConf: 0 };\n88:     cur.n += 1;\n89:     cur.sumConf += t.confidence;\n90:     counts.set(t.classId, cur);\n91:   }\n92: \n93:   let bestClass: MaturityClass = valid[valid.length - 1].classId;\n94:   let bestScore = -1;\n95:   let bestAvg = 0;\n96: \n97:   for (const [cls, stat] of counts.entries()) {\n98:     const avg = stat.sumConf / stat.n;\n99:     const score = stat.n * 1000 + avg;\n100:     if (score > bestScore) {\n101:       bestScore = score;\n102:       bestClass = cls;\n103:       bestAvg = avg;\n104:     }\n105:   }\n106: \n107:   return {\n108:     finalClass: bestClass,\n109:     finalConfidence: Math.round(bestAvg),\n110:     validCount: valid.length,\n111:   };\n112: }\n113: "
+      },
+      {
+        "start": 132,
+        "end": 150,
+        "text": "132:   const labelMap: Record<MaturityClass, string> = {\n133:     premature: \"0\",\n134:     mature: \"1\",\n135:     overmature: \"2\",\n136:     immature_or_mature: \"0\",\n137:     uncertain: \"\",\n138:   };\n139: \n140:   for (const fruit of records) {\n141:     const dateStr = fruit.createdAt.slice(0, 10);\n142:     for (const tap of fruit.taps) {\n143:       rows.push(\n144:         [\n145:           fruit.coconutId,\n146:           fruit.variety,\n147:           fruit.groundTruth ?? labelMap[fruit.finalClass],\n148:           fruit.ageMonths ?? \"\",\n149:           fruit.waterMl ?? \"\",\n150:           fruit.meatMm ?? \"\","
+      }
+    ]
+  },
+  "web/src/services/bleService.ts": {
+    "sha256": "68ae99c18847d2d2a0dd4ef577c048f90b318316b987dcb1e0a3d5fd580958d9",
+    "lines": [
+      {
+        "start": 25,
+        "end": 32,
+        "text": "25:   seqFallback: number\n26: ): TapReading {\n27:   // Compact binary packet (little-endian):\n28:   // [0] proto_ver (u8), [1..2] seq_id (u16), [3] num_classes (u8),\n29:   // [4] pred_class (u8), [5..6] p0 (u16 0..10000), [7..8] p1, [9..10] p2,\n30:   // [11] mic_id (0=inmp441,1=piezo), [12] quality_flag (0=OK,1=NO_ONSET,2=LOW,3=CLIP),\n31:   // [13..14] dsp_ms (u16), [15..16] infer_ms (u16), [17..18] total_ms (u16)\n32:   if (view.byteLength < 19) {"
+      },
+      {
+        "start": 54,
+        "end": 74,
+        "text": "54:   const p0 = view.getUint16(5, true) / 100;\n55:   const p1 = view.getUint16(7, true) / 100;\n56:   const p2 = view.getUint16(9, true) / 100;\n57:   const mic = view.getUint8(11) === 1 ? \"piezo\" : \"inmp441\";\n58:   const qCode = view.getUint8(12);\n59:   const qualityMap: QualityFlag[] = [\"OK\", \"NO_ONSET\", \"LOW_SIGNAL\", \"CLIPPING\"];\n60:   const qualityFlag = qualityMap[qCode] ?? \"OK\";\n61: \n62:   const probs = numClasses === 2 ? [p0, p1] : [p0, p1, p2];\n63:   const confidence = Math.round(Math.max(...probs));\n64: \n65:   let classId: MaturityClass = \"uncertain\";\n66:   if (qualityFlag === \"OK\" && confidence >= 60) {\n67:     if (numClasses === 2) {\n68:       classId = rawClass === 1 ? \"overmature\" : \"immature_or_mature\";\n69:     } else {\n70:       const classes: MaturityClass[] = [\"premature\", \"mature\", \"overmature\"];\n71:       classId = classes[rawClass] ?? \"uncertain\";\n72:     }\n73:   }\n74: "
+      }
+    ]
+  }
+}

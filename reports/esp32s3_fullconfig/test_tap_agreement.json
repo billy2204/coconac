@@ -1,0 +1,218 @@
+[
+  {
+    "fruit": "CAL-001",
+    "label": 0,
+    "tap_predictions": [
+      1,
+      0,
+      0
+    ],
+    "wrong": 1,
+    "same_prediction_all_three": false,
+    "same_wrong_all_three": false
+  },
+  {
+    "fruit": "CAL-009",
+    "label": 1,
+    "tap_predictions": [
+      1,
+      1,
+      1
+    ],
+    "wrong": 0,
+    "same_prediction_all_three": true,
+    "same_wrong_all_three": false
+  },
+  {
+    "fruit": "CAL-021",
+    "label": 1,
+    "tap_predictions": [
+      1,
+      1,
+      1
+    ],
+    "wrong": 0,
+    "same_prediction_all_three": true,
+    "same_wrong_all_three": false
+  },
+  {
+    "fruit": "CAL-023",
+    "label": 1,
+    "tap_predictions": [
+      2,
+      2,
+      2
+    ],
+    "wrong": 3,
+    "same_prediction_all_three": true,
+    "same_wrong_all_three": true
+  },
+  {
+    "fruit": "CAL-028",
+    "label": 1,
+    "tap_predictions": [
+      2,
+      2,
+      2
+    ],
+    "wrong": 3,
+    "same_prediction_all_three": true,
+    "same_wrong_all_three": true
+  },
+  {
+    "fruit": "CAL-031",
+    "label": 1,
+    "tap_predictions": [
+      0,
+      0,
+      1
+    ],
+    "wrong": 2,
+    "same_prediction_all_three": false,
+    "same_wrong_all_three": false
+  },
+  {
+    "fruit": "CAL-046",
+    "label": 2,
+    "tap_predictions": [
+      2,
+      2,
+      2
+    ],
+    "wrong": 0,
+    "same_prediction_all_three": true,
+    "same_wrong_all_three": false
+  },
+  {
+    "fruit": "CAL-056",
+    "label": 2,
+    "tap_predictions": [
+      2,
+      2,
+      2
+    ],
+    "wrong": 0,
+    "same_prediction_all_three": true,
+    "same_wrong_all_three": false
+  },
+  {
+    "fruit": "CAL-059",
+    "label": 2,
+    "tap_predictions": [
+      2,
+      2,
+      2
+    ],
+    "wrong": 0,
+    "same_prediction_all_three": true,
+    "same_wrong_all_three": false
+  },
+  {
+    "fruit": "CAL-077",
+    "label": 2,
+    "tap_predictions": [
+      2,
+      2,
+      2
+    ],
+    "wrong": 0,
+    "same_prediction_all_three": true,
+    "same_wrong_all_three": false
+  },
+  {
+    "fruit": "CAL-080",
+    "label": 2,
+    "tap_predictions": [
+      2,
+      2,
+      2
+    ],
+    "wrong": 0,
+    "same_prediction_all_three": true,
+    "same_wrong_all_three": false
+  },
+  {
+    "fruit": "CAL-087",
+    "label": 2,
+    "tap_predictions": [
+      2,
+      2,
+      2
+    ],
+    "wrong": 0,
+    "same_prediction_all_three": true,
+    "same_wrong_all_three": false
+  },
+  {
+    "fruit": "CAL-090",
+    "label": 2,
+    "tap_predictions": [
+      1,
+      1,
+      0
+    ],
+    "wrong": 3,
+    "same_prediction_all_three": false,
+    "same_wrong_all_three": false
+  },
+  {
+    "fruit": "CAL-100",
+    "label": 2,
+    "tap_predictions": [
+      2,
+      2,
+      2
+    ],
+    "wrong": 0,
+    "same_prediction_all_three": true,
+    "same_wrong_all_three": false
+  },
+  {
+    "fruit": "CAL-104",
+    "label": 2,
+    "tap_predictions": [
+      2,
+      2,
+      2
+    ],
+    "wrong": 0,
+    "same_prediction_all_three": true,
+    "same_wrong_all_three": false
+  },
+  {
+    "fruit": "CAL-114",
+    "label": 2,
+    "tap_predictions": [
+      2,
+      2,
+      2
+    ],
+    "wrong": 0,
+    "same_prediction_all_three": true,
+    "same_wrong_all_three": false
+  },
+  {
+    "fruit": "CAL-116",
+    "label": 2,
+    "tap_predictions": [
+      2,
+      2,
+      2
+    ],
+    "wrong": 0,
+    "same_prediction_all_three": true,
+    "same_wrong_all_three": false
+  },
+  {
+    "fruit": "CAL-125",
+    "label": 2,
+    "tap_predictions": [
+      2,
+      2,
+      2
+    ],
+    "wrong": 0,
+    "same_prediction_all_three": true,
+    "same_wrong_all_three": false
+  }
+]

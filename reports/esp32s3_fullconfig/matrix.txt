@@ -1,0 +1,13 @@
+MATRIX model=flash arena=internal n=30 median_us=187332 p95_us=187343 max_us=187344 arena_used=42028 free_internal=271812 free_psram=7972388 max_score_error=0.000000238 failures=0
+BUDGET label=matrix internal_free=271812 internal_min=267792 internal_largest=212980 psram_free=7972388 psram_min=7972388 stack_hwm_units=5244 stack_type_bytes=1 arena_used=42028
+MATRIX model=flash arena=psram n=30 median_us=189557 p95_us=189570 max_us=189570 arena_used=42020 free_internal=339400 free_psram=7904800 max_score_error=0.000000238 failures=0
+BUDGET label=matrix internal_free=339400 internal_min=267792 internal_largest=278516 psram_free=7904800 psram_min=7904800 stack_hwm_units=5244 stack_type_bytes=1 arena_used=42020
+MATRIX model=psram arena=internal n=30 median_us=186403 p95_us=186413 max_us=186413 arena_used=42028 free_internal=271812 free_psram=7972388 max_score_error=0.000000238 failures=0
+BUDGET label=matrix internal_free=271812 internal_min=267792 internal_largest=212980 psram_free=7972388 psram_min=7904800 stack_hwm_units=5244 stack_type_bytes=1 arena_used=42028
+MATRIX model=psram arena=psram n=30 median_us=188121 p95_us=188126 max_us=188127 arena_used=42020 free_internal=339400 free_psram=7904800 max_score_error=0.000000238 failures=0
+BUDGET label=matrix internal_free=339400 internal_min=267792 internal_largest=278516 psram_free=7904800 psram_min=7904800 stack_hwm_units=5244 stack_type_bytes=1 arena_used=42020
+MATRIX model=internal arena=internal n=30 median_us=185441 p95_us=185450 max_us=185452 arena_used=42032 free_internal=179648 free_psram=7972388 max_score_error=0.000000238 failures=0
+BUDGET label=matrix internal_free=179648 internal_min=175628 internal_largest=122868 psram_free=7972388 psram_min=7904800 stack_hwm_units=5244 stack_type_bytes=1 arena_used=42032
+MATRIX model=internal arena=psram n=30 median_us=186345 p95_us=186352 max_us=186354 arena_used=42020 free_internal=247236 free_psram=7904800 max_score_error=0.000000238 failures=0
+BUDGET label=matrix internal_free=247236 internal_min=175628 internal_largest=188404 psram_free=7904800 psram_min=7904800 stack_hwm_units=5244 stack_type_bytes=1 arena_used=42020
+MATRIX_DONE

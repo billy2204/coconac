@@ -1,0 +1,1 @@
+Three boots, six memory placements, both DSP stages, 18 three-recording sessions, unique-record 5/7 timing workloads, fault injections and mid-session reset validated from raw logs.

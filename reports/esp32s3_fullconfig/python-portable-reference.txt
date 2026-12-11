@@ -1,0 +1,1 @@
+54 records: exported fixture features and reusable portable-v1 reference are bit-identical; onset changes=0

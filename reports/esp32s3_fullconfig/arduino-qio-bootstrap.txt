@@ -1,0 +1,5 @@
+1229: esp32s3.menu.FlashMode.qio.build.flash_mode=dio
+1230: esp32s3.menu.FlashMode.qio.build.boot=qio
+1231: esp32s3.menu.FlashMode.qio.build.boot_freq=80m
+1232: esp32s3.menu.FlashMode.qio.build.flash_freq=80m
+1254: esp32s3.menu.FlashSize.16M.build.flash_size=16MB

@@ -1,0 +1,2 @@
+FAULTS hash_rejected=1 decompress_rejected=1 allocation_injection_rejected=1 queue_fill_ok=1 overflow_rejected=1 nonfinite_rejected=1 label_after_failure=0 injection_not_hardware_oom=1
+FAULTS_DONE

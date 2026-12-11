@@ -1,0 +1,49 @@
+{
+  "sha256_of_layout_read": "3654c693209b133aa82cec4becd839cead962baf079be0171c3dd64084e4a5c4",
+  "actual_partitions": [
+    {
+      "name": "nvs",
+      "type": 1,
+      "subtype": 2,
+      "offset": 36864,
+      "size": 20480
+    },
+    {
+      "name": "otadata",
+      "type": 1,
+      "subtype": 0,
+      "offset": 57344,
+      "size": 8192
+    },
+    {
+      "name": "app0",
+      "type": 0,
+      "subtype": 16,
+      "offset": 65536,
+      "size": 4194304
+    },
+    {
+      "name": "app1",
+      "type": 0,
+      "subtype": 17,
+      "offset": 4259840,
+      "size": 4194304
+    },
+    {
+      "name": "pcmdata",
+      "type": 1,
+      "subtype": 64,
+      "offset": 8454144,
+      "size": 8257536
+    },
+    {
+      "name": "coredump",
+      "type": 1,
+      "subtype": 3,
+      "offset": 16711680,
+      "size": 65536
+    }
+  ],
+  "matches_generated_table": true,
+  "bootloader_image_header_hex": "e903024fb8883c40ee0000000900000000ffff0000000001"
+}

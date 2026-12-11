@@ -1,0 +1,1 @@
+MIDRESET pending=1 accepted=0

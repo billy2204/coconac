@@ -1,0 +1,262 @@
+{
+  "artifacts/esp32s3_fullconfig/boot_app0.bin": {
+    "bytes": 8192,
+    "sha256": "f94c5d786a7a8fab06ac5d10e33bf37711a6697636dc037559ea19cc410a17f0"
+  },
+  "artifacts/esp32s3_fullconfig/esp32s3_full.ino.bin": {
+    "bytes": 676032,
+    "sha256": "eeeaa67f87dc50a0c2feb02f236c14db29ef348be667d95957f303abb6299a5e"
+  },
+  "artifacts/esp32s3_fullconfig/esp32s3_full.ino.bootloader.bin": {
+    "bytes": 19984,
+    "sha256": "b41be55ae9a52aeeb21645c51b86c14027f84c2c91bf67bee6aa0e1b15d18e8b"
+  },
+  "artifacts/esp32s3_fullconfig/esp32s3_full.ino.partitions.bin": {
+    "bytes": 3072,
+    "sha256": "26abc0117f7ff8dd62bb5ee95af5ff1c747bcfacc3c4f418063e31ccc4822673"
+  },
+  "firmware/esp32s3_full/README.md": {
+    "bytes": 5847,
+    "sha256": "3e3cb6559df5fcebaafcabf6df8ca79ab77224e9beae2d33b4aac3984920a088"
+  },
+  "firmware/esp32s3_full/assets.cpp": {
+    "bytes": 787674,
+    "sha256": "e2a05c13d47687a523ac4068abc442edaf9e09980eb504aeabb5d7f5d8447284"
+  },
+  "firmware/esp32s3_full/assets.h": {
+    "bytes": 522,
+    "sha256": "7dc526c37d0c56862ec8e184ef794583a9b936b51352d268b6f47bde142a7f2b"
+  },
+  "firmware/esp32s3_full/build-windows.ps1": {
+    "bytes": 620,
+    "sha256": "fe60a826f54ab9c5665c11dbd03c5b19fc1761fdbc13c1e548a80c1836593057"
+  },
+  "firmware/esp32s3_full/esp32s3_full.ino": {
+    "bytes": 95,
+    "sha256": "1814d35079b9b4d1675c0fe9fdf4367be63cd4ddfdbfe060dccc956a5086e81b"
+  },
+  "firmware/esp32s3_full/frontend.h": {
+    "bytes": 3873,
+    "sha256": "aa5cc9ac1c8192a357057168f7e99798e6229f7f41e5a0d8379b5eca136e01ff"
+  },
+  "firmware/esp32s3_full/fruit_session.h": {
+    "bytes": 4463,
+    "sha256": "0a6336585b4e22b6305ead42703bbf226b5728947f051946f674d76d38434624"
+  },
+  "firmware/esp32s3_full/main.cpp": {
+    "bytes": 17160,
+    "sha256": "f9fb0d7c3362ffae688a0cca7c27a34829f9c955b9bab4c7fc09611d44dc9b4a"
+  },
+  "firmware/esp32s3_full/partitions.csv": {
+    "bytes": 272,
+    "sha256": "c455816f5472c3ca0ab9cf3aa3048e1954d8fc2611a5d56468a9b950b4019f93"
+  },
+  "reports/esp32s3_fullconfig/REPORT.md": {
+    "bytes": 21217,
+    "sha256": "b6960c9a929cdc013ed89c6993309a0455adf1f45ddde3a9cff6a5249203350b"
+  },
+  "reports/esp32s3_fullconfig/after-midreset.txt": {
+    "bytes": 47,
+    "sha256": "c519f0b8f9efa55f7968a33b9d313753e0f9f46051ff48328ccb14bc87c7f576"
+  },
+  "reports/esp32s3_fullconfig/arduino-qio-bootstrap.txt": {
+    "bytes": 264,
+    "sha256": "b9fdb4e590ff45327a2412a6ec6ea7f663e2f562934f0d27ade28107dfadf1f0"
+  },
+  "reports/esp32s3_fullconfig/audit-measure.txt": {
+    "bytes": 4306,
+    "sha256": "fadc4ca1476aeb873ab376ac42f8ccab9017ca98db04f462037b614022bed844"
+  },
+  "reports/esp32s3_fullconfig/audit-xlsx.txt": {
+    "bytes": 276,
+    "sha256": "2fef4ddc7228cab6ee525edd4cbfb28a7aec89afe6d113cef08332cb07edc4a6"
+  },
+  "reports/esp32s3_fullconfig/audit.json": {
+    "bytes": 2656,
+    "sha256": "4a4ba95a3a6d7c7eba7915fc3c82b8b5bdc66fb2a717de2d21f7f6aee9fe72fb"
+  },
+  "reports/esp32s3_fullconfig/baseline-preservation.json": {
+    "bytes": 43171,
+    "sha256": "6d46125f6dd1d4368b35c20ee153cff0e90413c3fbe09e710aaaa98bb48014fc"
+  },
+  "reports/esp32s3_fullconfig/before-midreset.txt": {
+    "bytes": 30,
+    "sha256": "797539f5e38f2ca0e3a4fca467e140003ba4947461a4baf26f21364531fb41f9"
+  },
+  "reports/esp32s3_fullconfig/board-details.txt": {
+    "bytes": 11898,
+    "sha256": "aecefab784846dde030d94c16541ecf835e90199510ce25621dca575747e93f4"
+  },
+  "reports/esp32s3_fullconfig/boot-before.txt": {
+    "bytes": 631,
+    "sha256": "eab7af561a28100f0caca64e06ef4cd452fd8e759a3de7cb6eed989f2bb1c8fb"
+  },
+  "reports/esp32s3_fullconfig/boot1.txt": {
+    "bytes": 1209,
+    "sha256": "4c9f482a09459cb3bfd0e42c2aa27524901864401fd86a4f82040ff9e235de27"
+  },
+  "reports/esp32s3_fullconfig/boot2-midreset.txt": {
+    "bytes": 1209,
+    "sha256": "4c9f482a09459cb3bfd0e42c2aa27524901864401fd86a4f82040ff9e235de27"
+  },
+  "reports/esp32s3_fullconfig/boot3.txt": {
+    "bytes": 1209,
+    "sha256": "4c9f482a09459cb3bfd0e42c2aa27524901864401fd86a4f82040ff9e235de27"
+  },
+  "reports/esp32s3_fullconfig/build-attempt1.txt": {
+    "bytes": 3974,
+    "sha256": "2917e07fe02fe7671a00cdc0eda78f042668e0db5d4f0c1f2e9ad242ba3567b9"
+  },
+  "reports/esp32s3_fullconfig/build-success.txt": {
+    "bytes": 420,
+    "sha256": "37592f15fefff7c031782be21304e127fd86e8539ccf34ed50a16464eb63c1ce"
+  },
+  "reports/esp32s3_fullconfig/capture-script-used.py": {
+    "bytes": 1340,
+    "sha256": "3a1da311bbebe688f71d67f00defd164689135fc00cddc509573b41a04e39212"
+  },
+  "reports/esp32s3_fullconfig/checks-passed.txt": {
+    "bytes": 182,
+    "sha256": "41e399355f6852a378eccfcb8f8d5118750e688b165eaff4c47ece730254e11f"
+  },
+  "reports/esp32s3_fullconfig/chip-before.txt": {
+    "bytes": 679,
+    "sha256": "d83587383d57b3535e36a17482f7f620e540272f6727d06e5171950bdee7a01f"
+  },
+  "reports/esp32s3_fullconfig/device-results.json": {
+    "bytes": 11194,
+    "sha256": "6a43fbfb3ea3515fb58267efc2aec20b93940e3b070b1a977e294ed247776c8f"
+  },
+  "reports/esp32s3_fullconfig/faults.txt": {
+    "bytes": 197,
+    "sha256": "edbac7e6212aad2ee07f8195ebb5635cf35062f6c129d6d9086a7517e09f01a2"
+  },
+  "reports/esp32s3_fullconfig/fixture_manifest.json": {
+    "bytes": 11757,
+    "sha256": "49ad81176ca96cc28f0f8bb537a5b61778c92527f33910b2ce1112943813806e"
+  },
+  "reports/esp32s3_fullconfig/flash-final-app.txt": {
+    "bytes": 3899,
+    "sha256": "51c76b2fb4f48b79420b1ce758c6de93ebe669475bbcb46cf5ff2e9271be4e40"
+  },
+  "reports/esp32s3_fullconfig/flash-manifest.json": {
+    "bytes": 1473,
+    "sha256": "ae5a0fc83d37b20193d6b2dd8765ee1be61ec0a5ee69a84cbed93d63b505b426"
+  },
+  "reports/esp32s3_fullconfig/flash-write.txt": {
+    "bytes": 37300,
+    "sha256": "80f24479fbd2160cdd38b80ff96be7a0bea78652d2b7c26b556c0d4d29901aca"
+  },
+  "reports/esp32s3_fullconfig/layout-after.json": {
+    "bytes": 960,
+    "sha256": "5c95a312c4f1e2fb879e53dff9451ed5fdef3caa5ac286684ee7282415f00d40"
+  },
+  "reports/esp32s3_fullconfig/layout-before.json": {
+    "bytes": 631,
+    "sha256": "bcf123627cd5be1a6b5e059866437b1ba391febb9d47b74b49a863db7d90c6be"
+  },
+  "reports/esp32s3_fullconfig/layout-read-after.txt": {
+    "bytes": 1718,
+    "sha256": "55484b7264f807625cbd299c2070fc1f4161454e3c0b9dc72f088bab181c8313"
+  },
+  "reports/esp32s3_fullconfig/matrix.txt": {
+    "bytes": 2163,
+    "sha256": "ec4210a4b5c1bed6a9b4cae1a1a8f61420fcbb470e2a5755b629b59c39ddadcd"
+  },
+  "reports/esp32s3_fullconfig/native-dsp-inference.json": {
+    "bytes": 302,
+    "sha256": "2d2671d7ad6dbe8a2bceb5c2695d2a66ad04ad2dcbbc0c861c3f3a3afcbc57e6"
+  },
+  "reports/esp32s3_fullconfig/native-dsp.txt": {
+    "bytes": 84,
+    "sha256": "7f9b26f1fcb2205225bd077a893e56a43e0339e4994097ca1f91ffb5f283c8c0"
+  },
+  "reports/esp32s3_fullconfig/pipeline.txt": {
+    "bytes": 21202,
+    "sha256": "40934ef1115072250b39414a22d5292ae7b0f28293353a2566bfe6a0125ed82b"
+  },
+  "reports/esp32s3_fullconfig/python-portable-reference.txt": {
+    "bytes": 108,
+    "sha256": "406e134f4c7af7d4234601675676afba20e87dc187eda93200ef08f67c71d93a"
+  },
+  "reports/esp32s3_fullconfig/records.json": {
+    "bytes": 291070,
+    "sha256": "a448c9c9b4301fa03c0509363b5b45d39bfadc079af17aa234282f512cedb96a"
+  },
+  "reports/esp32s3_fullconfig/sdk-flags-c_flags.txt": {
+    "bytes": 558,
+    "sha256": "107a5c3650fd20b25d0854fe14a681de9f5d677f4ac88bdc015597f739b6894d"
+  },
+  "reports/esp32s3_fullconfig/sdk-flags-cpp_flags.txt": {
+    "bytes": 563,
+    "sha256": "be415fdbff0a91c2d2e399b79bd09fb68f029a0ba11682497ca74e3289247b38"
+  },
+  "reports/esp32s3_fullconfig/sdk-sdkconfig.txt": {
+    "bytes": 128311,
+    "sha256": "abb8abcf2dc98e7d3962de6dabe535160d34b64756ae267d78dd86a38a3764d0"
+  },
+  "reports/esp32s3_fullconfig/sdk-versions.txt.txt": {
+    "bytes": 1141,
+    "sha256": "ab876c613d81668a77e309c7cbd231f88fd3d6ce6f83b5fe66cfad39d2f0305c"
+  },
+  "reports/esp32s3_fullconfig/sessions.txt": {
+    "bytes": 4277,
+    "sha256": "6693e6fdd853dd89dd3566ffa4c0bb477d8676d144ebefaf19ca43b1b2bb8173"
+  },
+  "reports/esp32s3_fullconfig/test_tap_agreement.json": {
+    "bytes": 3531,
+    "sha256": "376024bb827f7cbae112c9011abc4f76da313527b6805e549729e9001e035185"
+  },
+  "reports/esp32s3_fullconfig/tflm-build-provenance.json": {
+    "bytes": 1038,
+    "sha256": "359ea870d5f9f0cbfd88e9332af2354e2b7561853cfaee2dd0beb32d2f66fcdb"
+  },
+  "reports/esp32s3_fullconfig/web-audit-evidence.json": {
+    "bytes": 6817,
+    "sha256": "22345c097515b6f6c9e786b37bee4186a3af91f03e4b9ef8cc5d60bd2f4d26b8"
+  },
+  "reports/esp32s3_fullconfig/web-preservation.json": {
+    "bytes": 2265,
+    "sha256": "f881a3971e4145108ff2ecc188775e0514ba771ac3bf9b6210d7088f2ad57678"
+  },
+  "reports/esp32s3_fullconfig/xlsx_audit.json": {
+    "bytes": 18515,
+    "sha256": "c6af515b691bf83e5be845898af28ee26bec039cc3f842163cf68e9c7cb8566f"
+  },
+  "scripts/audit_fullconfig_measure.py": {
+    "bytes": 5961,
+    "sha256": "a0bc38c6ae076808ff1efe54525ca0e793bd023d7852652cc65a7919150c2313"
+  },
+  "scripts/audit_fullconfig_xlsx.py": {
+    "bytes": 2021,
+    "sha256": "faa5e3bdc43a4548fec04a2feb90ae3c39f903866fca55102c900d408a898f3b"
+  },
+  "scripts/capture_fullconfig_serial.py": {
+    "bytes": 1609,
+    "sha256": "7916a8fd56e9752f331cb549d228af24d9fdbfa4b8c6a72674636a935d573352"
+  },
+  "scripts/export_fullconfig_fixtures.py": {
+    "bytes": 3816,
+    "sha256": "26237891f3c74ab563ee18670d8e447c0d654f9c3522d20a5a8b8f9f2d30321d"
+  },
+  "scripts/report_fullconfig.py": {
+    "bytes": 22038,
+    "sha256": "7e175afbbb31774ad4a1306b6d140b2505ec80830d38427bf4a1619b6a01530e"
+  },
+  "scripts/summarize_fullconfig.py": {
+    "bytes": 3601,
+    "sha256": "9aa00daedb845bfabee278c792c9161e39e29a39a198db6680417e668d9e442a"
+  },
+  "src/coco/portable_frontend.py": {
+    "bytes": 2494,
+    "sha256": "a2f69a905a10ce4d1ad0a649a4bcf60f82f514090974df0e93f82c91be0442f7"
+  },
+  "tests/firmware/fullconfig_dsp_test.cpp": {
+    "bytes": 1340,
+    "sha256": "9a8eedb63d62dad0ea6acd84fa7cc6e14294355e2a9d5af75dc802b40a064de4"
+  },
+  "reports/esp32s3_fullconfig/.gitattributes": {
+    "bytes": 109,
+    "sha256": "de8037a8e8577f53cca060608a0f6cbcd55448abc72aee2e7fe8c92e2b0458d0"
+  }
+}

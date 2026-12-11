@@ -1,0 +1,139 @@
+WARNING: All log messages before absl::InitializeLog() is called are written to STDERR
+E0000 00:00:1797006778.596355    3567 cuda_dnn.cc:8579] Unable to register cuDNN factory: Attempting to register factory for plugin cuDNN when one has already been registered
+E0000 00:00:1797006778.626379    3567 cuda_blas.cc:1407] Unable to register cuBLAS factory: Attempting to register factory for plugin cuBLAS when one has already been registered
+W0000 00:00:1797006778.856258    3567 computation_placer.cc:177] computation placer already registered. Please check linkage and avoid linking the same target more than once.
+W0000 00:00:1797006778.856323    3567 computation_placer.cc:177] computation placer already registered. Please check linkage and avoid linking the same target more than once.
+W0000 00:00:1797006778.856325    3567 computation_placer.cc:177] computation placer already registered. Please check linkage and avoid linking the same target more than once.
+W0000 00:00:1797006778.856326    3567 computation_placer.cc:177] computation placer already registered. Please check linkage and avoid linking the same target more than once.
+/home/billy/CoCo/.venv/lib/python3.12/site-packages/tensorflow/lite/python/interpreter.py:457: UserWarning:     Warning: tf.lite.Interpreter is deprecated and is scheduled for deletion in
+    TF 2.20. Please use the LiteRT interpreter from the ai_edge_litert package.
+    See the [migration guide](https://ai.google.dev/edge/litert/migration)
+    for details.
+    
+  warnings.warn(_INTERPRETER_DELETION_WARNING)
+processed 50
+processed 100
+processed 150
+processed 200
+processed 250
+processed 300
+processed 350
+{
+  "development": {
+    "records": 327,
+    "fruits": 109,
+    "mean_record_logmel_mae": 1.1542947780318125,
+    "max_logmel_abs": 16.774734497070312,
+    "oneway_energy_label_changes": 22,
+    "portable_label_changes": 22,
+    "candidate_distribution": {
+      "1": 32,
+      "2": 29,
+      "3": 204,
+      "4": 29,
+      "5": 20,
+      "6": 13
+    }
+  },
+  "test": {
+    "records": 54,
+    "fruits": 18,
+    "mean_record_logmel_mae": 1.2676095010505781,
+    "max_logmel_abs": 13.4435396194458,
+    "oneway_energy_label_changes": 2,
+    "portable_label_changes": 2,
+    "candidate_distribution": {
+      "0": 1,
+      "1": 4,
+      "2": 3,
+      "3": 35,
+      "4": 7,
+      "5": 1,
+      "6": 3
+    }
+  },
+  "candidate_event_detector": {
+    "rms_window": 80,
+    "hop": 16,
+    "height_relative_to_peak": 0.4,
+    "prominence_relative_to_peak": 0.2,
+    "min_distance_frames": 150,
+    "note": "Algorithmic candidate peaks, not human-verified exact tap counts; no threshold selection on labels."
+  },
+  "wilson_95": {
+    "overall14of18": [
+      0.5478541568378739,
+      0.9099907189139831
+    ],
+    "mature2of5": [
+      0.11762077423264783,
+      0.769275718723987
+    ]
+  },
+  "oof_fruit": {
+    "n_samples": 109,
+    "accuracy": 0.8165137614678899,
+    "macro_f1": 0.7729535105369058,
+    "weighted_f1": 0.8222847466255767,
+    "confusion_matrix": [
+      [
+        5,
+        2,
+        0
+      ],
+      [
+        1,
+        26,
+        4
+      ],
+      [
+        1,
+        12,
+        58
+      ]
+    ],
+    "classification_report": {
+      "premature": {
+        "precision": 0.7142857142857143,
+        "recall": 0.7142857142857143,
+        "f1-score": 0.7142857142857143,
+        "support": 7.0
+      },
+      "mature": {
+        "precision": 0.65,
+        "recall": 0.8387096774193549,
+        "f1-score": 0.7323943661971831,
+        "support": 31.0
+      },
+      "overmature": {
+        "precision": 0.9354838709677419,
+        "recall": 0.8169014084507042,
+        "f1-score": 0.8721804511278195,
+        "support": 71.0
+      },
+      "accuracy": 0.8165137614678899,
+      "macro avg": {
+        "precision": 0.7665898617511521,
+        "recall": 0.7899656000519245,
+        "f1-score": 0.7729535105369058,
+        "support": 109.0
+      },
+      "weighted avg": {
+        "precision": 0.8400858242083458,
+        "recall": 0.8165137614678899,
+        "f1-score": 0.8222847466255767,
+        "support": 109.0
+      }
+    }
+  },
+  "sample_length_distribution": {
+    "8164": 15,
+    "48000": 366
+  },
+  "missing_ids": [
+    "CAL-067",
+    "CAL-086"
+  ],
+  "elapsed_seconds": 20.58236265182495,
+  "cut_pcm_label_changes_vs_baseline": 0
+}

@@ -1,0 +1,12 @@
+{
+  "cut_probs": {
+    "class_changes_vs_pc_same_frontend": 0,
+    "class_changes_vs_baseline": 0,
+    "max_score_error": 1.1920928955078125e-06
+  },
+  "portable_probs": {
+    "class_changes_vs_pc_same_frontend": 0,
+    "class_changes_vs_baseline": 2,
+    "max_score_error": 7.748603820800781e-07
+  }
+}
