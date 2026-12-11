@@ -2,6 +2,7 @@
 #include <algorithm>
 #include <cmath>
 #include <new>
+#include <memory>
 #include "esp_heap_caps.h"
 #include "esp_timer.h"
 #include "tensorflow/lite/micro/micro_interpreter.h"
@@ -12,13 +13,15 @@
 #include "tensorflow/lite/schema/schema_generated.h"
 #include "model_data.h"
 #include "fixtures.h"
+#include "full_test.h"
+#include "fruit_session.h"
 
 constexpr size_t kArenaBytes = 32 * 1024;
 constexpr int kTrials = 30;
 using Resolver = tflite::MicroMutableOpResolver<11>;
-// The bundled dense kernel and its prepared quantization do not match this
-// model's per-channel weights. Keep its initialization but evaluate the three
-// tiny heads directly from the model's quantization metadata.
+// Evaluate the three small dense heads explicitly with per-channel scales.
+// The pooling fault was isolated separately; this path is retained because
+// full-test hardware equivalence is verified for this implementation.
 TfLiteStatus PerChannelFullyConnected(TfLiteContext* context, TfLiteNode* node) {
   const auto* input = tflite::micro::GetEvalInput(context, node, 0);
   const auto* weights = tflite::micro::GetEvalInput(context, node, 1);
@@ -77,6 +80,7 @@ void runCase(const char* placement, uint32_t caps) {
                   unsigned(kArenaBytes), unsigned(heap_caps_get_largest_free_block(caps)));
     return;
   }
+  std::unique_ptr<uint8_t,decltype(&heap_caps_free)> arenaOwner(arena,heap_caps_free);
   const tflite::Model* model = tflite::GetModel(g_coco_model_data);
   Resolver resolver;
   resolver.AddMul(); resolver.AddAdd(); resolver.AddConv2D();
@@ -93,13 +97,13 @@ void runCase(const char* placement, uint32_t caps) {
   Serial.printf("ALLOC placement=%s status=%d used=%u free_internal=%u\n", placement,
                 int(allocation), unsigned(interpreter.arena_used_bytes()),
                 unsigned(heap_caps_get_free_size(MALLOC_CAP_INTERNAL)));
-  if (allocation != kTfLiteOk) { heap_caps_free(arena); return; }
+  if (allocation != kTfLiteOk) { return; }
   TfLiteTensor* input = interpreter.input(0);
   TfLiteTensor* output = interpreter.output(0);
   Serial.printf("TENSORS input_type=%d input_bytes=%u output_type=%d output_bytes=%u\n",
                 input->type, unsigned(input->bytes), output->type, unsigned(output->bytes));
   if (input->type != kTfLiteInt8 || output->type != kTfLiteInt8 || input->bytes != 800 || output->bytes != 3) {
-    Serial.println("TENSOR_MISMATCH"); heap_caps_free(arena); return;
+    Serial.println("TENSOR_MISMATCH"); return;
   }
   int failures = 0;
   for (int v = 0; v < 6; ++v) {
@@ -113,16 +117,51 @@ void runCase(const char* placement, uint32_t caps) {
       kExpected[v][0],kExpected[v][1],kExpected[v][2],maxError);
   }
   Serial.printf("CORRECTNESS placement=%s failures=%d\n",placement,failures);
+  int fullFailures=0,classFailures=0;
+  for(int v=0;v<kFullTestCount;++v) {
+    memcpy(input->data.int8,kFullInputs[v],800);
+    if(interpreter.Invoke()!=kTfLiteOk) { ++fullFailures;continue; }
+    int error=0,pred=0,expected=0;
+    for(int c=0;c<3;++c) {
+      error=std::max(error,abs(int(output->data.int8[c])-int(kFullExpected[v][c])));
+      if(output->data.int8[c]>output->data.int8[pred]) pred=c;
+      if(kFullExpected[v][c]>kFullExpected[v][expected]) expected=c;
+    }
+    if(error)++fullFailures;
+    if(pred!=expected)++classFailures;
+  }
+  Serial.printf("FULL_TEST placement=%s n=%d exact_failures=%d class_failures=%d\n",placement,kFullTestCount,fullFailures,classFailures);
+  // Functional session test: the same frozen vector is replayed five times.
+  // This verifies cache ownership and state, not five independent fruit taps.
+  coco::FruitSession* session = new coco::FruitSession();
+  session->begin(100);
+  for(unsigned seq=1;seq<=5;++seq) session->enqueue(100,seq,kInputs[4],true);
+  session->finish(100);
+  int64_t sessionStart=esp_timer_get_time();
+  while(const int8_t* features=session->next()) {
+    memcpy(input->data.int8,features,800);
+    if(interpreter.Invoke()!=kTfLiteOk){session->fail();break;}
+    float probabilities[3];
+    for(int c=0;c<3;++c) probabilities[c]=(int(output->data.int8[c])-output->params.zero_point)*output->params.scale;
+    if(!session->submit(probabilities)){session->fail();break;}
+  }
+  auto result=session->result();
+  Serial.printf("SESSION_FUNCTIONAL placement=%s replayed_fixture=4 taps=%u accepted=%d class=%d processing_us=%lld cache_bytes=%u\n",placement,result.taps,result.state==coco::FruitState::Accepted,result.class_id,(long long)(esp_timer_get_time()-sessionStart),unsigned(sizeof(*session)));
+  delete session;
   for (int mhz : {80, 160, 240}) {
     if (!setCpuFrequencyMhz(mhz)) { Serial.printf("FREQ_FAIL mhz=%d\n",mhz); continue; }
     memcpy(input->data.int8,kInputs[0],800);
     interpreter.Invoke();
     uint32_t us[kTrials];
     for (int trial=0;trial<kTrials;++trial) {
+      // Invoke may reuse input storage; reload before every inference.
+      memcpy(input->data.int8,kInputs[0],800);
       int64_t begin=esp_timer_get_time();
       auto status=interpreter.Invoke();
       us[trial]=uint32_t(esp_timer_get_time()-begin);
-      if(status!=kTfLiteOk) Serial.printf("BENCH_INVOKE_FAIL trial=%d\n",trial);
+      bool valid=status==kTfLiteOk;
+      for(int c=0;c<3;++c) valid=valid && output->data.int8[c]==kExpected[0][c];
+      if(!valid) Serial.printf("BENCH_INVOKE_FAIL trial=%d\n",trial);
     }
     std::sort(us,us+kTrials);
     uint64_t sum=0;for(uint32_t n:us)sum+=n;
@@ -131,7 +170,6 @@ void runCase(const char* placement, uint32_t caps) {
     Serial.flush();
   }
   setCpuFrequencyMhz(240);
-  heap_caps_free(arena);
 }
 
 void setup() {

@@ -1,0 +1,101 @@
+#pragma once
+#include <cmath>
+#include <cstdint>
+#include <cstring>
+
+namespace coco {
+// Provisional operational limits; require independent labeled device data
+// before treating the scores or the thresholds as calibrated reliability.
+struct FruitPolicy {
+  unsigned min_taps = 5;
+  float min_score = 0.65f;
+  float min_margin = 0.20f;
+  float min_agreement = 0.80f;
+};
+enum class FruitState { Idle, Collecting, Processing, Accepted, Uncertain };
+struct FruitResult {
+  FruitState state;
+  int class_id;  // -1 means no decision
+  unsigned taps;
+  float scores[3];  // mean model scores, not calibrated correctness probability
+  float agreement;
+};
+// Single-owner task API. The future I2S producer must queue immutable windows
+// to this owner; no simultaneous writes to session/interpreter are supported.
+class FruitSession {
+ public:
+  static constexpr unsigned kCapacity = 7;
+  static constexpr unsigned kFeatureBytes = 800;
+  explicit FruitSession(FruitPolicy policy = {}) : policy_(policy) {}
+  void begin(uint32_t fruit_id) {
+    id_ = fruit_id; count_ = processed_ = last_seq_ = rejected_ = 0;
+    has_seq_ = false; state_ = FruitState::Collecting;
+    std::memset(features_, 0, sizeof(features_));
+    std::memset(scores_, 0, sizeof(scores_));
+  }
+  bool enqueue(uint32_t fruit_id, uint32_t sequence, const int8_t* features, bool quality_ok) {
+    if (state_ != FruitState::Collecting || fruit_id != id_ || !features ||
+        count_ >= kCapacity || (has_seq_ && sequence <= last_seq_)) return false;
+    last_seq_ = sequence; has_seq_ = true;
+    if (!quality_ok) { ++rejected_; return false; }
+    std::memcpy(features_[count_++], features, kFeatureBytes);
+    return true;
+  }
+  bool finish(uint32_t fruit_id) {
+    if (state_ != FruitState::Collecting || fruit_id != id_) return false;
+    state_ = FruitState::Processing;
+    return true;
+  }
+  bool resume(uint32_t fruit_id) {
+    if (fruit_id != id_ || state_ != FruitState::Processing || processed_ != count_ ||
+        count_ >= kCapacity || result().state != FruitState::Uncertain) return false;
+    state_ = FruitState::Collecting;
+    return true;
+  }
+  const int8_t* next() const {
+    return state_ == FruitState::Processing && processed_ < count_ ? features_[processed_] : nullptr;
+  }
+  bool submit(const float* probabilities) {
+    if (!next() || !probabilities) return false;
+    float sum=0;
+    for (int c=0;c<3;++c) {
+      if (!std::isfinite(probabilities[c]) || probabilities[c]<0 || probabilities[c]>1.01f) return false;
+      sum+=probabilities[c];
+    }
+    if (!(sum>0)) return false;
+    for(int c=0;c<3;++c) scores_[processed_][c]=probabilities[c]/sum;
+    ++processed_; return true;
+  }
+  void fail() { if(state_==FruitState::Processing) state_=FruitState::Uncertain; }
+  FruitResult result() {
+    FruitResult r{state_,-1,processed_,{0,0,0},0};
+    if(state_!=FruitState::Processing || processed_!=count_) return r;
+    for(unsigned i=0;i<processed_;++i) for(int c=0;c<3;++c) r.scores[c]+=scores_[i][c]/processed_;
+    int top=0; for(int c=1;c<3;++c) if(r.scores[c]>r.scores[top]) top=c;
+    float second=0; for(int c=0;c<3;++c) if(c!=top && r.scores[c]>second) second=r.scores[c];
+    unsigned agree=0;
+    for(unsigned i=0;i<processed_;++i) {
+      int winner=0; for(int c=1;c<3;++c) if(scores_[i][c]>scores_[i][winner]) winner=c;
+      if(winner==top) ++agree;
+    }
+    r.agreement=processed_?float(agree)/processed_:0;
+    bool accepted=processed_>=policy_.min_taps && r.scores[top]>=policy_.min_score &&
+      r.scores[top]-second>=policy_.min_margin && r.agreement>=policy_.min_agreement;
+    r.state=accepted?FruitState::Accepted:FruitState::Uncertain;
+    r.class_id=accepted?top:-1;
+    // Keep processing state to make repeated reads idempotent. next()==nullptr
+    // prevents further inference and enqueue requires an explicit new begin().
+    return r;
+  }
+  unsigned count() const { return count_; }
+  unsigned rejected() const { return rejected_; }
+ private:
+  FruitPolicy policy_;
+  uint32_t id_=0,last_seq_=0;
+  unsigned count_=0,processed_=0,rejected_=0;
+  bool has_seq_=false;
+  FruitState state_=FruitState::Idle;
+  alignas(16) int8_t features_[kCapacity][kFeatureBytes]{};
+  float scores_[kCapacity][3]{};
+};
+}
