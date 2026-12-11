@@ -1,0 +1,17 @@
+[
+  {
+    "name": "resonance_linear",
+    "proto": false,
+    "robust": false
+  },
+  {
+    "name": "resonance_rbf_centers",
+    "proto": true,
+    "robust": false
+  },
+  {
+    "name": "resonance_robust_rbf_centers",
+    "proto": true,
+    "robust": true
+  }
+]

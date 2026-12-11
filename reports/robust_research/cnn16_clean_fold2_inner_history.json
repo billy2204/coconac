@@ -1,0 +1,2227 @@
+[
+  {
+    "epoch": 1,
+    "fruits": 15,
+    "accuracy": 0.7333333333333333,
+    "balanced_accuracy": 0.5666666666666667,
+    "macro_f1": 0.49673202614379086,
+    "confusion_matrix": [
+      [
+        0,
+        1,
+        0
+      ],
+      [
+        0,
+        4,
+        0
+      ],
+      [
+        0,
+        3,
+        7
+      ]
+    ],
+    "cross_entropy": 0.9892123937606812
+  },
+  {
+    "epoch": 2,
+    "fruits": 15,
+    "accuracy": 0.3333333333333333,
+    "balanced_accuracy": 0.6666666666666666,
+    "macro_f1": 0.48148148148148145,
+    "confusion_matrix": [
+      [
+        1,
+        0,
+        0
+      ],
+      [
+        0,
+        4,
+        0
+      ],
+      [
+        0,
+        10,
+        0
+      ]
+    ],
+    "cross_entropy": 1.08694589138031
+  },
+  {
+    "epoch": 3,
+    "fruits": 15,
+    "accuracy": 0.2,
+    "balanced_accuracy": 0.5,
+    "macro_f1": 0.20634920634920637,
+    "confusion_matrix": [
+      [
+        1,
+        0,
+        0
+      ],
+      [
+        2,
+        2,
+        0
+      ],
+      [
+        2,
+        8,
+        0
+      ]
+    ],
+    "cross_entropy": 1.1528750658035278
+  },
+  {
+    "epoch": 4,
+    "fruits": 15,
+    "accuracy": 0.26666666666666666,
+    "balanced_accuracy": 0.48333333333333334,
+    "macro_f1": 0.2611111111111111,
+    "confusion_matrix": [
+      [
+        1,
+        0,
+        0
+      ],
+      [
+        3,
+        1,
+        0
+      ],
+      [
+        5,
+        3,
+        2
+      ]
+    ],
+    "cross_entropy": 1.2370030879974365
+  },
+  {
+    "epoch": 5,
+    "fruits": 15,
+    "accuracy": 0.4,
+    "balanced_accuracy": 0.5499999999999999,
+    "macro_f1": 0.3682539682539683,
+    "confusion_matrix": [
+      [
+        1,
+        0,
+        0
+      ],
+      [
+        3,
+        1,
+        0
+      ],
+      [
+        5,
+        1,
+        4
+      ]
+    ],
+    "cross_entropy": 1.2237892150878906
+  },
+  {
+    "epoch": 6,
+    "fruits": 15,
+    "accuracy": 0.4,
+    "balanced_accuracy": 0.6,
+    "macro_f1": 0.3853276353276353,
+    "confusion_matrix": [
+      [
+        1,
+        0,
+        0
+      ],
+      [
+        2,
+        2,
+        0
+      ],
+      [
+        4,
+        3,
+        3
+      ]
+    ],
+    "cross_entropy": 1.3275630474090576
+  },
+  {
+    "epoch": 7,
+    "fruits": 15,
+    "accuracy": 0.4,
+    "balanced_accuracy": 0.5499999999999999,
+    "macro_f1": 0.3682539682539683,
+    "confusion_matrix": [
+      [
+        1,
+        0,
+        0
+      ],
+      [
+        3,
+        1,
+        0
+      ],
+      [
+        5,
+        1,
+        4
+      ]
+    ],
+    "cross_entropy": 1.3205597400665283
+  },
+  {
+    "epoch": 8,
+    "fruits": 15,
+    "accuracy": 0.4666666666666667,
+    "balanced_accuracy": 0.6333333333333333,
+    "macro_f1": 0.44047619047619047,
+    "confusion_matrix": [
+      [
+        1,
+        0,
+        0
+      ],
+      [
+        2,
+        2,
+        0
+      ],
+      [
+        4,
+        2,
+        4
+      ]
+    ],
+    "cross_entropy": 1.1785069704055786
+  },
+  {
+    "epoch": 9,
+    "fruits": 15,
+    "accuracy": 0.5333333333333333,
+    "balanced_accuracy": 0.6666666666666666,
+    "macro_f1": 0.48412698412698413,
+    "confusion_matrix": [
+      [
+        1,
+        0,
+        0
+      ],
+      [
+        2,
+        2,
+        0
+      ],
+      [
+        3,
+        2,
+        5
+      ]
+    ],
+    "cross_entropy": 1.0997294187545776
+  },
+  {
+    "epoch": 10,
+    "fruits": 15,
+    "accuracy": 0.6,
+    "balanced_accuracy": 0.7000000000000001,
+    "macro_f1": 0.5357142857142857,
+    "confusion_matrix": [
+      [
+        1,
+        0,
+        0
+      ],
+      [
+        2,
+        2,
+        0
+      ],
+      [
+        3,
+        1,
+        6
+      ]
+    ],
+    "cross_entropy": 1.0595784187316895
+  },
+  {
+    "epoch": 11,
+    "fruits": 15,
+    "accuracy": 0.6,
+    "balanced_accuracy": 0.7000000000000001,
+    "macro_f1": 0.5555555555555555,
+    "confusion_matrix": [
+      [
+        1,
+        0,
+        0
+      ],
+      [
+        2,
+        2,
+        0
+      ],
+      [
+        4,
+        0,
+        6
+      ]
+    ],
+    "cross_entropy": 1.0903213024139404
+  },
+  {
+    "epoch": 12,
+    "fruits": 15,
+    "accuracy": 0.5333333333333333,
+    "balanced_accuracy": 0.6166666666666667,
+    "macro_f1": 0.4416433239962652,
+    "confusion_matrix": [
+      [
+        1,
+        0,
+        0
+      ],
+      [
+        2,
+        1,
+        1
+      ],
+      [
+        3,
+        1,
+        6
+      ]
+    ],
+    "cross_entropy": 0.9639843106269836
+  },
+  {
+    "epoch": 13,
+    "fruits": 15,
+    "accuracy": 0.5333333333333333,
+    "balanced_accuracy": 0.6166666666666667,
+    "macro_f1": 0.4416433239962652,
+    "confusion_matrix": [
+      [
+        1,
+        0,
+        0
+      ],
+      [
+        2,
+        1,
+        1
+      ],
+      [
+        3,
+        1,
+        6
+      ]
+    ],
+    "cross_entropy": 0.9064825177192688
+  },
+  {
+    "epoch": 14,
+    "fruits": 15,
+    "accuracy": 0.5333333333333333,
+    "balanced_accuracy": 0.6166666666666667,
+    "macro_f1": 0.4416433239962652,
+    "confusion_matrix": [
+      [
+        1,
+        0,
+        0
+      ],
+      [
+        2,
+        1,
+        1
+      ],
+      [
+        2,
+        2,
+        6
+      ]
+    ],
+    "cross_entropy": 0.9340736865997314
+  },
+  {
+    "epoch": 15,
+    "fruits": 15,
+    "accuracy": 0.5333333333333333,
+    "balanced_accuracy": 0.6166666666666667,
+    "macro_f1": 0.4507936507936508,
+    "confusion_matrix": [
+      [
+        1,
+        0,
+        0
+      ],
+      [
+        1,
+        1,
+        2
+      ],
+      [
+        2,
+        2,
+        6
+      ]
+    ],
+    "cross_entropy": 0.8581228852272034
+  },
+  {
+    "epoch": 16,
+    "fruits": 15,
+    "accuracy": 0.6,
+    "balanced_accuracy": 0.7000000000000001,
+    "macro_f1": 0.5501089324618736,
+    "confusion_matrix": [
+      [
+        1,
+        0,
+        0
+      ],
+      [
+        1,
+        2,
+        1
+      ],
+      [
+        1,
+        3,
+        6
+      ]
+    ],
+    "cross_entropy": 0.8520423769950867
+  },
+  {
+    "epoch": 17,
+    "fruits": 15,
+    "accuracy": 0.6666666666666666,
+    "balanced_accuracy": 0.6833333333333332,
+    "macro_f1": 0.5841269841269842,
+    "confusion_matrix": [
+      [
+        1,
+        0,
+        0
+      ],
+      [
+        1,
+        1,
+        2
+      ],
+      [
+        0,
+        2,
+        8
+      ]
+    ],
+    "cross_entropy": 0.8110563158988953
+  },
+  {
+    "epoch": 18,
+    "fruits": 15,
+    "accuracy": 0.5333333333333333,
+    "balanced_accuracy": 0.6166666666666667,
+    "macro_f1": 0.47222222222222215,
+    "confusion_matrix": [
+      [
+        1,
+        0,
+        0
+      ],
+      [
+        1,
+        1,
+        2
+      ],
+      [
+        1,
+        3,
+        6
+      ]
+    ],
+    "cross_entropy": 0.828137993812561
+  },
+  {
+    "epoch": 19,
+    "fruits": 15,
+    "accuracy": 0.6,
+    "balanced_accuracy": 0.7000000000000001,
+    "macro_f1": 0.5352941176470588,
+    "confusion_matrix": [
+      [
+        1,
+        0,
+        0
+      ],
+      [
+        1,
+        2,
+        1
+      ],
+      [
+        2,
+        2,
+        6
+      ]
+    ],
+    "cross_entropy": 0.8852592706680298
+  },
+  {
+    "epoch": 20,
+    "fruits": 15,
+    "accuracy": 0.5333333333333333,
+    "balanced_accuracy": 0.6166666666666667,
+    "macro_f1": 0.4507936507936508,
+    "confusion_matrix": [
+      [
+        1,
+        0,
+        0
+      ],
+      [
+        1,
+        1,
+        2
+      ],
+      [
+        2,
+        2,
+        6
+      ]
+    ],
+    "cross_entropy": 0.9238844513893127
+  },
+  {
+    "epoch": 21,
+    "fruits": 15,
+    "accuracy": 0.5333333333333333,
+    "balanced_accuracy": 0.6166666666666667,
+    "macro_f1": 0.47222222222222215,
+    "confusion_matrix": [
+      [
+        1,
+        0,
+        0
+      ],
+      [
+        1,
+        1,
+        2
+      ],
+      [
+        1,
+        3,
+        6
+      ]
+    ],
+    "cross_entropy": 0.9170210361480713
+  },
+  {
+    "epoch": 22,
+    "fruits": 15,
+    "accuracy": 0.5333333333333333,
+    "balanced_accuracy": 0.6166666666666667,
+    "macro_f1": 0.5185185185185185,
+    "confusion_matrix": [
+      [
+        1,
+        0,
+        0
+      ],
+      [
+        1,
+        1,
+        2
+      ],
+      [
+        0,
+        4,
+        6
+      ]
+    ],
+    "cross_entropy": 0.8524290919303894
+  },
+  {
+    "epoch": 23,
+    "fruits": 15,
+    "accuracy": 0.5333333333333333,
+    "balanced_accuracy": 0.6166666666666667,
+    "macro_f1": 0.47222222222222215,
+    "confusion_matrix": [
+      [
+        1,
+        0,
+        0
+      ],
+      [
+        1,
+        1,
+        2
+      ],
+      [
+        1,
+        3,
+        6
+      ]
+    ],
+    "cross_entropy": 0.8554831743240356
+  },
+  {
+    "epoch": 24,
+    "fruits": 15,
+    "accuracy": 0.6,
+    "balanced_accuracy": 0.65,
+    "macro_f1": 0.5511695906432749,
+    "confusion_matrix": [
+      [
+        1,
+        0,
+        0
+      ],
+      [
+        1,
+        1,
+        2
+      ],
+      [
+        0,
+        3,
+        7
+      ]
+    ],
+    "cross_entropy": 0.86363685131073
+  },
+  {
+    "epoch": 25,
+    "fruits": 15,
+    "accuracy": 0.6,
+    "balanced_accuracy": 0.65,
+    "macro_f1": 0.5511695906432749,
+    "confusion_matrix": [
+      [
+        1,
+        0,
+        0
+      ],
+      [
+        1,
+        1,
+        2
+      ],
+      [
+        0,
+        3,
+        7
+      ]
+    ],
+    "cross_entropy": 0.8873313665390015
+  },
+  {
+    "epoch": 26,
+    "fruits": 15,
+    "accuracy": 0.5333333333333333,
+    "balanced_accuracy": 0.6166666666666667,
+    "macro_f1": 0.47222222222222215,
+    "confusion_matrix": [
+      [
+        1,
+        0,
+        0
+      ],
+      [
+        1,
+        1,
+        2
+      ],
+      [
+        1,
+        3,
+        6
+      ]
+    ],
+    "cross_entropy": 0.8925355076789856
+  },
+  {
+    "epoch": 27,
+    "fruits": 15,
+    "accuracy": 0.6,
+    "balanced_accuracy": 0.65,
+    "macro_f1": 0.5511695906432749,
+    "confusion_matrix": [
+      [
+        1,
+        0,
+        0
+      ],
+      [
+        1,
+        1,
+        2
+      ],
+      [
+        0,
+        3,
+        7
+      ]
+    ],
+    "cross_entropy": 0.8473290205001831
+  },
+  {
+    "epoch": 28,
+    "fruits": 15,
+    "accuracy": 0.5333333333333333,
+    "balanced_accuracy": 0.31666666666666665,
+    "macro_f1": 0.3055555555555555,
+    "confusion_matrix": [
+      [
+        0,
+        0,
+        1
+      ],
+      [
+        0,
+        1,
+        3
+      ],
+      [
+        0,
+        3,
+        7
+      ]
+    ],
+    "cross_entropy": 0.8246603012084961
+  },
+  {
+    "epoch": 29,
+    "fruits": 15,
+    "accuracy": 0.6,
+    "balanced_accuracy": 0.65,
+    "macro_f1": 0.5511695906432749,
+    "confusion_matrix": [
+      [
+        1,
+        0,
+        0
+      ],
+      [
+        1,
+        1,
+        2
+      ],
+      [
+        0,
+        3,
+        7
+      ]
+    ],
+    "cross_entropy": 0.8852277994155884
+  },
+  {
+    "epoch": 30,
+    "fruits": 15,
+    "accuracy": 0.5333333333333333,
+    "balanced_accuracy": 0.6166666666666667,
+    "macro_f1": 0.6179337231968811,
+    "confusion_matrix": [
+      [
+        1,
+        0,
+        0
+      ],
+      [
+        0,
+        1,
+        3
+      ],
+      [
+        0,
+        4,
+        6
+      ]
+    ],
+    "cross_entropy": 0.8549486994743347
+  },
+  {
+    "epoch": 31,
+    "fruits": 15,
+    "accuracy": 0.6,
+    "balanced_accuracy": 0.65,
+    "macro_f1": 0.5511695906432749,
+    "confusion_matrix": [
+      [
+        1,
+        0,
+        0
+      ],
+      [
+        1,
+        1,
+        2
+      ],
+      [
+        0,
+        3,
+        7
+      ]
+    ],
+    "cross_entropy": 0.8807641863822937
+  },
+  {
+    "epoch": 32,
+    "fruits": 15,
+    "accuracy": 0.6,
+    "balanced_accuracy": 0.7000000000000001,
+    "macro_f1": 0.5501089324618736,
+    "confusion_matrix": [
+      [
+        1,
+        0,
+        0
+      ],
+      [
+        1,
+        2,
+        1
+      ],
+      [
+        1,
+        3,
+        6
+      ]
+    ],
+    "cross_entropy": 0.9159172177314758
+  },
+  {
+    "epoch": 33,
+    "fruits": 15,
+    "accuracy": 0.6,
+    "balanced_accuracy": 0.7000000000000001,
+    "macro_f1": 0.5501089324618736,
+    "confusion_matrix": [
+      [
+        1,
+        0,
+        0
+      ],
+      [
+        1,
+        2,
+        1
+      ],
+      [
+        1,
+        3,
+        6
+      ]
+    ],
+    "cross_entropy": 0.8961960673332214
+  },
+  {
+    "epoch": 34,
+    "fruits": 15,
+    "accuracy": 0.6,
+    "balanced_accuracy": 0.65,
+    "macro_f1": 0.5511695906432749,
+    "confusion_matrix": [
+      [
+        1,
+        0,
+        0
+      ],
+      [
+        1,
+        1,
+        2
+      ],
+      [
+        0,
+        3,
+        7
+      ]
+    ],
+    "cross_entropy": 0.9053284525871277
+  },
+  {
+    "epoch": 35,
+    "fruits": 15,
+    "accuracy": 0.6,
+    "balanced_accuracy": 0.65,
+    "macro_f1": 0.65,
+    "confusion_matrix": [
+      [
+        1,
+        0,
+        0
+      ],
+      [
+        0,
+        1,
+        3
+      ],
+      [
+        0,
+        3,
+        7
+      ]
+    ],
+    "cross_entropy": 0.8932721614837646
+  },
+  {
+    "epoch": 36,
+    "fruits": 15,
+    "accuracy": 0.6666666666666666,
+    "balanced_accuracy": 0.7333333333333334,
+    "macro_f1": 0.6296296296296297,
+    "confusion_matrix": [
+      [
+        1,
+        0,
+        0
+      ],
+      [
+        1,
+        2,
+        1
+      ],
+      [
+        0,
+        3,
+        7
+      ]
+    ],
+    "cross_entropy": 0.8775250911712646
+  },
+  {
+    "epoch": 37,
+    "fruits": 15,
+    "accuracy": 0.6,
+    "balanced_accuracy": 0.7000000000000001,
+    "macro_f1": 0.5501089324618736,
+    "confusion_matrix": [
+      [
+        1,
+        0,
+        0
+      ],
+      [
+        1,
+        2,
+        1
+      ],
+      [
+        1,
+        3,
+        6
+      ]
+    ],
+    "cross_entropy": 0.930996835231781
+  },
+  {
+    "epoch": 38,
+    "fruits": 15,
+    "accuracy": 0.6,
+    "balanced_accuracy": 0.65,
+    "macro_f1": 0.65,
+    "confusion_matrix": [
+      [
+        1,
+        0,
+        0
+      ],
+      [
+        0,
+        1,
+        3
+      ],
+      [
+        0,
+        3,
+        7
+      ]
+    ],
+    "cross_entropy": 0.9099786281585693
+  },
+  {
+    "epoch": 39,
+    "fruits": 15,
+    "accuracy": 0.6,
+    "balanced_accuracy": 0.65,
+    "macro_f1": 0.65,
+    "confusion_matrix": [
+      [
+        1,
+        0,
+        0
+      ],
+      [
+        0,
+        1,
+        3
+      ],
+      [
+        0,
+        3,
+        7
+      ]
+    ],
+    "cross_entropy": 0.921846330165863
+  },
+  {
+    "epoch": 40,
+    "fruits": 15,
+    "accuracy": 0.5333333333333333,
+    "balanced_accuracy": 0.31666666666666665,
+    "macro_f1": 0.3055555555555555,
+    "confusion_matrix": [
+      [
+        0,
+        0,
+        1
+      ],
+      [
+        0,
+        1,
+        3
+      ],
+      [
+        0,
+        3,
+        7
+      ]
+    ],
+    "cross_entropy": 0.9035961627960205
+  },
+  {
+    "epoch": 41,
+    "fruits": 15,
+    "accuracy": 0.6666666666666666,
+    "balanced_accuracy": 0.7333333333333334,
+    "macro_f1": 0.7270955165692007,
+    "confusion_matrix": [
+      [
+        1,
+        0,
+        0
+      ],
+      [
+        0,
+        2,
+        2
+      ],
+      [
+        0,
+        3,
+        7
+      ]
+    ],
+    "cross_entropy": 0.907213032245636
+  },
+  {
+    "epoch": 42,
+    "fruits": 15,
+    "accuracy": 0.6666666666666666,
+    "balanced_accuracy": 0.7333333333333334,
+    "macro_f1": 0.6296296296296297,
+    "confusion_matrix": [
+      [
+        1,
+        0,
+        0
+      ],
+      [
+        1,
+        2,
+        1
+      ],
+      [
+        0,
+        3,
+        7
+      ]
+    ],
+    "cross_entropy": 0.9362385869026184
+  },
+  {
+    "epoch": 43,
+    "fruits": 15,
+    "accuracy": 0.6666666666666666,
+    "balanced_accuracy": 0.7333333333333334,
+    "macro_f1": 0.6296296296296297,
+    "confusion_matrix": [
+      [
+        1,
+        0,
+        0
+      ],
+      [
+        1,
+        2,
+        1
+      ],
+      [
+        0,
+        3,
+        7
+      ]
+    ],
+    "cross_entropy": 0.9026546478271484
+  },
+  {
+    "epoch": 44,
+    "fruits": 15,
+    "accuracy": 0.6,
+    "balanced_accuracy": 0.7000000000000001,
+    "macro_f1": 0.5501089324618736,
+    "confusion_matrix": [
+      [
+        1,
+        0,
+        0
+      ],
+      [
+        1,
+        2,
+        1
+      ],
+      [
+        1,
+        3,
+        6
+      ]
+    ],
+    "cross_entropy": 0.918127179145813
+  },
+  {
+    "epoch": 45,
+    "fruits": 15,
+    "accuracy": 0.5333333333333333,
+    "balanced_accuracy": 0.6166666666666667,
+    "macro_f1": 0.4507936507936508,
+    "confusion_matrix": [
+      [
+        1,
+        0,
+        0
+      ],
+      [
+        1,
+        1,
+        2
+      ],
+      [
+        2,
+        2,
+        6
+      ]
+    ],
+    "cross_entropy": 0.9415719509124756
+  },
+  {
+    "epoch": 46,
+    "fruits": 15,
+    "accuracy": 0.6,
+    "balanced_accuracy": 0.65,
+    "macro_f1": 0.65,
+    "confusion_matrix": [
+      [
+        1,
+        0,
+        0
+      ],
+      [
+        0,
+        1,
+        3
+      ],
+      [
+        0,
+        3,
+        7
+      ]
+    ],
+    "cross_entropy": 0.9287311434745789
+  },
+  {
+    "epoch": 47,
+    "fruits": 15,
+    "accuracy": 0.6,
+    "balanced_accuracy": 0.7000000000000001,
+    "macro_f1": 0.6888888888888888,
+    "confusion_matrix": [
+      [
+        1,
+        0,
+        0
+      ],
+      [
+        0,
+        2,
+        2
+      ],
+      [
+        0,
+        4,
+        6
+      ]
+    ],
+    "cross_entropy": 0.921559751033783
+  },
+  {
+    "epoch": 48,
+    "fruits": 15,
+    "accuracy": 0.6666666666666666,
+    "balanced_accuracy": 0.7333333333333334,
+    "macro_f1": 0.7270955165692007,
+    "confusion_matrix": [
+      [
+        1,
+        0,
+        0
+      ],
+      [
+        0,
+        2,
+        2
+      ],
+      [
+        0,
+        3,
+        7
+      ]
+    ],
+    "cross_entropy": 0.9124053120613098
+  },
+  {
+    "epoch": 49,
+    "fruits": 15,
+    "accuracy": 0.6,
+    "balanced_accuracy": 0.65,
+    "macro_f1": 0.65,
+    "confusion_matrix": [
+      [
+        1,
+        0,
+        0
+      ],
+      [
+        0,
+        1,
+        3
+      ],
+      [
+        0,
+        3,
+        7
+      ]
+    ],
+    "cross_entropy": 0.9048478603363037
+  },
+  {
+    "epoch": 50,
+    "fruits": 15,
+    "accuracy": 0.6666666666666666,
+    "balanced_accuracy": 0.7333333333333334,
+    "macro_f1": 0.7270955165692007,
+    "confusion_matrix": [
+      [
+        1,
+        0,
+        0
+      ],
+      [
+        0,
+        2,
+        2
+      ],
+      [
+        0,
+        3,
+        7
+      ]
+    ],
+    "cross_entropy": 0.8680103421211243
+  },
+  {
+    "epoch": 51,
+    "fruits": 15,
+    "accuracy": 0.6666666666666666,
+    "balanced_accuracy": 0.7333333333333334,
+    "macro_f1": 0.6296296296296297,
+    "confusion_matrix": [
+      [
+        1,
+        0,
+        0
+      ],
+      [
+        1,
+        2,
+        1
+      ],
+      [
+        0,
+        3,
+        7
+      ]
+    ],
+    "cross_entropy": 0.8815807104110718
+  },
+  {
+    "epoch": 52,
+    "fruits": 15,
+    "accuracy": 0.6666666666666666,
+    "balanced_accuracy": 0.7333333333333334,
+    "macro_f1": 0.6296296296296297,
+    "confusion_matrix": [
+      [
+        1,
+        0,
+        0
+      ],
+      [
+        1,
+        2,
+        1
+      ],
+      [
+        0,
+        3,
+        7
+      ]
+    ],
+    "cross_entropy": 0.8932721018791199
+  },
+  {
+    "epoch": 53,
+    "fruits": 15,
+    "accuracy": 0.6666666666666666,
+    "balanced_accuracy": 0.7333333333333334,
+    "macro_f1": 0.6296296296296297,
+    "confusion_matrix": [
+      [
+        1,
+        0,
+        0
+      ],
+      [
+        1,
+        2,
+        1
+      ],
+      [
+        0,
+        3,
+        7
+      ]
+    ],
+    "cross_entropy": 0.9336000084877014
+  },
+  {
+    "epoch": 54,
+    "fruits": 15,
+    "accuracy": 0.6666666666666666,
+    "balanced_accuracy": 0.7333333333333334,
+    "macro_f1": 0.7270955165692007,
+    "confusion_matrix": [
+      [
+        1,
+        0,
+        0
+      ],
+      [
+        0,
+        2,
+        2
+      ],
+      [
+        0,
+        3,
+        7
+      ]
+    ],
+    "cross_entropy": 0.8647147417068481
+  },
+  {
+    "epoch": 55,
+    "fruits": 15,
+    "accuracy": 0.6666666666666666,
+    "balanced_accuracy": 0.7333333333333334,
+    "macro_f1": 0.7270955165692007,
+    "confusion_matrix": [
+      [
+        1,
+        0,
+        0
+      ],
+      [
+        0,
+        2,
+        2
+      ],
+      [
+        0,
+        3,
+        7
+      ]
+    ],
+    "cross_entropy": 0.9119030237197876
+  },
+  {
+    "epoch": 56,
+    "fruits": 15,
+    "accuracy": 0.6666666666666666,
+    "balanced_accuracy": 0.7333333333333334,
+    "macro_f1": 0.7270955165692007,
+    "confusion_matrix": [
+      [
+        1,
+        0,
+        0
+      ],
+      [
+        0,
+        2,
+        2
+      ],
+      [
+        0,
+        3,
+        7
+      ]
+    ],
+    "cross_entropy": 0.8676526546478271
+  },
+  {
+    "epoch": 57,
+    "fruits": 15,
+    "accuracy": 0.6666666666666666,
+    "balanced_accuracy": 0.7333333333333334,
+    "macro_f1": 0.7270955165692007,
+    "confusion_matrix": [
+      [
+        1,
+        0,
+        0
+      ],
+      [
+        0,
+        2,
+        2
+      ],
+      [
+        0,
+        3,
+        7
+      ]
+    ],
+    "cross_entropy": 0.8952223062515259
+  },
+  {
+    "epoch": 58,
+    "fruits": 15,
+    "accuracy": 0.6666666666666666,
+    "balanced_accuracy": 0.7333333333333334,
+    "macro_f1": 0.7270955165692007,
+    "confusion_matrix": [
+      [
+        1,
+        0,
+        0
+      ],
+      [
+        0,
+        2,
+        2
+      ],
+      [
+        0,
+        3,
+        7
+      ]
+    ],
+    "cross_entropy": 0.9400963187217712
+  },
+  {
+    "epoch": 59,
+    "fruits": 15,
+    "accuracy": 0.6,
+    "balanced_accuracy": 0.7000000000000001,
+    "macro_f1": 0.6888888888888888,
+    "confusion_matrix": [
+      [
+        1,
+        0,
+        0
+      ],
+      [
+        0,
+        2,
+        2
+      ],
+      [
+        0,
+        4,
+        6
+      ]
+    ],
+    "cross_entropy": 0.9546546339988708
+  },
+  {
+    "epoch": 60,
+    "fruits": 15,
+    "accuracy": 0.6666666666666666,
+    "balanced_accuracy": 0.7333333333333334,
+    "macro_f1": 0.7270955165692007,
+    "confusion_matrix": [
+      [
+        1,
+        0,
+        0
+      ],
+      [
+        0,
+        2,
+        2
+      ],
+      [
+        0,
+        3,
+        7
+      ]
+    ],
+    "cross_entropy": 0.8850447535514832
+  },
+  {
+    "epoch": 61,
+    "fruits": 15,
+    "accuracy": 0.6666666666666666,
+    "balanced_accuracy": 0.7333333333333334,
+    "macro_f1": 0.7270955165692007,
+    "confusion_matrix": [
+      [
+        1,
+        0,
+        0
+      ],
+      [
+        0,
+        2,
+        2
+      ],
+      [
+        0,
+        3,
+        7
+      ]
+    ],
+    "cross_entropy": 0.9416844844818115
+  },
+  {
+    "epoch": 62,
+    "fruits": 15,
+    "accuracy": 0.6,
+    "balanced_accuracy": 0.7000000000000001,
+    "macro_f1": 0.6888888888888888,
+    "confusion_matrix": [
+      [
+        1,
+        0,
+        0
+      ],
+      [
+        0,
+        2,
+        2
+      ],
+      [
+        0,
+        4,
+        6
+      ]
+    ],
+    "cross_entropy": 0.9415398240089417
+  },
+  {
+    "epoch": 63,
+    "fruits": 15,
+    "accuracy": 0.6666666666666666,
+    "balanced_accuracy": 0.7333333333333334,
+    "macro_f1": 0.7270955165692007,
+    "confusion_matrix": [
+      [
+        1,
+        0,
+        0
+      ],
+      [
+        0,
+        2,
+        2
+      ],
+      [
+        0,
+        3,
+        7
+      ]
+    ],
+    "cross_entropy": 0.8568993806838989
+  },
+  {
+    "epoch": 64,
+    "fruits": 15,
+    "accuracy": 0.6666666666666666,
+    "balanced_accuracy": 0.7333333333333334,
+    "macro_f1": 0.7270955165692007,
+    "confusion_matrix": [
+      [
+        1,
+        0,
+        0
+      ],
+      [
+        0,
+        2,
+        2
+      ],
+      [
+        0,
+        3,
+        7
+      ]
+    ],
+    "cross_entropy": 0.8940660357475281
+  },
+  {
+    "epoch": 65,
+    "fruits": 15,
+    "accuracy": 0.6666666666666666,
+    "balanced_accuracy": 0.7333333333333334,
+    "macro_f1": 0.7270955165692007,
+    "confusion_matrix": [
+      [
+        1,
+        0,
+        0
+      ],
+      [
+        0,
+        2,
+        2
+      ],
+      [
+        0,
+        3,
+        7
+      ]
+    ],
+    "cross_entropy": 0.9050057530403137
+  },
+  {
+    "epoch": 66,
+    "fruits": 15,
+    "accuracy": 0.6,
+    "balanced_accuracy": 0.65,
+    "macro_f1": 0.65,
+    "confusion_matrix": [
+      [
+        1,
+        0,
+        0
+      ],
+      [
+        0,
+        1,
+        3
+      ],
+      [
+        0,
+        3,
+        7
+      ]
+    ],
+    "cross_entropy": 0.8871946930885315
+  },
+  {
+    "epoch": 67,
+    "fruits": 15,
+    "accuracy": 0.6,
+    "balanced_accuracy": 0.7000000000000001,
+    "macro_f1": 0.5501089324618736,
+    "confusion_matrix": [
+      [
+        1,
+        0,
+        0
+      ],
+      [
+        1,
+        2,
+        1
+      ],
+      [
+        1,
+        3,
+        6
+      ]
+    ],
+    "cross_entropy": 0.936920702457428
+  },
+  {
+    "epoch": 68,
+    "fruits": 15,
+    "accuracy": 0.6666666666666666,
+    "balanced_accuracy": 0.7333333333333334,
+    "macro_f1": 0.7270955165692007,
+    "confusion_matrix": [
+      [
+        1,
+        0,
+        0
+      ],
+      [
+        0,
+        2,
+        2
+      ],
+      [
+        0,
+        3,
+        7
+      ]
+    ],
+    "cross_entropy": 0.9115116596221924
+  },
+  {
+    "epoch": 69,
+    "fruits": 15,
+    "accuracy": 0.6666666666666666,
+    "balanced_accuracy": 0.7333333333333334,
+    "macro_f1": 0.7270955165692007,
+    "confusion_matrix": [
+      [
+        1,
+        0,
+        0
+      ],
+      [
+        0,
+        2,
+        2
+      ],
+      [
+        0,
+        3,
+        7
+      ]
+    ],
+    "cross_entropy": 0.9496973752975464
+  },
+  {
+    "epoch": 70,
+    "fruits": 15,
+    "accuracy": 0.6,
+    "balanced_accuracy": 0.7000000000000001,
+    "macro_f1": 0.5501089324618736,
+    "confusion_matrix": [
+      [
+        1,
+        0,
+        0
+      ],
+      [
+        1,
+        2,
+        1
+      ],
+      [
+        1,
+        3,
+        6
+      ]
+    ],
+    "cross_entropy": 0.9311453104019165
+  },
+  {
+    "epoch": 71,
+    "fruits": 15,
+    "accuracy": 0.6666666666666666,
+    "balanced_accuracy": 0.7333333333333334,
+    "macro_f1": 0.7270955165692007,
+    "confusion_matrix": [
+      [
+        1,
+        0,
+        0
+      ],
+      [
+        0,
+        2,
+        2
+      ],
+      [
+        0,
+        3,
+        7
+      ]
+    ],
+    "cross_entropy": 0.8870114088058472
+  },
+  {
+    "epoch": 72,
+    "fruits": 15,
+    "accuracy": 0.6666666666666666,
+    "balanced_accuracy": 0.7333333333333334,
+    "macro_f1": 0.7270955165692007,
+    "confusion_matrix": [
+      [
+        1,
+        0,
+        0
+      ],
+      [
+        0,
+        2,
+        2
+      ],
+      [
+        0,
+        3,
+        7
+      ]
+    ],
+    "cross_entropy": 0.8892148733139038
+  },
+  {
+    "epoch": 73,
+    "fruits": 15,
+    "accuracy": 0.6666666666666666,
+    "balanced_accuracy": 0.7333333333333334,
+    "macro_f1": 0.7270955165692007,
+    "confusion_matrix": [
+      [
+        1,
+        0,
+        0
+      ],
+      [
+        0,
+        2,
+        2
+      ],
+      [
+        0,
+        3,
+        7
+      ]
+    ],
+    "cross_entropy": 0.8514388203620911
+  },
+  {
+    "epoch": 74,
+    "fruits": 15,
+    "accuracy": 0.6666666666666666,
+    "balanced_accuracy": 0.7333333333333334,
+    "macro_f1": 0.7270955165692007,
+    "confusion_matrix": [
+      [
+        1,
+        0,
+        0
+      ],
+      [
+        0,
+        2,
+        2
+      ],
+      [
+        0,
+        3,
+        7
+      ]
+    ],
+    "cross_entropy": 0.9161651730537415
+  },
+  {
+    "epoch": 75,
+    "fruits": 15,
+    "accuracy": 0.6666666666666666,
+    "balanced_accuracy": 0.7333333333333334,
+    "macro_f1": 0.7270955165692007,
+    "confusion_matrix": [
+      [
+        1,
+        0,
+        0
+      ],
+      [
+        0,
+        2,
+        2
+      ],
+      [
+        0,
+        3,
+        7
+      ]
+    ],
+    "cross_entropy": 0.9559923410415649
+  },
+  {
+    "epoch": 76,
+    "fruits": 15,
+    "accuracy": 0.6666666666666666,
+    "balanced_accuracy": 0.7333333333333334,
+    "macro_f1": 0.7270955165692007,
+    "confusion_matrix": [
+      [
+        1,
+        0,
+        0
+      ],
+      [
+        0,
+        2,
+        2
+      ],
+      [
+        0,
+        3,
+        7
+      ]
+    ],
+    "cross_entropy": 0.881174623966217
+  },
+  {
+    "epoch": 77,
+    "fruits": 15,
+    "accuracy": 0.6666666666666666,
+    "balanced_accuracy": 0.7333333333333334,
+    "macro_f1": 0.7270955165692007,
+    "confusion_matrix": [
+      [
+        1,
+        0,
+        0
+      ],
+      [
+        0,
+        2,
+        2
+      ],
+      [
+        0,
+        3,
+        7
+      ]
+    ],
+    "cross_entropy": 0.9842151403427124
+  },
+  {
+    "epoch": 78,
+    "fruits": 15,
+    "accuracy": 0.6666666666666666,
+    "balanced_accuracy": 0.7333333333333334,
+    "macro_f1": 0.7270955165692007,
+    "confusion_matrix": [
+      [
+        1,
+        0,
+        0
+      ],
+      [
+        0,
+        2,
+        2
+      ],
+      [
+        0,
+        3,
+        7
+      ]
+    ],
+    "cross_entropy": 0.9162657260894775
+  },
+  {
+    "epoch": 79,
+    "fruits": 15,
+    "accuracy": 0.6666666666666666,
+    "balanced_accuracy": 0.7333333333333334,
+    "macro_f1": 0.7270955165692007,
+    "confusion_matrix": [
+      [
+        1,
+        0,
+        0
+      ],
+      [
+        0,
+        2,
+        2
+      ],
+      [
+        0,
+        3,
+        7
+      ]
+    ],
+    "cross_entropy": 0.9146822094917297
+  },
+  {
+    "epoch": 80,
+    "fruits": 15,
+    "accuracy": 0.6666666666666666,
+    "balanced_accuracy": 0.7333333333333334,
+    "macro_f1": 0.7270955165692007,
+    "confusion_matrix": [
+      [
+        1,
+        0,
+        0
+      ],
+      [
+        0,
+        2,
+        2
+      ],
+      [
+        0,
+        3,
+        7
+      ]
+    ],
+    "cross_entropy": 0.8972873687744141
+  },
+  {
+    "epoch": 81,
+    "fruits": 15,
+    "accuracy": 0.6666666666666666,
+    "balanced_accuracy": 0.7333333333333334,
+    "macro_f1": 0.7270955165692007,
+    "confusion_matrix": [
+      [
+        1,
+        0,
+        0
+      ],
+      [
+        0,
+        2,
+        2
+      ],
+      [
+        0,
+        3,
+        7
+      ]
+    ],
+    "cross_entropy": 0.908399224281311
+  },
+  {
+    "epoch": 82,
+    "fruits": 15,
+    "accuracy": 0.6666666666666666,
+    "balanced_accuracy": 0.7333333333333334,
+    "macro_f1": 0.7270955165692007,
+    "confusion_matrix": [
+      [
+        1,
+        0,
+        0
+      ],
+      [
+        0,
+        2,
+        2
+      ],
+      [
+        0,
+        3,
+        7
+      ]
+    ],
+    "cross_entropy": 0.8882522583007812
+  },
+  {
+    "epoch": 83,
+    "fruits": 15,
+    "accuracy": 0.6666666666666666,
+    "balanced_accuracy": 0.7333333333333334,
+    "macro_f1": 0.7270955165692007,
+    "confusion_matrix": [
+      [
+        1,
+        0,
+        0
+      ],
+      [
+        0,
+        2,
+        2
+      ],
+      [
+        0,
+        3,
+        7
+      ]
+    ],
+    "cross_entropy": 0.9235230684280396
+  },
+  {
+    "epoch": 84,
+    "fruits": 15,
+    "accuracy": 0.6666666666666666,
+    "balanced_accuracy": 0.7333333333333334,
+    "macro_f1": 0.6296296296296297,
+    "confusion_matrix": [
+      [
+        1,
+        0,
+        0
+      ],
+      [
+        1,
+        2,
+        1
+      ],
+      [
+        0,
+        3,
+        7
+      ]
+    ],
+    "cross_entropy": 1.025838017463684
+  },
+  {
+    "epoch": 85,
+    "fruits": 15,
+    "accuracy": 0.6666666666666666,
+    "balanced_accuracy": 0.7333333333333334,
+    "macro_f1": 0.7270955165692007,
+    "confusion_matrix": [
+      [
+        1,
+        0,
+        0
+      ],
+      [
+        0,
+        2,
+        2
+      ],
+      [
+        0,
+        3,
+        7
+      ]
+    ],
+    "cross_entropy": 0.9101203680038452
+  },
+  {
+    "epoch": 86,
+    "fruits": 15,
+    "accuracy": 0.6666666666666666,
+    "balanced_accuracy": 0.7333333333333334,
+    "macro_f1": 0.7270955165692007,
+    "confusion_matrix": [
+      [
+        1,
+        0,
+        0
+      ],
+      [
+        0,
+        2,
+        2
+      ],
+      [
+        0,
+        3,
+        7
+      ]
+    ],
+    "cross_entropy": 0.9594390988349915
+  },
+  {
+    "epoch": 87,
+    "fruits": 15,
+    "accuracy": 0.6666666666666666,
+    "balanced_accuracy": 0.7333333333333334,
+    "macro_f1": 0.6296296296296297,
+    "confusion_matrix": [
+      [
+        1,
+        0,
+        0
+      ],
+      [
+        1,
+        2,
+        1
+      ],
+      [
+        0,
+        3,
+        7
+      ]
+    ],
+    "cross_entropy": 0.9056758284568787
+  },
+  {
+    "epoch": 88,
+    "fruits": 15,
+    "accuracy": 0.6666666666666666,
+    "balanced_accuracy": 0.7333333333333334,
+    "macro_f1": 0.7270955165692007,
+    "confusion_matrix": [
+      [
+        1,
+        0,
+        0
+      ],
+      [
+        0,
+        2,
+        2
+      ],
+      [
+        0,
+        3,
+        7
+      ]
+    ],
+    "cross_entropy": 0.8707289099693298
+  },
+  {
+    "epoch": 89,
+    "fruits": 15,
+    "accuracy": 0.6666666666666666,
+    "balanced_accuracy": 0.7333333333333334,
+    "macro_f1": 0.7270955165692007,
+    "confusion_matrix": [
+      [
+        1,
+        0,
+        0
+      ],
+      [
+        0,
+        2,
+        2
+      ],
+      [
+        0,
+        3,
+        7
+      ]
+    ],
+    "cross_entropy": 0.8970876932144165
+  }
+]

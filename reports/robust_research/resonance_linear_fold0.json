@@ -1,0 +1,54 @@
+{
+  "candidate": "resonance_linear",
+  "fold": 0,
+  "epochs": 1,
+  "clean": {
+    "fruits": 36,
+    "accuracy": 0.6666666666666666,
+    "balanced_accuracy": 0.42318840579710143,
+    "macro_f1": 0.4070175438596491,
+    "confusion_matrix": [
+      [
+        0,
+        2,
+        1
+      ],
+      [
+        0,
+        4,
+        6
+      ],
+      [
+        0,
+        3,
+        20
+      ]
+    ],
+    "cross_entropy": 1.2891149520874023
+  },
+  "noise15db": {
+    "fruits": 36,
+    "accuracy": 0.6666666666666666,
+    "balanced_accuracy": 0.3855072463768116,
+    "macro_f1": 0.36190476190476195,
+    "confusion_matrix": [
+      [
+        0,
+        1,
+        2
+      ],
+      [
+        0,
+        2,
+        8
+      ],
+      [
+        0,
+        1,
+        22
+      ]
+    ],
+    "cross_entropy": 1.4980653524398804
+  },
+  "robust_score": 0.39348370927318294
+}

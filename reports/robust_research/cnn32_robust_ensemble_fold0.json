@@ -1,0 +1,59 @@
+{
+  "candidate": "cnn32_robust_ensemble",
+  "fold": 0,
+  "epochs": 15,
+  "seeds": [
+    42,
+    17,
+    73
+  ],
+  "clean": {
+    "fruits": 36,
+    "accuracy": 0.6944444444444444,
+    "balanced_accuracy": 0.5154589371980677,
+    "macro_f1": 0.5045518207282913,
+    "confusion_matrix": [
+      [
+        1,
+        2,
+        0
+      ],
+      [
+        3,
+        3,
+        4
+      ],
+      [
+        0,
+        2,
+        21
+      ]
+    ],
+    "cross_entropy": 0.700894832611084
+  },
+  "noise15db": {
+    "fruits": 36,
+    "accuracy": 0.6666666666666666,
+    "balanced_accuracy": 0.4821256038647343,
+    "macro_f1": 0.4583333333333333,
+    "confusion_matrix": [
+      [
+        1,
+        2,
+        0
+      ],
+      [
+        4,
+        2,
+        4
+      ],
+      [
+        0,
+        2,
+        21
+      ]
+    ],
+    "cross_entropy": 0.7095956206321716
+  },
+  "robust_score": 0.49068627450980384
+}

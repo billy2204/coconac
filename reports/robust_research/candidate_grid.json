@@ -1,0 +1,77 @@
+[
+  {
+    "name": "clap_linear",
+    "repr": "clap",
+    "model": "linear",
+    "C": 1.0
+  },
+  {
+    "name": "clap_rbf",
+    "repr": "clap",
+    "model": "rbf",
+    "C": 3.0
+  },
+  {
+    "name": "clap_mlp",
+    "repr": "clap",
+    "model": "mlp",
+    "hidden": [
+      128,
+      64
+    ]
+  },
+  {
+    "name": "spectrum_linear",
+    "repr": "spectrum",
+    "model": "linear",
+    "C": 1.0
+  },
+  {
+    "name": "spectrum_rbf",
+    "repr": "spectrum",
+    "model": "rbf",
+    "C": 3.0
+  },
+  {
+    "name": "spectrum_mlp",
+    "repr": "spectrum",
+    "model": "mlp",
+    "hidden": [
+      64,
+      32
+    ]
+  },
+  {
+    "name": "cnn16_clean",
+    "repr": "mel16",
+    "model": "cnn",
+    "robust": false,
+    "channels": [
+      8,
+      16,
+      32
+    ]
+  },
+  {
+    "name": "cnn16_robust",
+    "repr": "mel16",
+    "model": "cnn",
+    "robust": true,
+    "channels": [
+      8,
+      16,
+      32
+    ]
+  },
+  {
+    "name": "cnn32_robust",
+    "repr": "mel32",
+    "model": "cnn",
+    "robust": true,
+    "channels": [
+      16,
+      24,
+      32
+    ]
+  }
+]

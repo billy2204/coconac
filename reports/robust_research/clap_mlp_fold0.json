@@ -1,0 +1,55 @@
+{
+  "candidate": "clap_mlp",
+  "fold": 0,
+  "epochs": 22,
+  "clean": {
+    "fruits": 36,
+    "accuracy": 0.75,
+    "balanced_accuracy": 0.5632850241545894,
+    "macro_f1": 0.5835294117647059,
+    "confusion_matrix": [
+      [
+        1,
+        2,
+        0
+      ],
+      [
+        1,
+        4,
+        5
+      ],
+      [
+        0,
+        1,
+        22
+      ]
+    ],
+    "cross_entropy": 0.7169233560562134
+  },
+  "noise15db": {
+    "fruits": 36,
+    "accuracy": 0.6111111111111112,
+    "balanced_accuracy": 0.48840579710144927,
+    "macro_f1": 0.42173423423423423,
+    "confusion_matrix": [
+      [
+        0,
+        3,
+        0
+      ],
+      [
+        0,
+        9,
+        1
+      ],
+      [
+        0,
+        10,
+        13
+      ]
+    ],
+    "cross_entropy": 0.89681077003479
+  },
+  "robust_score": 0.5349908585055644,
+  "seconds": 15.64575719833374
+}

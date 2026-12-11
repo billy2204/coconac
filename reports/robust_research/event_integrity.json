@@ -1,0 +1,49 @@
+{
+  "events": 1376,
+  "all_finite": true,
+  "silent_events": 0,
+  "crest_quantiles": [
+    2.32967209815979,
+    4.246927976608276,
+    4.981308937072754,
+    6.055870175361633,
+    21.343698501586914
+  ],
+  "cross_fruit_exact_event_duplicates": [
+    {
+      "fruits": [
+        "CAL-040",
+        "CAL-041"
+      ],
+      "sha256": "dd9d45edeb187805e6e8e229010c5db0baadba0480a03a714f60185e0063048f"
+    },
+    {
+      "fruits": [
+        "CAL-040",
+        "CAL-041"
+      ],
+      "sha256": "97031fac48aa164737fb25d20c748ecda1c589623484d4fa3e0dfa8934ef8c72"
+    },
+    {
+      "fruits": [
+        "CAL-040",
+        "CAL-041"
+      ],
+      "sha256": "1268e9123e3d98ebfdfa6132e47d7ba042925e16e10ccca1de3548fffa630947"
+    },
+    {
+      "fruits": [
+        "CAL-040",
+        "CAL-041"
+      ],
+      "sha256": "4cd2319f0833cc5f7b7c905bc05f6dbe684818abe65cb5a14db2278882e88a8b"
+    },
+    {
+      "fruits": [
+        "CAL-040",
+        "CAL-041"
+      ],
+      "sha256": "dfeb83fcdb01f076e467efa44e2a542af3b3d141574d2c4e7d2d0a6f39b269fa"
+    }
+  ]
+}

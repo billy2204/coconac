@@ -1,0 +1,55 @@
+{
+  "candidate": "paper_cnn32_robust",
+  "fold": 1,
+  "epochs": 4,
+  "clean": {
+    "fruits": 36,
+    "accuracy": 0.8055555555555556,
+    "balanced_accuracy": 0.5777777777777778,
+    "macro_f1": 0.5362962962962963,
+    "confusion_matrix": [
+      [
+        0,
+        2,
+        0
+      ],
+      [
+        0,
+        9,
+        1
+      ],
+      [
+        0,
+        4,
+        20
+      ]
+    ],
+    "cross_entropy": 0.5587075352668762
+  },
+  "noise15db": {
+    "fruits": 36,
+    "accuracy": 0.7777777777777778,
+    "balanced_accuracy": 0.7166666666666667,
+    "macro_f1": 0.6857364341085271,
+    "confusion_matrix": [
+      [
+        1,
+        1,
+        0
+      ],
+      [
+        0,
+        9,
+        1
+      ],
+      [
+        1,
+        5,
+        18
+      ]
+    ],
+    "cross_entropy": 0.7102289795875549
+  },
+  "robust_score": 0.5811283376399655,
+  "seconds": 32.977224588394165
+}

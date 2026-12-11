@@ -1,0 +1,15 @@
+{
+  "repository": "laion/larger_clap_general",
+  "revision": "ada0c23a36c4e8582805bb38fec3905903f18b41",
+  "model_sha256": "314eb00cce6ad68d25237b8446b659ccdb136ed4672c1bca470f142f72455026",
+  "audio_parameters": 68611864,
+  "dtype": "float32",
+  "torch": "2.9.1+cu128",
+  "gpu": "NVIDIA GeForce RTX 3070",
+  "batch_size": 4,
+  "padding": "pad",
+  "seconds": 74.51309084892273,
+  "events": 1376,
+  "split": "development",
+  "no_trainable_encoder": true
+}

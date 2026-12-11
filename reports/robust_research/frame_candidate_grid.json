@@ -1,0 +1,36 @@
+[
+  {
+    "name": "paper_clap_linear",
+    "repr": "clap",
+    "model": "linear",
+    "C": 1.0
+  },
+  {
+    "name": "paper_clap_focal",
+    "repr": "clap",
+    "model": "mlp",
+    "hidden": [
+      256,
+      128,
+      64
+    ],
+    "focal": true,
+    "batchnorm": true,
+    "dropouts": [
+      0.4,
+      0.3,
+      0.2
+    ]
+  },
+  {
+    "name": "paper_cnn32_robust",
+    "repr": "mel32",
+    "model": "cnn",
+    "robust": true,
+    "channels": [
+      16,
+      24,
+      32
+    ]
+  }
+]
