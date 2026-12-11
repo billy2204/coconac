@@ -24,15 +24,17 @@ def safe(path:str)->bool:
 
 def write_bundle(path:Path,payload:dict[str,bytes],metadata:dict)->dict:
     assert payload and all(safe(name) for name in payload)
+    manifest_name=f"BUNDLE_MANIFEST.{metadata['bundle']}.json"
+    snapshot_name=f"SOURCE_SNAPSHOT.{metadata['bundle']}.json"
     manifest={name:{'bytes':len(data),'sha256':sha(data)} for name,data in sorted(payload.items())}
     with ZipFile(path,'w',ZIP_DEFLATED,compresslevel=9) as archive:
         for name,data in sorted(payload.items()):archive.writestr(PREFIX+name,data)
-        archive.writestr(PREFIX+'BUNDLE_MANIFEST.json',json.dumps(manifest,indent=2,ensure_ascii=False))
-        archive.writestr(PREFIX+'SOURCE_SNAPSHOT.json',json.dumps(metadata,indent=2,ensure_ascii=False))
+        archive.writestr(PREFIX+manifest_name,json.dumps(manifest,indent=2,ensure_ascii=False))
+        archive.writestr(PREFIX+snapshot_name,json.dumps(metadata,indent=2,ensure_ascii=False))
     with ZipFile(path) as archive:
         assert archive.testzip() is None
         actual=set(archive.namelist())
-        expected={PREFIX+n for n in payload}|{PREFIX+'BUNDLE_MANIFEST.json',PREFIX+'SOURCE_SNAPSHOT.json'}
+        expected={PREFIX+n for n in payload}|{PREFIX+manifest_name,PREFIX+snapshot_name}
         assert actual==expected
         for name,entry in manifest.items():
             data=archive.read(PREFIX+name)

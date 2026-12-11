@@ -13,7 +13,7 @@ Nhiệm vụ của agent nhận gói: phân tích, phản biện proposal và đ
 - `CoCo-codebase-plan-proposal.zip`: toàn bộ file được theo dõi trong Git tại snapshot bàn giao, code web chụp từ Mac, source Python, tests, firmware, TFLite, firmware binary, báo cáo và tài liệu.
 - `CoCo-reproduction-data-models.zip`: 381 WAV/127 trái cùng metadata, các checkpoint Keras và artifact nghiên cứu bị Git ignore. Giải nén đè vào cùng thư mục gốc `CoCo-agent-review/` để tái lập đánh giá.
 
-Mỗi archive có manifest SHA-256 cho từng file; `SOURCE_SNAPSHOT.json` ghi revision và nguồn file. Không có `.git`, môi trường `.venv`, `node_modules`, cache xử lý, khóa/mật khẩu/chứng chỉ hay flash backup toàn bộ board. Đây là source snapshot, không phải bản sao môi trường cài sẵn. File Excel nguồn công khai không đóng gói; downloader nằm trong `src/coco/data_sources.py`.
+Mỗi archive có manifest SHA-256 cho từng file; `SOURCE_SNAPSHOT.*.json` ghi revision và nguồn file. Không có `.git`, môi trường `.venv`, `node_modules`, cache xử lý, khóa/mật khẩu/chứng chỉ hay flash backup toàn bộ board. Đây là source snapshot, không phải bản sao môi trường cài sẵn. File Excel nguồn công khai không đóng gói; downloader nằm trong `src/coco/data_sources.py`.
 
 Web hiện nằm ngoài Git tại Mac, vì vậy được đưa vào ZIP dưới dạng snapshot có manifest riêng, không giả định có trong commit. Frontend có mock/demo state và bộ giải mã BLE; chưa chứng minh kết nối xuyên suốt với firmware float32 hiện tại.
 
