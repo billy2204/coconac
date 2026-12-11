@@ -97,7 +97,9 @@ def new_model(shape,conf,mean,std):
     else:
         inp=tf.keras.Input(shape=shape);z=tf.keras.layers.Normalization(mean=mean,variance=std**2)(inp)
         for layer_index,width in enumerate(conf['hidden']):
-            z=tf.keras.layers.Dense(width,activation='relu',kernel_regularizer=tf.keras.regularizers.L2(.001))(z)
+            z=tf.keras.layers.Dense(width,activation=None if conf.get('batchnorm') else 'relu',kernel_regularizer=tf.keras.regularizers.L2(.001))(z)
+            if conf.get('batchnorm'):
+                z=tf.keras.layers.BatchNormalization()(z);z=tf.keras.layers.ReLU()(z)
             z=tf.keras.layers.Dropout(conf.get('dropouts',[.3]*len(conf['hidden']))[layer_index])(z)
         m=tf.keras.Model(inp,tf.keras.layers.Dense(3,activation='softmax')(z))
     loss=tf.keras.losses.CategoricalCrossentropy(label_smoothing=.03)
@@ -105,7 +107,8 @@ def new_model(shape,conf,mean,std):
         def loss(y,p):
             p=tf.clip_by_value(p,1e-7,1-1e-7);y=.95*y+.05/3
             return -tf.reduce_sum(y*(1-p)**2*tf.math.log(p),axis=1)
-    m.compile(optimizer=tf.keras.optimizers.Adam(.0007 if conf['model']=='cnn' else .0003),loss=loss)
+    opt=tf.keras.optimizers.AdamW(.0003,weight_decay=.001) if conf.get('batchnorm') else tf.keras.optimizers.Adam(.0007 if conf['model']=='cnn' else .0003)
+    m.compile(optimizer=opt,loss=loss)
     return m
 
 def fit(data,trainix,valix,conf,seed,epochs=None,soft_targets=None):
