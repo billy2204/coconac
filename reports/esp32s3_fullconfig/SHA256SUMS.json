@@ -52,8 +52,8 @@
     "sha256": "c455816f5472c3ca0ab9cf3aa3048e1954d8fc2611a5d56468a9b950b4019f93"
   },
   "reports/esp32s3_fullconfig/REPORT.md": {
-    "bytes": 21217,
-    "sha256": "b6960c9a929cdc013ed89c6993309a0455adf1f45ddde3a9cff6a5249203350b"
+    "bytes": 21239,
+    "sha256": "68a41d2eda6d3b4a82c5a5235e3e0fef24d154050c25e9af9787ee99b8af28ef"
   },
   "reports/esp32s3_fullconfig/after-midreset.txt": {
     "bytes": 47,
@@ -240,8 +240,8 @@
     "sha256": "26237891f3c74ab563ee18670d8e447c0d654f9c3522d20a5a8b8f9f2d30321d"
   },
   "scripts/report_fullconfig.py": {
-    "bytes": 22038,
-    "sha256": "7e175afbbb31774ad4a1306b6d140b2505ec80830d38427bf4a1619b6a01530e"
+    "bytes": 22060,
+    "sha256": "0071710603d72ea745e6dfae5233808f873bd4a82ea2e96ce1e629eec91b2db3"
   },
   "scripts/summarize_fullconfig.py": {
     "bytes": 3601,

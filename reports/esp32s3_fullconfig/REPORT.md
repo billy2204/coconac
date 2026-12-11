@@ -128,7 +128,7 @@ Mỗi ô warm-up rồi 30 Invoke trên cùng fixture, nạp lại input mỗi l�
 
 Các ô đều giữ nhãn và score error <=2,38e-7 trên fixture được time. Bài 54 mẫu đầy đủ chạy ở cấu hình mặc định PSRAM model/internal arena qua ba reset, không tuyên bố đã chạy đủ 54 mẫu trong mọi ô.
 
-Cờ: sketch `-ffp-contract=off`; SDK config ghi `CONFIG_COMPILER_OPTIMIZATION_SIZE=y`, flags SDK có `-Os`, `CONFIG_NN_OPTIMIZATIONS=1`, CPU240. TFLite Micro là archive prebuilt, không có debug producer strings hay command per-unit để xác minh độc lập mọi cờ đã dùng khi build archive. Archive hash, toàn bộ flags/config có trong `tflm-build-provenance.json`, `sdk-*.txt`. Không giả định cờ của sketch tái biên dịch thư viện prebuilt.
+Cờ: sketch `-ffp-contract=off`; SDK config ghi `CONFIG_COMPILER_OPTIMIZATION_SIZE=y`, `CONFIG_NN_OPTIMIZATIONS=1`, CPU240; flags SDK nguyên văn được lưu kèm. TFLite Micro là archive prebuilt, không có debug producer strings hay command per-unit để xác minh độc lập mọi cờ đã dùng khi build archive. Archive hash, toàn bộ flags/config có trong `tflm-build-provenance.json`, `sdk-*.txt`. Không giả định cờ của sketch tái biên dịch thư viện prebuilt.
 
 ## 5. Hai tầng PCM → DSP → float32 model
 
