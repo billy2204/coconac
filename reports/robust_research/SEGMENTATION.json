@@ -1,0 +1,10 @@
+{
+ "selection_audio":"native44.1k resampled16k, causal bandpass2..7kHz order3",
+ "detector":"RMS80/hop16; peaks height0.25max, prominence0.1max, distance120ms; keep7strongest ordered by time; backtrack up to30ms to20% localpeak; fallback globalpeak",
+ "waveform":"causal highpass80Hz order4 zero state per recording, 10ms pre +190ms post, peak norm",
+ "student_inputs":["16k40mel80..8000 FFT512 Hann400 hop160 20frames","32k64mel80..15000 FFT1024 Hann800 hop320 20frames"],
+ "teacher_input":"native-bandwidth200ms resampled48k, CLAP zero pad",
+ "stress":"noise fold5 at15dB on same clean-segment offsets; classifier robustness only, not noisy detector capture accuracy",
+ "parameters_fixed_before_model_scores":true,
+ "not_confirmed_individual_taps":true
+}
