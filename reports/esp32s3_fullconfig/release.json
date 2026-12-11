@@ -1,0 +1,10 @@
+{
+  "branch": "test/esp32s3-fullconfig-pcm",
+  "implementation_commit": "f2ac8d3383be01c475a88f15d64e848e28dd0df6",
+  "firmware_sha256": "eeeaa67f87dc50a0c2feb02f236c14db29ef348be667d95957f303abb6299a5e",
+  "firmware_bytes": 676032,
+  "report_sha256": "b6960c9a929cdc013ed89c6993309a0455adf1f45ddde3a9cff6a5249203350b",
+  "date_completed": "2026-12-12",
+  "C6": "skipped: no I2S pins",
+  "checkpoint": "No training/model/threshold selection; fullconfig experiments and audits completed; microphone accuracy unmeasured"
+}
