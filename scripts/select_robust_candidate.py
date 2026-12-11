@@ -1,6 +1,6 @@
 """Select using development OOF only; lock before any historical test call."""
 from pathlib import Path
-import json,re,hashlib
+import json,re,hashlib,sys
 import numpy as np
 from scipy.optimize import minimize_scalar
 from scipy.special import softmax
@@ -62,6 +62,6 @@ def main():
     epochs=[json.loads((REP/f"{selected['name']}_fold{k}.json").read_text())['epochs'] for k in range(3)]
     lock={'selected_deployable':selected,'best_windows_teacher':teacher,'ranking_file':'all_development_ranking.json','refit_epochs':int(np.median(epochs)),'epochs_by_fold':epochs,'ensemble_seeds':[42,17,73] if selected['name'].endswith('_ensemble') else [42],'temperature':temp,'empirical_oof_rejection_policy':policy,'policy_grid':policies,'calibration_warning':'OOF used for architecture/aggregation selection and calibration; not independent confirmation. Acceptance is not a guarantee.','historical_test_opened_this_round':False,'distillation_gate':bool(teacher and teacher['mean_robust_score']>selected['mean_robust_score'])}
     np.savez_compressed(REP/'selected_oof_fruit.npz',fruits=fs,labels=y,probabilities=p,noisy_probabilities=n,calibrated_probabilities=cp)
-    (REP/'selection_locked.json').write_text(json.dumps(lock,indent=2)+'\n')
+    (REP/('preliminary_selection.json' if '--preliminary' in sys.argv else 'selection_locked.json')).write_text(json.dumps(lock,indent=2)+'\n')
     print('SELECTED',json.dumps(lock),flush=True)
 if __name__=='__main__':main()
