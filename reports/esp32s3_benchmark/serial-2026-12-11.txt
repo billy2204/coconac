@@ -1,0 +1,36 @@
+ESP-ROM:esp32s3-20210327
+Build:Mar 27 2021
+rst:0x15 (USB_UART_CHIP_RESET),boot:0x8 (SPI_FAST_FLASH_BOOT)
+Saved PC:0x40378b36
+SPIWP:0xee
+mode:DIO, clock div:1
+load:0x3fce2820,len:0x10cc
+load:0x403c8700,len:0xc2c
+load:0x403cb700,len:0x30b0
+entry 0x403c88b8
+COCO_BENCH_BEGIN model_bytes=39848 schema=3 chip=ESP32-S3 rev=2 cores=2 cpu=240 flash=16777216 psram=8388608 free_internal=348148 free_psram=8386096
+ALLOC placement=internal status=0 used=22304 free_internal=314352
+TENSORS input_type=9 input_bytes=800 output_type=9 output_bytes=3
+VECTOR placement=internal index=0 out=-6,2,-125 expected=-6,2,-125 max_error=0
+VECTOR placement=internal index=1 out=-11,7,-126 expected=-11,7,-126 max_error=0
+VECTOR placement=internal index=2 out=-127,77,-79 expected=-127,77,-79 max_error=0
+VECTOR placement=internal index=3 out=-123,-85,79 expected=-123,-85,79 max_error=0
+VECTOR placement=internal index=4 out=-128,-127,125 expected=-128,-127,125 max_error=0
+VECTOR placement=internal index=5 out=67,-80,-116 expected=67,-80,-116 max_error=0
+CORRECTNESS placement=internal failures=0
+BENCH placement=internal mhz=80 n=30 min_us=303695 median_us=303717 p95_us=303729 mean_us=303714 max_us=303735
+BENCH placement=internal mhz=160 n=30 min_us=151323 median_us=151335 p95_us=151344 mean_us=151334 max_us=151349
+BENCH placement=internal mhz=240 n=30 min_us=100949 median_us=100964 p95_us=100977 mean_us=100963 max_us=100979
+ALLOC placement=psram status=0 used=22300 free_internal=348148
+TENSORS input_type=9 input_bytes=800 output_type=9 output_bytes=3
+VECTOR placement=psram index=0 out=-6,2,-125 expected=-6,2,-125 max_error=0
+VECTOR placement=psram index=1 out=-11,7,-126 expected=-11,7,-126 max_error=0
+VECTOR placement=psram index=2 out=-127,77,-79 expected=-127,77,-79 max_error=0
+VECTOR placement=psram index=3 out=-123,-85,79 expected=-123,-85,79 max_error=0
+VECTOR placement=psram index=4 out=-128,-127,125 expected=-128,-127,125 max_error=0
+VECTOR placement=psram index=5 out=67,-80,-116 expected=67,-80,-116 max_error=0
+CORRECTNESS placement=psram failures=0
+BENCH placement=psram mhz=80 n=30 min_us=304543 median_us=304556 p95_us=304574 mean_us=304556 max_us=304575
+BENCH placement=psram mhz=160 n=30 min_us=152151 median_us=152166 p95_us=152182 mean_us=152166 max_us=152187
+BENCH placement=psram mhz=240 n=30 min_us=101783 median_us=101801 p95_us=101817 mean_us=101800 max_us=101822
+COCO_BENCH_DONE
