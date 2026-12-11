@@ -1,4 +1,4 @@
-"""Run inference on a single coconut tap WAV file using Keras or TFLite int8 model."""
+"""Run inference on a single coconut tap WAV file using Keras or TFLite and its declared frontend."""
 
 from __future__ import annotations
 
@@ -9,8 +9,7 @@ import numpy as np
 
 from coco.config import PipelineConfig
 from coco.export_tflite import run_tflite_inference
-from coco.features import extract_log_mel
-from coco.preprocessing import preprocess_file
+from coco.inference_input import prepare_model_input
 
 
 def main() -> None:
@@ -33,9 +32,7 @@ def main() -> None:
     cfg = PipelineConfig.from_yaml(config_path)
     class_names = cfg.class_names()
 
-    waveform = preprocess_file(args.wav_path, cfg=cfg.audio)
-    log_mel = extract_log_mel(waveform, sr=cfg.audio.sample_rate, cfg=cfg.features)
-    X = log_mel[np.newaxis, ..., np.newaxis].astype(np.float32)
+    X = prepare_model_input(args.wav_path, model_path, cfg)
 
     model_path = Path(args.model)
     if model_path.suffix == ".tflite":

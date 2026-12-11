@@ -1,0 +1,59 @@
+audio:
+  sample_rate: 16000
+  pre_onset_ms: 10.0
+  post_onset_ms: 190.0
+  window_ms: 200.0
+  highpass_hz: 80.0
+  highpass_order: 4
+  onset_method: hybrid
+  energy_threshold_ratio: 0.15
+augmentation:
+  enabled: true
+  copies_per_sample: 4
+  time_shift_ms: 5
+  snr_db_min: 30
+  snr_db_max: 45
+  gain_db_range: 1.5
+  esc50_prob: 0.0
+features:
+  n_mfcc: 20
+  n_mels: 40
+  n_fft: 512
+  frame_ms: 25.0
+  hop_ms: 10.0
+  fmin: 80.0
+  fmax: 8000.0
+  target_frames: 20
+  log_eps: 1.0e-06
+split:
+  train_ratio: 0.7
+  val_ratio: 0.15
+  test_ratio: 0.15
+  seed: 42
+training:
+  num_classes: 3
+  rf_n_estimators: 200
+  svm_c: 1.0
+  svm_gamma: scale
+  cnn_channels:
+  - 8
+  - 16
+  - 32
+  dropout_rate: 0.3
+  learning_rate: 0.0007
+  batch_size: 32
+  epochs: 21
+  early_stopping_patience: 15
+  representative_samples: 200
+  max_tflite_kb: 100.0
+  max_quant_drop_pct: 2.0
+  seed: 42
+paths:
+  data_dir: data
+  raw_dir: data/raw
+  processed_dir: data/processed
+  external_dir: data/external
+  metadata_csv: data/metadata.csv
+  esc50_dir: data/external/esc50
+  artifacts_dir: artifacts
+  reports_dir: reports

@@ -1,0 +1,102 @@
+[
+  {
+    "epoch": 1,
+    "fruit_macro_f1": 0.22804972804972803,
+    "fruit_cross_entropy": 1.2595219612121582
+  },
+  {
+    "epoch": 2,
+    "fruit_macro_f1": 0.3900255754475703,
+    "fruit_cross_entropy": 1.0478273630142212
+  },
+  {
+    "epoch": 3,
+    "fruit_macro_f1": 0.5697247070244782,
+    "fruit_cross_entropy": 0.7672832608222961
+  },
+  {
+    "epoch": 4,
+    "fruit_macro_f1": 0.5098389982110912,
+    "fruit_cross_entropy": 0.5942155718803406
+  },
+  {
+    "epoch": 5,
+    "fruit_macro_f1": 0.4860606060606061,
+    "fruit_cross_entropy": 0.604168713092804
+  },
+  {
+    "epoch": 6,
+    "fruit_macro_f1": 0.636231884057971,
+    "fruit_cross_entropy": 0.6502260565757751
+  },
+  {
+    "epoch": 7,
+    "fruit_macro_f1": 0.5037878787878788,
+    "fruit_cross_entropy": 0.5243538022041321
+  },
+  {
+    "epoch": 8,
+    "fruit_macro_f1": 0.47785547785547794,
+    "fruit_cross_entropy": 0.6124227046966553
+  },
+  {
+    "epoch": 9,
+    "fruit_macro_f1": 0.4343786295005807,
+    "fruit_cross_entropy": 0.693138062953949
+  },
+  {
+    "epoch": 10,
+    "fruit_macro_f1": 0.5037878787878788,
+    "fruit_cross_entropy": 0.6141424775123596
+  },
+  {
+    "epoch": 11,
+    "fruit_macro_f1": 0.5215419501133787,
+    "fruit_cross_entropy": 0.5692124962806702
+  },
+  {
+    "epoch": 12,
+    "fruit_macro_f1": 0.47785547785547794,
+    "fruit_cross_entropy": 0.6910504102706909
+  },
+  {
+    "epoch": 13,
+    "fruit_macro_f1": 0.5037878787878788,
+    "fruit_cross_entropy": 0.6215088963508606
+  },
+  {
+    "epoch": 14,
+    "fruit_macro_f1": 0.5037878787878788,
+    "fruit_cross_entropy": 0.6147365570068359
+  },
+  {
+    "epoch": 15,
+    "fruit_macro_f1": 0.5215419501133787,
+    "fruit_cross_entropy": 0.604205310344696
+  },
+  {
+    "epoch": 16,
+    "fruit_macro_f1": 0.5215419501133787,
+    "fruit_cross_entropy": 0.5986006259918213
+  },
+  {
+    "epoch": 17,
+    "fruit_macro_f1": 0.5215419501133787,
+    "fruit_cross_entropy": 0.5938460826873779
+  },
+  {
+    "epoch": 18,
+    "fruit_macro_f1": 0.5037878787878788,
+    "fruit_cross_entropy": 0.6100817322731018
+  },
+  {
+    "epoch": 19,
+    "fruit_macro_f1": 0.5037878787878788,
+    "fruit_cross_entropy": 0.6055902242660522
+  },
+  {
+    "epoch": 20,
+    "fruit_macro_f1": 0.5037878787878788,
+    "fruit_cross_entropy": 0.6117182374000549
+  }
+]

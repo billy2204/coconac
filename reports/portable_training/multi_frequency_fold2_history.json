@@ -1,0 +1,222 @@
+[
+  {
+    "epoch": 1,
+    "fruit_macro_f1": 0.4933954933954934,
+    "fruit_cross_entropy": 0.9300182461738586
+  },
+  {
+    "epoch": 2,
+    "fruit_macro_f1": 0.5413105413105413,
+    "fruit_cross_entropy": 0.7620861530303955
+  },
+  {
+    "epoch": 3,
+    "fruit_macro_f1": 0.5142857142857143,
+    "fruit_cross_entropy": 0.7861096262931824
+  },
+  {
+    "epoch": 4,
+    "fruit_macro_f1": 0.5849927849927851,
+    "fruit_cross_entropy": 0.6808223128318787
+  },
+  {
+    "epoch": 5,
+    "fruit_macro_f1": 0.697191697191697,
+    "fruit_cross_entropy": 0.5630706548690796
+  },
+  {
+    "epoch": 6,
+    "fruit_macro_f1": 0.7323232323232323,
+    "fruit_cross_entropy": 0.5200304985046387
+  },
+  {
+    "epoch": 7,
+    "fruit_macro_f1": 0.6988936988936989,
+    "fruit_cross_entropy": 0.5326974391937256
+  },
+  {
+    "epoch": 8,
+    "fruit_macro_f1": 0.7611111111111111,
+    "fruit_cross_entropy": 0.4715580940246582
+  },
+  {
+    "epoch": 9,
+    "fruit_macro_f1": 0.7241985068072024,
+    "fruit_cross_entropy": 0.42889684438705444
+  },
+  {
+    "epoch": 10,
+    "fruit_macro_f1": 0.8069632495164409,
+    "fruit_cross_entropy": 0.407891184091568
+  },
+  {
+    "epoch": 11,
+    "fruit_macro_f1": 0.7241985068072024,
+    "fruit_cross_entropy": 0.4655560255050659
+  },
+  {
+    "epoch": 12,
+    "fruit_macro_f1": 0.7241985068072024,
+    "fruit_cross_entropy": 0.49654635787010193
+  },
+  {
+    "epoch": 13,
+    "fruit_macro_f1": 0.7511111111111112,
+    "fruit_cross_entropy": 0.5565997362136841
+  },
+  {
+    "epoch": 14,
+    "fruit_macro_f1": 0.7146464646464646,
+    "fruit_cross_entropy": 0.37544649839401245
+  },
+  {
+    "epoch": 15,
+    "fruit_macro_f1": 0.7320682659028525,
+    "fruit_cross_entropy": 0.4480895400047302
+  },
+  {
+    "epoch": 16,
+    "fruit_macro_f1": 0.8731884057971014,
+    "fruit_cross_entropy": 0.3967050313949585
+  },
+  {
+    "epoch": 17,
+    "fruit_macro_f1": 0.8920752389762564,
+    "fruit_cross_entropy": 0.3873031437397003
+  },
+  {
+    "epoch": 18,
+    "fruit_macro_f1": 0.7807614273779687,
+    "fruit_cross_entropy": 0.4801010489463806
+  },
+  {
+    "epoch": 19,
+    "fruit_macro_f1": 0.7199546485260772,
+    "fruit_cross_entropy": 0.4082343876361847
+  },
+  {
+    "epoch": 20,
+    "fruit_macro_f1": 0.6933333333333334,
+    "fruit_cross_entropy": 0.43118998408317566
+  },
+  {
+    "epoch": 21,
+    "fruit_macro_f1": 0.8920752389762564,
+    "fruit_cross_entropy": 0.36508703231811523
+  },
+  {
+    "epoch": 22,
+    "fruit_macro_f1": 0.7886473429951691,
+    "fruit_cross_entropy": 0.37021663784980774
+  },
+  {
+    "epoch": 23,
+    "fruit_macro_f1": 0.9116161616161617,
+    "fruit_cross_entropy": 0.3951939642429352
+  },
+  {
+    "epoch": 24,
+    "fruit_macro_f1": 0.8261904761904763,
+    "fruit_cross_entropy": 0.45007219910621643
+  },
+  {
+    "epoch": 25,
+    "fruit_macro_f1": 0.9116161616161617,
+    "fruit_cross_entropy": 0.38445600867271423
+  },
+  {
+    "epoch": 26,
+    "fruit_macro_f1": 0.9066666666666667,
+    "fruit_cross_entropy": 0.426704078912735
+  },
+  {
+    "epoch": 27,
+    "fruit_macro_f1": 0.9066666666666667,
+    "fruit_cross_entropy": 0.4065377116203308
+  },
+  {
+    "epoch": 28,
+    "fruit_macro_f1": 0.9116161616161617,
+    "fruit_cross_entropy": 0.42135220766067505
+  },
+  {
+    "epoch": 29,
+    "fruit_macro_f1": 0.9116161616161617,
+    "fruit_cross_entropy": 0.39339399337768555
+  },
+  {
+    "epoch": 30,
+    "fruit_macro_f1": 0.9116161616161617,
+    "fruit_cross_entropy": 0.3416295647621155
+  },
+  {
+    "epoch": 31,
+    "fruit_macro_f1": 0.9116161616161617,
+    "fruit_cross_entropy": 0.37038564682006836
+  },
+  {
+    "epoch": 32,
+    "fruit_macro_f1": 0.8866213151927438,
+    "fruit_cross_entropy": 0.39404335618019104
+  },
+  {
+    "epoch": 33,
+    "fruit_macro_f1": 0.9116161616161617,
+    "fruit_cross_entropy": 0.35446858406066895
+  },
+  {
+    "epoch": 34,
+    "fruit_macro_f1": 0.9116161616161617,
+    "fruit_cross_entropy": 0.3601776659488678
+  },
+  {
+    "epoch": 35,
+    "fruit_macro_f1": 0.9116161616161617,
+    "fruit_cross_entropy": 0.3710141181945801
+  },
+  {
+    "epoch": 36,
+    "fruit_macro_f1": 0.9116161616161617,
+    "fruit_cross_entropy": 0.37217533588409424
+  },
+  {
+    "epoch": 37,
+    "fruit_macro_f1": 0.8866213151927438,
+    "fruit_cross_entropy": 0.40387168526649475
+  },
+  {
+    "epoch": 38,
+    "fruit_macro_f1": 0.8866213151927438,
+    "fruit_cross_entropy": 0.4176214933395386
+  },
+  {
+    "epoch": 39,
+    "fruit_macro_f1": 0.9116161616161617,
+    "fruit_cross_entropy": 0.3824339807033539
+  },
+  {
+    "epoch": 40,
+    "fruit_macro_f1": 0.9116161616161617,
+    "fruit_cross_entropy": 0.38784682750701904
+  },
+  {
+    "epoch": 41,
+    "fruit_macro_f1": 0.9116161616161617,
+    "fruit_cross_entropy": 0.37920278310775757
+  },
+  {
+    "epoch": 42,
+    "fruit_macro_f1": 0.9116161616161617,
+    "fruit_cross_entropy": 0.37229910492897034
+  },
+  {
+    "epoch": 43,
+    "fruit_macro_f1": 0.9116161616161617,
+    "fruit_cross_entropy": 0.3902965486049652
+  },
+  {
+    "epoch": 44,
+    "fruit_macro_f1": 0.9116161616161617,
+    "fruit_cross_entropy": 0.38917747139930725
+  }
+]

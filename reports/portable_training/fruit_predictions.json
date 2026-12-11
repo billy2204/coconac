@@ -1,0 +1,218 @@
+[
+  {
+    "fruit": "CAL-001",
+    "true": 0,
+    "new_mean_probabilities": [
+      0.22633488476276398,
+      0.7573884129524231,
+      0.016276737675070763
+    ],
+    "new_prediction": 1,
+    "old_portable_prediction": 1,
+    "recordings": 3
+  },
+  {
+    "fruit": "CAL-009",
+    "true": 1,
+    "new_mean_probabilities": [
+      0.012184004299342632,
+      0.9795687198638916,
+      0.008247324265539646
+    ],
+    "new_prediction": 1,
+    "old_portable_prediction": 1,
+    "recordings": 3
+  },
+  {
+    "fruit": "CAL-021",
+    "true": 1,
+    "new_mean_probabilities": [
+      2.7859230158355786e-06,
+      0.33834388852119446,
+      0.6616532802581787
+    ],
+    "new_prediction": 2,
+    "old_portable_prediction": 1,
+    "recordings": 3
+  },
+  {
+    "fruit": "CAL-023",
+    "true": 1,
+    "new_mean_probabilities": [
+      9.22065373742953e-06,
+      0.22619740664958954,
+      0.7737933993339539
+    ],
+    "new_prediction": 2,
+    "old_portable_prediction": 2,
+    "recordings": 3
+  },
+  {
+    "fruit": "CAL-028",
+    "true": 1,
+    "new_mean_probabilities": [
+      0.00033680410706438124,
+      0.00520832696929574,
+      0.9944548606872559
+    ],
+    "new_prediction": 2,
+    "old_portable_prediction": 2,
+    "recordings": 3
+  },
+  {
+    "fruit": "CAL-031",
+    "true": 1,
+    "new_mean_probabilities": [
+      0.4931711256504059,
+      0.48214206099510193,
+      0.02468683384358883
+    ],
+    "new_prediction": 0,
+    "old_portable_prediction": 0,
+    "recordings": 3
+  },
+  {
+    "fruit": "CAL-046",
+    "true": 2,
+    "new_mean_probabilities": [
+      2.4336398496416223e-07,
+      0.010808810591697693,
+      0.9891909956932068
+    ],
+    "new_prediction": 2,
+    "old_portable_prediction": 2,
+    "recordings": 3
+  },
+  {
+    "fruit": "CAL-056",
+    "true": 2,
+    "new_mean_probabilities": [
+      4.219181448661402e-08,
+      0.0006435138056986034,
+      0.9993564486503601
+    ],
+    "new_prediction": 2,
+    "old_portable_prediction": 2,
+    "recordings": 3
+  },
+  {
+    "fruit": "CAL-059",
+    "true": 2,
+    "new_mean_probabilities": [
+      0.00015674563474021852,
+      0.007454264909029007,
+      0.9923890233039856
+    ],
+    "new_prediction": 2,
+    "old_portable_prediction": 2,
+    "recordings": 3
+  },
+  {
+    "fruit": "CAL-077",
+    "true": 2,
+    "new_mean_probabilities": [
+      0.0003538409946486354,
+      0.03788286820054054,
+      0.961763322353363
+    ],
+    "new_prediction": 2,
+    "old_portable_prediction": 2,
+    "recordings": 3
+  },
+  {
+    "fruit": "CAL-080",
+    "true": 2,
+    "new_mean_probabilities": [
+      8.3096192611265e-06,
+      0.006374376360327005,
+      0.9936173558235168
+    ],
+    "new_prediction": 2,
+    "old_portable_prediction": 2,
+    "recordings": 3
+  },
+  {
+    "fruit": "CAL-087",
+    "true": 2,
+    "new_mean_probabilities": [
+      2.595802739424613e-11,
+      0.00013687349564861506,
+      0.9998631477355957
+    ],
+    "new_prediction": 2,
+    "old_portable_prediction": 2,
+    "recordings": 3
+  },
+  {
+    "fruit": "CAL-090",
+    "true": 2,
+    "new_mean_probabilities": [
+      0.056963998824357986,
+      0.7866567969322205,
+      0.15637923777103424
+    ],
+    "new_prediction": 1,
+    "old_portable_prediction": 1,
+    "recordings": 3
+  },
+  {
+    "fruit": "CAL-100",
+    "true": 2,
+    "new_mean_probabilities": [
+      2.089843292196747e-05,
+      0.29616883397102356,
+      0.7038102746009827
+    ],
+    "new_prediction": 2,
+    "old_portable_prediction": 2,
+    "recordings": 3
+  },
+  {
+    "fruit": "CAL-104",
+    "true": 2,
+    "new_mean_probabilities": [
+      0.003965126816183329,
+      0.0013305479660630226,
+      0.9947043061256409
+    ],
+    "new_prediction": 2,
+    "old_portable_prediction": 2,
+    "recordings": 3
+  },
+  {
+    "fruit": "CAL-114",
+    "true": 2,
+    "new_mean_probabilities": [
+      1.3825975087033981e-10,
+      1.2404481822159141e-05,
+      0.9999876022338867
+    ],
+    "new_prediction": 2,
+    "old_portable_prediction": 2,
+    "recordings": 3
+  },
+  {
+    "fruit": "CAL-116",
+    "true": 2,
+    "new_mean_probabilities": [
+      2.752215095824795e-07,
+      8.240891474997625e-05,
+      0.9999173283576965
+    ],
+    "new_prediction": 2,
+    "old_portable_prediction": 2,
+    "recordings": 3
+  },
+  {
+    "fruit": "CAL-125",
+    "true": 2,
+    "new_mean_probabilities": [
+      8.011681984498864e-09,
+      7.6522737799678e-05,
+      0.9999234676361084
+    ],
+    "new_prediction": 2,
+    "old_portable_prediction": 2,
+    "recordings": 3
+  }
+]

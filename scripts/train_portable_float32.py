@@ -6,6 +6,8 @@ historically reused test, not independent device-domain confirmation.
 """
 from __future__ import annotations
 import os,json,time,hashlib,zlib
+from dataclasses import asdict
+import yaml
 from pathlib import Path
 import numpy as np,pandas as pd,soundfile as sf
 from scipy.signal import sosfilt,find_peaks
@@ -111,6 +113,9 @@ def main():
     verify_no_group_leakage([train,val,test]);dev=pd.concat([train,val],ignore_index=True)
     plan={'candidates':CANDIDATES,'selection':'mean 3-fold development fruit macro-F1 on first portable-v1 window from each of three recordings; tie: mean fruit cross entropy','primary_inference_frontend':'portable-v1 first-event; matches existing chip implementation','extra_event_use':'training only, plus exploratory multi-event test report after lock','augmentation':'four copies, train fold only; shift/noise/gain then peak-normalize; white noise only','weighting':'equal total weight per fruit within class; equal class total weight','folds':3,'fold_seed':42,'training_seed':42,'max_epochs':80,'patience':14,'refit_seeds':[42,17,73],'refit_epochs':'median best epoch of selected candidate across folds','old_test_fruits':sorted(test.coconut_id.unique().tolist()),'no_int8':True,'no_new_microphone_data':True,'historical_test_reused':True}
     assert dev.groupby('coconut_id').label.nunique().max()==1
+    _,all_hashes,_=duplicate_groups(pd.concat([dev,test],ignore_index=True))
+    dev_hashes={all_hashes[str(p)] for p in dev.filepath};test_hashes={all_hashes[str(p)] for p in test.filepath}
+    assert not dev_hashes&test_hashes, 'Identical WAV crosses development/test boundary'
     groups,source_hash,duplicates=duplicate_groups(dev)
     plan['duplicate_grouping']={'connected_by_identical_wav_sha256':duplicates,'independent_split_groups':len(set(groups.values()))}
     write('experiment_plan.json',plan)
@@ -160,6 +165,10 @@ def main():
     model=tf.keras.Model(inp,tf.keras.layers.Average()([m(inp,training=False) for m in members]),name='portable_float32_ensemble')
     model.save(OUT/'cnn_model.keras');model_path=export_tflite_float32(model,OUT/'model_float32.tflite')
     b=model_path.read_bytes();(OUT/'model_float32.tflite.zlib').write_bytes(zlib.compress(b,9));export_c_array(model_path,OUT/'esp32/model_data.h',OUT/'esp32/model_data.cc')
+    cfg.training.dropout_rate=.3;cfg.training.learning_rate=.0007;cfg.training.epochs=choice['refit_epochs'];cfg.training.cnn_channels=tuple(candidate['channels']);cfg.augmentation.esc50_prob=0.0
+    (OUT/'config.yaml').write_text(yaml.safe_dump(asdict(cfg),sort_keys=False))
+    manifest={'frontend_id':'portable-v1','class_names':list(cfg.class_names()),'models':{p.name:hashlib.sha256(p.read_bytes()).hexdigest() for p in (model_path,OUT/'cnn_model.keras')},'precision':'float32','status':'research_candidate_not_promoted','selection_report':'../../reports/portable_training/selection_locked.json'}
+    (OUT/'model_manifest.json').write_text(json.dumps(manifest,indent=2)+'\n')
     # Open the frozen historical test only after the selection/refit protocol is fixed.
     TW,TY,TF,TFIRST,tm=prepare(test,cfg);TX=features(TW,cfg);write('test_events.json',tm)
     it=tf.lite.Interpreter(model_path=str(model_path),experimental_op_resolver_type=tf.lite.experimental.OpResolverType.BUILTIN_REF);it.allocate_tensors()

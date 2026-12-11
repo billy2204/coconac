@@ -1,0 +1,15 @@
+{
+  "frontend_id": "portable-v1",
+  "class_names": [
+    "premature",
+    "mature",
+    "overmature"
+  ],
+  "models": {
+    "model_float32.tflite": "e49050282c7c9d8522b2921dd8cbaf7ca693416e027a49b02505216ff638f96c",
+    "cnn_model.keras": "93cd6d328d83b33a6627955caebdfe75c0257818a70c9cb19c6ecdd181a60f96"
+  },
+  "precision": "float32",
+  "status": "research_candidate_not_promoted",
+  "selection_report": "../../reports/portable_training/selection_locked.json"
+}

@@ -1,0 +1,1370 @@
+[
+  {
+    "fruit": "CAL-001",
+    "label": 0,
+    "source": "data/raw/CAL-001/1_condenser.wav",
+    "source_sha256": "43a9ad0c24cd53de95c65d0297fe01efcaf3d93f47f997097374bd3b37b46186",
+    "onset": 11472,
+    "first": true
+  },
+  {
+    "fruit": "CAL-001",
+    "label": 0,
+    "source": "data/raw/CAL-001/1_condenser.wav",
+    "source_sha256": "43a9ad0c24cd53de95c65d0297fe01efcaf3d93f47f997097374bd3b37b46186",
+    "onset": 28848,
+    "first": false
+  },
+  {
+    "fruit": "CAL-001",
+    "label": 0,
+    "source": "data/raw/CAL-001/1_condenser.wav",
+    "source_sha256": "43a9ad0c24cd53de95c65d0297fe01efcaf3d93f47f997097374bd3b37b46186",
+    "onset": 46128,
+    "first": false
+  },
+  {
+    "fruit": "CAL-009",
+    "label": 1,
+    "source": "data/raw/CAL-009/1_condenser.wav",
+    "source_sha256": "60a1afecc00ee45aa8953ce8b659dfd7feaac059c95719aa2ad3c4954133b78a",
+    "onset": 12848,
+    "first": true
+  },
+  {
+    "fruit": "CAL-009",
+    "label": 1,
+    "source": "data/raw/CAL-009/1_condenser.wav",
+    "source_sha256": "60a1afecc00ee45aa8953ce8b659dfd7feaac059c95719aa2ad3c4954133b78a",
+    "onset": 14064,
+    "first": false
+  },
+  {
+    "fruit": "CAL-009",
+    "label": 1,
+    "source": "data/raw/CAL-009/1_condenser.wav",
+    "source_sha256": "60a1afecc00ee45aa8953ce8b659dfd7feaac059c95719aa2ad3c4954133b78a",
+    "onset": 30032,
+    "first": false
+  },
+  {
+    "fruit": "CAL-009",
+    "label": 1,
+    "source": "data/raw/CAL-009/1_condenser.wav",
+    "source_sha256": "60a1afecc00ee45aa8953ce8b659dfd7feaac059c95719aa2ad3c4954133b78a",
+    "onset": 47088,
+    "first": false
+  },
+  {
+    "fruit": "CAL-021",
+    "label": 1,
+    "source": "data/raw/CAL-021/1_condenser.wav",
+    "source_sha256": "dc84f323ba32788f03b63c732567f302550f8e47cb7dd835e19aab71aa14791d",
+    "onset": 6048,
+    "first": true
+  },
+  {
+    "fruit": "CAL-021",
+    "label": 1,
+    "source": "data/raw/CAL-021/1_condenser.wav",
+    "source_sha256": "dc84f323ba32788f03b63c732567f302550f8e47cb7dd835e19aab71aa14791d",
+    "onset": 7072,
+    "first": false
+  },
+  {
+    "fruit": "CAL-021",
+    "label": 1,
+    "source": "data/raw/CAL-021/1_condenser.wav",
+    "source_sha256": "dc84f323ba32788f03b63c732567f302550f8e47cb7dd835e19aab71aa14791d",
+    "onset": 22880,
+    "first": false
+  },
+  {
+    "fruit": "CAL-021",
+    "label": 1,
+    "source": "data/raw/CAL-021/1_condenser.wav",
+    "source_sha256": "dc84f323ba32788f03b63c732567f302550f8e47cb7dd835e19aab71aa14791d",
+    "onset": 39504,
+    "first": false
+  },
+  {
+    "fruit": "CAL-023",
+    "label": 1,
+    "source": "data/raw/CAL-023/1_condenser.wav",
+    "source_sha256": "0fbbde468f40bc6b45e48822e2eb160b4532c220322934251a416503cd4c2583",
+    "onset": 6000,
+    "first": true
+  },
+  {
+    "fruit": "CAL-023",
+    "label": 1,
+    "source": "data/raw/CAL-023/1_condenser.wav",
+    "source_sha256": "0fbbde468f40bc6b45e48822e2eb160b4532c220322934251a416503cd4c2583",
+    "onset": 8688,
+    "first": false
+  },
+  {
+    "fruit": "CAL-023",
+    "label": 1,
+    "source": "data/raw/CAL-023/1_condenser.wav",
+    "source_sha256": "0fbbde468f40bc6b45e48822e2eb160b4532c220322934251a416503cd4c2583",
+    "onset": 23328,
+    "first": false
+  },
+  {
+    "fruit": "CAL-023",
+    "label": 1,
+    "source": "data/raw/CAL-023/1_condenser.wav",
+    "source_sha256": "0fbbde468f40bc6b45e48822e2eb160b4532c220322934251a416503cd4c2583",
+    "onset": 25968,
+    "first": false
+  },
+  {
+    "fruit": "CAL-023",
+    "label": 1,
+    "source": "data/raw/CAL-023/1_condenser.wav",
+    "source_sha256": "0fbbde468f40bc6b45e48822e2eb160b4532c220322934251a416503cd4c2583",
+    "onset": 40528,
+    "first": false
+  },
+  {
+    "fruit": "CAL-023",
+    "label": 1,
+    "source": "data/raw/CAL-023/1_condenser.wav",
+    "source_sha256": "0fbbde468f40bc6b45e48822e2eb160b4532c220322934251a416503cd4c2583",
+    "onset": 43344,
+    "first": false
+  },
+  {
+    "fruit": "CAL-028",
+    "label": 1,
+    "source": "data/raw/CAL-028/1_condenser.wav",
+    "source_sha256": "cfa743592df7608744cb671cfaf6618bcb859334f1e70df8332ac6e862cfe19b",
+    "onset": 7216,
+    "first": true
+  },
+  {
+    "fruit": "CAL-028",
+    "label": 1,
+    "source": "data/raw/CAL-028/1_condenser.wav",
+    "source_sha256": "cfa743592df7608744cb671cfaf6618bcb859334f1e70df8332ac6e862cfe19b",
+    "onset": 22304,
+    "first": false
+  },
+  {
+    "fruit": "CAL-028",
+    "label": 1,
+    "source": "data/raw/CAL-028/1_condenser.wav",
+    "source_sha256": "cfa743592df7608744cb671cfaf6618bcb859334f1e70df8332ac6e862cfe19b",
+    "onset": 37472,
+    "first": false
+  },
+  {
+    "fruit": "CAL-031",
+    "label": 1,
+    "source": "data/raw/CAL-031/1_condenser.wav",
+    "source_sha256": "ffc8ae49b10a673c7ec614b73037e1e31b678e3462b05ebdfb8c060c34c2e3cd",
+    "onset": 8288,
+    "first": true
+  },
+  {
+    "fruit": "CAL-031",
+    "label": 1,
+    "source": "data/raw/CAL-031/1_condenser.wav",
+    "source_sha256": "ffc8ae49b10a673c7ec614b73037e1e31b678e3462b05ebdfb8c060c34c2e3cd",
+    "onset": 23616,
+    "first": false
+  },
+  {
+    "fruit": "CAL-031",
+    "label": 1,
+    "source": "data/raw/CAL-031/1_condenser.wav",
+    "source_sha256": "ffc8ae49b10a673c7ec614b73037e1e31b678e3462b05ebdfb8c060c34c2e3cd",
+    "onset": 38976,
+    "first": false
+  },
+  {
+    "fruit": "CAL-046",
+    "label": 2,
+    "source": "data/raw/CAL-046/1_condenser.wav",
+    "source_sha256": "d373174e124253d06cbcb16fce02eef5e555340f47b297b6e718c37baebd163d",
+    "onset": 7408,
+    "first": true
+  },
+  {
+    "fruit": "CAL-046",
+    "label": 2,
+    "source": "data/raw/CAL-046/1_condenser.wav",
+    "source_sha256": "d373174e124253d06cbcb16fce02eef5e555340f47b297b6e718c37baebd163d",
+    "onset": 24976,
+    "first": false
+  },
+  {
+    "fruit": "CAL-046",
+    "label": 2,
+    "source": "data/raw/CAL-046/1_condenser.wav",
+    "source_sha256": "d373174e124253d06cbcb16fce02eef5e555340f47b297b6e718c37baebd163d",
+    "onset": 42544,
+    "first": false
+  },
+  {
+    "fruit": "CAL-056",
+    "label": 2,
+    "source": "data/raw/CAL-056/1_condenser.wav",
+    "source_sha256": "2b5141ea99779a07873023895698d9c37bf30652af92c14881cb097c9067ffcb",
+    "onset": 6144,
+    "first": true
+  },
+  {
+    "fruit": "CAL-056",
+    "label": 2,
+    "source": "data/raw/CAL-056/1_condenser.wav",
+    "source_sha256": "2b5141ea99779a07873023895698d9c37bf30652af92c14881cb097c9067ffcb",
+    "onset": 23488,
+    "first": false
+  },
+  {
+    "fruit": "CAL-056",
+    "label": 2,
+    "source": "data/raw/CAL-056/1_condenser.wav",
+    "source_sha256": "2b5141ea99779a07873023895698d9c37bf30652af92c14881cb097c9067ffcb",
+    "onset": 40656,
+    "first": false
+  },
+  {
+    "fruit": "CAL-059",
+    "label": 2,
+    "source": "data/raw/CAL-059/1_condenser.wav",
+    "source_sha256": "f89cc9406cc986d0807d5288e6cd181b4ebe6fa5238674b6e85ae1c308537d65",
+    "onset": 7792,
+    "first": true
+  },
+  {
+    "fruit": "CAL-077",
+    "label": 2,
+    "source": "data/raw/CAL-077/1_condenser.wav",
+    "source_sha256": "ea87a89643d0d8e2ce3e761f02d8d872f13f6dd56a620ac7aba959a8e3f770fd",
+    "onset": 21104,
+    "first": true
+  },
+  {
+    "fruit": "CAL-077",
+    "label": 2,
+    "source": "data/raw/CAL-077/1_condenser.wav",
+    "source_sha256": "ea87a89643d0d8e2ce3e761f02d8d872f13f6dd56a620ac7aba959a8e3f770fd",
+    "onset": 36512,
+    "first": false
+  },
+  {
+    "fruit": "CAL-080",
+    "label": 2,
+    "source": "data/raw/CAL-080/1_condenser.wav",
+    "source_sha256": "f1222cea661a3161eb582c624dfc915d22a759c0ccb8de295e95dd522897597d",
+    "onset": 4736,
+    "first": true
+  },
+  {
+    "fruit": "CAL-080",
+    "label": 2,
+    "source": "data/raw/CAL-080/1_condenser.wav",
+    "source_sha256": "f1222cea661a3161eb582c624dfc915d22a759c0ccb8de295e95dd522897597d",
+    "onset": 19968,
+    "first": false
+  },
+  {
+    "fruit": "CAL-080",
+    "label": 2,
+    "source": "data/raw/CAL-080/1_condenser.wav",
+    "source_sha256": "f1222cea661a3161eb582c624dfc915d22a759c0ccb8de295e95dd522897597d",
+    "onset": 36192,
+    "first": false
+  },
+  {
+    "fruit": "CAL-087",
+    "label": 2,
+    "source": "data/raw/CAL-087/1_condenser.wav",
+    "source_sha256": "e1a82245311807244627fbeb580078946a7674362b9569f050f4c799c7d4f7ef",
+    "onset": 22144,
+    "first": true
+  },
+  {
+    "fruit": "CAL-087",
+    "label": 2,
+    "source": "data/raw/CAL-087/1_condenser.wav",
+    "source_sha256": "e1a82245311807244627fbeb580078946a7674362b9569f050f4c799c7d4f7ef",
+    "onset": 37280,
+    "first": false
+  },
+  {
+    "fruit": "CAL-090",
+    "label": 2,
+    "source": "data/raw/CAL-090/1_condenser.wav",
+    "source_sha256": "e373b9c06bc669558d988049b7af782b3555e7bb6ddbcd42461282235eee38e3",
+    "onset": 8144,
+    "first": true
+  },
+  {
+    "fruit": "CAL-090",
+    "label": 2,
+    "source": "data/raw/CAL-090/1_condenser.wav",
+    "source_sha256": "e373b9c06bc669558d988049b7af782b3555e7bb6ddbcd42461282235eee38e3",
+    "onset": 10848,
+    "first": false
+  },
+  {
+    "fruit": "CAL-090",
+    "label": 2,
+    "source": "data/raw/CAL-090/1_condenser.wav",
+    "source_sha256": "e373b9c06bc669558d988049b7af782b3555e7bb6ddbcd42461282235eee38e3",
+    "onset": 23504,
+    "first": false
+  },
+  {
+    "fruit": "CAL-090",
+    "label": 2,
+    "source": "data/raw/CAL-090/1_condenser.wav",
+    "source_sha256": "e373b9c06bc669558d988049b7af782b3555e7bb6ddbcd42461282235eee38e3",
+    "onset": 38576,
+    "first": false
+  },
+  {
+    "fruit": "CAL-100",
+    "label": 2,
+    "source": "data/raw/CAL-100/1_condenser.wav",
+    "source_sha256": "c5a90558aa948f7b54a7f2c11c5db45bf2ecee0d078160da320e1af934a0a585",
+    "onset": 7152,
+    "first": true
+  },
+  {
+    "fruit": "CAL-100",
+    "label": 2,
+    "source": "data/raw/CAL-100/1_condenser.wav",
+    "source_sha256": "c5a90558aa948f7b54a7f2c11c5db45bf2ecee0d078160da320e1af934a0a585",
+    "onset": 9696,
+    "first": false
+  },
+  {
+    "fruit": "CAL-100",
+    "label": 2,
+    "source": "data/raw/CAL-100/1_condenser.wav",
+    "source_sha256": "c5a90558aa948f7b54a7f2c11c5db45bf2ecee0d078160da320e1af934a0a585",
+    "onset": 22480,
+    "first": false
+  },
+  {
+    "fruit": "CAL-100",
+    "label": 2,
+    "source": "data/raw/CAL-100/1_condenser.wav",
+    "source_sha256": "c5a90558aa948f7b54a7f2c11c5db45bf2ecee0d078160da320e1af934a0a585",
+    "onset": 37696,
+    "first": false
+  },
+  {
+    "fruit": "CAL-100",
+    "label": 2,
+    "source": "data/raw/CAL-100/1_condenser.wav",
+    "source_sha256": "c5a90558aa948f7b54a7f2c11c5db45bf2ecee0d078160da320e1af934a0a585",
+    "onset": 41008,
+    "first": false
+  },
+  {
+    "fruit": "CAL-104",
+    "label": 2,
+    "source": "data/raw/CAL-104/1_condenser.wav",
+    "source_sha256": "4c56753bfaa9c4e1264d8591b211b538ef31baf4389fa80edf1a43f41b8afd31",
+    "onset": 6080,
+    "first": true
+  },
+  {
+    "fruit": "CAL-104",
+    "label": 2,
+    "source": "data/raw/CAL-104/1_condenser.wav",
+    "source_sha256": "4c56753bfaa9c4e1264d8591b211b538ef31baf4389fa80edf1a43f41b8afd31",
+    "onset": 8512,
+    "first": false
+  },
+  {
+    "fruit": "CAL-104",
+    "label": 2,
+    "source": "data/raw/CAL-104/1_condenser.wav",
+    "source_sha256": "4c56753bfaa9c4e1264d8591b211b538ef31baf4389fa80edf1a43f41b8afd31",
+    "onset": 21568,
+    "first": false
+  },
+  {
+    "fruit": "CAL-104",
+    "label": 2,
+    "source": "data/raw/CAL-104/1_condenser.wav",
+    "source_sha256": "4c56753bfaa9c4e1264d8591b211b538ef31baf4389fa80edf1a43f41b8afd31",
+    "onset": 36880,
+    "first": false
+  },
+  {
+    "fruit": "CAL-114",
+    "label": 2,
+    "source": "data/raw/CAL-114/1_condenser.wav",
+    "source_sha256": "c4f87e7a042131ad60ad46f3744e95e52a62a4d3f6923d8e065ece7405a8425d",
+    "onset": 6864,
+    "first": true
+  },
+  {
+    "fruit": "CAL-114",
+    "label": 2,
+    "source": "data/raw/CAL-114/1_condenser.wav",
+    "source_sha256": "c4f87e7a042131ad60ad46f3744e95e52a62a4d3f6923d8e065ece7405a8425d",
+    "onset": 22144,
+    "first": false
+  },
+  {
+    "fruit": "CAL-114",
+    "label": 2,
+    "source": "data/raw/CAL-114/1_condenser.wav",
+    "source_sha256": "c4f87e7a042131ad60ad46f3744e95e52a62a4d3f6923d8e065ece7405a8425d",
+    "onset": 37536,
+    "first": false
+  },
+  {
+    "fruit": "CAL-116",
+    "label": 2,
+    "source": "data/raw/CAL-116/1_condenser.wav",
+    "source_sha256": "d89ca592e568675c819937e201a5889d5bf0d86ce73478aff3d265ebb21162db",
+    "onset": 6928,
+    "first": true
+  },
+  {
+    "fruit": "CAL-125",
+    "label": 2,
+    "source": "data/raw/CAL-125/1_condenser.wav",
+    "source_sha256": "5461d3f34462d9a84811800c4f2e9d88c69b3afe48ad4690ffda27d230df8bad",
+    "onset": 6752,
+    "first": true
+  },
+  {
+    "fruit": "CAL-125",
+    "label": 2,
+    "source": "data/raw/CAL-125/1_condenser.wav",
+    "source_sha256": "5461d3f34462d9a84811800c4f2e9d88c69b3afe48ad4690ffda27d230df8bad",
+    "onset": 21936,
+    "first": false
+  },
+  {
+    "fruit": "CAL-125",
+    "label": 2,
+    "source": "data/raw/CAL-125/1_condenser.wav",
+    "source_sha256": "5461d3f34462d9a84811800c4f2e9d88c69b3afe48ad4690ffda27d230df8bad",
+    "onset": 37200,
+    "first": false
+  },
+  {
+    "fruit": "CAL-001",
+    "label": 0,
+    "source": "data/raw/CAL-001/2_condenser.wav",
+    "source_sha256": "86df251741038861f3e6b28ae0a6e1faa8ca6d4f37aaa563654b94916dc86c6f",
+    "onset": 12016,
+    "first": true
+  },
+  {
+    "fruit": "CAL-001",
+    "label": 0,
+    "source": "data/raw/CAL-001/2_condenser.wav",
+    "source_sha256": "86df251741038861f3e6b28ae0a6e1faa8ca6d4f37aaa563654b94916dc86c6f",
+    "onset": 29456,
+    "first": false
+  },
+  {
+    "fruit": "CAL-001",
+    "label": 0,
+    "source": "data/raw/CAL-001/2_condenser.wav",
+    "source_sha256": "86df251741038861f3e6b28ae0a6e1faa8ca6d4f37aaa563654b94916dc86c6f",
+    "onset": 46880,
+    "first": false
+  },
+  {
+    "fruit": "CAL-009",
+    "label": 1,
+    "source": "data/raw/CAL-009/2_condenser.wav",
+    "source_sha256": "da834410fa26fcc63d06ad6fb6fc7341ceb4ff102fd9b2c5659cafead68188fb",
+    "onset": 12368,
+    "first": true
+  },
+  {
+    "fruit": "CAL-009",
+    "label": 1,
+    "source": "data/raw/CAL-009/2_condenser.wav",
+    "source_sha256": "da834410fa26fcc63d06ad6fb6fc7341ceb4ff102fd9b2c5659cafead68188fb",
+    "onset": 29728,
+    "first": false
+  },
+  {
+    "fruit": "CAL-009",
+    "label": 1,
+    "source": "data/raw/CAL-009/2_condenser.wav",
+    "source_sha256": "da834410fa26fcc63d06ad6fb6fc7341ceb4ff102fd9b2c5659cafead68188fb",
+    "onset": 46848,
+    "first": false
+  },
+  {
+    "fruit": "CAL-021",
+    "label": 1,
+    "source": "data/raw/CAL-021/2_condenser.wav",
+    "source_sha256": "b29d8075ecca3c9d109ae41fe88769a3f3d18cb30427fdcd4cff78a80c2fdd43",
+    "onset": 5792,
+    "first": true
+  },
+  {
+    "fruit": "CAL-021",
+    "label": 1,
+    "source": "data/raw/CAL-021/2_condenser.wav",
+    "source_sha256": "b29d8075ecca3c9d109ae41fe88769a3f3d18cb30427fdcd4cff78a80c2fdd43",
+    "onset": 22384,
+    "first": false
+  },
+  {
+    "fruit": "CAL-021",
+    "label": 1,
+    "source": "data/raw/CAL-021/2_condenser.wav",
+    "source_sha256": "b29d8075ecca3c9d109ae41fe88769a3f3d18cb30427fdcd4cff78a80c2fdd43",
+    "onset": 38912,
+    "first": false
+  },
+  {
+    "fruit": "CAL-023",
+    "label": 1,
+    "source": "data/raw/CAL-023/2_condenser.wav",
+    "source_sha256": "25ea57a947f2ac86eee99adaab912df65942ef1c13aa24aa6092e64883bd38ec",
+    "onset": 6688,
+    "first": true
+  },
+  {
+    "fruit": "CAL-023",
+    "label": 1,
+    "source": "data/raw/CAL-023/2_condenser.wav",
+    "source_sha256": "25ea57a947f2ac86eee99adaab912df65942ef1c13aa24aa6092e64883bd38ec",
+    "onset": 7888,
+    "first": false
+  },
+  {
+    "fruit": "CAL-023",
+    "label": 1,
+    "source": "data/raw/CAL-023/2_condenser.wav",
+    "source_sha256": "25ea57a947f2ac86eee99adaab912df65942ef1c13aa24aa6092e64883bd38ec",
+    "onset": 25296,
+    "first": false
+  },
+  {
+    "fruit": "CAL-023",
+    "label": 1,
+    "source": "data/raw/CAL-023/2_condenser.wav",
+    "source_sha256": "25ea57a947f2ac86eee99adaab912df65942ef1c13aa24aa6092e64883bd38ec",
+    "onset": 42704,
+    "first": false
+  },
+  {
+    "fruit": "CAL-028",
+    "label": 1,
+    "source": "data/raw/CAL-028/2_condenser.wav",
+    "source_sha256": "5497640b6a1e61c88df45a88bda4466d790327725ca19820da45dd7e699d514e",
+    "onset": 6064,
+    "first": true
+  },
+  {
+    "fruit": "CAL-028",
+    "label": 1,
+    "source": "data/raw/CAL-028/2_condenser.wav",
+    "source_sha256": "5497640b6a1e61c88df45a88bda4466d790327725ca19820da45dd7e699d514e",
+    "onset": 21184,
+    "first": false
+  },
+  {
+    "fruit": "CAL-028",
+    "label": 1,
+    "source": "data/raw/CAL-028/2_condenser.wav",
+    "source_sha256": "5497640b6a1e61c88df45a88bda4466d790327725ca19820da45dd7e699d514e",
+    "onset": 36384,
+    "first": false
+  },
+  {
+    "fruit": "CAL-031",
+    "label": 1,
+    "source": "data/raw/CAL-031/2_condenser.wav",
+    "source_sha256": "75f55d0a25b30b514ade5b45827e66e11de8f141ccc9c8395cb5b3cda587f424",
+    "onset": 7584,
+    "first": true
+  },
+  {
+    "fruit": "CAL-031",
+    "label": 1,
+    "source": "data/raw/CAL-031/2_condenser.wav",
+    "source_sha256": "75f55d0a25b30b514ade5b45827e66e11de8f141ccc9c8395cb5b3cda587f424",
+    "onset": 22672,
+    "first": false
+  },
+  {
+    "fruit": "CAL-031",
+    "label": 1,
+    "source": "data/raw/CAL-031/2_condenser.wav",
+    "source_sha256": "75f55d0a25b30b514ade5b45827e66e11de8f141ccc9c8395cb5b3cda587f424",
+    "onset": 37856,
+    "first": false
+  },
+  {
+    "fruit": "CAL-046",
+    "label": 2,
+    "source": "data/raw/CAL-046/2_condenser.wav",
+    "source_sha256": "dc58d20d3ca557d5d8914c18d9c9344f461dbb052bb01ae997f344d50d8d1a33",
+    "onset": 7824,
+    "first": true
+  },
+  {
+    "fruit": "CAL-046",
+    "label": 2,
+    "source": "data/raw/CAL-046/2_condenser.wav",
+    "source_sha256": "dc58d20d3ca557d5d8914c18d9c9344f461dbb052bb01ae997f344d50d8d1a33",
+    "onset": 25520,
+    "first": false
+  },
+  {
+    "fruit": "CAL-046",
+    "label": 2,
+    "source": "data/raw/CAL-046/2_condenser.wav",
+    "source_sha256": "dc58d20d3ca557d5d8914c18d9c9344f461dbb052bb01ae997f344d50d8d1a33",
+    "onset": 43072,
+    "first": false
+  },
+  {
+    "fruit": "CAL-056",
+    "label": 2,
+    "source": "data/raw/CAL-056/2_condenser.wav",
+    "source_sha256": "1c6417eeeceb2cdb3139c16ae538182b5fa17db434423bb07a5cfb7b55c2b0e4",
+    "onset": 5904,
+    "first": true
+  },
+  {
+    "fruit": "CAL-056",
+    "label": 2,
+    "source": "data/raw/CAL-056/2_condenser.wav",
+    "source_sha256": "1c6417eeeceb2cdb3139c16ae538182b5fa17db434423bb07a5cfb7b55c2b0e4",
+    "onset": 24176,
+    "first": false
+  },
+  {
+    "fruit": "CAL-056",
+    "label": 2,
+    "source": "data/raw/CAL-056/2_condenser.wav",
+    "source_sha256": "1c6417eeeceb2cdb3139c16ae538182b5fa17db434423bb07a5cfb7b55c2b0e4",
+    "onset": 40432,
+    "first": false
+  },
+  {
+    "fruit": "CAL-059",
+    "label": 2,
+    "source": "data/raw/CAL-059/2_condenser.wav",
+    "source_sha256": "70be8d9b344b8399f9c1e3cc713f7f2068bdd7380ea8055684bc86accb60b357",
+    "onset": 5600,
+    "first": true
+  },
+  {
+    "fruit": "CAL-059",
+    "label": 2,
+    "source": "data/raw/CAL-059/2_condenser.wav",
+    "source_sha256": "70be8d9b344b8399f9c1e3cc713f7f2068bdd7380ea8055684bc86accb60b357",
+    "onset": 6496,
+    "first": false
+  },
+  {
+    "fruit": "CAL-077",
+    "label": 2,
+    "source": "data/raw/CAL-077/2_condenser.wav",
+    "source_sha256": "280af6b4cf81d8dc04afcbb78f4553b161a0ca7ecb07861e8a9d204ad4e4c3d7",
+    "onset": 6336,
+    "first": true
+  },
+  {
+    "fruit": "CAL-077",
+    "label": 2,
+    "source": "data/raw/CAL-077/2_condenser.wav",
+    "source_sha256": "280af6b4cf81d8dc04afcbb78f4553b161a0ca7ecb07861e8a9d204ad4e4c3d7",
+    "onset": 20640,
+    "first": false
+  },
+  {
+    "fruit": "CAL-077",
+    "label": 2,
+    "source": "data/raw/CAL-077/2_condenser.wav",
+    "source_sha256": "280af6b4cf81d8dc04afcbb78f4553b161a0ca7ecb07861e8a9d204ad4e4c3d7",
+    "onset": 35952,
+    "first": false
+  },
+  {
+    "fruit": "CAL-080",
+    "label": 2,
+    "source": "data/raw/CAL-080/2_condenser.wav",
+    "source_sha256": "8bcd97799eb8b4ba89a9928cdad13afb43718748f2a56a59ddcb8e95a9c70d28",
+    "onset": 6320,
+    "first": true
+  },
+  {
+    "fruit": "CAL-080",
+    "label": 2,
+    "source": "data/raw/CAL-080/2_condenser.wav",
+    "source_sha256": "8bcd97799eb8b4ba89a9928cdad13afb43718748f2a56a59ddcb8e95a9c70d28",
+    "onset": 21824,
+    "first": false
+  },
+  {
+    "fruit": "CAL-080",
+    "label": 2,
+    "source": "data/raw/CAL-080/2_condenser.wav",
+    "source_sha256": "8bcd97799eb8b4ba89a9928cdad13afb43718748f2a56a59ddcb8e95a9c70d28",
+    "onset": 37344,
+    "first": false
+  },
+  {
+    "fruit": "CAL-087",
+    "label": 2,
+    "source": "data/raw/CAL-087/2_condenser.wav",
+    "source_sha256": "6d34e21f4e80195cb53cc31b68f7dd182ae6a7e636c761c350eb85fb6e70942a",
+    "onset": 6432,
+    "first": true
+  },
+  {
+    "fruit": "CAL-087",
+    "label": 2,
+    "source": "data/raw/CAL-087/2_condenser.wav",
+    "source_sha256": "6d34e21f4e80195cb53cc31b68f7dd182ae6a7e636c761c350eb85fb6e70942a",
+    "onset": 21696,
+    "first": false
+  },
+  {
+    "fruit": "CAL-087",
+    "label": 2,
+    "source": "data/raw/CAL-087/2_condenser.wav",
+    "source_sha256": "6d34e21f4e80195cb53cc31b68f7dd182ae6a7e636c761c350eb85fb6e70942a",
+    "onset": 36752,
+    "first": false
+  },
+  {
+    "fruit": "CAL-090",
+    "label": 2,
+    "source": "data/raw/CAL-090/2_condenser.wav",
+    "source_sha256": "5f6a2179933249b0187db2f8f57e7c5a838b3d7dc30c5fadfd282912bcd04ad5",
+    "onset": 8368,
+    "first": true
+  },
+  {
+    "fruit": "CAL-090",
+    "label": 2,
+    "source": "data/raw/CAL-090/2_condenser.wav",
+    "source_sha256": "5f6a2179933249b0187db2f8f57e7c5a838b3d7dc30c5fadfd282912bcd04ad5",
+    "onset": 10928,
+    "first": false
+  },
+  {
+    "fruit": "CAL-090",
+    "label": 2,
+    "source": "data/raw/CAL-090/2_condenser.wav",
+    "source_sha256": "5f6a2179933249b0187db2f8f57e7c5a838b3d7dc30c5fadfd282912bcd04ad5",
+    "onset": 23680,
+    "first": false
+  },
+  {
+    "fruit": "CAL-090",
+    "label": 2,
+    "source": "data/raw/CAL-090/2_condenser.wav",
+    "source_sha256": "5f6a2179933249b0187db2f8f57e7c5a838b3d7dc30c5fadfd282912bcd04ad5",
+    "onset": 38784,
+    "first": false
+  },
+  {
+    "fruit": "CAL-100",
+    "label": 2,
+    "source": "data/raw/CAL-100/2_condenser.wav",
+    "source_sha256": "5d6d5dff459fecabfa353c3469718b0bd98dae398d64ded1d1b8224e0d237e7d",
+    "onset": 7760,
+    "first": true
+  },
+  {
+    "fruit": "CAL-100",
+    "label": 2,
+    "source": "data/raw/CAL-100/2_condenser.wav",
+    "source_sha256": "5d6d5dff459fecabfa353c3469718b0bd98dae398d64ded1d1b8224e0d237e7d",
+    "onset": 10480,
+    "first": false
+  },
+  {
+    "fruit": "CAL-100",
+    "label": 2,
+    "source": "data/raw/CAL-100/2_condenser.wav",
+    "source_sha256": "5d6d5dff459fecabfa353c3469718b0bd98dae398d64ded1d1b8224e0d237e7d",
+    "onset": 23104,
+    "first": false
+  },
+  {
+    "fruit": "CAL-100",
+    "label": 2,
+    "source": "data/raw/CAL-100/2_condenser.wav",
+    "source_sha256": "5d6d5dff459fecabfa353c3469718b0bd98dae398d64ded1d1b8224e0d237e7d",
+    "onset": 38288,
+    "first": false
+  },
+  {
+    "fruit": "CAL-104",
+    "label": 2,
+    "source": "data/raw/CAL-104/2_condenser.wav",
+    "source_sha256": "3228d6b95d2246cd223ae3adb03c8f5bbb3830ba6ec91a5604b880d487f7d77f",
+    "onset": 6096,
+    "first": true
+  },
+  {
+    "fruit": "CAL-104",
+    "label": 2,
+    "source": "data/raw/CAL-104/2_condenser.wav",
+    "source_sha256": "3228d6b95d2246cd223ae3adb03c8f5bbb3830ba6ec91a5604b880d487f7d77f",
+    "onset": 21312,
+    "first": false
+  },
+  {
+    "fruit": "CAL-104",
+    "label": 2,
+    "source": "data/raw/CAL-104/2_condenser.wav",
+    "source_sha256": "3228d6b95d2246cd223ae3adb03c8f5bbb3830ba6ec91a5604b880d487f7d77f",
+    "onset": 36576,
+    "first": false
+  },
+  {
+    "fruit": "CAL-114",
+    "label": 2,
+    "source": "data/raw/CAL-114/2_condenser.wav",
+    "source_sha256": "23ab4e9218913b142250f6f0afe816c5ae0d14b511c4b897eb7f6ee6d4cfd0b7",
+    "onset": 7552,
+    "first": true
+  },
+  {
+    "fruit": "CAL-114",
+    "label": 2,
+    "source": "data/raw/CAL-114/2_condenser.wav",
+    "source_sha256": "23ab4e9218913b142250f6f0afe816c5ae0d14b511c4b897eb7f6ee6d4cfd0b7",
+    "onset": 22816,
+    "first": false
+  },
+  {
+    "fruit": "CAL-114",
+    "label": 2,
+    "source": "data/raw/CAL-114/2_condenser.wav",
+    "source_sha256": "23ab4e9218913b142250f6f0afe816c5ae0d14b511c4b897eb7f6ee6d4cfd0b7",
+    "onset": 38256,
+    "first": false
+  },
+  {
+    "fruit": "CAL-116",
+    "label": 2,
+    "source": "data/raw/CAL-116/2_condenser.wav",
+    "source_sha256": "a997eb898976efb59ed657e3cd1c22e718a1cd4cedd6cc0848290b6a127fb8f2",
+    "onset": 7248,
+    "first": true
+  },
+  {
+    "fruit": "CAL-125",
+    "label": 2,
+    "source": "data/raw/CAL-125/2_condenser.wav",
+    "source_sha256": "2cc070632ce07fd82be6ab0e6a7c8d437c53a2d43b581a1acebdfa8b364c6898",
+    "onset": 6016,
+    "first": true
+  },
+  {
+    "fruit": "CAL-125",
+    "label": 2,
+    "source": "data/raw/CAL-125/2_condenser.wav",
+    "source_sha256": "2cc070632ce07fd82be6ab0e6a7c8d437c53a2d43b581a1acebdfa8b364c6898",
+    "onset": 21168,
+    "first": false
+  },
+  {
+    "fruit": "CAL-125",
+    "label": 2,
+    "source": "data/raw/CAL-125/2_condenser.wav",
+    "source_sha256": "2cc070632ce07fd82be6ab0e6a7c8d437c53a2d43b581a1acebdfa8b364c6898",
+    "onset": 36560,
+    "first": false
+  },
+  {
+    "fruit": "CAL-001",
+    "label": 0,
+    "source": "data/raw/CAL-001/3_condenser.wav",
+    "source_sha256": "2950bb4c17152c1f1a0e6bd64c29f9c1e6a05d092dad70648060e280770512ea",
+    "onset": 12432,
+    "first": true
+  },
+  {
+    "fruit": "CAL-001",
+    "label": 0,
+    "source": "data/raw/CAL-001/3_condenser.wav",
+    "source_sha256": "2950bb4c17152c1f1a0e6bd64c29f9c1e6a05d092dad70648060e280770512ea",
+    "onset": 13712,
+    "first": false
+  },
+  {
+    "fruit": "CAL-001",
+    "label": 0,
+    "source": "data/raw/CAL-001/3_condenser.wav",
+    "source_sha256": "2950bb4c17152c1f1a0e6bd64c29f9c1e6a05d092dad70648060e280770512ea",
+    "onset": 31184,
+    "first": false
+  },
+  {
+    "fruit": "CAL-001",
+    "label": 0,
+    "source": "data/raw/CAL-001/3_condenser.wav",
+    "source_sha256": "2950bb4c17152c1f1a0e6bd64c29f9c1e6a05d092dad70648060e280770512ea",
+    "onset": 47344,
+    "first": false
+  },
+  {
+    "fruit": "CAL-009",
+    "label": 1,
+    "source": "data/raw/CAL-009/3_condenser.wav",
+    "source_sha256": "52954660ebab35e78273555e74eff2c536e986573254f3edf8a0e88df5728339",
+    "onset": 12480,
+    "first": true
+  },
+  {
+    "fruit": "CAL-009",
+    "label": 1,
+    "source": "data/raw/CAL-009/3_condenser.wav",
+    "source_sha256": "52954660ebab35e78273555e74eff2c536e986573254f3edf8a0e88df5728339",
+    "onset": 29968,
+    "first": false
+  },
+  {
+    "fruit": "CAL-009",
+    "label": 1,
+    "source": "data/raw/CAL-009/3_condenser.wav",
+    "source_sha256": "52954660ebab35e78273555e74eff2c536e986573254f3edf8a0e88df5728339",
+    "onset": 47248,
+    "first": false
+  },
+  {
+    "fruit": "CAL-021",
+    "label": 1,
+    "source": "data/raw/CAL-021/3_condenser.wav",
+    "source_sha256": "fadabdb7241994cb108f457a8b6623315d64cf7e2a080b52a2e6a04eb8113663",
+    "onset": 5552,
+    "first": true
+  },
+  {
+    "fruit": "CAL-021",
+    "label": 1,
+    "source": "data/raw/CAL-021/3_condenser.wav",
+    "source_sha256": "fadabdb7241994cb108f457a8b6623315d64cf7e2a080b52a2e6a04eb8113663",
+    "onset": 22224,
+    "first": false
+  },
+  {
+    "fruit": "CAL-021",
+    "label": 1,
+    "source": "data/raw/CAL-021/3_condenser.wav",
+    "source_sha256": "fadabdb7241994cb108f457a8b6623315d64cf7e2a080b52a2e6a04eb8113663",
+    "onset": 38928,
+    "first": false
+  },
+  {
+    "fruit": "CAL-021",
+    "label": 1,
+    "source": "data/raw/CAL-021/3_condenser.wav",
+    "source_sha256": "fadabdb7241994cb108f457a8b6623315d64cf7e2a080b52a2e6a04eb8113663",
+    "onset": 39792,
+    "first": false
+  },
+  {
+    "fruit": "CAL-023",
+    "label": 1,
+    "source": "data/raw/CAL-023/3_condenser.wav",
+    "source_sha256": "a3b56b71e5280a9c7ee402598f1adea62dae9d0f364ed80e061107a400825443",
+    "onset": 6592,
+    "first": true
+  },
+  {
+    "fruit": "CAL-023",
+    "label": 1,
+    "source": "data/raw/CAL-023/3_condenser.wav",
+    "source_sha256": "a3b56b71e5280a9c7ee402598f1adea62dae9d0f364ed80e061107a400825443",
+    "onset": 23712,
+    "first": false
+  },
+  {
+    "fruit": "CAL-023",
+    "label": 1,
+    "source": "data/raw/CAL-023/3_condenser.wav",
+    "source_sha256": "a3b56b71e5280a9c7ee402598f1adea62dae9d0f364ed80e061107a400825443",
+    "onset": 40848,
+    "first": false
+  },
+  {
+    "fruit": "CAL-028",
+    "label": 1,
+    "source": "data/raw/CAL-028/3_condenser.wav",
+    "source_sha256": "c53818206360923ffb5588b9712ee11f8d2996cd13b16a8fd0796af199a9d7b2",
+    "onset": 6576,
+    "first": true
+  },
+  {
+    "fruit": "CAL-028",
+    "label": 1,
+    "source": "data/raw/CAL-028/3_condenser.wav",
+    "source_sha256": "c53818206360923ffb5588b9712ee11f8d2996cd13b16a8fd0796af199a9d7b2",
+    "onset": 21712,
+    "first": false
+  },
+  {
+    "fruit": "CAL-028",
+    "label": 1,
+    "source": "data/raw/CAL-028/3_condenser.wav",
+    "source_sha256": "c53818206360923ffb5588b9712ee11f8d2996cd13b16a8fd0796af199a9d7b2",
+    "onset": 37040,
+    "first": false
+  },
+  {
+    "fruit": "CAL-031",
+    "label": 1,
+    "source": "data/raw/CAL-031/3_condenser.wav",
+    "source_sha256": "62f79de48224920736ed33252366fdff51d0a61e6ffecb5ebb639628b94ce250",
+    "onset": 8688,
+    "first": true
+  },
+  {
+    "fruit": "CAL-031",
+    "label": 1,
+    "source": "data/raw/CAL-031/3_condenser.wav",
+    "source_sha256": "62f79de48224920736ed33252366fdff51d0a61e6ffecb5ebb639628b94ce250",
+    "onset": 11152,
+    "first": false
+  },
+  {
+    "fruit": "CAL-031",
+    "label": 1,
+    "source": "data/raw/CAL-031/3_condenser.wav",
+    "source_sha256": "62f79de48224920736ed33252366fdff51d0a61e6ffecb5ebb639628b94ce250",
+    "onset": 24224,
+    "first": false
+  },
+  {
+    "fruit": "CAL-031",
+    "label": 1,
+    "source": "data/raw/CAL-031/3_condenser.wav",
+    "source_sha256": "62f79de48224920736ed33252366fdff51d0a61e6ffecb5ebb639628b94ce250",
+    "onset": 26992,
+    "first": false
+  },
+  {
+    "fruit": "CAL-031",
+    "label": 1,
+    "source": "data/raw/CAL-031/3_condenser.wav",
+    "source_sha256": "62f79de48224920736ed33252366fdff51d0a61e6ffecb5ebb639628b94ce250",
+    "onset": 39536,
+    "first": false
+  },
+  {
+    "fruit": "CAL-031",
+    "label": 1,
+    "source": "data/raw/CAL-031/3_condenser.wav",
+    "source_sha256": "62f79de48224920736ed33252366fdff51d0a61e6ffecb5ebb639628b94ce250",
+    "onset": 41984,
+    "first": false
+  },
+  {
+    "fruit": "CAL-046",
+    "label": 2,
+    "source": "data/raw/CAL-046/3_condenser.wav",
+    "source_sha256": "80ca2980d89f0ecfcb5a7b9f81264aeb2d21fc08829447abadc4f92470d62409",
+    "onset": 6624,
+    "first": true
+  },
+  {
+    "fruit": "CAL-046",
+    "label": 2,
+    "source": "data/raw/CAL-046/3_condenser.wav",
+    "source_sha256": "80ca2980d89f0ecfcb5a7b9f81264aeb2d21fc08829447abadc4f92470d62409",
+    "onset": 23744,
+    "first": false
+  },
+  {
+    "fruit": "CAL-046",
+    "label": 2,
+    "source": "data/raw/CAL-046/3_condenser.wav",
+    "source_sha256": "80ca2980d89f0ecfcb5a7b9f81264aeb2d21fc08829447abadc4f92470d62409",
+    "onset": 40896,
+    "first": false
+  },
+  {
+    "fruit": "CAL-056",
+    "label": 2,
+    "source": "data/raw/CAL-056/3_condenser.wav",
+    "source_sha256": "10060bda22dfc3bcd8a4cf00acbebb869d97467eeb0dcff6fe63e1af6f286a1c",
+    "onset": 7264,
+    "first": true
+  },
+  {
+    "fruit": "CAL-056",
+    "label": 2,
+    "source": "data/raw/CAL-056/3_condenser.wav",
+    "source_sha256": "10060bda22dfc3bcd8a4cf00acbebb869d97467eeb0dcff6fe63e1af6f286a1c",
+    "onset": 24672,
+    "first": false
+  },
+  {
+    "fruit": "CAL-056",
+    "label": 2,
+    "source": "data/raw/CAL-056/3_condenser.wav",
+    "source_sha256": "10060bda22dfc3bcd8a4cf00acbebb869d97467eeb0dcff6fe63e1af6f286a1c",
+    "onset": 41904,
+    "first": false
+  },
+  {
+    "fruit": "CAL-059",
+    "label": 2,
+    "source": "data/raw/CAL-059/3_condenser.wav",
+    "source_sha256": "7861414d7d2e25c304f2859fbf1b5215c81546336662d6f701908ba9752bb48a",
+    "onset": 6976,
+    "first": true
+  },
+  {
+    "fruit": "CAL-077",
+    "label": 2,
+    "source": "data/raw/CAL-077/3_condenser.wav",
+    "source_sha256": "6a85d59a334a0e468b500c7bf9bf4b33ad09f98e3031fbe2119c25348b2b5797",
+    "onset": 5344,
+    "first": true
+  },
+  {
+    "fruit": "CAL-077",
+    "label": 2,
+    "source": "data/raw/CAL-077/3_condenser.wav",
+    "source_sha256": "6a85d59a334a0e468b500c7bf9bf4b33ad09f98e3031fbe2119c25348b2b5797",
+    "onset": 20768,
+    "first": false
+  },
+  {
+    "fruit": "CAL-077",
+    "label": 2,
+    "source": "data/raw/CAL-077/3_condenser.wav",
+    "source_sha256": "6a85d59a334a0e468b500c7bf9bf4b33ad09f98e3031fbe2119c25348b2b5797",
+    "onset": 36160,
+    "first": false
+  },
+  {
+    "fruit": "CAL-080",
+    "label": 2,
+    "source": "data/raw/CAL-080/3_condenser.wav",
+    "source_sha256": "aec12097f2a40c24fd06438eaa0d73ebafa98b2ee278fcd66636627f951a0c31",
+    "onset": 6096,
+    "first": true
+  },
+  {
+    "fruit": "CAL-080",
+    "label": 2,
+    "source": "data/raw/CAL-080/3_condenser.wav",
+    "source_sha256": "aec12097f2a40c24fd06438eaa0d73ebafa98b2ee278fcd66636627f951a0c31",
+    "onset": 21648,
+    "first": false
+  },
+  {
+    "fruit": "CAL-080",
+    "label": 2,
+    "source": "data/raw/CAL-080/3_condenser.wav",
+    "source_sha256": "aec12097f2a40c24fd06438eaa0d73ebafa98b2ee278fcd66636627f951a0c31",
+    "onset": 37088,
+    "first": false
+  },
+  {
+    "fruit": "CAL-087",
+    "label": 2,
+    "source": "data/raw/CAL-087/3_condenser.wav",
+    "source_sha256": "6169c71267da5ef33deea96df7aeb10215c7d42d857b646f98ea77283e2cc55b",
+    "onset": 22016,
+    "first": true
+  },
+  {
+    "fruit": "CAL-087",
+    "label": 2,
+    "source": "data/raw/CAL-087/3_condenser.wav",
+    "source_sha256": "6169c71267da5ef33deea96df7aeb10215c7d42d857b646f98ea77283e2cc55b",
+    "onset": 37136,
+    "first": false
+  },
+  {
+    "fruit": "CAL-090",
+    "label": 2,
+    "source": "data/raw/CAL-090/3_condenser.wav",
+    "source_sha256": "481729763ad4887f34fa688e22650cb5621bbc14dc5d4d5178665656debb3d8f",
+    "onset": 8928,
+    "first": true
+  },
+  {
+    "fruit": "CAL-090",
+    "label": 2,
+    "source": "data/raw/CAL-090/3_condenser.wav",
+    "source_sha256": "481729763ad4887f34fa688e22650cb5621bbc14dc5d4d5178665656debb3d8f",
+    "onset": 11680,
+    "first": false
+  },
+  {
+    "fruit": "CAL-090",
+    "label": 2,
+    "source": "data/raw/CAL-090/3_condenser.wav",
+    "source_sha256": "481729763ad4887f34fa688e22650cb5621bbc14dc5d4d5178665656debb3d8f",
+    "onset": 24320,
+    "first": false
+  },
+  {
+    "fruit": "CAL-090",
+    "label": 2,
+    "source": "data/raw/CAL-090/3_condenser.wav",
+    "source_sha256": "481729763ad4887f34fa688e22650cb5621bbc14dc5d4d5178665656debb3d8f",
+    "onset": 27168,
+    "first": false
+  },
+  {
+    "fruit": "CAL-090",
+    "label": 2,
+    "source": "data/raw/CAL-090/3_condenser.wav",
+    "source_sha256": "481729763ad4887f34fa688e22650cb5621bbc14dc5d4d5178665656debb3d8f",
+    "onset": 39456,
+    "first": false
+  },
+  {
+    "fruit": "CAL-090",
+    "label": 2,
+    "source": "data/raw/CAL-090/3_condenser.wav",
+    "source_sha256": "481729763ad4887f34fa688e22650cb5621bbc14dc5d4d5178665656debb3d8f",
+    "onset": 42464,
+    "first": false
+  },
+  {
+    "fruit": "CAL-100",
+    "label": 2,
+    "source": "data/raw/CAL-100/3_condenser.wav",
+    "source_sha256": "7065e381209220712ee35e59a99e9d1e0ae7694c2870b03229de0cf278da39c8",
+    "onset": 8080,
+    "first": true
+  },
+  {
+    "fruit": "CAL-100",
+    "label": 2,
+    "source": "data/raw/CAL-100/3_condenser.wav",
+    "source_sha256": "7065e381209220712ee35e59a99e9d1e0ae7694c2870b03229de0cf278da39c8",
+    "onset": 11888,
+    "first": false
+  },
+  {
+    "fruit": "CAL-100",
+    "label": 2,
+    "source": "data/raw/CAL-100/3_condenser.wav",
+    "source_sha256": "7065e381209220712ee35e59a99e9d1e0ae7694c2870b03229de0cf278da39c8",
+    "onset": 23408,
+    "first": false
+  },
+  {
+    "fruit": "CAL-100",
+    "label": 2,
+    "source": "data/raw/CAL-100/3_condenser.wav",
+    "source_sha256": "7065e381209220712ee35e59a99e9d1e0ae7694c2870b03229de0cf278da39c8",
+    "onset": 38704,
+    "first": false
+  },
+  {
+    "fruit": "CAL-104",
+    "label": 2,
+    "source": "data/raw/CAL-104/3_condenser.wav",
+    "source_sha256": "509c7a956b960e91f6d8bac5ad2194bbf27682c0f8e3e58bfbff1257db05b41d",
+    "onset": 4832,
+    "first": true
+  },
+  {
+    "fruit": "CAL-104",
+    "label": 2,
+    "source": "data/raw/CAL-104/3_condenser.wav",
+    "source_sha256": "509c7a956b960e91f6d8bac5ad2194bbf27682c0f8e3e58bfbff1257db05b41d",
+    "onset": 20304,
+    "first": false
+  },
+  {
+    "fruit": "CAL-104",
+    "label": 2,
+    "source": "data/raw/CAL-104/3_condenser.wav",
+    "source_sha256": "509c7a956b960e91f6d8bac5ad2194bbf27682c0f8e3e58bfbff1257db05b41d",
+    "onset": 35632,
+    "first": false
+  },
+  {
+    "fruit": "CAL-114",
+    "label": 2,
+    "source": "data/raw/CAL-114/3_condenser.wav",
+    "source_sha256": "02ef42361a81bf6dfe71ba4613e3c7a2160dc16c1299dadec4192d69f8c2f789",
+    "onset": 6976,
+    "first": true
+  },
+  {
+    "fruit": "CAL-114",
+    "label": 2,
+    "source": "data/raw/CAL-114/3_condenser.wav",
+    "source_sha256": "02ef42361a81bf6dfe71ba4613e3c7a2160dc16c1299dadec4192d69f8c2f789",
+    "onset": 22240,
+    "first": false
+  },
+  {
+    "fruit": "CAL-114",
+    "label": 2,
+    "source": "data/raw/CAL-114/3_condenser.wav",
+    "source_sha256": "02ef42361a81bf6dfe71ba4613e3c7a2160dc16c1299dadec4192d69f8c2f789",
+    "onset": 37600,
+    "first": false
+  },
+  {
+    "fruit": "CAL-116",
+    "label": 2,
+    "source": "data/raw/CAL-116/3_condenser.wav",
+    "source_sha256": "3591e4cf4437adb483e9a2d3398bcc10eece491b70e3afb7f1f5463a65e2d890",
+    "onset": 7440,
+    "first": true
+  },
+  {
+    "fruit": "CAL-116",
+    "label": 2,
+    "source": "data/raw/CAL-116/3_condenser.wav",
+    "source_sha256": "3591e4cf4437adb483e9a2d3398bcc10eece491b70e3afb7f1f5463a65e2d890",
+    "onset": 22816,
+    "first": false
+  },
+  {
+    "fruit": "CAL-116",
+    "label": 2,
+    "source": "data/raw/CAL-116/3_condenser.wav",
+    "source_sha256": "3591e4cf4437adb483e9a2d3398bcc10eece491b70e3afb7f1f5463a65e2d890",
+    "onset": 38208,
+    "first": false
+  },
+  {
+    "fruit": "CAL-125",
+    "label": 2,
+    "source": "data/raw/CAL-125/3_condenser.wav",
+    "source_sha256": "6900061ddf147491c853645d1a15c6ea320a5d41473df25b1ecf2371c525ef9e",
+    "onset": 5856,
+    "first": true
+  },
+  {
+    "fruit": "CAL-125",
+    "label": 2,
+    "source": "data/raw/CAL-125/3_condenser.wav",
+    "source_sha256": "6900061ddf147491c853645d1a15c6ea320a5d41473df25b1ecf2371c525ef9e",
+    "onset": 21040,
+    "first": false
+  },
+  {
+    "fruit": "CAL-125",
+    "label": 2,
+    "source": "data/raw/CAL-125/3_condenser.wav",
+    "source_sha256": "6900061ddf147491c853645d1a15c6ea320a5d41473df25b1ecf2371c525ef9e",
+    "onset": 36320,
+    "first": false
+  }
+]

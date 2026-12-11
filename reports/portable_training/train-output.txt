@@ -1,0 +1,128 @@
+WARNING: All log messages before absl::InitializeLog() is called are written to STDERR
+E0000 00:00:1797009944.683380   25472 cuda_dnn.cc:8579] Unable to register cuDNN factory: Attempting to register factory for plugin cuDNN when one has already been registered
+E0000 00:00:1797009944.686408   25472 cuda_blas.cc:1407] Unable to register cuBLAS factory: Attempting to register factory for plugin cuBLAS when one has already been registered
+W0000 00:00:1797009944.694988   25472 computation_placer.cc:177] computation placer already registered. Please check linkage and avoid linking the same target more than once.
+W0000 00:00:1797009944.695024   25472 computation_placer.cc:177] computation placer already registered. Please check linkage and avoid linking the same target more than once.
+W0000 00:00:1797009944.695025   25472 computation_placer.cc:177] computation placer already registered. Please check linkage and avoid linking the same target more than once.
+W0000 00:00:1797009944.695026   25472 computation_placer.cc:177] computation placer already registered. Please check linkage and avoid linking the same target more than once.
+DEVELOPMENT 327 recordings 1026 event windows 109 fruits
+I0000 00:00:1797009949.362948   25472 gpu_device.cc:2019] Created device /job:localhost/replica:0/task:0/device:GPU:0 with 5561 MB memory:  -> device: 0, name: NVIDIA GeForce RTX 3070, pci bus id: 0000:01:00.0, compute capability: 8.6
+TRAIN 0 first_frequency events 219 augmented 1095 params 6539
+WARNING: All log messages before absl::InitializeLog() is called are written to STDERR
+I0000 00:00:1797009950.852311   25521 service.cc:152] XLA service 0x7eb6e0020f60 initialized for platform CUDA (this does not guarantee that XLA will be used). Devices:
+I0000 00:00:1797009950.852334   25521 service.cc:160]   StreamExecutor device (0): NVIDIA GeForce RTX 3070, Compute Capability 8.6
+I0000 00:00:1797009951.024047   25521 cuda_dnn.cc:529] Loaded cuDNN version 90300
+I0000 00:00:1797009953.417436   25521 device_compiler.h:188] Compiled cluster using XLA!  This line is logged at most once for the lifetime of the process.
+EPOCH 10 fruit_f1 0.471 best 0.7192
+CV_RESULT {"fold": 0, "candidate": "first_frequency", "fruit_macro_f1": 0.719177253478524, "fruit_accuracy": 0.6944444444444444, "fruit_cross_entropy": 1.0172207355499268, "best_epoch": 1, "seconds": 9.818820238113403, "parameters": 6539, "validation_fruit_metrics": {"n_samples": 36, "accuracy": 0.6944444444444444, "macro_f1": 0.719177253478524, "weighted_f1": 0.7098406936882435, "confusion_matrix": [[2, 1, 0], [0, 9, 1], [0, 9, 14]], "classification_report": {"premature": {"precision": 1.0, "recall": 0.6666666666666666, "f1-score": 0.8, "support": 3.0}, "mature": {"precision": 0.47368421052631576, "recall": 0.9, "f1-score": 0.6206896551724138, "support": 10.0}, "overmature": {"precision": 0.9333333333333333, "recall": 0.6086956521739131, "f1-score": 0.7368421052631579, "support": 23.0}, "accuracy": 0.6944444444444444, "macro avg": {"precision": 0.8023391812865497, "recall": 0.7251207729468598, "f1-score": 0.719177253478524, "support": 36.0}, "weighted avg": {"precision": 0.8112085769980507, "recall": 0.6944444444444444, "f1-score": 0.7098406936882435, "support": 36.0}}}}
+TRAIN 0 multi_frequency events 687 augmented 3435 params 6539
+EPOCH 10 fruit_f1 0.6004 best 0.6868
+EPOCH 20 fruit_f1 0.6583 best 0.6868
+CV_RESULT {"fold": 0, "candidate": "multi_frequency", "fruit_macro_f1": 0.6867612293144209, "fruit_accuracy": 0.8055555555555556, "fruit_cross_entropy": 0.7040207386016846, "best_epoch": 8, "seconds": 13.55516505241394, "parameters": 6539, "validation_fruit_metrics": {"n_samples": 36, "accuracy": 0.8055555555555556, "macro_f1": 0.6867612293144209, "weighted_f1": 0.7977738376674546, "confusion_matrix": [[1, 2, 0], [0, 7, 3], [0, 2, 21]], "classification_report": {"premature": {"precision": 1.0, "recall": 0.3333333333333333, "f1-score": 0.5, "support": 3.0}, "mature": {"precision": 0.6363636363636364, "recall": 0.7, "f1-score": 0.6666666666666666, "support": 10.0}, "overmature": {"precision": 0.875, "recall": 0.9130434782608695, "f1-score": 0.8936170212765957, "support": 23.0}, "accuracy": 0.8055555555555556, "macro avg": {"precision": 0.837121212121212, "recall": 0.648792270531401, "f1-score": 0.6867612293144209, "support": 36.0}, "weighted avg": {"precision": 0.8191287878787878, "recall": 0.8055555555555556, "f1-score": 0.7977738376674546, "support": 36.0}}}}
+TRAIN 0 multi_wider events 687 augmented 3435 params 11283
+EPOCH 10 fruit_f1 0.6004 best 0.6312
+EPOCH 20 fruit_f1 0.6004 best 0.6686
+CV_RESULT {"fold": 0, "candidate": "multi_wider", "fruit_macro_f1": 0.6686429512516469, "fruit_accuracy": 0.7777777777777778, "fruit_cross_entropy": 0.753584623336792, "best_epoch": 13, "seconds": 15.545110940933228, "parameters": 11283, "validation_fruit_metrics": {"n_samples": 36, "accuracy": 0.7777777777777778, "macro_f1": 0.6686429512516469, "weighted_f1": 0.773989898989899, "confusion_matrix": [[1, 2, 0], [0, 7, 3], [0, 3, 20]], "classification_report": {"premature": {"precision": 1.0, "recall": 0.3333333333333333, "f1-score": 0.5, "support": 3.0}, "mature": {"precision": 0.5833333333333334, "recall": 0.7, "f1-score": 0.6363636363636364, "support": 10.0}, "overmature": {"precision": 0.8695652173913043, "recall": 0.8695652173913043, "f1-score": 0.8695652173913043, "support": 23.0}, "accuracy": 0.7777777777777778, "macro avg": {"precision": 0.8176328502415459, "recall": 0.6342995169082125, "f1-score": 0.6686429512516469, "support": 36.0}, "weighted avg": {"precision": 0.800925925925926, "recall": 0.7777777777777778, "f1-score": 0.773989898989899, "support": 36.0}}}}
+TRAIN 1 first_frequency events 219 augmented 1095 params 6539
+EPOCH 10 fruit_f1 0.4431 best 0.5014
+EPOCH 20 fruit_f1 0.5165 best 0.5173
+CV_RESULT {"fold": 1, "candidate": "first_frequency", "fruit_macro_f1": 0.5173054587688733, "fruit_accuracy": 0.6388888888888888, "fruit_cross_entropy": 0.7440714240074158, "best_epoch": 12, "seconds": 9.847779035568237, "parameters": 6539, "validation_fruit_metrics": {"n_samples": 36, "accuracy": 0.6388888888888888, "macro_f1": 0.5173054587688733, "weighted_f1": 0.6901664730933024, "confusion_matrix": [[1, 1, 0], [3, 6, 1], [4, 4, 16]], "classification_report": {"premature": {"precision": 0.125, "recall": 0.5, "f1-score": 0.2, "support": 2.0}, "mature": {"precision": 0.5454545454545454, "recall": 0.6, "f1-score": 0.5714285714285714, "support": 10.0}, "overmature": {"precision": 0.9411764705882353, "recall": 0.6666666666666666, "f1-score": 0.7804878048780488, "support": 24.0}, "accuracy": 0.6388888888888888, "macro avg": {"precision": 0.5372103386809269, "recall": 0.5888888888888889, "f1-score": 0.5173054587688733, "support": 36.0}, "weighted avg": {"precision": 0.7859105763517528, "recall": 0.6388888888888888, "f1-score": 0.6901664730933024, "support": 36.0}}}}
+TRAIN 1 multi_frequency events 681 augmented 3405 params 6539
+EPOCH 10 fruit_f1 0.5121 best 0.6868
+EPOCH 20 fruit_f1 0.7549 best 0.7549
+EPOCH 30 fruit_f1 0.7549 best 0.7549
+CV_RESULT {"fold": 1, "candidate": "multi_frequency", "fruit_macro_f1": 0.7548752834467121, "fruit_accuracy": 0.8333333333333334, "fruit_cross_entropy": 0.4594840407371521, "best_epoch": 21, "seconds": 18.35873556137085, "parameters": 6539, "validation_fruit_metrics": {"n_samples": 36, "accuracy": 0.8333333333333334, "macro_f1": 0.7548752834467121, "weighted_f1": 0.8301209372637943, "confusion_matrix": [[1, 1, 0], [0, 7, 3], [0, 2, 22]], "classification_report": {"premature": {"precision": 1.0, "recall": 0.5, "f1-score": 0.6666666666666666, "support": 2.0}, "mature": {"precision": 0.7, "recall": 0.7, "f1-score": 0.7, "support": 10.0}, "overmature": {"precision": 0.88, "recall": 0.9166666666666666, "f1-score": 0.8979591836734694, "support": 24.0}, "accuracy": 0.8333333333333334, "macro avg": {"precision": 0.86, "recall": 0.7055555555555556, "f1-score": 0.7548752834467121, "support": 36.0}, "weighted avg": {"precision": 0.8366666666666667, "recall": 0.8333333333333334, "f1-score": 0.8301209372637943, "support": 36.0}}}}
+TRAIN 1 multi_wider events 681 augmented 3405 params 11283
+EPOCH 10 fruit_f1 0.5038 best 0.6362
+EPOCH 20 fruit_f1 0.5038 best 0.6362
+CV_RESULT {"fold": 1, "candidate": "multi_wider", "fruit_macro_f1": 0.636231884057971, "fruit_accuracy": 0.7222222222222222, "fruit_cross_entropy": 0.6502260565757751, "best_epoch": 6, "seconds": 12.466814517974854, "parameters": 11283, "validation_fruit_metrics": {"n_samples": 36, "accuracy": 0.7222222222222222, "macro_f1": 0.636231884057971, "weighted_f1": 0.7301932367149759, "confusion_matrix": [[1, 1, 0], [0, 7, 3], [1, 5, 18]], "classification_report": {"premature": {"precision": 0.5, "recall": 0.5, "f1-score": 0.5, "support": 2.0}, "mature": {"precision": 0.5384615384615384, "recall": 0.7, "f1-score": 0.6086956521739131, "support": 10.0}, "overmature": {"precision": 0.8571428571428571, "recall": 0.75, "f1-score": 0.8, "support": 24.0}, "accuracy": 0.7222222222222222, "macro avg": {"precision": 0.6318681318681318, "recall": 0.65, "f1-score": 0.636231884057971, "support": 36.0}, "weighted avg": {"precision": 0.7487789987789987, "recall": 0.7222222222222222, "f1-score": 0.7301932367149759, "support": 36.0}}}}
+TRAIN 2 first_frequency events 216 augmented 1080 params 6539
+EPOCH 10 fruit_f1 0.6127 best 0.6127
+EPOCH 20 fruit_f1 0.7043 best 0.7794
+EPOCH 30 fruit_f1 0.7254 best 0.8319
+EPOCH 40 fruit_f1 0.8189 best 0.8515
+CV_RESULT {"fold": 2, "candidate": "first_frequency", "fruit_macro_f1": 0.8514506769825919, "fruit_accuracy": 0.8918918918918919, "fruit_cross_entropy": 0.38856077194213867, "best_epoch": 31, "seconds": 14.545482873916626, "parameters": 6539, "validation_fruit_metrics": {"n_samples": 37, "accuracy": 0.8918918918918919, "macro_f1": 0.8514506769825919, "weighted_f1": 0.8937320299022428, "confusion_matrix": [[2, 0, 0], [1, 9, 1], [0, 2, 22]], "classification_report": {"premature": {"precision": 0.6666666666666666, "recall": 1.0, "f1-score": 0.8, "support": 2.0}, "mature": {"precision": 0.8181818181818182, "recall": 0.8181818181818182, "f1-score": 0.8181818181818182, "support": 11.0}, "overmature": {"precision": 0.9565217391304348, "recall": 0.9166666666666666, "f1-score": 0.9361702127659575, "support": 24.0}, "accuracy": 0.8918918918918919, "macro avg": {"precision": 0.8137900746596399, "recall": 0.9116161616161617, "f1-score": 0.8514506769825919, "support": 37.0}, "weighted avg": {"precision": 0.8997258127692912, "recall": 0.8918918918918919, "f1-score": 0.8937320299022428, "support": 37.0}}}}
+TRAIN 2 multi_frequency events 684 augmented 3420 params 6539
+EPOCH 10 fruit_f1 0.807 best 0.807
+EPOCH 20 fruit_f1 0.6933 best 0.8921
+EPOCH 30 fruit_f1 0.9116 best 0.9116
+EPOCH 40 fruit_f1 0.9116 best 0.9116
+CV_RESULT {"fold": 2, "candidate": "multi_frequency", "fruit_macro_f1": 0.9116161616161617, "fruit_accuracy": 0.8918918918918919, "fruit_cross_entropy": 0.3416295647621155, "best_epoch": 30, "seconds": 21.541799306869507, "parameters": 6539, "validation_fruit_metrics": {"n_samples": 37, "accuracy": 0.8918918918918919, "macro_f1": 0.9116161616161617, "weighted_f1": 0.8918918918918919, "confusion_matrix": [[2, 0, 0], [0, 9, 2], [0, 2, 22]], "classification_report": {"premature": {"precision": 1.0, "recall": 1.0, "f1-score": 1.0, "support": 2.0}, "mature": {"precision": 0.8181818181818182, "recall": 0.8181818181818182, "f1-score": 0.8181818181818182, "support": 11.0}, "overmature": {"precision": 0.9166666666666666, "recall": 0.9166666666666666, "f1-score": 0.9166666666666666, "support": 24.0}, "accuracy": 0.8918918918918919, "macro avg": {"precision": 0.9116161616161617, "recall": 0.9116161616161617, "f1-score": 0.9116161616161617, "support": 37.0}, "weighted avg": {"precision": 0.8918918918918919, "recall": 0.8918918918918919, "f1-score": 0.8918918918918919, "support": 37.0}}}}
+TRAIN 2 multi_wider events 684 augmented 3420 params 11283
+EPOCH 10 fruit_f1 0.6856 best 0.8189
+EPOCH 20 fruit_f1 0.8015 best 0.8515
+EPOCH 30 fruit_f1 0.8515 best 0.8932
+EPOCH 40 fruit_f1 0.7712 best 0.8932
+CV_RESULT {"fold": 2, "candidate": "multi_wider", "fruit_macro_f1": 0.8931972789115648, "fruit_accuracy": 0.9459459459459459, "fruit_cross_entropy": 0.2933230996131897, "best_epoch": 27, "seconds": 20.33008098602295, "parameters": 11283, "validation_fruit_metrics": {"n_samples": 37, "accuracy": 0.9459459459459459, "macro_f1": 0.8931972789115648, "weighted_f1": 0.9462217319360176, "confusion_matrix": [[2, 0, 0], [1, 9, 1], [0, 0, 24]], "classification_report": {"premature": {"precision": 0.6666666666666666, "recall": 1.0, "f1-score": 0.8, "support": 2.0}, "mature": {"precision": 1.0, "recall": 0.8181818181818182, "f1-score": 0.9, "support": 11.0}, "overmature": {"precision": 0.96, "recall": 1.0, "f1-score": 0.9795918367346939, "support": 24.0}, "accuracy": 0.9459459459459459, "macro avg": {"precision": 0.8755555555555555, "recall": 0.9393939393939394, "f1-score": 0.8931972789115648, "support": 37.0}, "weighted avg": {"precision": 0.956036036036036, "recall": 0.9459459459459459, "f1-score": 0.9462217319360176, "support": 37.0}}}}
+SELECTION_LOCKED {"candidate": {"name": "multi_frequency", "events": "multi", "channels": [8, 16, 32]}, "mean_fruit_macro_f1": 0.784417558125765, "std_fruit_macro_f1": 0.09414348849854871, "mean_fruit_cross_entropy": 0.5017114480336508, "refit_epochs": 21}
+REFIT_DONE 42
+REFIT_DONE 17
+REFIT_DONE 73
+Saved artifact at '/tmp/tmpw2fza8sf'. The following endpoints are available:
+
+* Endpoint 'serve'
+  args_0 (POSITIONAL_ONLY): TensorSpec(shape=(None, 40, 20, 1), dtype=tf.float32, name='portable_log_mel')
+Output Type:
+  TensorSpec(shape=(None, 3), dtype=tf.float32, name=None)
+Captures:
+  139323552306704: TensorSpec(shape=(), dtype=tf.resource, name=None)
+  139323996146192: TensorSpec(shape=(), dtype=tf.resource, name=None)
+  139323996147920: TensorSpec(shape=(), dtype=tf.resource, name=None)
+  139323552317072: TensorSpec(shape=(), dtype=tf.resource, name=None)
+  139323552306128: TensorSpec(shape=(), dtype=tf.resource, name=None)
+  139323996145232: TensorSpec(shape=(), dtype=tf.resource, name=None)
+  139323996147536: TensorSpec(shape=(), dtype=tf.resource, name=None)
+  139323996154640: TensorSpec(shape=(), dtype=tf.resource, name=None)
+  139323996148880: TensorSpec(shape=(), dtype=tf.resource, name=None)
+  139323996154448: TensorSpec(shape=(), dtype=tf.resource, name=None)
+  139323996147152: TensorSpec(shape=(), dtype=tf.resource, name=None)
+  139323996156176: TensorSpec(shape=(), dtype=tf.resource, name=None)
+  139323996151376: TensorSpec(shape=(), dtype=tf.resource, name=None)
+  139323996146960: TensorSpec(shape=(), dtype=tf.resource, name=None)
+  139323996149072: TensorSpec(shape=(), dtype=tf.resource, name=None)
+  139323996144272: TensorSpec(shape=(), dtype=tf.resource, name=None)
+  139323996147728: TensorSpec(shape=(), dtype=tf.resource, name=None)
+  139323996152720: TensorSpec(shape=(), dtype=tf.resource, name=None)
+  139323996158096: TensorSpec(shape=(), dtype=tf.resource, name=None)
+  139323996150608: TensorSpec(shape=(), dtype=tf.resource, name=None)
+  139323996159056: TensorSpec(shape=(), dtype=tf.resource, name=None)
+  139323996153872: TensorSpec(shape=(), dtype=tf.resource, name=None)
+  139323996157904: TensorSpec(shape=(), dtype=tf.resource, name=None)
+  139323996156368: TensorSpec(shape=(), dtype=tf.resource, name=None)
+  139323987928336: TensorSpec(shape=(), dtype=tf.resource, name=None)
+  139323996159824: TensorSpec(shape=(), dtype=tf.resource, name=None)
+  139323996159248: TensorSpec(shape=(), dtype=tf.resource, name=None)
+  139323987931024: TensorSpec(shape=(), dtype=tf.resource, name=None)
+  139323987922768: TensorSpec(shape=(), dtype=tf.resource, name=None)
+  139323987921040: TensorSpec(shape=(), dtype=tf.resource, name=None)
+  139323987921424: TensorSpec(shape=(), dtype=tf.resource, name=None)
+  139323987919312: TensorSpec(shape=(), dtype=tf.resource, name=None)
+  139323987928144: TensorSpec(shape=(), dtype=tf.resource, name=None)
+  139323987919120: TensorSpec(shape=(), dtype=tf.resource, name=None)
+  139323987934288: TensorSpec(shape=(), dtype=tf.resource, name=None)
+  139323987932368: TensorSpec(shape=(), dtype=tf.resource, name=None)
+  139323987922960: TensorSpec(shape=(), dtype=tf.resource, name=None)
+  139323987930640: TensorSpec(shape=(), dtype=tf.resource, name=None)
+  139323987934864: TensorSpec(shape=(), dtype=tf.resource, name=None)
+  139323987934096: TensorSpec(shape=(), dtype=tf.resource, name=None)
+  139323987933904: TensorSpec(shape=(), dtype=tf.resource, name=None)
+  139323987934672: TensorSpec(shape=(), dtype=tf.resource, name=None)
+  139323987929872: TensorSpec(shape=(), dtype=tf.resource, name=None)
+  139323987932944: TensorSpec(shape=(), dtype=tf.resource, name=None)
+  139323987933712: TensorSpec(shape=(), dtype=tf.resource, name=None)
+  139324029200592: TensorSpec(shape=(), dtype=tf.resource, name=None)
+  139324029199056: TensorSpec(shape=(), dtype=tf.resource, name=None)
+  139323987935056: TensorSpec(shape=(), dtype=tf.resource, name=None)
+  139324029190608: TensorSpec(shape=(), dtype=tf.resource, name=None)
+  139324029190224: TensorSpec(shape=(), dtype=tf.resource, name=None)
+  139324029190800: TensorSpec(shape=(), dtype=tf.resource, name=None)
+W0000 00:00:1797010142.377531   25472 tf_tfl_flatbuffer_helpers.cc:365] Ignored output_format.
+W0000 00:00:1797010142.377551   25472 tf_tfl_flatbuffer_helpers.cc:368] Ignored drop_control_dependency.
+I0000 00:00:1797010142.396746   25472 mlir_graph_optimization_pass.cc:425] MLIR V1 optimization pass is not enabled
+/home/billy/CoCo/.venv/lib/python3.12/site-packages/tensorflow/lite/python/interpreter.py:457: UserWarning:     Warning: tf.lite.Interpreter is deprecated and is scheduled for deletion in
+    TF 2.20. Please use the LiteRT interpreter from the ai_edge_litert package.
+    See the [migration guide](https://ai.google.dev/edge/litert/migration)
+    for details.
+    
+  warnings.warn(_INTERPRETER_DELETION_WARNING)
+TRAINING_COMPLETED {"selection": {"candidate": {"name": "multi_frequency", "events": "multi", "channels": [8, 16, 32]}, "mean_fruit_macro_f1": 0.784417558125765, "std_fruit_macro_f1": 0.09414348849854871, "mean_fruit_cross_entropy": 0.5017114480336508, "refit_epochs": 21}, "ranking": [{"candidate": {"name": "multi_frequency", "events": "multi", "channels": [8, 16, 32]}, "mean_fruit_macro_f1": 0.784417558125765, "std_fruit_macro_f1": 0.09414348849854871, "mean_fruit_cross_entropy": 0.5017114480336508, "refit_epochs": 21}, {"candidate": {"name": "multi_wider", "events": "multi", "channels": [16, 24, 32]}, "mean_fruit_macro_f1": 0.7326907047403942, "std_fruit_macro_f1": 0.11426399136293212, "mean_fruit_cross_entropy": 0.565711259841919, "refit_epochs": 13}, {"candidate": {"name": "first_frequency", "events": "first", "channels": [8, 16, 32]}, "mean_fruit_macro_f1": 0.6959777964099964, "std_fruit_macro_f1": 0.13739703495097516, "mean_fruit_cross_entropy": 0.7166176438331604, "refit_epochs": 12}], "gpu": ["PhysicalDevice(name='/physical_device:GPU:0', device_type='GPU')"], "development_fruits": 109, "development_events": 1026, "split_groups": 108, "duplicate_groups": [{"fruits": ["CAL-040", "CAL-041"], "sha256": "f286c2969586321edf6c056ed221d88511489e099ce85182a794fd71e26426f0"}], "test_fruits": 18, "test_recordings": 54, "selected_first_event_tap": {"n_samples": 54, "accuracy": 0.7407407407407407, "macro_f1": 0.572893772893773, "weighted_f1": 0.7218559218559218, "confusion_matrix": [[1, 2, 0], [1, 6, 8], [0, 3, 33]], "classification_report": {"premature": {"precision": 0.5, "recall": 0.3333333333333333, "f1-score": 0.4, "support": 3.0}, "mature": {"precision": 0.5454545454545454, "recall": 0.4, "f1-score": 0.46153846153846156, "support": 15.0}, "overmature": {"precision": 0.8048780487804879, "recall": 0.9166666666666666, "f1-score": 0.8571428571428571, "support": 36.0}, "accuracy": 0.7407407407407407, "macro avg": {"precision": 0.6167775314116778, "recall": 0.5499999999999999, "f1-score": 0.572893772893773, "support": 54.0}, "weighted avg": {"precision": 0.7158782951465879, "recall": 0.7407407407407407, "f1-score": 0.7218559218559218, "support": 54.0}}}, "selected_first_event_fruit": {"n_samples": 18, "accuracy": 0.6666666666666666, "macro_f1": 0.3653846153846154, "weighted_f1": 0.6335470085470085, "confusion_matrix": [[0, 1, 0], [1, 1, 3], [0, 1, 11]], "classification_report": {"premature": {"precision": 0.0, "recall": 0.0, "f1-score": 0.0, "support": 1.0}, "mature": {"precision": 0.3333333333333333, "recall": 0.2, "f1-score": 0.25, "support": 5.0}, "overmature": {"precision": 0.7857142857142857, "recall": 0.9166666666666666, "f1-score": 0.8461538461538461, "support": 12.0}, "accuracy": 0.6666666666666666, "macro avg": {"precision": 0.373015873015873, "recall": 0.37222222222222223, "f1-score": 0.3653846153846154, "support": 18.0}, "weighted avg": {"precision": 0.6164021164021164, "recall": 0.6666666666666666, "f1-score": 0.6335470085470085, "support": 18.0}}}, "baseline_portable_first_event_tap": {"n_samples": 54, "accuracy": 0.7407407407407407, "macro_f1": 0.5366666666666666, "weighted_f1": 0.7338888888888888, "confusion_matrix": [[1, 2, 0], [3, 6, 6], [1, 2, 33]], "classification_report": {"premature": {"precision": 0.2, "recall": 0.3333333333333333, "f1-score": 0.25, "support": 3.0}, "mature": {"precision": 0.6, "recall": 0.4, "f1-score": 0.48, "support": 15.0}, "overmature": {"precision": 0.8461538461538461, "recall": 0.9166666666666666, "f1-score": 0.88, "support": 36.0}, "accuracy": 0.7407407407407407, "macro avg": {"precision": 0.5487179487179487, "recall": 0.5499999999999999, "f1-score": 0.5366666666666666, "support": 54.0}, "weighted avg": {"precision": 0.7418803418803419, "recall": 0.7407407407407407, "f1-score": 0.7338888888888888, "support": 54.0}}}, "baseline_portable_first_event_fruit": {"n_samples": 18, "accuracy": 0.7222222222222222, "macro_f1": 0.44148148148148153, "weighted_f1": 0.7101234567901236, "confusion_matrix": [[0, 1, 0], [1, 2, 2], [0, 1, 11]], "classification_report": {"premature": {"precision": 0.0, "recall": 0.0, "f1-score": 0.0, "support": 1.0}, "mature": {"precision": 0.5, "recall": 0.4, "f1-score": 0.4444444444444444, "support": 5.0}, "overmature": {"precision": 0.8461538461538461, "recall": 0.9166666666666666, "f1-score": 0.88, "support": 12.0}, "accuracy": 0.7222222222222222, "macro avg": {"precision": 0.44871794871794873, "recall": 0.4388888888888889, "f1-score": 0.44148148148148153, "support": 18.0}, "weighted avg": {"precision": 0.7029914529914529, "recall": 0.7222222222222222, "f1-score": 0.7101234567901236, "support": 18.0}}}, "selected_multi_event_fruit_exploratory": {"n_samples": 18, "accuracy": 0.7777777777777778, "macro_f1": 0.49333333333333335, "weighted_f1": 0.7533333333333334, "confusion_matrix": [[0, 1, 0], [0, 3, 2], [0, 1, 11]], "classification_report": {"premature": {"precision": 0.0, "recall": 0.0, "f1-score": 0.0, "support": 1.0}, "mature": {"precision": 0.6, "recall": 0.6, "f1-score": 0.6, "support": 5.0}, "overmature": {"precision": 0.8461538461538461, "recall": 0.9166666666666666, "f1-score": 0.88, "support": 12.0}, "accuracy": 0.7777777777777778, "macro avg": {"precision": 0.48205128205128206, "recall": 0.5055555555555555, "f1-score": 0.49333333333333335, "support": 18.0}, "weighted avg": {"precision": 0.7307692307692307, "recall": 0.7777777777777778, "f1-score": 0.7533333333333334, "support": 18.0}}}, "model_bytes": 91196, "lossless_bytes": 74907, "model_sha256": "e49050282c7c9d8522b2921dd8cbaf7ca693416e027a49b02505216ff638f96c", "keras_vs_tflite_max_error": 5.364418029785156e-07, "parameters": 19617, "limitations": ["Historically reused 18-fruit test; one premature fruit.", "No independent target-microphone recordings.", "Extra events are algorithmic candidates, not human-confirmed taps.", "One shared WAV joins CAL-040/CAL-041 into one split group; 109 fruit IDs but108 split groups.", "CV fold used for early stopping and model selection; not outer unbiased CV.", "No new confidence calibration or 5-to-7 tap accuracy claim.", "New model not installed on ESP32 by this training script."], "baseline_original_frontend_historical": {"n_samples": 18, "accuracy": 0.7777777777777778, "macro_f1": 0.6822222222222222, "weighted_f1": 0.7625925925925926, "confusion_matrix": [[1, 0, 0], [1, 2, 2], [0, 1, 11]], "classification_report": {"premature": {"precision": 0.5, "recall": 1.0, "f1-score": 0.6666666666666666, "support": 1.0}, "mature": {"precision": 0.6666666666666666, "recall": 0.4, "f1-score": 0.5, "support": 5.0}, "overmature": {"precision": 0.8461538461538461, "recall": 0.9166666666666666, "f1-score": 0.88, "support": 12.0}, "accuracy": 0.7777777777777778, "macro avg": {"precision": 0.6709401709401709, "recall": 0.7722222222222221, "f1-score": 0.6822222222222222, "support": 18.0}, "weighted avg": {"precision": 0.777065527065527, "recall": 0.7777777777777778, "f1-score": 0.7625925925925926, "support": 18.0}}}}

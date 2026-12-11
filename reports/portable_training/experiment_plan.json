@@ -1,0 +1,82 @@
+{
+  "candidates": [
+    {
+      "name": "first_frequency",
+      "events": "first",
+      "channels": [
+        8,
+        16,
+        32
+      ]
+    },
+    {
+      "name": "multi_frequency",
+      "events": "multi",
+      "channels": [
+        8,
+        16,
+        32
+      ]
+    },
+    {
+      "name": "multi_wider",
+      "events": "multi",
+      "channels": [
+        16,
+        24,
+        32
+      ]
+    }
+  ],
+  "selection": "mean 3-fold development fruit macro-F1 on first portable-v1 window from each of three recordings; tie: mean fruit cross entropy",
+  "primary_inference_frontend": "portable-v1 first-event; matches existing chip implementation",
+  "extra_event_use": "training only, plus exploratory multi-event test report after lock",
+  "augmentation": "four copies, train fold only; shift/noise/gain then peak-normalize; white noise only",
+  "weighting": "equal total weight per fruit within class; equal class total weight",
+  "folds": 3,
+  "fold_seed": 42,
+  "training_seed": 42,
+  "max_epochs": 80,
+  "patience": 14,
+  "refit_seeds": [
+    42,
+    17,
+    73
+  ],
+  "refit_epochs": "median best epoch of selected candidate across folds",
+  "old_test_fruits": [
+    "CAL-001",
+    "CAL-009",
+    "CAL-021",
+    "CAL-023",
+    "CAL-028",
+    "CAL-031",
+    "CAL-046",
+    "CAL-056",
+    "CAL-059",
+    "CAL-077",
+    "CAL-080",
+    "CAL-087",
+    "CAL-090",
+    "CAL-100",
+    "CAL-104",
+    "CAL-114",
+    "CAL-116",
+    "CAL-125"
+  ],
+  "no_int8": true,
+  "no_new_microphone_data": true,
+  "historical_test_reused": true,
+  "duplicate_grouping": {
+    "connected_by_identical_wav_sha256": [
+      {
+        "fruits": [
+          "CAL-040",
+          "CAL-041"
+        ],
+        "sha256": "f286c2969586321edf6c056ed221d88511489e099ce85182a794fd71e26426f0"
+      }
+    ],
+    "independent_split_groups": 108
+  }
+}

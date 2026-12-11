@@ -1,0 +1,24 @@
+{
+  "input_pipeline_exact_matches_saved_vectors": true,
+  "recordings": 54,
+  "tflite_default_vs_reference_max_error": 3.5762786865234375e-07,
+  "class_agreement": 54,
+  "tensor_dtypes": [
+    "<class 'numpy.float32'>",
+    "<class 'numpy.int32'>"
+  ],
+  "lossless_roundtrip_exact": true,
+  "pc_average_invoke_ms": 0.04457701852852888,
+  "pc_timing_note": "single pass including first invoke; not an ESP32 benchmark",
+  "packaged_at_utc": "2026-12-11T17:30:49.305854+00:00",
+  "legacy_frontend_preserved_exactly": true,
+  "pytest": {
+    "passed": 9,
+    "files": [
+      "tests/test_inference_input.py",
+      "tests/test_preprocessing.py",
+      "tests/test_features_and_split.py"
+    ]
+  },
+  "cli_smoke": "CAL-001/1_condenser.wav -> mature, p=0.9620"
+}
