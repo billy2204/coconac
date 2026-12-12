@@ -1,0 +1,51 @@
+{
+  "partitions": [
+    {
+      "type": 1,
+      "subtype": 2,
+      "offset": 36864,
+      "size": 20480,
+      "label": "nvs"
+    },
+    {
+      "type": 1,
+      "subtype": 0,
+      "offset": 57344,
+      "size": 8192,
+      "label": "otadata"
+    },
+    {
+      "type": 0,
+      "subtype": 16,
+      "offset": 65536,
+      "size": 4194304,
+      "label": "app0"
+    },
+    {
+      "type": 0,
+      "subtype": 17,
+      "offset": 4259840,
+      "size": 4194304,
+      "label": "app1"
+    },
+    {
+      "type": 1,
+      "subtype": 64,
+      "offset": 8454144,
+      "size": 8257536,
+      "label": "pcmdata"
+    },
+    {
+      "type": 1,
+      "subtype": 3,
+      "offset": 16711680,
+      "size": 65536,
+      "label": "coredump"
+    }
+  ],
+  "app_backup_bytes": 4194304,
+  "app_backup_sha256": "2f5fa653980f7e3a74c8f7b1646ee4e280e3121031a7bb1badbdb145fe4db843",
+  "original_firmware_prefix_sha256": "eeeaa67f87dc50a0c2feb02f236c14db29ef348be667d95957f303abb6299a5e",
+  "mac": "a4:cb:8f:e4:78:c8",
+  "flash_backup_sha256": "b9a8afd33f8d78d1fcad77a7eebf8bdc247314cc4bdf785427587f26424c441e"
+}

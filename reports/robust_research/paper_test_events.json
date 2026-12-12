@@ -1,0 +1,5564 @@
+[
+  {
+    "fruit": "CAL-001",
+    "label": 0,
+    "ridge": "1_condenser.wav",
+    "start_44100": 29754,
+    "source": "data/external/caladcad_native/raw/CAL-001/1_condenser.wav",
+    "frame_samples": 4410,
+    "overlapping_not_independent_taps": true
+  },
+  {
+    "fruit": "CAL-001",
+    "label": 0,
+    "ridge": "1_condenser.wav",
+    "start_44100": 30856,
+    "source": "data/external/caladcad_native/raw/CAL-001/1_condenser.wav",
+    "frame_samples": 4410,
+    "overlapping_not_independent_taps": true
+  },
+  {
+    "fruit": "CAL-001",
+    "label": 0,
+    "ridge": "1_condenser.wav",
+    "start_44100": 33060,
+    "source": "data/external/caladcad_native/raw/CAL-001/1_condenser.wav",
+    "frame_samples": 4410,
+    "overlapping_not_independent_taps": true
+  },
+  {
+    "fruit": "CAL-001",
+    "label": 0,
+    "ridge": "1_condenser.wav",
+    "start_44100": 34162,
+    "source": "data/external/caladcad_native/raw/CAL-001/1_condenser.wav",
+    "frame_samples": 4410,
+    "overlapping_not_independent_taps": true
+  },
+  {
+    "fruit": "CAL-001",
+    "label": 0,
+    "ridge": "1_condenser.wav",
+    "start_44100": 37468,
+    "source": "data/external/caladcad_native/raw/CAL-001/1_condenser.wav",
+    "frame_samples": 4410,
+    "overlapping_not_independent_taps": true
+  },
+  {
+    "fruit": "CAL-001",
+    "label": 0,
+    "ridge": "1_condenser.wav",
+    "start_44100": 38570,
+    "source": "data/external/caladcad_native/raw/CAL-001/1_condenser.wav",
+    "frame_samples": 4410,
+    "overlapping_not_independent_taps": true
+  },
+  {
+    "fruit": "CAL-001",
+    "label": 0,
+    "ridge": "1_condenser.wav",
+    "start_44100": 77140,
+    "source": "data/external/caladcad_native/raw/CAL-001/1_condenser.wav",
+    "frame_samples": 4410,
+    "overlapping_not_independent_taps": true
+  },
+  {
+    "fruit": "CAL-001",
+    "label": 0,
+    "ridge": "1_condenser.wav",
+    "start_44100": 78242,
+    "source": "data/external/caladcad_native/raw/CAL-001/1_condenser.wav",
+    "frame_samples": 4410,
+    "overlapping_not_independent_taps": true
+  },
+  {
+    "fruit": "CAL-001",
+    "label": 0,
+    "ridge": "1_condenser.wav",
+    "start_44100": 81548,
+    "source": "data/external/caladcad_native/raw/CAL-001/1_condenser.wav",
+    "frame_samples": 4410,
+    "overlapping_not_independent_taps": true
+  },
+  {
+    "fruit": "CAL-001",
+    "label": 0,
+    "ridge": "1_condenser.wav",
+    "start_44100": 124526,
+    "source": "data/external/caladcad_native/raw/CAL-001/1_condenser.wav",
+    "frame_samples": 4410,
+    "overlapping_not_independent_taps": true
+  },
+  {
+    "fruit": "CAL-001",
+    "label": 0,
+    "ridge": "1_condenser.wav",
+    "start_44100": 125628,
+    "source": "data/external/caladcad_native/raw/CAL-001/1_condenser.wav",
+    "frame_samples": 4410,
+    "overlapping_not_independent_taps": true
+  },
+  {
+    "fruit": "CAL-001",
+    "label": 0,
+    "ridge": "1_condenser.wav",
+    "start_44100": 126730,
+    "source": "data/external/caladcad_native/raw/CAL-001/1_condenser.wav",
+    "frame_samples": 4410,
+    "overlapping_not_independent_taps": true
+  },
+  {
+    "fruit": "CAL-009",
+    "label": 1,
+    "ridge": "1_condenser.wav",
+    "start_44100": 34162,
+    "source": "data/external/caladcad_native/raw/CAL-009/1_condenser.wav",
+    "frame_samples": 4410,
+    "overlapping_not_independent_taps": true
+  },
+  {
+    "fruit": "CAL-009",
+    "label": 1,
+    "ridge": "1_condenser.wav",
+    "start_44100": 36366,
+    "source": "data/external/caladcad_native/raw/CAL-009/1_condenser.wav",
+    "frame_samples": 4410,
+    "overlapping_not_independent_taps": true
+  },
+  {
+    "fruit": "CAL-009",
+    "label": 1,
+    "ridge": "1_condenser.wav",
+    "start_44100": 37468,
+    "source": "data/external/caladcad_native/raw/CAL-009/1_condenser.wav",
+    "frame_samples": 4410,
+    "overlapping_not_independent_taps": true
+  },
+  {
+    "fruit": "CAL-009",
+    "label": 1,
+    "ridge": "1_condenser.wav",
+    "start_44100": 38570,
+    "source": "data/external/caladcad_native/raw/CAL-009/1_condenser.wav",
+    "frame_samples": 4410,
+    "overlapping_not_independent_taps": true
+  },
+  {
+    "fruit": "CAL-009",
+    "label": 1,
+    "ridge": "1_condenser.wav",
+    "start_44100": 80446,
+    "source": "data/external/caladcad_native/raw/CAL-009/1_condenser.wav",
+    "frame_samples": 4410,
+    "overlapping_not_independent_taps": true
+  },
+  {
+    "fruit": "CAL-009",
+    "label": 1,
+    "ridge": "1_condenser.wav",
+    "start_44100": 81548,
+    "source": "data/external/caladcad_native/raw/CAL-009/1_condenser.wav",
+    "frame_samples": 4410,
+    "overlapping_not_independent_taps": true
+  },
+  {
+    "fruit": "CAL-009",
+    "label": 1,
+    "ridge": "1_condenser.wav",
+    "start_44100": 82650,
+    "source": "data/external/caladcad_native/raw/CAL-009/1_condenser.wav",
+    "frame_samples": 4410,
+    "overlapping_not_independent_taps": true
+  },
+  {
+    "fruit": "CAL-009",
+    "label": 1,
+    "ridge": "1_condenser.wav",
+    "start_44100": 83752,
+    "source": "data/external/caladcad_native/raw/CAL-009/1_condenser.wav",
+    "frame_samples": 4410,
+    "overlapping_not_independent_taps": true
+  },
+  {
+    "fruit": "CAL-009",
+    "label": 1,
+    "ridge": "1_condenser.wav",
+    "start_44100": 84854,
+    "source": "data/external/caladcad_native/raw/CAL-009/1_condenser.wav",
+    "frame_samples": 4410,
+    "overlapping_not_independent_taps": true
+  },
+  {
+    "fruit": "CAL-009",
+    "label": 1,
+    "ridge": "1_condenser.wav",
+    "start_44100": 85956,
+    "source": "data/external/caladcad_native/raw/CAL-009/1_condenser.wav",
+    "frame_samples": 4410,
+    "overlapping_not_independent_taps": true
+  },
+  {
+    "fruit": "CAL-009",
+    "label": 1,
+    "ridge": "1_condenser.wav",
+    "start_44100": 126730,
+    "source": "data/external/caladcad_native/raw/CAL-009/1_condenser.wav",
+    "frame_samples": 4410,
+    "overlapping_not_independent_taps": true
+  },
+  {
+    "fruit": "CAL-009",
+    "label": 1,
+    "ridge": "1_condenser.wav",
+    "start_44100": 127832,
+    "source": "data/external/caladcad_native/raw/CAL-009/1_condenser.wav",
+    "frame_samples": 4410,
+    "overlapping_not_independent_taps": true
+  },
+  {
+    "fruit": "CAL-021",
+    "label": 1,
+    "ridge": "1_condenser.wav",
+    "start_44100": 14326,
+    "source": "data/external/caladcad_native/raw/CAL-021/1_condenser.wav",
+    "frame_samples": 4410,
+    "overlapping_not_independent_taps": true
+  },
+  {
+    "fruit": "CAL-021",
+    "label": 1,
+    "ridge": "1_condenser.wav",
+    "start_44100": 15428,
+    "source": "data/external/caladcad_native/raw/CAL-021/1_condenser.wav",
+    "frame_samples": 4410,
+    "overlapping_not_independent_taps": true
+  },
+  {
+    "fruit": "CAL-021",
+    "label": 1,
+    "ridge": "1_condenser.wav",
+    "start_44100": 16530,
+    "source": "data/external/caladcad_native/raw/CAL-021/1_condenser.wav",
+    "frame_samples": 4410,
+    "overlapping_not_independent_taps": true
+  },
+  {
+    "fruit": "CAL-021",
+    "label": 1,
+    "ridge": "1_condenser.wav",
+    "start_44100": 18734,
+    "source": "data/external/caladcad_native/raw/CAL-021/1_condenser.wav",
+    "frame_samples": 4410,
+    "overlapping_not_independent_taps": true
+  },
+  {
+    "fruit": "CAL-021",
+    "label": 1,
+    "ridge": "1_condenser.wav",
+    "start_44100": 19836,
+    "source": "data/external/caladcad_native/raw/CAL-021/1_condenser.wav",
+    "frame_samples": 4410,
+    "overlapping_not_independent_taps": true
+  },
+  {
+    "fruit": "CAL-021",
+    "label": 1,
+    "ridge": "1_condenser.wav",
+    "start_44100": 106894,
+    "source": "data/external/caladcad_native/raw/CAL-021/1_condenser.wav",
+    "frame_samples": 4410,
+    "overlapping_not_independent_taps": true
+  },
+  {
+    "fruit": "CAL-021",
+    "label": 1,
+    "ridge": "1_condenser.wav",
+    "start_44100": 107996,
+    "source": "data/external/caladcad_native/raw/CAL-021/1_condenser.wav",
+    "frame_samples": 4410,
+    "overlapping_not_independent_taps": true
+  },
+  {
+    "fruit": "CAL-021",
+    "label": 1,
+    "ridge": "1_condenser.wav",
+    "start_44100": 110200,
+    "source": "data/external/caladcad_native/raw/CAL-021/1_condenser.wav",
+    "frame_samples": 4410,
+    "overlapping_not_independent_taps": true
+  },
+  {
+    "fruit": "CAL-021",
+    "label": 1,
+    "ridge": "1_condenser.wav",
+    "start_44100": 111302,
+    "source": "data/external/caladcad_native/raw/CAL-021/1_condenser.wav",
+    "frame_samples": 4410,
+    "overlapping_not_independent_taps": true
+  },
+  {
+    "fruit": "CAL-021",
+    "label": 1,
+    "ridge": "1_condenser.wav",
+    "start_44100": 112404,
+    "source": "data/external/caladcad_native/raw/CAL-021/1_condenser.wav",
+    "frame_samples": 4410,
+    "overlapping_not_independent_taps": true
+  },
+  {
+    "fruit": "CAL-021",
+    "label": 1,
+    "ridge": "1_condenser.wav",
+    "start_44100": 113506,
+    "source": "data/external/caladcad_native/raw/CAL-021/1_condenser.wav",
+    "frame_samples": 4410,
+    "overlapping_not_independent_taps": true
+  },
+  {
+    "fruit": "CAL-021",
+    "label": 1,
+    "ridge": "1_condenser.wav",
+    "start_44100": 114608,
+    "source": "data/external/caladcad_native/raw/CAL-021/1_condenser.wav",
+    "frame_samples": 4410,
+    "overlapping_not_independent_taps": true
+  },
+  {
+    "fruit": "CAL-023",
+    "label": 1,
+    "ridge": "1_condenser.wav",
+    "start_44100": 14326,
+    "source": "data/external/caladcad_native/raw/CAL-023/1_condenser.wav",
+    "frame_samples": 4410,
+    "overlapping_not_independent_taps": true
+  },
+  {
+    "fruit": "CAL-023",
+    "label": 1,
+    "ridge": "1_condenser.wav",
+    "start_44100": 15428,
+    "source": "data/external/caladcad_native/raw/CAL-023/1_condenser.wav",
+    "frame_samples": 4410,
+    "overlapping_not_independent_taps": true
+  },
+  {
+    "fruit": "CAL-023",
+    "label": 1,
+    "ridge": "1_condenser.wav",
+    "start_44100": 16530,
+    "source": "data/external/caladcad_native/raw/CAL-023/1_condenser.wav",
+    "frame_samples": 4410,
+    "overlapping_not_independent_taps": true
+  },
+  {
+    "fruit": "CAL-023",
+    "label": 1,
+    "ridge": "1_condenser.wav",
+    "start_44100": 17632,
+    "source": "data/external/caladcad_native/raw/CAL-023/1_condenser.wav",
+    "frame_samples": 4410,
+    "overlapping_not_independent_taps": true
+  },
+  {
+    "fruit": "CAL-023",
+    "label": 1,
+    "ridge": "1_condenser.wav",
+    "start_44100": 18734,
+    "source": "data/external/caladcad_native/raw/CAL-023/1_condenser.wav",
+    "frame_samples": 4410,
+    "overlapping_not_independent_taps": true
+  },
+  {
+    "fruit": "CAL-023",
+    "label": 1,
+    "ridge": "1_condenser.wav",
+    "start_44100": 19836,
+    "source": "data/external/caladcad_native/raw/CAL-023/1_condenser.wav",
+    "frame_samples": 4410,
+    "overlapping_not_independent_taps": true
+  },
+  {
+    "fruit": "CAL-023",
+    "label": 1,
+    "ridge": "1_condenser.wav",
+    "start_44100": 20938,
+    "source": "data/external/caladcad_native/raw/CAL-023/1_condenser.wav",
+    "frame_samples": 4410,
+    "overlapping_not_independent_taps": true
+  },
+  {
+    "fruit": "CAL-023",
+    "label": 1,
+    "ridge": "1_condenser.wav",
+    "start_44100": 61712,
+    "source": "data/external/caladcad_native/raw/CAL-023/1_condenser.wav",
+    "frame_samples": 4410,
+    "overlapping_not_independent_taps": true
+  },
+  {
+    "fruit": "CAL-023",
+    "label": 1,
+    "ridge": "1_condenser.wav",
+    "start_44100": 62814,
+    "source": "data/external/caladcad_native/raw/CAL-023/1_condenser.wav",
+    "frame_samples": 4410,
+    "overlapping_not_independent_taps": true
+  },
+  {
+    "fruit": "CAL-023",
+    "label": 1,
+    "ridge": "1_condenser.wav",
+    "start_44100": 67222,
+    "source": "data/external/caladcad_native/raw/CAL-023/1_condenser.wav",
+    "frame_samples": 4410,
+    "overlapping_not_independent_taps": true
+  },
+  {
+    "fruit": "CAL-023",
+    "label": 1,
+    "ridge": "1_condenser.wav",
+    "start_44100": 110200,
+    "source": "data/external/caladcad_native/raw/CAL-023/1_condenser.wav",
+    "frame_samples": 4410,
+    "overlapping_not_independent_taps": true
+  },
+  {
+    "fruit": "CAL-023",
+    "label": 1,
+    "ridge": "1_condenser.wav",
+    "start_44100": 111302,
+    "source": "data/external/caladcad_native/raw/CAL-023/1_condenser.wav",
+    "frame_samples": 4410,
+    "overlapping_not_independent_taps": true
+  },
+  {
+    "fruit": "CAL-028",
+    "label": 1,
+    "ridge": "1_condenser.wav",
+    "start_44100": 17632,
+    "source": "data/external/caladcad_native/raw/CAL-028/1_condenser.wav",
+    "frame_samples": 4410,
+    "overlapping_not_independent_taps": true
+  },
+  {
+    "fruit": "CAL-028",
+    "label": 1,
+    "ridge": "1_condenser.wav",
+    "start_44100": 18734,
+    "source": "data/external/caladcad_native/raw/CAL-028/1_condenser.wav",
+    "frame_samples": 4410,
+    "overlapping_not_independent_taps": true
+  },
+  {
+    "fruit": "CAL-028",
+    "label": 1,
+    "ridge": "1_condenser.wav",
+    "start_44100": 59508,
+    "source": "data/external/caladcad_native/raw/CAL-028/1_condenser.wav",
+    "frame_samples": 4410,
+    "overlapping_not_independent_taps": true
+  },
+  {
+    "fruit": "CAL-028",
+    "label": 1,
+    "ridge": "1_condenser.wav",
+    "start_44100": 60610,
+    "source": "data/external/caladcad_native/raw/CAL-028/1_condenser.wav",
+    "frame_samples": 4410,
+    "overlapping_not_independent_taps": true
+  },
+  {
+    "fruit": "CAL-028",
+    "label": 1,
+    "ridge": "1_condenser.wav",
+    "start_44100": 66120,
+    "source": "data/external/caladcad_native/raw/CAL-028/1_condenser.wav",
+    "frame_samples": 4410,
+    "overlapping_not_independent_taps": true
+  },
+  {
+    "fruit": "CAL-028",
+    "label": 1,
+    "ridge": "1_condenser.wav",
+    "start_44100": 67222,
+    "source": "data/external/caladcad_native/raw/CAL-028/1_condenser.wav",
+    "frame_samples": 4410,
+    "overlapping_not_independent_taps": true
+  },
+  {
+    "fruit": "CAL-028",
+    "label": 1,
+    "ridge": "1_condenser.wav",
+    "start_44100": 100282,
+    "source": "data/external/caladcad_native/raw/CAL-028/1_condenser.wav",
+    "frame_samples": 4410,
+    "overlapping_not_independent_taps": true
+  },
+  {
+    "fruit": "CAL-028",
+    "label": 1,
+    "ridge": "1_condenser.wav",
+    "start_44100": 101384,
+    "source": "data/external/caladcad_native/raw/CAL-028/1_condenser.wav",
+    "frame_samples": 4410,
+    "overlapping_not_independent_taps": true
+  },
+  {
+    "fruit": "CAL-028",
+    "label": 1,
+    "ridge": "1_condenser.wav",
+    "start_44100": 102486,
+    "source": "data/external/caladcad_native/raw/CAL-028/1_condenser.wav",
+    "frame_samples": 4410,
+    "overlapping_not_independent_taps": true
+  },
+  {
+    "fruit": "CAL-028",
+    "label": 1,
+    "ridge": "1_condenser.wav",
+    "start_44100": 103588,
+    "source": "data/external/caladcad_native/raw/CAL-028/1_condenser.wav",
+    "frame_samples": 4410,
+    "overlapping_not_independent_taps": true
+  },
+  {
+    "fruit": "CAL-028",
+    "label": 1,
+    "ridge": "1_condenser.wav",
+    "start_44100": 111302,
+    "source": "data/external/caladcad_native/raw/CAL-028/1_condenser.wav",
+    "frame_samples": 4410,
+    "overlapping_not_independent_taps": true
+  },
+  {
+    "fruit": "CAL-028",
+    "label": 1,
+    "ridge": "1_condenser.wav",
+    "start_44100": 112404,
+    "source": "data/external/caladcad_native/raw/CAL-028/1_condenser.wav",
+    "frame_samples": 4410,
+    "overlapping_not_independent_taps": true
+  },
+  {
+    "fruit": "CAL-031",
+    "label": 1,
+    "ridge": "1_condenser.wav",
+    "start_44100": 20938,
+    "source": "data/external/caladcad_native/raw/CAL-031/1_condenser.wav",
+    "frame_samples": 4410,
+    "overlapping_not_independent_taps": true
+  },
+  {
+    "fruit": "CAL-031",
+    "label": 1,
+    "ridge": "1_condenser.wav",
+    "start_44100": 22040,
+    "source": "data/external/caladcad_native/raw/CAL-031/1_condenser.wav",
+    "frame_samples": 4410,
+    "overlapping_not_independent_taps": true
+  },
+  {
+    "fruit": "CAL-031",
+    "label": 1,
+    "ridge": "1_condenser.wav",
+    "start_44100": 23142,
+    "source": "data/external/caladcad_native/raw/CAL-031/1_condenser.wav",
+    "frame_samples": 4410,
+    "overlapping_not_independent_taps": true
+  },
+  {
+    "fruit": "CAL-031",
+    "label": 1,
+    "ridge": "1_condenser.wav",
+    "start_44100": 62814,
+    "source": "data/external/caladcad_native/raw/CAL-031/1_condenser.wav",
+    "frame_samples": 4410,
+    "overlapping_not_independent_taps": true
+  },
+  {
+    "fruit": "CAL-031",
+    "label": 1,
+    "ridge": "1_condenser.wav",
+    "start_44100": 63916,
+    "source": "data/external/caladcad_native/raw/CAL-031/1_condenser.wav",
+    "frame_samples": 4410,
+    "overlapping_not_independent_taps": true
+  },
+  {
+    "fruit": "CAL-031",
+    "label": 1,
+    "ridge": "1_condenser.wav",
+    "start_44100": 65018,
+    "source": "data/external/caladcad_native/raw/CAL-031/1_condenser.wav",
+    "frame_samples": 4410,
+    "overlapping_not_independent_taps": true
+  },
+  {
+    "fruit": "CAL-031",
+    "label": 1,
+    "ridge": "1_condenser.wav",
+    "start_44100": 68324,
+    "source": "data/external/caladcad_native/raw/CAL-031/1_condenser.wav",
+    "frame_samples": 4410,
+    "overlapping_not_independent_taps": true
+  },
+  {
+    "fruit": "CAL-031",
+    "label": 1,
+    "ridge": "1_condenser.wav",
+    "start_44100": 69426,
+    "source": "data/external/caladcad_native/raw/CAL-031/1_condenser.wav",
+    "frame_samples": 4410,
+    "overlapping_not_independent_taps": true
+  },
+  {
+    "fruit": "CAL-031",
+    "label": 1,
+    "ridge": "1_condenser.wav",
+    "start_44100": 105792,
+    "source": "data/external/caladcad_native/raw/CAL-031/1_condenser.wav",
+    "frame_samples": 4410,
+    "overlapping_not_independent_taps": true
+  },
+  {
+    "fruit": "CAL-031",
+    "label": 1,
+    "ridge": "1_condenser.wav",
+    "start_44100": 110200,
+    "source": "data/external/caladcad_native/raw/CAL-031/1_condenser.wav",
+    "frame_samples": 4410,
+    "overlapping_not_independent_taps": true
+  },
+  {
+    "fruit": "CAL-031",
+    "label": 1,
+    "ridge": "1_condenser.wav",
+    "start_44100": 111302,
+    "source": "data/external/caladcad_native/raw/CAL-031/1_condenser.wav",
+    "frame_samples": 4410,
+    "overlapping_not_independent_taps": true
+  },
+  {
+    "fruit": "CAL-031",
+    "label": 1,
+    "ridge": "1_condenser.wav",
+    "start_44100": 112404,
+    "source": "data/external/caladcad_native/raw/CAL-031/1_condenser.wav",
+    "frame_samples": 4410,
+    "overlapping_not_independent_taps": true
+  },
+  {
+    "fruit": "CAL-046",
+    "label": 2,
+    "ridge": "1_condenser.wav",
+    "start_44100": 18734,
+    "source": "data/external/caladcad_native/raw/CAL-046/1_condenser.wav",
+    "frame_samples": 4410,
+    "overlapping_not_independent_taps": true
+  },
+  {
+    "fruit": "CAL-046",
+    "label": 2,
+    "ridge": "1_condenser.wav",
+    "start_44100": 22040,
+    "source": "data/external/caladcad_native/raw/CAL-046/1_condenser.wav",
+    "frame_samples": 4410,
+    "overlapping_not_independent_taps": true
+  },
+  {
+    "fruit": "CAL-046",
+    "label": 2,
+    "ridge": "1_condenser.wav",
+    "start_44100": 23142,
+    "source": "data/external/caladcad_native/raw/CAL-046/1_condenser.wav",
+    "frame_samples": 4410,
+    "overlapping_not_independent_taps": true
+  },
+  {
+    "fruit": "CAL-046",
+    "label": 2,
+    "ridge": "1_condenser.wav",
+    "start_44100": 24244,
+    "source": "data/external/caladcad_native/raw/CAL-046/1_condenser.wav",
+    "frame_samples": 4410,
+    "overlapping_not_independent_taps": true
+  },
+  {
+    "fruit": "CAL-046",
+    "label": 2,
+    "ridge": "1_condenser.wav",
+    "start_44100": 67222,
+    "source": "data/external/caladcad_native/raw/CAL-046/1_condenser.wav",
+    "frame_samples": 4410,
+    "overlapping_not_independent_taps": true
+  },
+  {
+    "fruit": "CAL-046",
+    "label": 2,
+    "ridge": "1_condenser.wav",
+    "start_44100": 70528,
+    "source": "data/external/caladcad_native/raw/CAL-046/1_condenser.wav",
+    "frame_samples": 4410,
+    "overlapping_not_independent_taps": true
+  },
+  {
+    "fruit": "CAL-046",
+    "label": 2,
+    "ridge": "1_condenser.wav",
+    "start_44100": 71630,
+    "source": "data/external/caladcad_native/raw/CAL-046/1_condenser.wav",
+    "frame_samples": 4410,
+    "overlapping_not_independent_taps": true
+  },
+  {
+    "fruit": "CAL-046",
+    "label": 2,
+    "ridge": "1_condenser.wav",
+    "start_44100": 72732,
+    "source": "data/external/caladcad_native/raw/CAL-046/1_condenser.wav",
+    "frame_samples": 4410,
+    "overlapping_not_independent_taps": true
+  },
+  {
+    "fruit": "CAL-046",
+    "label": 2,
+    "ridge": "1_condenser.wav",
+    "start_44100": 115710,
+    "source": "data/external/caladcad_native/raw/CAL-046/1_condenser.wav",
+    "frame_samples": 4410,
+    "overlapping_not_independent_taps": true
+  },
+  {
+    "fruit": "CAL-046",
+    "label": 2,
+    "ridge": "1_condenser.wav",
+    "start_44100": 119016,
+    "source": "data/external/caladcad_native/raw/CAL-046/1_condenser.wav",
+    "frame_samples": 4410,
+    "overlapping_not_independent_taps": true
+  },
+  {
+    "fruit": "CAL-046",
+    "label": 2,
+    "ridge": "1_condenser.wav",
+    "start_44100": 120118,
+    "source": "data/external/caladcad_native/raw/CAL-046/1_condenser.wav",
+    "frame_samples": 4410,
+    "overlapping_not_independent_taps": true
+  },
+  {
+    "fruit": "CAL-046",
+    "label": 2,
+    "ridge": "1_condenser.wav",
+    "start_44100": 121220,
+    "source": "data/external/caladcad_native/raw/CAL-046/1_condenser.wav",
+    "frame_samples": 4410,
+    "overlapping_not_independent_taps": true
+  },
+  {
+    "fruit": "CAL-056",
+    "label": 2,
+    "ridge": "1_condenser.wav",
+    "start_44100": 14326,
+    "source": "data/external/caladcad_native/raw/CAL-056/1_condenser.wav",
+    "frame_samples": 4410,
+    "overlapping_not_independent_taps": true
+  },
+  {
+    "fruit": "CAL-056",
+    "label": 2,
+    "ridge": "1_condenser.wav",
+    "start_44100": 15428,
+    "source": "data/external/caladcad_native/raw/CAL-056/1_condenser.wav",
+    "frame_samples": 4410,
+    "overlapping_not_independent_taps": true
+  },
+  {
+    "fruit": "CAL-056",
+    "label": 2,
+    "ridge": "1_condenser.wav",
+    "start_44100": 17632,
+    "source": "data/external/caladcad_native/raw/CAL-056/1_condenser.wav",
+    "frame_samples": 4410,
+    "overlapping_not_independent_taps": true
+  },
+  {
+    "fruit": "CAL-056",
+    "label": 2,
+    "ridge": "1_condenser.wav",
+    "start_44100": 18734,
+    "source": "data/external/caladcad_native/raw/CAL-056/1_condenser.wav",
+    "frame_samples": 4410,
+    "overlapping_not_independent_taps": true
+  },
+  {
+    "fruit": "CAL-056",
+    "label": 2,
+    "ridge": "1_condenser.wav",
+    "start_44100": 19836,
+    "source": "data/external/caladcad_native/raw/CAL-056/1_condenser.wav",
+    "frame_samples": 4410,
+    "overlapping_not_independent_taps": true
+  },
+  {
+    "fruit": "CAL-056",
+    "label": 2,
+    "ridge": "1_condenser.wav",
+    "start_44100": 20938,
+    "source": "data/external/caladcad_native/raw/CAL-056/1_condenser.wav",
+    "frame_samples": 4410,
+    "overlapping_not_independent_taps": true
+  },
+  {
+    "fruit": "CAL-056",
+    "label": 2,
+    "ridge": "1_condenser.wav",
+    "start_44100": 22040,
+    "source": "data/external/caladcad_native/raw/CAL-056/1_condenser.wav",
+    "frame_samples": 4410,
+    "overlapping_not_independent_taps": true
+  },
+  {
+    "fruit": "CAL-056",
+    "label": 2,
+    "ridge": "1_condenser.wav",
+    "start_44100": 62814,
+    "source": "data/external/caladcad_native/raw/CAL-056/1_condenser.wav",
+    "frame_samples": 4410,
+    "overlapping_not_independent_taps": true
+  },
+  {
+    "fruit": "CAL-056",
+    "label": 2,
+    "ridge": "1_condenser.wav",
+    "start_44100": 63916,
+    "source": "data/external/caladcad_native/raw/CAL-056/1_condenser.wav",
+    "frame_samples": 4410,
+    "overlapping_not_independent_taps": true
+  },
+  {
+    "fruit": "CAL-056",
+    "label": 2,
+    "ridge": "1_condenser.wav",
+    "start_44100": 68324,
+    "source": "data/external/caladcad_native/raw/CAL-056/1_condenser.wav",
+    "frame_samples": 4410,
+    "overlapping_not_independent_taps": true
+  },
+  {
+    "fruit": "CAL-056",
+    "label": 2,
+    "ridge": "1_condenser.wav",
+    "start_44100": 110200,
+    "source": "data/external/caladcad_native/raw/CAL-056/1_condenser.wav",
+    "frame_samples": 4410,
+    "overlapping_not_independent_taps": true
+  },
+  {
+    "fruit": "CAL-056",
+    "label": 2,
+    "ridge": "1_condenser.wav",
+    "start_44100": 111302,
+    "source": "data/external/caladcad_native/raw/CAL-056/1_condenser.wav",
+    "frame_samples": 4410,
+    "overlapping_not_independent_taps": true
+  },
+  {
+    "fruit": "CAL-059",
+    "label": 2,
+    "ridge": "1_condenser.wav",
+    "start_44100": 16530,
+    "source": "data/external/caladcad_native/raw/CAL-059/1_condenser.wav",
+    "frame_samples": 4410,
+    "overlapping_not_independent_taps": true
+  },
+  {
+    "fruit": "CAL-059",
+    "label": 2,
+    "ridge": "1_condenser.wav",
+    "start_44100": 17632,
+    "source": "data/external/caladcad_native/raw/CAL-059/1_condenser.wav",
+    "frame_samples": 4410,
+    "overlapping_not_independent_taps": true
+  },
+  {
+    "fruit": "CAL-077",
+    "label": 2,
+    "ridge": "1_condenser.wav",
+    "start_44100": 17632,
+    "source": "data/external/caladcad_native/raw/CAL-077/1_condenser.wav",
+    "frame_samples": 4410,
+    "overlapping_not_independent_taps": true
+  },
+  {
+    "fruit": "CAL-077",
+    "label": 2,
+    "ridge": "1_condenser.wav",
+    "start_44100": 56202,
+    "source": "data/external/caladcad_native/raw/CAL-077/1_condenser.wav",
+    "frame_samples": 4410,
+    "overlapping_not_independent_taps": true
+  },
+  {
+    "fruit": "CAL-077",
+    "label": 2,
+    "ridge": "1_condenser.wav",
+    "start_44100": 57304,
+    "source": "data/external/caladcad_native/raw/CAL-077/1_condenser.wav",
+    "frame_samples": 4410,
+    "overlapping_not_independent_taps": true
+  },
+  {
+    "fruit": "CAL-077",
+    "label": 2,
+    "ridge": "1_condenser.wav",
+    "start_44100": 59508,
+    "source": "data/external/caladcad_native/raw/CAL-077/1_condenser.wav",
+    "frame_samples": 4410,
+    "overlapping_not_independent_taps": true
+  },
+  {
+    "fruit": "CAL-077",
+    "label": 2,
+    "ridge": "1_condenser.wav",
+    "start_44100": 60610,
+    "source": "data/external/caladcad_native/raw/CAL-077/1_condenser.wav",
+    "frame_samples": 4410,
+    "overlapping_not_independent_taps": true
+  },
+  {
+    "fruit": "CAL-077",
+    "label": 2,
+    "ridge": "1_condenser.wav",
+    "start_44100": 98078,
+    "source": "data/external/caladcad_native/raw/CAL-077/1_condenser.wav",
+    "frame_samples": 4410,
+    "overlapping_not_independent_taps": true
+  },
+  {
+    "fruit": "CAL-077",
+    "label": 2,
+    "ridge": "1_condenser.wav",
+    "start_44100": 99180,
+    "source": "data/external/caladcad_native/raw/CAL-077/1_condenser.wav",
+    "frame_samples": 4410,
+    "overlapping_not_independent_taps": true
+  },
+  {
+    "fruit": "CAL-077",
+    "label": 2,
+    "ridge": "1_condenser.wav",
+    "start_44100": 100282,
+    "source": "data/external/caladcad_native/raw/CAL-077/1_condenser.wav",
+    "frame_samples": 4410,
+    "overlapping_not_independent_taps": true
+  },
+  {
+    "fruit": "CAL-077",
+    "label": 2,
+    "ridge": "1_condenser.wav",
+    "start_44100": 102486,
+    "source": "data/external/caladcad_native/raw/CAL-077/1_condenser.wav",
+    "frame_samples": 4410,
+    "overlapping_not_independent_taps": true
+  },
+  {
+    "fruit": "CAL-077",
+    "label": 2,
+    "ridge": "1_condenser.wav",
+    "start_44100": 103588,
+    "source": "data/external/caladcad_native/raw/CAL-077/1_condenser.wav",
+    "frame_samples": 4410,
+    "overlapping_not_independent_taps": true
+  },
+  {
+    "fruit": "CAL-077",
+    "label": 2,
+    "ridge": "1_condenser.wav",
+    "start_44100": 104690,
+    "source": "data/external/caladcad_native/raw/CAL-077/1_condenser.wav",
+    "frame_samples": 4410,
+    "overlapping_not_independent_taps": true
+  },
+  {
+    "fruit": "CAL-077",
+    "label": 2,
+    "ridge": "1_condenser.wav",
+    "start_44100": 105792,
+    "source": "data/external/caladcad_native/raw/CAL-077/1_condenser.wav",
+    "frame_samples": 4410,
+    "overlapping_not_independent_taps": true
+  },
+  {
+    "fruit": "CAL-080",
+    "label": 2,
+    "ridge": "1_condenser.wav",
+    "start_44100": 11020,
+    "source": "data/external/caladcad_native/raw/CAL-080/1_condenser.wav",
+    "frame_samples": 4410,
+    "overlapping_not_independent_taps": true
+  },
+  {
+    "fruit": "CAL-080",
+    "label": 2,
+    "ridge": "1_condenser.wav",
+    "start_44100": 13224,
+    "source": "data/external/caladcad_native/raw/CAL-080/1_condenser.wav",
+    "frame_samples": 4410,
+    "overlapping_not_independent_taps": true
+  },
+  {
+    "fruit": "CAL-080",
+    "label": 2,
+    "ridge": "1_condenser.wav",
+    "start_44100": 14326,
+    "source": "data/external/caladcad_native/raw/CAL-080/1_condenser.wav",
+    "frame_samples": 4410,
+    "overlapping_not_independent_taps": true
+  },
+  {
+    "fruit": "CAL-080",
+    "label": 2,
+    "ridge": "1_condenser.wav",
+    "start_44100": 52896,
+    "source": "data/external/caladcad_native/raw/CAL-080/1_condenser.wav",
+    "frame_samples": 4410,
+    "overlapping_not_independent_taps": true
+  },
+  {
+    "fruit": "CAL-080",
+    "label": 2,
+    "ridge": "1_condenser.wav",
+    "start_44100": 53998,
+    "source": "data/external/caladcad_native/raw/CAL-080/1_condenser.wav",
+    "frame_samples": 4410,
+    "overlapping_not_independent_taps": true
+  },
+  {
+    "fruit": "CAL-080",
+    "label": 2,
+    "ridge": "1_condenser.wav",
+    "start_44100": 55100,
+    "source": "data/external/caladcad_native/raw/CAL-080/1_condenser.wav",
+    "frame_samples": 4410,
+    "overlapping_not_independent_taps": true
+  },
+  {
+    "fruit": "CAL-080",
+    "label": 2,
+    "ridge": "1_condenser.wav",
+    "start_44100": 56202,
+    "source": "data/external/caladcad_native/raw/CAL-080/1_condenser.wav",
+    "frame_samples": 4410,
+    "overlapping_not_independent_taps": true
+  },
+  {
+    "fruit": "CAL-080",
+    "label": 2,
+    "ridge": "1_condenser.wav",
+    "start_44100": 57304,
+    "source": "data/external/caladcad_native/raw/CAL-080/1_condenser.wav",
+    "frame_samples": 4410,
+    "overlapping_not_independent_taps": true
+  },
+  {
+    "fruit": "CAL-080",
+    "label": 2,
+    "ridge": "1_condenser.wav",
+    "start_44100": 94772,
+    "source": "data/external/caladcad_native/raw/CAL-080/1_condenser.wav",
+    "frame_samples": 4410,
+    "overlapping_not_independent_taps": true
+  },
+  {
+    "fruit": "CAL-080",
+    "label": 2,
+    "ridge": "1_condenser.wav",
+    "start_44100": 95874,
+    "source": "data/external/caladcad_native/raw/CAL-080/1_condenser.wav",
+    "frame_samples": 4410,
+    "overlapping_not_independent_taps": true
+  },
+  {
+    "fruit": "CAL-080",
+    "label": 2,
+    "ridge": "1_condenser.wav",
+    "start_44100": 98078,
+    "source": "data/external/caladcad_native/raw/CAL-080/1_condenser.wav",
+    "frame_samples": 4410,
+    "overlapping_not_independent_taps": true
+  },
+  {
+    "fruit": "CAL-080",
+    "label": 2,
+    "ridge": "1_condenser.wav",
+    "start_44100": 99180,
+    "source": "data/external/caladcad_native/raw/CAL-080/1_condenser.wav",
+    "frame_samples": 4410,
+    "overlapping_not_independent_taps": true
+  },
+  {
+    "fruit": "CAL-087",
+    "label": 2,
+    "ridge": "1_condenser.wav",
+    "start_44100": 16530,
+    "source": "data/external/caladcad_native/raw/CAL-087/1_condenser.wav",
+    "frame_samples": 4410,
+    "overlapping_not_independent_taps": true
+  },
+  {
+    "fruit": "CAL-087",
+    "label": 2,
+    "ridge": "1_condenser.wav",
+    "start_44100": 17632,
+    "source": "data/external/caladcad_native/raw/CAL-087/1_condenser.wav",
+    "frame_samples": 4410,
+    "overlapping_not_independent_taps": true
+  },
+  {
+    "fruit": "CAL-087",
+    "label": 2,
+    "ridge": "1_condenser.wav",
+    "start_44100": 18734,
+    "source": "data/external/caladcad_native/raw/CAL-087/1_condenser.wav",
+    "frame_samples": 4410,
+    "overlapping_not_independent_taps": true
+  },
+  {
+    "fruit": "CAL-087",
+    "label": 2,
+    "ridge": "1_condenser.wav",
+    "start_44100": 57304,
+    "source": "data/external/caladcad_native/raw/CAL-087/1_condenser.wav",
+    "frame_samples": 4410,
+    "overlapping_not_independent_taps": true
+  },
+  {
+    "fruit": "CAL-087",
+    "label": 2,
+    "ridge": "1_condenser.wav",
+    "start_44100": 58406,
+    "source": "data/external/caladcad_native/raw/CAL-087/1_condenser.wav",
+    "frame_samples": 4410,
+    "overlapping_not_independent_taps": true
+  },
+  {
+    "fruit": "CAL-087",
+    "label": 2,
+    "ridge": "1_condenser.wav",
+    "start_44100": 59508,
+    "source": "data/external/caladcad_native/raw/CAL-087/1_condenser.wav",
+    "frame_samples": 4410,
+    "overlapping_not_independent_taps": true
+  },
+  {
+    "fruit": "CAL-087",
+    "label": 2,
+    "ridge": "1_condenser.wav",
+    "start_44100": 60610,
+    "source": "data/external/caladcad_native/raw/CAL-087/1_condenser.wav",
+    "frame_samples": 4410,
+    "overlapping_not_independent_taps": true
+  },
+  {
+    "fruit": "CAL-087",
+    "label": 2,
+    "ridge": "1_condenser.wav",
+    "start_44100": 65018,
+    "source": "data/external/caladcad_native/raw/CAL-087/1_condenser.wav",
+    "frame_samples": 4410,
+    "overlapping_not_independent_taps": true
+  },
+  {
+    "fruit": "CAL-087",
+    "label": 2,
+    "ridge": "1_condenser.wav",
+    "start_44100": 99180,
+    "source": "data/external/caladcad_native/raw/CAL-087/1_condenser.wav",
+    "frame_samples": 4410,
+    "overlapping_not_independent_taps": true
+  },
+  {
+    "fruit": "CAL-087",
+    "label": 2,
+    "ridge": "1_condenser.wav",
+    "start_44100": 100282,
+    "source": "data/external/caladcad_native/raw/CAL-087/1_condenser.wav",
+    "frame_samples": 4410,
+    "overlapping_not_independent_taps": true
+  },
+  {
+    "fruit": "CAL-087",
+    "label": 2,
+    "ridge": "1_condenser.wav",
+    "start_44100": 101384,
+    "source": "data/external/caladcad_native/raw/CAL-087/1_condenser.wav",
+    "frame_samples": 4410,
+    "overlapping_not_independent_taps": true
+  },
+  {
+    "fruit": "CAL-087",
+    "label": 2,
+    "ridge": "1_condenser.wav",
+    "start_44100": 102486,
+    "source": "data/external/caladcad_native/raw/CAL-087/1_condenser.wav",
+    "frame_samples": 4410,
+    "overlapping_not_independent_taps": true
+  },
+  {
+    "fruit": "CAL-090",
+    "label": 2,
+    "ridge": "1_condenser.wav",
+    "start_44100": 19836,
+    "source": "data/external/caladcad_native/raw/CAL-090/1_condenser.wav",
+    "frame_samples": 4410,
+    "overlapping_not_independent_taps": true
+  },
+  {
+    "fruit": "CAL-090",
+    "label": 2,
+    "ridge": "1_condenser.wav",
+    "start_44100": 20938,
+    "source": "data/external/caladcad_native/raw/CAL-090/1_condenser.wav",
+    "frame_samples": 4410,
+    "overlapping_not_independent_taps": true
+  },
+  {
+    "fruit": "CAL-090",
+    "label": 2,
+    "ridge": "1_condenser.wav",
+    "start_44100": 22040,
+    "source": "data/external/caladcad_native/raw/CAL-090/1_condenser.wav",
+    "frame_samples": 4410,
+    "overlapping_not_independent_taps": true
+  },
+  {
+    "fruit": "CAL-090",
+    "label": 2,
+    "ridge": "1_condenser.wav",
+    "start_44100": 27550,
+    "source": "data/external/caladcad_native/raw/CAL-090/1_condenser.wav",
+    "frame_samples": 4410,
+    "overlapping_not_independent_taps": true
+  },
+  {
+    "fruit": "CAL-090",
+    "label": 2,
+    "ridge": "1_condenser.wav",
+    "start_44100": 28652,
+    "source": "data/external/caladcad_native/raw/CAL-090/1_condenser.wav",
+    "frame_samples": 4410,
+    "overlapping_not_independent_taps": true
+  },
+  {
+    "fruit": "CAL-090",
+    "label": 2,
+    "ridge": "1_condenser.wav",
+    "start_44100": 62814,
+    "source": "data/external/caladcad_native/raw/CAL-090/1_condenser.wav",
+    "frame_samples": 4410,
+    "overlapping_not_independent_taps": true
+  },
+  {
+    "fruit": "CAL-090",
+    "label": 2,
+    "ridge": "1_condenser.wav",
+    "start_44100": 63916,
+    "source": "data/external/caladcad_native/raw/CAL-090/1_condenser.wav",
+    "frame_samples": 4410,
+    "overlapping_not_independent_taps": true
+  },
+  {
+    "fruit": "CAL-090",
+    "label": 2,
+    "ridge": "1_condenser.wav",
+    "start_44100": 80446,
+    "source": "data/external/caladcad_native/raw/CAL-090/1_condenser.wav",
+    "frame_samples": 4410,
+    "overlapping_not_independent_taps": true
+  },
+  {
+    "fruit": "CAL-090",
+    "label": 2,
+    "ridge": "1_condenser.wav",
+    "start_44100": 103588,
+    "source": "data/external/caladcad_native/raw/CAL-090/1_condenser.wav",
+    "frame_samples": 4410,
+    "overlapping_not_independent_taps": true
+  },
+  {
+    "fruit": "CAL-090",
+    "label": 2,
+    "ridge": "1_condenser.wav",
+    "start_44100": 104690,
+    "source": "data/external/caladcad_native/raw/CAL-090/1_condenser.wav",
+    "frame_samples": 4410,
+    "overlapping_not_independent_taps": true
+  },
+  {
+    "fruit": "CAL-090",
+    "label": 2,
+    "ridge": "1_condenser.wav",
+    "start_44100": 105792,
+    "source": "data/external/caladcad_native/raw/CAL-090/1_condenser.wav",
+    "frame_samples": 4410,
+    "overlapping_not_independent_taps": true
+  },
+  {
+    "fruit": "CAL-090",
+    "label": 2,
+    "ridge": "1_condenser.wav",
+    "start_44100": 110200,
+    "source": "data/external/caladcad_native/raw/CAL-090/1_condenser.wav",
+    "frame_samples": 4410,
+    "overlapping_not_independent_taps": true
+  },
+  {
+    "fruit": "CAL-100",
+    "label": 2,
+    "ridge": "1_condenser.wav",
+    "start_44100": 17632,
+    "source": "data/external/caladcad_native/raw/CAL-100/1_condenser.wav",
+    "frame_samples": 4410,
+    "overlapping_not_independent_taps": true
+  },
+  {
+    "fruit": "CAL-100",
+    "label": 2,
+    "ridge": "1_condenser.wav",
+    "start_44100": 18734,
+    "source": "data/external/caladcad_native/raw/CAL-100/1_condenser.wav",
+    "frame_samples": 4410,
+    "overlapping_not_independent_taps": true
+  },
+  {
+    "fruit": "CAL-100",
+    "label": 2,
+    "ridge": "1_condenser.wav",
+    "start_44100": 24244,
+    "source": "data/external/caladcad_native/raw/CAL-100/1_condenser.wav",
+    "frame_samples": 4410,
+    "overlapping_not_independent_taps": true
+  },
+  {
+    "fruit": "CAL-100",
+    "label": 2,
+    "ridge": "1_condenser.wav",
+    "start_44100": 25346,
+    "source": "data/external/caladcad_native/raw/CAL-100/1_condenser.wav",
+    "frame_samples": 4410,
+    "overlapping_not_independent_taps": true
+  },
+  {
+    "fruit": "CAL-100",
+    "label": 2,
+    "ridge": "1_condenser.wav",
+    "start_44100": 26448,
+    "source": "data/external/caladcad_native/raw/CAL-100/1_condenser.wav",
+    "frame_samples": 4410,
+    "overlapping_not_independent_taps": true
+  },
+  {
+    "fruit": "CAL-100",
+    "label": 2,
+    "ridge": "1_condenser.wav",
+    "start_44100": 59508,
+    "source": "data/external/caladcad_native/raw/CAL-100/1_condenser.wav",
+    "frame_samples": 4410,
+    "overlapping_not_independent_taps": true
+  },
+  {
+    "fruit": "CAL-100",
+    "label": 2,
+    "ridge": "1_condenser.wav",
+    "start_44100": 60610,
+    "source": "data/external/caladcad_native/raw/CAL-100/1_condenser.wav",
+    "frame_samples": 4410,
+    "overlapping_not_independent_taps": true
+  },
+  {
+    "fruit": "CAL-100",
+    "label": 2,
+    "ridge": "1_condenser.wav",
+    "start_44100": 65018,
+    "source": "data/external/caladcad_native/raw/CAL-100/1_condenser.wav",
+    "frame_samples": 4410,
+    "overlapping_not_independent_taps": true
+  },
+  {
+    "fruit": "CAL-100",
+    "label": 2,
+    "ridge": "1_condenser.wav",
+    "start_44100": 66120,
+    "source": "data/external/caladcad_native/raw/CAL-100/1_condenser.wav",
+    "frame_samples": 4410,
+    "overlapping_not_independent_taps": true
+  },
+  {
+    "fruit": "CAL-100",
+    "label": 2,
+    "ridge": "1_condenser.wav",
+    "start_44100": 102486,
+    "source": "data/external/caladcad_native/raw/CAL-100/1_condenser.wav",
+    "frame_samples": 4410,
+    "overlapping_not_independent_taps": true
+  },
+  {
+    "fruit": "CAL-100",
+    "label": 2,
+    "ridge": "1_condenser.wav",
+    "start_44100": 107996,
+    "source": "data/external/caladcad_native/raw/CAL-100/1_condenser.wav",
+    "frame_samples": 4410,
+    "overlapping_not_independent_taps": true
+  },
+  {
+    "fruit": "CAL-100",
+    "label": 2,
+    "ridge": "1_condenser.wav",
+    "start_44100": 111302,
+    "source": "data/external/caladcad_native/raw/CAL-100/1_condenser.wav",
+    "frame_samples": 4410,
+    "overlapping_not_independent_taps": true
+  },
+  {
+    "fruit": "CAL-104",
+    "label": 2,
+    "ridge": "1_condenser.wav",
+    "start_44100": 14326,
+    "source": "data/external/caladcad_native/raw/CAL-104/1_condenser.wav",
+    "frame_samples": 4410,
+    "overlapping_not_independent_taps": true
+  },
+  {
+    "fruit": "CAL-104",
+    "label": 2,
+    "ridge": "1_condenser.wav",
+    "start_44100": 15428,
+    "source": "data/external/caladcad_native/raw/CAL-104/1_condenser.wav",
+    "frame_samples": 4410,
+    "overlapping_not_independent_taps": true
+  },
+  {
+    "fruit": "CAL-104",
+    "label": 2,
+    "ridge": "1_condenser.wav",
+    "start_44100": 16530,
+    "source": "data/external/caladcad_native/raw/CAL-104/1_condenser.wav",
+    "frame_samples": 4410,
+    "overlapping_not_independent_taps": true
+  },
+  {
+    "fruit": "CAL-104",
+    "label": 2,
+    "ridge": "1_condenser.wav",
+    "start_44100": 24244,
+    "source": "data/external/caladcad_native/raw/CAL-104/1_condenser.wav",
+    "frame_samples": 4410,
+    "overlapping_not_independent_taps": true
+  },
+  {
+    "fruit": "CAL-104",
+    "label": 2,
+    "ridge": "1_condenser.wav",
+    "start_44100": 25346,
+    "source": "data/external/caladcad_native/raw/CAL-104/1_condenser.wav",
+    "frame_samples": 4410,
+    "overlapping_not_independent_taps": true
+  },
+  {
+    "fruit": "CAL-104",
+    "label": 2,
+    "ridge": "1_condenser.wav",
+    "start_44100": 26448,
+    "source": "data/external/caladcad_native/raw/CAL-104/1_condenser.wav",
+    "frame_samples": 4410,
+    "overlapping_not_independent_taps": true
+  },
+  {
+    "fruit": "CAL-104",
+    "label": 2,
+    "ridge": "1_condenser.wav",
+    "start_44100": 57304,
+    "source": "data/external/caladcad_native/raw/CAL-104/1_condenser.wav",
+    "frame_samples": 4410,
+    "overlapping_not_independent_taps": true
+  },
+  {
+    "fruit": "CAL-104",
+    "label": 2,
+    "ridge": "1_condenser.wav",
+    "start_44100": 58406,
+    "source": "data/external/caladcad_native/raw/CAL-104/1_condenser.wav",
+    "frame_samples": 4410,
+    "overlapping_not_independent_taps": true
+  },
+  {
+    "fruit": "CAL-104",
+    "label": 2,
+    "ridge": "1_condenser.wav",
+    "start_44100": 66120,
+    "source": "data/external/caladcad_native/raw/CAL-104/1_condenser.wav",
+    "frame_samples": 4410,
+    "overlapping_not_independent_taps": true
+  },
+  {
+    "fruit": "CAL-104",
+    "label": 2,
+    "ridge": "1_condenser.wav",
+    "start_44100": 67222,
+    "source": "data/external/caladcad_native/raw/CAL-104/1_condenser.wav",
+    "frame_samples": 4410,
+    "overlapping_not_independent_taps": true
+  },
+  {
+    "fruit": "CAL-104",
+    "label": 2,
+    "ridge": "1_condenser.wav",
+    "start_44100": 107996,
+    "source": "data/external/caladcad_native/raw/CAL-104/1_condenser.wav",
+    "frame_samples": 4410,
+    "overlapping_not_independent_taps": true
+  },
+  {
+    "fruit": "CAL-104",
+    "label": 2,
+    "ridge": "1_condenser.wav",
+    "start_44100": 109098,
+    "source": "data/external/caladcad_native/raw/CAL-104/1_condenser.wav",
+    "frame_samples": 4410,
+    "overlapping_not_independent_taps": true
+  },
+  {
+    "fruit": "CAL-114",
+    "label": 2,
+    "ridge": "1_condenser.wav",
+    "start_44100": 16530,
+    "source": "data/external/caladcad_native/raw/CAL-114/1_condenser.wav",
+    "frame_samples": 4410,
+    "overlapping_not_independent_taps": true
+  },
+  {
+    "fruit": "CAL-114",
+    "label": 2,
+    "ridge": "1_condenser.wav",
+    "start_44100": 17632,
+    "source": "data/external/caladcad_native/raw/CAL-114/1_condenser.wav",
+    "frame_samples": 4410,
+    "overlapping_not_independent_taps": true
+  },
+  {
+    "fruit": "CAL-114",
+    "label": 2,
+    "ridge": "1_condenser.wav",
+    "start_44100": 18734,
+    "source": "data/external/caladcad_native/raw/CAL-114/1_condenser.wav",
+    "frame_samples": 4410,
+    "overlapping_not_independent_taps": true
+  },
+  {
+    "fruit": "CAL-114",
+    "label": 2,
+    "ridge": "1_condenser.wav",
+    "start_44100": 22040,
+    "source": "data/external/caladcad_native/raw/CAL-114/1_condenser.wav",
+    "frame_samples": 4410,
+    "overlapping_not_independent_taps": true
+  },
+  {
+    "fruit": "CAL-114",
+    "label": 2,
+    "ridge": "1_condenser.wav",
+    "start_44100": 23142,
+    "source": "data/external/caladcad_native/raw/CAL-114/1_condenser.wav",
+    "frame_samples": 4410,
+    "overlapping_not_independent_taps": true
+  },
+  {
+    "fruit": "CAL-114",
+    "label": 2,
+    "ridge": "1_condenser.wav",
+    "start_44100": 58406,
+    "source": "data/external/caladcad_native/raw/CAL-114/1_condenser.wav",
+    "frame_samples": 4410,
+    "overlapping_not_independent_taps": true
+  },
+  {
+    "fruit": "CAL-114",
+    "label": 2,
+    "ridge": "1_condenser.wav",
+    "start_44100": 59508,
+    "source": "data/external/caladcad_native/raw/CAL-114/1_condenser.wav",
+    "frame_samples": 4410,
+    "overlapping_not_independent_taps": true
+  },
+  {
+    "fruit": "CAL-114",
+    "label": 2,
+    "ridge": "1_condenser.wav",
+    "start_44100": 60610,
+    "source": "data/external/caladcad_native/raw/CAL-114/1_condenser.wav",
+    "frame_samples": 4410,
+    "overlapping_not_independent_taps": true
+  },
+  {
+    "fruit": "CAL-114",
+    "label": 2,
+    "ridge": "1_condenser.wav",
+    "start_44100": 100282,
+    "source": "data/external/caladcad_native/raw/CAL-114/1_condenser.wav",
+    "frame_samples": 4410,
+    "overlapping_not_independent_taps": true
+  },
+  {
+    "fruit": "CAL-114",
+    "label": 2,
+    "ridge": "1_condenser.wav",
+    "start_44100": 101384,
+    "source": "data/external/caladcad_native/raw/CAL-114/1_condenser.wav",
+    "frame_samples": 4410,
+    "overlapping_not_independent_taps": true
+  },
+  {
+    "fruit": "CAL-114",
+    "label": 2,
+    "ridge": "1_condenser.wav",
+    "start_44100": 102486,
+    "source": "data/external/caladcad_native/raw/CAL-114/1_condenser.wav",
+    "frame_samples": 4410,
+    "overlapping_not_independent_taps": true
+  },
+  {
+    "fruit": "CAL-114",
+    "label": 2,
+    "ridge": "1_condenser.wav",
+    "start_44100": 107996,
+    "source": "data/external/caladcad_native/raw/CAL-114/1_condenser.wav",
+    "frame_samples": 4410,
+    "overlapping_not_independent_taps": true
+  },
+  {
+    "fruit": "CAL-116",
+    "label": 2,
+    "ridge": "1_condenser.wav",
+    "start_44100": 16530,
+    "source": "data/external/caladcad_native/raw/CAL-116/1_condenser.wav",
+    "frame_samples": 4410,
+    "overlapping_not_independent_taps": true
+  },
+  {
+    "fruit": "CAL-116",
+    "label": 2,
+    "ridge": "1_condenser.wav",
+    "start_44100": 17632,
+    "source": "data/external/caladcad_native/raw/CAL-116/1_condenser.wav",
+    "frame_samples": 4410,
+    "overlapping_not_independent_taps": true
+  },
+  {
+    "fruit": "CAL-116",
+    "label": 2,
+    "ridge": "1_condenser.wav",
+    "start_44100": 18734,
+    "source": "data/external/caladcad_native/raw/CAL-116/1_condenser.wav",
+    "frame_samples": 4410,
+    "overlapping_not_independent_taps": true
+  },
+  {
+    "fruit": "CAL-116",
+    "label": 2,
+    "ridge": "1_condenser.wav",
+    "start_44100": 23142,
+    "source": "data/external/caladcad_native/raw/CAL-116/1_condenser.wav",
+    "frame_samples": 4410,
+    "overlapping_not_independent_taps": true
+  },
+  {
+    "fruit": "CAL-116",
+    "label": 2,
+    "ridge": "1_condenser.wav",
+    "start_44100": 24244,
+    "source": "data/external/caladcad_native/raw/CAL-116/1_condenser.wav",
+    "frame_samples": 4410,
+    "overlapping_not_independent_taps": true
+  },
+  {
+    "fruit": "CAL-116",
+    "label": 2,
+    "ridge": "1_condenser.wav",
+    "start_44100": 25346,
+    "source": "data/external/caladcad_native/raw/CAL-116/1_condenser.wav",
+    "frame_samples": 4410,
+    "overlapping_not_independent_taps": true
+  },
+  {
+    "fruit": "CAL-116",
+    "label": 2,
+    "ridge": "1_condenser.wav",
+    "start_44100": 60610,
+    "source": "data/external/caladcad_native/raw/CAL-116/1_condenser.wav",
+    "frame_samples": 4410,
+    "overlapping_not_independent_taps": true
+  },
+  {
+    "fruit": "CAL-116",
+    "label": 2,
+    "ridge": "1_condenser.wav",
+    "start_44100": 65018,
+    "source": "data/external/caladcad_native/raw/CAL-116/1_condenser.wav",
+    "frame_samples": 4410,
+    "overlapping_not_independent_taps": true
+  },
+  {
+    "fruit": "CAL-116",
+    "label": 2,
+    "ridge": "1_condenser.wav",
+    "start_44100": 66120,
+    "source": "data/external/caladcad_native/raw/CAL-116/1_condenser.wav",
+    "frame_samples": 4410,
+    "overlapping_not_independent_taps": true
+  },
+  {
+    "fruit": "CAL-116",
+    "label": 2,
+    "ridge": "1_condenser.wav",
+    "start_44100": 69426,
+    "source": "data/external/caladcad_native/raw/CAL-116/1_condenser.wav",
+    "frame_samples": 4410,
+    "overlapping_not_independent_taps": true
+  },
+  {
+    "fruit": "CAL-116",
+    "label": 2,
+    "ridge": "1_condenser.wav",
+    "start_44100": 107996,
+    "source": "data/external/caladcad_native/raw/CAL-116/1_condenser.wav",
+    "frame_samples": 4410,
+    "overlapping_not_independent_taps": true
+  },
+  {
+    "fruit": "CAL-116",
+    "label": 2,
+    "ridge": "1_condenser.wav",
+    "start_44100": 109098,
+    "source": "data/external/caladcad_native/raw/CAL-116/1_condenser.wav",
+    "frame_samples": 4410,
+    "overlapping_not_independent_taps": true
+  },
+  {
+    "fruit": "CAL-125",
+    "label": 2,
+    "ridge": "1_condenser.wav",
+    "start_44100": 15428,
+    "source": "data/external/caladcad_native/raw/CAL-125/1_condenser.wav",
+    "frame_samples": 4410,
+    "overlapping_not_independent_taps": true
+  },
+  {
+    "fruit": "CAL-125",
+    "label": 2,
+    "ridge": "1_condenser.wav",
+    "start_44100": 16530,
+    "source": "data/external/caladcad_native/raw/CAL-125/1_condenser.wav",
+    "frame_samples": 4410,
+    "overlapping_not_independent_taps": true
+  },
+  {
+    "fruit": "CAL-125",
+    "label": 2,
+    "ridge": "1_condenser.wav",
+    "start_44100": 17632,
+    "source": "data/external/caladcad_native/raw/CAL-125/1_condenser.wav",
+    "frame_samples": 4410,
+    "overlapping_not_independent_taps": true
+  },
+  {
+    "fruit": "CAL-125",
+    "label": 2,
+    "ridge": "1_condenser.wav",
+    "start_44100": 57304,
+    "source": "data/external/caladcad_native/raw/CAL-125/1_condenser.wav",
+    "frame_samples": 4410,
+    "overlapping_not_independent_taps": true
+  },
+  {
+    "fruit": "CAL-125",
+    "label": 2,
+    "ridge": "1_condenser.wav",
+    "start_44100": 58406,
+    "source": "data/external/caladcad_native/raw/CAL-125/1_condenser.wav",
+    "frame_samples": 4410,
+    "overlapping_not_independent_taps": true
+  },
+  {
+    "fruit": "CAL-125",
+    "label": 2,
+    "ridge": "1_condenser.wav",
+    "start_44100": 59508,
+    "source": "data/external/caladcad_native/raw/CAL-125/1_condenser.wav",
+    "frame_samples": 4410,
+    "overlapping_not_independent_taps": true
+  },
+  {
+    "fruit": "CAL-125",
+    "label": 2,
+    "ridge": "1_condenser.wav",
+    "start_44100": 63916,
+    "source": "data/external/caladcad_native/raw/CAL-125/1_condenser.wav",
+    "frame_samples": 4410,
+    "overlapping_not_independent_taps": true
+  },
+  {
+    "fruit": "CAL-125",
+    "label": 2,
+    "ridge": "1_condenser.wav",
+    "start_44100": 65018,
+    "source": "data/external/caladcad_native/raw/CAL-125/1_condenser.wav",
+    "frame_samples": 4410,
+    "overlapping_not_independent_taps": true
+  },
+  {
+    "fruit": "CAL-125",
+    "label": 2,
+    "ridge": "1_condenser.wav",
+    "start_44100": 99180,
+    "source": "data/external/caladcad_native/raw/CAL-125/1_condenser.wav",
+    "frame_samples": 4410,
+    "overlapping_not_independent_taps": true
+  },
+  {
+    "fruit": "CAL-125",
+    "label": 2,
+    "ridge": "1_condenser.wav",
+    "start_44100": 100282,
+    "source": "data/external/caladcad_native/raw/CAL-125/1_condenser.wav",
+    "frame_samples": 4410,
+    "overlapping_not_independent_taps": true
+  },
+  {
+    "fruit": "CAL-125",
+    "label": 2,
+    "ridge": "1_condenser.wav",
+    "start_44100": 101384,
+    "source": "data/external/caladcad_native/raw/CAL-125/1_condenser.wav",
+    "frame_samples": 4410,
+    "overlapping_not_independent_taps": true
+  },
+  {
+    "fruit": "CAL-125",
+    "label": 2,
+    "ridge": "1_condenser.wav",
+    "start_44100": 106894,
+    "source": "data/external/caladcad_native/raw/CAL-125/1_condenser.wav",
+    "frame_samples": 4410,
+    "overlapping_not_independent_taps": true
+  },
+  {
+    "fruit": "CAL-001",
+    "label": 0,
+    "ridge": "2_condenser.wav",
+    "start_44100": 30856,
+    "source": "data/external/caladcad_native/raw/CAL-001/2_condenser.wav",
+    "frame_samples": 4410,
+    "overlapping_not_independent_taps": true
+  },
+  {
+    "fruit": "CAL-001",
+    "label": 0,
+    "ridge": "2_condenser.wav",
+    "start_44100": 31958,
+    "source": "data/external/caladcad_native/raw/CAL-001/2_condenser.wav",
+    "frame_samples": 4410,
+    "overlapping_not_independent_taps": true
+  },
+  {
+    "fruit": "CAL-001",
+    "label": 0,
+    "ridge": "2_condenser.wav",
+    "start_44100": 33060,
+    "source": "data/external/caladcad_native/raw/CAL-001/2_condenser.wav",
+    "frame_samples": 4410,
+    "overlapping_not_independent_taps": true
+  },
+  {
+    "fruit": "CAL-001",
+    "label": 0,
+    "ridge": "2_condenser.wav",
+    "start_44100": 35264,
+    "source": "data/external/caladcad_native/raw/CAL-001/2_condenser.wav",
+    "frame_samples": 4410,
+    "overlapping_not_independent_taps": true
+  },
+  {
+    "fruit": "CAL-001",
+    "label": 0,
+    "ridge": "2_condenser.wav",
+    "start_44100": 36366,
+    "source": "data/external/caladcad_native/raw/CAL-001/2_condenser.wav",
+    "frame_samples": 4410,
+    "overlapping_not_independent_taps": true
+  },
+  {
+    "fruit": "CAL-001",
+    "label": 0,
+    "ridge": "2_condenser.wav",
+    "start_44100": 78242,
+    "source": "data/external/caladcad_native/raw/CAL-001/2_condenser.wav",
+    "frame_samples": 4410,
+    "overlapping_not_independent_taps": true
+  },
+  {
+    "fruit": "CAL-001",
+    "label": 0,
+    "ridge": "2_condenser.wav",
+    "start_44100": 79344,
+    "source": "data/external/caladcad_native/raw/CAL-001/2_condenser.wav",
+    "frame_samples": 4410,
+    "overlapping_not_independent_taps": true
+  },
+  {
+    "fruit": "CAL-001",
+    "label": 0,
+    "ridge": "2_condenser.wav",
+    "start_44100": 80446,
+    "source": "data/external/caladcad_native/raw/CAL-001/2_condenser.wav",
+    "frame_samples": 4410,
+    "overlapping_not_independent_taps": true
+  },
+  {
+    "fruit": "CAL-001",
+    "label": 0,
+    "ridge": "2_condenser.wav",
+    "start_44100": 82650,
+    "source": "data/external/caladcad_native/raw/CAL-001/2_condenser.wav",
+    "frame_samples": 4410,
+    "overlapping_not_independent_taps": true
+  },
+  {
+    "fruit": "CAL-001",
+    "label": 0,
+    "ridge": "2_condenser.wav",
+    "start_44100": 83752,
+    "source": "data/external/caladcad_native/raw/CAL-001/2_condenser.wav",
+    "frame_samples": 4410,
+    "overlapping_not_independent_taps": true
+  },
+  {
+    "fruit": "CAL-001",
+    "label": 0,
+    "ridge": "2_condenser.wav",
+    "start_44100": 126730,
+    "source": "data/external/caladcad_native/raw/CAL-001/2_condenser.wav",
+    "frame_samples": 4410,
+    "overlapping_not_independent_taps": true
+  },
+  {
+    "fruit": "CAL-001",
+    "label": 0,
+    "ridge": "2_condenser.wav",
+    "start_44100": 127832,
+    "source": "data/external/caladcad_native/raw/CAL-001/2_condenser.wav",
+    "frame_samples": 4410,
+    "overlapping_not_independent_taps": true
+  },
+  {
+    "fruit": "CAL-009",
+    "label": 1,
+    "ridge": "2_condenser.wav",
+    "start_44100": 30856,
+    "source": "data/external/caladcad_native/raw/CAL-009/2_condenser.wav",
+    "frame_samples": 4410,
+    "overlapping_not_independent_taps": true
+  },
+  {
+    "fruit": "CAL-009",
+    "label": 1,
+    "ridge": "2_condenser.wav",
+    "start_44100": 31958,
+    "source": "data/external/caladcad_native/raw/CAL-009/2_condenser.wav",
+    "frame_samples": 4410,
+    "overlapping_not_independent_taps": true
+  },
+  {
+    "fruit": "CAL-009",
+    "label": 1,
+    "ridge": "2_condenser.wav",
+    "start_44100": 33060,
+    "source": "data/external/caladcad_native/raw/CAL-009/2_condenser.wav",
+    "frame_samples": 4410,
+    "overlapping_not_independent_taps": true
+  },
+  {
+    "fruit": "CAL-009",
+    "label": 1,
+    "ridge": "2_condenser.wav",
+    "start_44100": 35264,
+    "source": "data/external/caladcad_native/raw/CAL-009/2_condenser.wav",
+    "frame_samples": 4410,
+    "overlapping_not_independent_taps": true
+  },
+  {
+    "fruit": "CAL-009",
+    "label": 1,
+    "ridge": "2_condenser.wav",
+    "start_44100": 36366,
+    "source": "data/external/caladcad_native/raw/CAL-009/2_condenser.wav",
+    "frame_samples": 4410,
+    "overlapping_not_independent_taps": true
+  },
+  {
+    "fruit": "CAL-009",
+    "label": 1,
+    "ridge": "2_condenser.wav",
+    "start_44100": 37468,
+    "source": "data/external/caladcad_native/raw/CAL-009/2_condenser.wav",
+    "frame_samples": 4410,
+    "overlapping_not_independent_taps": true
+  },
+  {
+    "fruit": "CAL-009",
+    "label": 1,
+    "ridge": "2_condenser.wav",
+    "start_44100": 47386,
+    "source": "data/external/caladcad_native/raw/CAL-009/2_condenser.wav",
+    "frame_samples": 4410,
+    "overlapping_not_independent_taps": true
+  },
+  {
+    "fruit": "CAL-009",
+    "label": 1,
+    "ridge": "2_condenser.wav",
+    "start_44100": 79344,
+    "source": "data/external/caladcad_native/raw/CAL-009/2_condenser.wav",
+    "frame_samples": 4410,
+    "overlapping_not_independent_taps": true
+  },
+  {
+    "fruit": "CAL-009",
+    "label": 1,
+    "ridge": "2_condenser.wav",
+    "start_44100": 80446,
+    "source": "data/external/caladcad_native/raw/CAL-009/2_condenser.wav",
+    "frame_samples": 4410,
+    "overlapping_not_independent_taps": true
+  },
+  {
+    "fruit": "CAL-009",
+    "label": 1,
+    "ridge": "2_condenser.wav",
+    "start_44100": 94772,
+    "source": "data/external/caladcad_native/raw/CAL-009/2_condenser.wav",
+    "frame_samples": 4410,
+    "overlapping_not_independent_taps": true
+  },
+  {
+    "fruit": "CAL-009",
+    "label": 1,
+    "ridge": "2_condenser.wav",
+    "start_44100": 126730,
+    "source": "data/external/caladcad_native/raw/CAL-009/2_condenser.wav",
+    "frame_samples": 4410,
+    "overlapping_not_independent_taps": true
+  },
+  {
+    "fruit": "CAL-009",
+    "label": 1,
+    "ridge": "2_condenser.wav",
+    "start_44100": 127832,
+    "source": "data/external/caladcad_native/raw/CAL-009/2_condenser.wav",
+    "frame_samples": 4410,
+    "overlapping_not_independent_taps": true
+  },
+  {
+    "fruit": "CAL-021",
+    "label": 1,
+    "ridge": "2_condenser.wav",
+    "start_44100": 14326,
+    "source": "data/external/caladcad_native/raw/CAL-021/2_condenser.wav",
+    "frame_samples": 4410,
+    "overlapping_not_independent_taps": true
+  },
+  {
+    "fruit": "CAL-021",
+    "label": 1,
+    "ridge": "2_condenser.wav",
+    "start_44100": 15428,
+    "source": "data/external/caladcad_native/raw/CAL-021/2_condenser.wav",
+    "frame_samples": 4410,
+    "overlapping_not_independent_taps": true
+  },
+  {
+    "fruit": "CAL-021",
+    "label": 1,
+    "ridge": "2_condenser.wav",
+    "start_44100": 18734,
+    "source": "data/external/caladcad_native/raw/CAL-021/2_condenser.wav",
+    "frame_samples": 4410,
+    "overlapping_not_independent_taps": true
+  },
+  {
+    "fruit": "CAL-021",
+    "label": 1,
+    "ridge": "2_condenser.wav",
+    "start_44100": 59508,
+    "source": "data/external/caladcad_native/raw/CAL-021/2_condenser.wav",
+    "frame_samples": 4410,
+    "overlapping_not_independent_taps": true
+  },
+  {
+    "fruit": "CAL-021",
+    "label": 1,
+    "ridge": "2_condenser.wav",
+    "start_44100": 60610,
+    "source": "data/external/caladcad_native/raw/CAL-021/2_condenser.wav",
+    "frame_samples": 4410,
+    "overlapping_not_independent_taps": true
+  },
+  {
+    "fruit": "CAL-021",
+    "label": 1,
+    "ridge": "2_condenser.wav",
+    "start_44100": 63916,
+    "source": "data/external/caladcad_native/raw/CAL-021/2_condenser.wav",
+    "frame_samples": 4410,
+    "overlapping_not_independent_taps": true
+  },
+  {
+    "fruit": "CAL-021",
+    "label": 1,
+    "ridge": "2_condenser.wav",
+    "start_44100": 65018,
+    "source": "data/external/caladcad_native/raw/CAL-021/2_condenser.wav",
+    "frame_samples": 4410,
+    "overlapping_not_independent_taps": true
+  },
+  {
+    "fruit": "CAL-021",
+    "label": 1,
+    "ridge": "2_condenser.wav",
+    "start_44100": 104690,
+    "source": "data/external/caladcad_native/raw/CAL-021/2_condenser.wav",
+    "frame_samples": 4410,
+    "overlapping_not_independent_taps": true
+  },
+  {
+    "fruit": "CAL-021",
+    "label": 1,
+    "ridge": "2_condenser.wav",
+    "start_44100": 105792,
+    "source": "data/external/caladcad_native/raw/CAL-021/2_condenser.wav",
+    "frame_samples": 4410,
+    "overlapping_not_independent_taps": true
+  },
+  {
+    "fruit": "CAL-021",
+    "label": 1,
+    "ridge": "2_condenser.wav",
+    "start_44100": 106894,
+    "source": "data/external/caladcad_native/raw/CAL-021/2_condenser.wav",
+    "frame_samples": 4410,
+    "overlapping_not_independent_taps": true
+  },
+  {
+    "fruit": "CAL-021",
+    "label": 1,
+    "ridge": "2_condenser.wav",
+    "start_44100": 107996,
+    "source": "data/external/caladcad_native/raw/CAL-021/2_condenser.wav",
+    "frame_samples": 4410,
+    "overlapping_not_independent_taps": true
+  },
+  {
+    "fruit": "CAL-021",
+    "label": 1,
+    "ridge": "2_condenser.wav",
+    "start_44100": 109098,
+    "source": "data/external/caladcad_native/raw/CAL-021/2_condenser.wav",
+    "frame_samples": 4410,
+    "overlapping_not_independent_taps": true
+  },
+  {
+    "fruit": "CAL-023",
+    "label": 1,
+    "ridge": "2_condenser.wav",
+    "start_44100": 16530,
+    "source": "data/external/caladcad_native/raw/CAL-023/2_condenser.wav",
+    "frame_samples": 4410,
+    "overlapping_not_independent_taps": true
+  },
+  {
+    "fruit": "CAL-023",
+    "label": 1,
+    "ridge": "2_condenser.wav",
+    "start_44100": 19836,
+    "source": "data/external/caladcad_native/raw/CAL-023/2_condenser.wav",
+    "frame_samples": 4410,
+    "overlapping_not_independent_taps": true
+  },
+  {
+    "fruit": "CAL-023",
+    "label": 1,
+    "ridge": "2_condenser.wav",
+    "start_44100": 20938,
+    "source": "data/external/caladcad_native/raw/CAL-023/2_condenser.wav",
+    "frame_samples": 4410,
+    "overlapping_not_independent_taps": true
+  },
+  {
+    "fruit": "CAL-023",
+    "label": 1,
+    "ridge": "2_condenser.wav",
+    "start_44100": 22040,
+    "source": "data/external/caladcad_native/raw/CAL-023/2_condenser.wav",
+    "frame_samples": 4410,
+    "overlapping_not_independent_taps": true
+  },
+  {
+    "fruit": "CAL-023",
+    "label": 1,
+    "ridge": "2_condenser.wav",
+    "start_44100": 63916,
+    "source": "data/external/caladcad_native/raw/CAL-023/2_condenser.wav",
+    "frame_samples": 4410,
+    "overlapping_not_independent_taps": true
+  },
+  {
+    "fruit": "CAL-023",
+    "label": 1,
+    "ridge": "2_condenser.wav",
+    "start_44100": 65018,
+    "source": "data/external/caladcad_native/raw/CAL-023/2_condenser.wav",
+    "frame_samples": 4410,
+    "overlapping_not_independent_taps": true
+  },
+  {
+    "fruit": "CAL-023",
+    "label": 1,
+    "ridge": "2_condenser.wav",
+    "start_44100": 67222,
+    "source": "data/external/caladcad_native/raw/CAL-023/2_condenser.wav",
+    "frame_samples": 4410,
+    "overlapping_not_independent_taps": true
+  },
+  {
+    "fruit": "CAL-023",
+    "label": 1,
+    "ridge": "2_condenser.wav",
+    "start_44100": 68324,
+    "source": "data/external/caladcad_native/raw/CAL-023/2_condenser.wav",
+    "frame_samples": 4410,
+    "overlapping_not_independent_taps": true
+  },
+  {
+    "fruit": "CAL-023",
+    "label": 1,
+    "ridge": "2_condenser.wav",
+    "start_44100": 69426,
+    "source": "data/external/caladcad_native/raw/CAL-023/2_condenser.wav",
+    "frame_samples": 4410,
+    "overlapping_not_independent_taps": true
+  },
+  {
+    "fruit": "CAL-023",
+    "label": 1,
+    "ridge": "2_condenser.wav",
+    "start_44100": 115710,
+    "source": "data/external/caladcad_native/raw/CAL-023/2_condenser.wav",
+    "frame_samples": 4410,
+    "overlapping_not_independent_taps": true
+  },
+  {
+    "fruit": "CAL-023",
+    "label": 1,
+    "ridge": "2_condenser.wav",
+    "start_44100": 116812,
+    "source": "data/external/caladcad_native/raw/CAL-023/2_condenser.wav",
+    "frame_samples": 4410,
+    "overlapping_not_independent_taps": true
+  },
+  {
+    "fruit": "CAL-023",
+    "label": 1,
+    "ridge": "2_condenser.wav",
+    "start_44100": 117914,
+    "source": "data/external/caladcad_native/raw/CAL-023/2_condenser.wav",
+    "frame_samples": 4410,
+    "overlapping_not_independent_taps": true
+  },
+  {
+    "fruit": "CAL-028",
+    "label": 1,
+    "ridge": "2_condenser.wav",
+    "start_44100": 14326,
+    "source": "data/external/caladcad_native/raw/CAL-028/2_condenser.wav",
+    "frame_samples": 4410,
+    "overlapping_not_independent_taps": true
+  },
+  {
+    "fruit": "CAL-028",
+    "label": 1,
+    "ridge": "2_condenser.wav",
+    "start_44100": 15428,
+    "source": "data/external/caladcad_native/raw/CAL-028/2_condenser.wav",
+    "frame_samples": 4410,
+    "overlapping_not_independent_taps": true
+  },
+  {
+    "fruit": "CAL-028",
+    "label": 1,
+    "ridge": "2_condenser.wav",
+    "start_44100": 16530,
+    "source": "data/external/caladcad_native/raw/CAL-028/2_condenser.wav",
+    "frame_samples": 4410,
+    "overlapping_not_independent_taps": true
+  },
+  {
+    "fruit": "CAL-028",
+    "label": 1,
+    "ridge": "2_condenser.wav",
+    "start_44100": 56202,
+    "source": "data/external/caladcad_native/raw/CAL-028/2_condenser.wav",
+    "frame_samples": 4410,
+    "overlapping_not_independent_taps": true
+  },
+  {
+    "fruit": "CAL-028",
+    "label": 1,
+    "ridge": "2_condenser.wav",
+    "start_44100": 57304,
+    "source": "data/external/caladcad_native/raw/CAL-028/2_condenser.wav",
+    "frame_samples": 4410,
+    "overlapping_not_independent_taps": true
+  },
+  {
+    "fruit": "CAL-028",
+    "label": 1,
+    "ridge": "2_condenser.wav",
+    "start_44100": 58406,
+    "source": "data/external/caladcad_native/raw/CAL-028/2_condenser.wav",
+    "frame_samples": 4410,
+    "overlapping_not_independent_taps": true
+  },
+  {
+    "fruit": "CAL-028",
+    "label": 1,
+    "ridge": "2_condenser.wav",
+    "start_44100": 62814,
+    "source": "data/external/caladcad_native/raw/CAL-028/2_condenser.wav",
+    "frame_samples": 4410,
+    "overlapping_not_independent_taps": true
+  },
+  {
+    "fruit": "CAL-028",
+    "label": 1,
+    "ridge": "2_condenser.wav",
+    "start_44100": 96976,
+    "source": "data/external/caladcad_native/raw/CAL-028/2_condenser.wav",
+    "frame_samples": 4410,
+    "overlapping_not_independent_taps": true
+  },
+  {
+    "fruit": "CAL-028",
+    "label": 1,
+    "ridge": "2_condenser.wav",
+    "start_44100": 98078,
+    "source": "data/external/caladcad_native/raw/CAL-028/2_condenser.wav",
+    "frame_samples": 4410,
+    "overlapping_not_independent_taps": true
+  },
+  {
+    "fruit": "CAL-028",
+    "label": 1,
+    "ridge": "2_condenser.wav",
+    "start_44100": 99180,
+    "source": "data/external/caladcad_native/raw/CAL-028/2_condenser.wav",
+    "frame_samples": 4410,
+    "overlapping_not_independent_taps": true
+  },
+  {
+    "fruit": "CAL-028",
+    "label": 1,
+    "ridge": "2_condenser.wav",
+    "start_44100": 100282,
+    "source": "data/external/caladcad_native/raw/CAL-028/2_condenser.wav",
+    "frame_samples": 4410,
+    "overlapping_not_independent_taps": true
+  },
+  {
+    "fruit": "CAL-028",
+    "label": 1,
+    "ridge": "2_condenser.wav",
+    "start_44100": 104690,
+    "source": "data/external/caladcad_native/raw/CAL-028/2_condenser.wav",
+    "frame_samples": 4410,
+    "overlapping_not_independent_taps": true
+  },
+  {
+    "fruit": "CAL-031",
+    "label": 1,
+    "ridge": "2_condenser.wav",
+    "start_44100": 18734,
+    "source": "data/external/caladcad_native/raw/CAL-031/2_condenser.wav",
+    "frame_samples": 4410,
+    "overlapping_not_independent_taps": true
+  },
+  {
+    "fruit": "CAL-031",
+    "label": 1,
+    "ridge": "2_condenser.wav",
+    "start_44100": 19836,
+    "source": "data/external/caladcad_native/raw/CAL-031/2_condenser.wav",
+    "frame_samples": 4410,
+    "overlapping_not_independent_taps": true
+  },
+  {
+    "fruit": "CAL-031",
+    "label": 1,
+    "ridge": "2_condenser.wav",
+    "start_44100": 20938,
+    "source": "data/external/caladcad_native/raw/CAL-031/2_condenser.wav",
+    "frame_samples": 4410,
+    "overlapping_not_independent_taps": true
+  },
+  {
+    "fruit": "CAL-031",
+    "label": 1,
+    "ridge": "2_condenser.wav",
+    "start_44100": 59508,
+    "source": "data/external/caladcad_native/raw/CAL-031/2_condenser.wav",
+    "frame_samples": 4410,
+    "overlapping_not_independent_taps": true
+  },
+  {
+    "fruit": "CAL-031",
+    "label": 1,
+    "ridge": "2_condenser.wav",
+    "start_44100": 60610,
+    "source": "data/external/caladcad_native/raw/CAL-031/2_condenser.wav",
+    "frame_samples": 4410,
+    "overlapping_not_independent_taps": true
+  },
+  {
+    "fruit": "CAL-031",
+    "label": 1,
+    "ridge": "2_condenser.wav",
+    "start_44100": 61712,
+    "source": "data/external/caladcad_native/raw/CAL-031/2_condenser.wav",
+    "frame_samples": 4410,
+    "overlapping_not_independent_taps": true
+  },
+  {
+    "fruit": "CAL-031",
+    "label": 1,
+    "ridge": "2_condenser.wav",
+    "start_44100": 62814,
+    "source": "data/external/caladcad_native/raw/CAL-031/2_condenser.wav",
+    "frame_samples": 4410,
+    "overlapping_not_independent_taps": true
+  },
+  {
+    "fruit": "CAL-031",
+    "label": 1,
+    "ridge": "2_condenser.wav",
+    "start_44100": 67222,
+    "source": "data/external/caladcad_native/raw/CAL-031/2_condenser.wav",
+    "frame_samples": 4410,
+    "overlapping_not_independent_taps": true
+  },
+  {
+    "fruit": "CAL-031",
+    "label": 1,
+    "ridge": "2_condenser.wav",
+    "start_44100": 101384,
+    "source": "data/external/caladcad_native/raw/CAL-031/2_condenser.wav",
+    "frame_samples": 4410,
+    "overlapping_not_independent_taps": true
+  },
+  {
+    "fruit": "CAL-031",
+    "label": 1,
+    "ridge": "2_condenser.wav",
+    "start_44100": 102486,
+    "source": "data/external/caladcad_native/raw/CAL-031/2_condenser.wav",
+    "frame_samples": 4410,
+    "overlapping_not_independent_taps": true
+  },
+  {
+    "fruit": "CAL-031",
+    "label": 1,
+    "ridge": "2_condenser.wav",
+    "start_44100": 103588,
+    "source": "data/external/caladcad_native/raw/CAL-031/2_condenser.wav",
+    "frame_samples": 4410,
+    "overlapping_not_independent_taps": true
+  },
+  {
+    "fruit": "CAL-031",
+    "label": 1,
+    "ridge": "2_condenser.wav",
+    "start_44100": 104690,
+    "source": "data/external/caladcad_native/raw/CAL-031/2_condenser.wav",
+    "frame_samples": 4410,
+    "overlapping_not_independent_taps": true
+  },
+  {
+    "fruit": "CAL-046",
+    "label": 2,
+    "ridge": "2_condenser.wav",
+    "start_44100": 18734,
+    "source": "data/external/caladcad_native/raw/CAL-046/2_condenser.wav",
+    "frame_samples": 4410,
+    "overlapping_not_independent_taps": true
+  },
+  {
+    "fruit": "CAL-046",
+    "label": 2,
+    "ridge": "2_condenser.wav",
+    "start_44100": 19836,
+    "source": "data/external/caladcad_native/raw/CAL-046/2_condenser.wav",
+    "frame_samples": 4410,
+    "overlapping_not_independent_taps": true
+  },
+  {
+    "fruit": "CAL-046",
+    "label": 2,
+    "ridge": "2_condenser.wav",
+    "start_44100": 20938,
+    "source": "data/external/caladcad_native/raw/CAL-046/2_condenser.wav",
+    "frame_samples": 4410,
+    "overlapping_not_independent_taps": true
+  },
+  {
+    "fruit": "CAL-046",
+    "label": 2,
+    "ridge": "2_condenser.wav",
+    "start_44100": 23142,
+    "source": "data/external/caladcad_native/raw/CAL-046/2_condenser.wav",
+    "frame_samples": 4410,
+    "overlapping_not_independent_taps": true
+  },
+  {
+    "fruit": "CAL-046",
+    "label": 2,
+    "ridge": "2_condenser.wav",
+    "start_44100": 68324,
+    "source": "data/external/caladcad_native/raw/CAL-046/2_condenser.wav",
+    "frame_samples": 4410,
+    "overlapping_not_independent_taps": true
+  },
+  {
+    "fruit": "CAL-046",
+    "label": 2,
+    "ridge": "2_condenser.wav",
+    "start_44100": 69426,
+    "source": "data/external/caladcad_native/raw/CAL-046/2_condenser.wav",
+    "frame_samples": 4410,
+    "overlapping_not_independent_taps": true
+  },
+  {
+    "fruit": "CAL-046",
+    "label": 2,
+    "ridge": "2_condenser.wav",
+    "start_44100": 71630,
+    "source": "data/external/caladcad_native/raw/CAL-046/2_condenser.wav",
+    "frame_samples": 4410,
+    "overlapping_not_independent_taps": true
+  },
+  {
+    "fruit": "CAL-046",
+    "label": 2,
+    "ridge": "2_condenser.wav",
+    "start_44100": 72732,
+    "source": "data/external/caladcad_native/raw/CAL-046/2_condenser.wav",
+    "frame_samples": 4410,
+    "overlapping_not_independent_taps": true
+  },
+  {
+    "fruit": "CAL-046",
+    "label": 2,
+    "ridge": "2_condenser.wav",
+    "start_44100": 116812,
+    "source": "data/external/caladcad_native/raw/CAL-046/2_condenser.wav",
+    "frame_samples": 4410,
+    "overlapping_not_independent_taps": true
+  },
+  {
+    "fruit": "CAL-046",
+    "label": 2,
+    "ridge": "2_condenser.wav",
+    "start_44100": 117914,
+    "source": "data/external/caladcad_native/raw/CAL-046/2_condenser.wav",
+    "frame_samples": 4410,
+    "overlapping_not_independent_taps": true
+  },
+  {
+    "fruit": "CAL-046",
+    "label": 2,
+    "ridge": "2_condenser.wav",
+    "start_44100": 120118,
+    "source": "data/external/caladcad_native/raw/CAL-046/2_condenser.wav",
+    "frame_samples": 4410,
+    "overlapping_not_independent_taps": true
+  },
+  {
+    "fruit": "CAL-046",
+    "label": 2,
+    "ridge": "2_condenser.wav",
+    "start_44100": 121220,
+    "source": "data/external/caladcad_native/raw/CAL-046/2_condenser.wav",
+    "frame_samples": 4410,
+    "overlapping_not_independent_taps": true
+  },
+  {
+    "fruit": "CAL-056",
+    "label": 2,
+    "ridge": "2_condenser.wav",
+    "start_44100": 13224,
+    "source": "data/external/caladcad_native/raw/CAL-056/2_condenser.wav",
+    "frame_samples": 4410,
+    "overlapping_not_independent_taps": true
+  },
+  {
+    "fruit": "CAL-056",
+    "label": 2,
+    "ridge": "2_condenser.wav",
+    "start_44100": 14326,
+    "source": "data/external/caladcad_native/raw/CAL-056/2_condenser.wav",
+    "frame_samples": 4410,
+    "overlapping_not_independent_taps": true
+  },
+  {
+    "fruit": "CAL-056",
+    "label": 2,
+    "ridge": "2_condenser.wav",
+    "start_44100": 15428,
+    "source": "data/external/caladcad_native/raw/CAL-056/2_condenser.wav",
+    "frame_samples": 4410,
+    "overlapping_not_independent_taps": true
+  },
+  {
+    "fruit": "CAL-056",
+    "label": 2,
+    "ridge": "2_condenser.wav",
+    "start_44100": 16530,
+    "source": "data/external/caladcad_native/raw/CAL-056/2_condenser.wav",
+    "frame_samples": 4410,
+    "overlapping_not_independent_taps": true
+  },
+  {
+    "fruit": "CAL-056",
+    "label": 2,
+    "ridge": "2_condenser.wav",
+    "start_44100": 17632,
+    "source": "data/external/caladcad_native/raw/CAL-056/2_condenser.wav",
+    "frame_samples": 4410,
+    "overlapping_not_independent_taps": true
+  },
+  {
+    "fruit": "CAL-056",
+    "label": 2,
+    "ridge": "2_condenser.wav",
+    "start_44100": 18734,
+    "source": "data/external/caladcad_native/raw/CAL-056/2_condenser.wav",
+    "frame_samples": 4410,
+    "overlapping_not_independent_taps": true
+  },
+  {
+    "fruit": "CAL-056",
+    "label": 2,
+    "ridge": "2_condenser.wav",
+    "start_44100": 66120,
+    "source": "data/external/caladcad_native/raw/CAL-056/2_condenser.wav",
+    "frame_samples": 4410,
+    "overlapping_not_independent_taps": true
+  },
+  {
+    "fruit": "CAL-056",
+    "label": 2,
+    "ridge": "2_condenser.wav",
+    "start_44100": 67222,
+    "source": "data/external/caladcad_native/raw/CAL-056/2_condenser.wav",
+    "frame_samples": 4410,
+    "overlapping_not_independent_taps": true
+  },
+  {
+    "fruit": "CAL-056",
+    "label": 2,
+    "ridge": "2_condenser.wav",
+    "start_44100": 109098,
+    "source": "data/external/caladcad_native/raw/CAL-056/2_condenser.wav",
+    "frame_samples": 4410,
+    "overlapping_not_independent_taps": true
+  },
+  {
+    "fruit": "CAL-056",
+    "label": 2,
+    "ridge": "2_condenser.wav",
+    "start_44100": 110200,
+    "source": "data/external/caladcad_native/raw/CAL-056/2_condenser.wav",
+    "frame_samples": 4410,
+    "overlapping_not_independent_taps": true
+  },
+  {
+    "fruit": "CAL-056",
+    "label": 2,
+    "ridge": "2_condenser.wav",
+    "start_44100": 113506,
+    "source": "data/external/caladcad_native/raw/CAL-056/2_condenser.wav",
+    "frame_samples": 4410,
+    "overlapping_not_independent_taps": true
+  },
+  {
+    "fruit": "CAL-056",
+    "label": 2,
+    "ridge": "2_condenser.wav",
+    "start_44100": 114608,
+    "source": "data/external/caladcad_native/raw/CAL-056/2_condenser.wav",
+    "frame_samples": 4410,
+    "overlapping_not_independent_taps": true
+  },
+  {
+    "fruit": "CAL-059",
+    "label": 2,
+    "ridge": "2_condenser.wav",
+    "start_44100": 13224,
+    "source": "data/external/caladcad_native/raw/CAL-059/2_condenser.wav",
+    "frame_samples": 4410,
+    "overlapping_not_independent_taps": true
+  },
+  {
+    "fruit": "CAL-059",
+    "label": 2,
+    "ridge": "2_condenser.wav",
+    "start_44100": 14326,
+    "source": "data/external/caladcad_native/raw/CAL-059/2_condenser.wav",
+    "frame_samples": 4410,
+    "overlapping_not_independent_taps": true
+  },
+  {
+    "fruit": "CAL-077",
+    "label": 2,
+    "ridge": "2_condenser.wav",
+    "start_44100": 11020,
+    "source": "data/external/caladcad_native/raw/CAL-077/2_condenser.wav",
+    "frame_samples": 4410,
+    "overlapping_not_independent_taps": true
+  },
+  {
+    "fruit": "CAL-077",
+    "label": 2,
+    "ridge": "2_condenser.wav",
+    "start_44100": 12122,
+    "source": "data/external/caladcad_native/raw/CAL-077/2_condenser.wav",
+    "frame_samples": 4410,
+    "overlapping_not_independent_taps": true
+  },
+  {
+    "fruit": "CAL-077",
+    "label": 2,
+    "ridge": "2_condenser.wav",
+    "start_44100": 13224,
+    "source": "data/external/caladcad_native/raw/CAL-077/2_condenser.wav",
+    "frame_samples": 4410,
+    "overlapping_not_independent_taps": true
+  },
+  {
+    "fruit": "CAL-077",
+    "label": 2,
+    "ridge": "2_condenser.wav",
+    "start_44100": 14326,
+    "source": "data/external/caladcad_native/raw/CAL-077/2_condenser.wav",
+    "frame_samples": 4410,
+    "overlapping_not_independent_taps": true
+  },
+  {
+    "fruit": "CAL-077",
+    "label": 2,
+    "ridge": "2_condenser.wav",
+    "start_44100": 15428,
+    "source": "data/external/caladcad_native/raw/CAL-077/2_condenser.wav",
+    "frame_samples": 4410,
+    "overlapping_not_independent_taps": true
+  },
+  {
+    "fruit": "CAL-077",
+    "label": 2,
+    "ridge": "2_condenser.wav",
+    "start_44100": 16530,
+    "source": "data/external/caladcad_native/raw/CAL-077/2_condenser.wav",
+    "frame_samples": 4410,
+    "overlapping_not_independent_taps": true
+  },
+  {
+    "fruit": "CAL-077",
+    "label": 2,
+    "ridge": "2_condenser.wav",
+    "start_44100": 17632,
+    "source": "data/external/caladcad_native/raw/CAL-077/2_condenser.wav",
+    "frame_samples": 4410,
+    "overlapping_not_independent_taps": true
+  },
+  {
+    "fruit": "CAL-077",
+    "label": 2,
+    "ridge": "2_condenser.wav",
+    "start_44100": 53998,
+    "source": "data/external/caladcad_native/raw/CAL-077/2_condenser.wav",
+    "frame_samples": 4410,
+    "overlapping_not_independent_taps": true
+  },
+  {
+    "fruit": "CAL-077",
+    "label": 2,
+    "ridge": "2_condenser.wav",
+    "start_44100": 55100,
+    "source": "data/external/caladcad_native/raw/CAL-077/2_condenser.wav",
+    "frame_samples": 4410,
+    "overlapping_not_independent_taps": true
+  },
+  {
+    "fruit": "CAL-077",
+    "label": 2,
+    "ridge": "2_condenser.wav",
+    "start_44100": 56202,
+    "source": "data/external/caladcad_native/raw/CAL-077/2_condenser.wav",
+    "frame_samples": 4410,
+    "overlapping_not_independent_taps": true
+  },
+  {
+    "fruit": "CAL-077",
+    "label": 2,
+    "ridge": "2_condenser.wav",
+    "start_44100": 57304,
+    "source": "data/external/caladcad_native/raw/CAL-077/2_condenser.wav",
+    "frame_samples": 4410,
+    "overlapping_not_independent_taps": true
+  },
+  {
+    "fruit": "CAL-077",
+    "label": 2,
+    "ridge": "2_condenser.wav",
+    "start_44100": 96976,
+    "source": "data/external/caladcad_native/raw/CAL-077/2_condenser.wav",
+    "frame_samples": 4410,
+    "overlapping_not_independent_taps": true
+  },
+  {
+    "fruit": "CAL-080",
+    "label": 2,
+    "ridge": "2_condenser.wav",
+    "start_44100": 15428,
+    "source": "data/external/caladcad_native/raw/CAL-080/2_condenser.wav",
+    "frame_samples": 4410,
+    "overlapping_not_independent_taps": true
+  },
+  {
+    "fruit": "CAL-080",
+    "label": 2,
+    "ridge": "2_condenser.wav",
+    "start_44100": 16530,
+    "source": "data/external/caladcad_native/raw/CAL-080/2_condenser.wav",
+    "frame_samples": 4410,
+    "overlapping_not_independent_taps": true
+  },
+  {
+    "fruit": "CAL-080",
+    "label": 2,
+    "ridge": "2_condenser.wav",
+    "start_44100": 57304,
+    "source": "data/external/caladcad_native/raw/CAL-080/2_condenser.wav",
+    "frame_samples": 4410,
+    "overlapping_not_independent_taps": true
+  },
+  {
+    "fruit": "CAL-080",
+    "label": 2,
+    "ridge": "2_condenser.wav",
+    "start_44100": 58406,
+    "source": "data/external/caladcad_native/raw/CAL-080/2_condenser.wav",
+    "frame_samples": 4410,
+    "overlapping_not_independent_taps": true
+  },
+  {
+    "fruit": "CAL-080",
+    "label": 2,
+    "ridge": "2_condenser.wav",
+    "start_44100": 59508,
+    "source": "data/external/caladcad_native/raw/CAL-080/2_condenser.wav",
+    "frame_samples": 4410,
+    "overlapping_not_independent_taps": true
+  },
+  {
+    "fruit": "CAL-080",
+    "label": 2,
+    "ridge": "2_condenser.wav",
+    "start_44100": 62814,
+    "source": "data/external/caladcad_native/raw/CAL-080/2_condenser.wav",
+    "frame_samples": 4410,
+    "overlapping_not_independent_taps": true
+  },
+  {
+    "fruit": "CAL-080",
+    "label": 2,
+    "ridge": "2_condenser.wav",
+    "start_44100": 100282,
+    "source": "data/external/caladcad_native/raw/CAL-080/2_condenser.wav",
+    "frame_samples": 4410,
+    "overlapping_not_independent_taps": true
+  },
+  {
+    "fruit": "CAL-080",
+    "label": 2,
+    "ridge": "2_condenser.wav",
+    "start_44100": 101384,
+    "source": "data/external/caladcad_native/raw/CAL-080/2_condenser.wav",
+    "frame_samples": 4410,
+    "overlapping_not_independent_taps": true
+  },
+  {
+    "fruit": "CAL-080",
+    "label": 2,
+    "ridge": "2_condenser.wav",
+    "start_44100": 102486,
+    "source": "data/external/caladcad_native/raw/CAL-080/2_condenser.wav",
+    "frame_samples": 4410,
+    "overlapping_not_independent_taps": true
+  },
+  {
+    "fruit": "CAL-080",
+    "label": 2,
+    "ridge": "2_condenser.wav",
+    "start_44100": 104690,
+    "source": "data/external/caladcad_native/raw/CAL-080/2_condenser.wav",
+    "frame_samples": 4410,
+    "overlapping_not_independent_taps": true
+  },
+  {
+    "fruit": "CAL-080",
+    "label": 2,
+    "ridge": "2_condenser.wav",
+    "start_44100": 105792,
+    "source": "data/external/caladcad_native/raw/CAL-080/2_condenser.wav",
+    "frame_samples": 4410,
+    "overlapping_not_independent_taps": true
+  },
+  {
+    "fruit": "CAL-080",
+    "label": 2,
+    "ridge": "2_condenser.wav",
+    "start_44100": 106894,
+    "source": "data/external/caladcad_native/raw/CAL-080/2_condenser.wav",
+    "frame_samples": 4410,
+    "overlapping_not_independent_taps": true
+  },
+  {
+    "fruit": "CAL-087",
+    "label": 2,
+    "ridge": "2_condenser.wav",
+    "start_44100": 15428,
+    "source": "data/external/caladcad_native/raw/CAL-087/2_condenser.wav",
+    "frame_samples": 4410,
+    "overlapping_not_independent_taps": true
+  },
+  {
+    "fruit": "CAL-087",
+    "label": 2,
+    "ridge": "2_condenser.wav",
+    "start_44100": 16530,
+    "source": "data/external/caladcad_native/raw/CAL-087/2_condenser.wav",
+    "frame_samples": 4410,
+    "overlapping_not_independent_taps": true
+  },
+  {
+    "fruit": "CAL-087",
+    "label": 2,
+    "ridge": "2_condenser.wav",
+    "start_44100": 56202,
+    "source": "data/external/caladcad_native/raw/CAL-087/2_condenser.wav",
+    "frame_samples": 4410,
+    "overlapping_not_independent_taps": true
+  },
+  {
+    "fruit": "CAL-087",
+    "label": 2,
+    "ridge": "2_condenser.wav",
+    "start_44100": 57304,
+    "source": "data/external/caladcad_native/raw/CAL-087/2_condenser.wav",
+    "frame_samples": 4410,
+    "overlapping_not_independent_taps": true
+  },
+  {
+    "fruit": "CAL-087",
+    "label": 2,
+    "ridge": "2_condenser.wav",
+    "start_44100": 58406,
+    "source": "data/external/caladcad_native/raw/CAL-087/2_condenser.wav",
+    "frame_samples": 4410,
+    "overlapping_not_independent_taps": true
+  },
+  {
+    "fruit": "CAL-087",
+    "label": 2,
+    "ridge": "2_condenser.wav",
+    "start_44100": 59508,
+    "source": "data/external/caladcad_native/raw/CAL-087/2_condenser.wav",
+    "frame_samples": 4410,
+    "overlapping_not_independent_taps": true
+  },
+  {
+    "fruit": "CAL-087",
+    "label": 2,
+    "ridge": "2_condenser.wav",
+    "start_44100": 62814,
+    "source": "data/external/caladcad_native/raw/CAL-087/2_condenser.wav",
+    "frame_samples": 4410,
+    "overlapping_not_independent_taps": true
+  },
+  {
+    "fruit": "CAL-087",
+    "label": 2,
+    "ridge": "2_condenser.wav",
+    "start_44100": 63916,
+    "source": "data/external/caladcad_native/raw/CAL-087/2_condenser.wav",
+    "frame_samples": 4410,
+    "overlapping_not_independent_taps": true
+  },
+  {
+    "fruit": "CAL-087",
+    "label": 2,
+    "ridge": "2_condenser.wav",
+    "start_44100": 98078,
+    "source": "data/external/caladcad_native/raw/CAL-087/2_condenser.wav",
+    "frame_samples": 4410,
+    "overlapping_not_independent_taps": true
+  },
+  {
+    "fruit": "CAL-087",
+    "label": 2,
+    "ridge": "2_condenser.wav",
+    "start_44100": 99180,
+    "source": "data/external/caladcad_native/raw/CAL-087/2_condenser.wav",
+    "frame_samples": 4410,
+    "overlapping_not_independent_taps": true
+  },
+  {
+    "fruit": "CAL-087",
+    "label": 2,
+    "ridge": "2_condenser.wav",
+    "start_44100": 100282,
+    "source": "data/external/caladcad_native/raw/CAL-087/2_condenser.wav",
+    "frame_samples": 4410,
+    "overlapping_not_independent_taps": true
+  },
+  {
+    "fruit": "CAL-087",
+    "label": 2,
+    "ridge": "2_condenser.wav",
+    "start_44100": 104690,
+    "source": "data/external/caladcad_native/raw/CAL-087/2_condenser.wav",
+    "frame_samples": 4410,
+    "overlapping_not_independent_taps": true
+  },
+  {
+    "fruit": "CAL-090",
+    "label": 2,
+    "ridge": "2_condenser.wav",
+    "start_44100": 20938,
+    "source": "data/external/caladcad_native/raw/CAL-090/2_condenser.wav",
+    "frame_samples": 4410,
+    "overlapping_not_independent_taps": true
+  },
+  {
+    "fruit": "CAL-090",
+    "label": 2,
+    "ridge": "2_condenser.wav",
+    "start_44100": 22040,
+    "source": "data/external/caladcad_native/raw/CAL-090/2_condenser.wav",
+    "frame_samples": 4410,
+    "overlapping_not_independent_taps": true
+  },
+  {
+    "fruit": "CAL-090",
+    "label": 2,
+    "ridge": "2_condenser.wav",
+    "start_44100": 23142,
+    "source": "data/external/caladcad_native/raw/CAL-090/2_condenser.wav",
+    "frame_samples": 4410,
+    "overlapping_not_independent_taps": true
+  },
+  {
+    "fruit": "CAL-090",
+    "label": 2,
+    "ridge": "2_condenser.wav",
+    "start_44100": 27550,
+    "source": "data/external/caladcad_native/raw/CAL-090/2_condenser.wav",
+    "frame_samples": 4410,
+    "overlapping_not_independent_taps": true
+  },
+  {
+    "fruit": "CAL-090",
+    "label": 2,
+    "ridge": "2_condenser.wav",
+    "start_44100": 28652,
+    "source": "data/external/caladcad_native/raw/CAL-090/2_condenser.wav",
+    "frame_samples": 4410,
+    "overlapping_not_independent_taps": true
+  },
+  {
+    "fruit": "CAL-090",
+    "label": 2,
+    "ridge": "2_condenser.wav",
+    "start_44100": 29754,
+    "source": "data/external/caladcad_native/raw/CAL-090/2_condenser.wav",
+    "frame_samples": 4410,
+    "overlapping_not_independent_taps": true
+  },
+  {
+    "fruit": "CAL-090",
+    "label": 2,
+    "ridge": "2_condenser.wav",
+    "start_44100": 62814,
+    "source": "data/external/caladcad_native/raw/CAL-090/2_condenser.wav",
+    "frame_samples": 4410,
+    "overlapping_not_independent_taps": true
+  },
+  {
+    "fruit": "CAL-090",
+    "label": 2,
+    "ridge": "2_condenser.wav",
+    "start_44100": 63916,
+    "source": "data/external/caladcad_native/raw/CAL-090/2_condenser.wav",
+    "frame_samples": 4410,
+    "overlapping_not_independent_taps": true
+  },
+  {
+    "fruit": "CAL-090",
+    "label": 2,
+    "ridge": "2_condenser.wav",
+    "start_44100": 69426,
+    "source": "data/external/caladcad_native/raw/CAL-090/2_condenser.wav",
+    "frame_samples": 4410,
+    "overlapping_not_independent_taps": true
+  },
+  {
+    "fruit": "CAL-090",
+    "label": 2,
+    "ridge": "2_condenser.wav",
+    "start_44100": 104690,
+    "source": "data/external/caladcad_native/raw/CAL-090/2_condenser.wav",
+    "frame_samples": 4410,
+    "overlapping_not_independent_taps": true
+  },
+  {
+    "fruit": "CAL-090",
+    "label": 2,
+    "ridge": "2_condenser.wav",
+    "start_44100": 105792,
+    "source": "data/external/caladcad_native/raw/CAL-090/2_condenser.wav",
+    "frame_samples": 4410,
+    "overlapping_not_independent_taps": true
+  },
+  {
+    "fruit": "CAL-090",
+    "label": 2,
+    "ridge": "2_condenser.wav",
+    "start_44100": 111302,
+    "source": "data/external/caladcad_native/raw/CAL-090/2_condenser.wav",
+    "frame_samples": 4410,
+    "overlapping_not_independent_taps": true
+  },
+  {
+    "fruit": "CAL-100",
+    "label": 2,
+    "ridge": "2_condenser.wav",
+    "start_44100": 18734,
+    "source": "data/external/caladcad_native/raw/CAL-100/2_condenser.wav",
+    "frame_samples": 4410,
+    "overlapping_not_independent_taps": true
+  },
+  {
+    "fruit": "CAL-100",
+    "label": 2,
+    "ridge": "2_condenser.wav",
+    "start_44100": 19836,
+    "source": "data/external/caladcad_native/raw/CAL-100/2_condenser.wav",
+    "frame_samples": 4410,
+    "overlapping_not_independent_taps": true
+  },
+  {
+    "fruit": "CAL-100",
+    "label": 2,
+    "ridge": "2_condenser.wav",
+    "start_44100": 20938,
+    "source": "data/external/caladcad_native/raw/CAL-100/2_condenser.wav",
+    "frame_samples": 4410,
+    "overlapping_not_independent_taps": true
+  },
+  {
+    "fruit": "CAL-100",
+    "label": 2,
+    "ridge": "2_condenser.wav",
+    "start_44100": 22040,
+    "source": "data/external/caladcad_native/raw/CAL-100/2_condenser.wav",
+    "frame_samples": 4410,
+    "overlapping_not_independent_taps": true
+  },
+  {
+    "fruit": "CAL-100",
+    "label": 2,
+    "ridge": "2_condenser.wav",
+    "start_44100": 26448,
+    "source": "data/external/caladcad_native/raw/CAL-100/2_condenser.wav",
+    "frame_samples": 4410,
+    "overlapping_not_independent_taps": true
+  },
+  {
+    "fruit": "CAL-100",
+    "label": 2,
+    "ridge": "2_condenser.wav",
+    "start_44100": 27550,
+    "source": "data/external/caladcad_native/raw/CAL-100/2_condenser.wav",
+    "frame_samples": 4410,
+    "overlapping_not_independent_taps": true
+  },
+  {
+    "fruit": "CAL-100",
+    "label": 2,
+    "ridge": "2_condenser.wav",
+    "start_44100": 28652,
+    "source": "data/external/caladcad_native/raw/CAL-100/2_condenser.wav",
+    "frame_samples": 4410,
+    "overlapping_not_independent_taps": true
+  },
+  {
+    "fruit": "CAL-100",
+    "label": 2,
+    "ridge": "2_condenser.wav",
+    "start_44100": 31958,
+    "source": "data/external/caladcad_native/raw/CAL-100/2_condenser.wav",
+    "frame_samples": 4410,
+    "overlapping_not_independent_taps": true
+  },
+  {
+    "fruit": "CAL-100",
+    "label": 2,
+    "ridge": "2_condenser.wav",
+    "start_44100": 61712,
+    "source": "data/external/caladcad_native/raw/CAL-100/2_condenser.wav",
+    "frame_samples": 4410,
+    "overlapping_not_independent_taps": true
+  },
+  {
+    "fruit": "CAL-100",
+    "label": 2,
+    "ridge": "2_condenser.wav",
+    "start_44100": 62814,
+    "source": "data/external/caladcad_native/raw/CAL-100/2_condenser.wav",
+    "frame_samples": 4410,
+    "overlapping_not_independent_taps": true
+  },
+  {
+    "fruit": "CAL-100",
+    "label": 2,
+    "ridge": "2_condenser.wav",
+    "start_44100": 103588,
+    "source": "data/external/caladcad_native/raw/CAL-100/2_condenser.wav",
+    "frame_samples": 4410,
+    "overlapping_not_independent_taps": true
+  },
+  {
+    "fruit": "CAL-100",
+    "label": 2,
+    "ridge": "2_condenser.wav",
+    "start_44100": 104690,
+    "source": "data/external/caladcad_native/raw/CAL-100/2_condenser.wav",
+    "frame_samples": 4410,
+    "overlapping_not_independent_taps": true
+  },
+  {
+    "fruit": "CAL-104",
+    "label": 2,
+    "ridge": "2_condenser.wav",
+    "start_44100": 14326,
+    "source": "data/external/caladcad_native/raw/CAL-104/2_condenser.wav",
+    "frame_samples": 4410,
+    "overlapping_not_independent_taps": true
+  },
+  {
+    "fruit": "CAL-104",
+    "label": 2,
+    "ridge": "2_condenser.wav",
+    "start_44100": 15428,
+    "source": "data/external/caladcad_native/raw/CAL-104/2_condenser.wav",
+    "frame_samples": 4410,
+    "overlapping_not_independent_taps": true
+  },
+  {
+    "fruit": "CAL-104",
+    "label": 2,
+    "ridge": "2_condenser.wav",
+    "start_44100": 16530,
+    "source": "data/external/caladcad_native/raw/CAL-104/2_condenser.wav",
+    "frame_samples": 4410,
+    "overlapping_not_independent_taps": true
+  },
+  {
+    "fruit": "CAL-104",
+    "label": 2,
+    "ridge": "2_condenser.wav",
+    "start_44100": 56202,
+    "source": "data/external/caladcad_native/raw/CAL-104/2_condenser.wav",
+    "frame_samples": 4410,
+    "overlapping_not_independent_taps": true
+  },
+  {
+    "fruit": "CAL-104",
+    "label": 2,
+    "ridge": "2_condenser.wav",
+    "start_44100": 57304,
+    "source": "data/external/caladcad_native/raw/CAL-104/2_condenser.wav",
+    "frame_samples": 4410,
+    "overlapping_not_independent_taps": true
+  },
+  {
+    "fruit": "CAL-104",
+    "label": 2,
+    "ridge": "2_condenser.wav",
+    "start_44100": 62814,
+    "source": "data/external/caladcad_native/raw/CAL-104/2_condenser.wav",
+    "frame_samples": 4410,
+    "overlapping_not_independent_taps": true
+  },
+  {
+    "fruit": "CAL-104",
+    "label": 2,
+    "ridge": "2_condenser.wav",
+    "start_44100": 63916,
+    "source": "data/external/caladcad_native/raw/CAL-104/2_condenser.wav",
+    "frame_samples": 4410,
+    "overlapping_not_independent_taps": true
+  },
+  {
+    "fruit": "CAL-104",
+    "label": 2,
+    "ridge": "2_condenser.wav",
+    "start_44100": 98078,
+    "source": "data/external/caladcad_native/raw/CAL-104/2_condenser.wav",
+    "frame_samples": 4410,
+    "overlapping_not_independent_taps": true
+  },
+  {
+    "fruit": "CAL-104",
+    "label": 2,
+    "ridge": "2_condenser.wav",
+    "start_44100": 99180,
+    "source": "data/external/caladcad_native/raw/CAL-104/2_condenser.wav",
+    "frame_samples": 4410,
+    "overlapping_not_independent_taps": true
+  },
+  {
+    "fruit": "CAL-104",
+    "label": 2,
+    "ridge": "2_condenser.wav",
+    "start_44100": 100282,
+    "source": "data/external/caladcad_native/raw/CAL-104/2_condenser.wav",
+    "frame_samples": 4410,
+    "overlapping_not_independent_taps": true
+  },
+  {
+    "fruit": "CAL-104",
+    "label": 2,
+    "ridge": "2_condenser.wav",
+    "start_44100": 101384,
+    "source": "data/external/caladcad_native/raw/CAL-104/2_condenser.wav",
+    "frame_samples": 4410,
+    "overlapping_not_independent_taps": true
+  },
+  {
+    "fruit": "CAL-104",
+    "label": 2,
+    "ridge": "2_condenser.wav",
+    "start_44100": 105792,
+    "source": "data/external/caladcad_native/raw/CAL-104/2_condenser.wav",
+    "frame_samples": 4410,
+    "overlapping_not_independent_taps": true
+  },
+  {
+    "fruit": "CAL-114",
+    "label": 2,
+    "ridge": "2_condenser.wav",
+    "start_44100": 17632,
+    "source": "data/external/caladcad_native/raw/CAL-114/2_condenser.wav",
+    "frame_samples": 4410,
+    "overlapping_not_independent_taps": true
+  },
+  {
+    "fruit": "CAL-114",
+    "label": 2,
+    "ridge": "2_condenser.wav",
+    "start_44100": 18734,
+    "source": "data/external/caladcad_native/raw/CAL-114/2_condenser.wav",
+    "frame_samples": 4410,
+    "overlapping_not_independent_taps": true
+  },
+  {
+    "fruit": "CAL-114",
+    "label": 2,
+    "ridge": "2_condenser.wav",
+    "start_44100": 19836,
+    "source": "data/external/caladcad_native/raw/CAL-114/2_condenser.wav",
+    "frame_samples": 4410,
+    "overlapping_not_independent_taps": true
+  },
+  {
+    "fruit": "CAL-114",
+    "label": 2,
+    "ridge": "2_condenser.wav",
+    "start_44100": 59508,
+    "source": "data/external/caladcad_native/raw/CAL-114/2_condenser.wav",
+    "frame_samples": 4410,
+    "overlapping_not_independent_taps": true
+  },
+  {
+    "fruit": "CAL-114",
+    "label": 2,
+    "ridge": "2_condenser.wav",
+    "start_44100": 60610,
+    "source": "data/external/caladcad_native/raw/CAL-114/2_condenser.wav",
+    "frame_samples": 4410,
+    "overlapping_not_independent_taps": true
+  },
+  {
+    "fruit": "CAL-114",
+    "label": 2,
+    "ridge": "2_condenser.wav",
+    "start_44100": 61712,
+    "source": "data/external/caladcad_native/raw/CAL-114/2_condenser.wav",
+    "frame_samples": 4410,
+    "overlapping_not_independent_taps": true
+  },
+  {
+    "fruit": "CAL-114",
+    "label": 2,
+    "ridge": "2_condenser.wav",
+    "start_44100": 67222,
+    "source": "data/external/caladcad_native/raw/CAL-114/2_condenser.wav",
+    "frame_samples": 4410,
+    "overlapping_not_independent_taps": true
+  },
+  {
+    "fruit": "CAL-114",
+    "label": 2,
+    "ridge": "2_condenser.wav",
+    "start_44100": 102486,
+    "source": "data/external/caladcad_native/raw/CAL-114/2_condenser.wav",
+    "frame_samples": 4410,
+    "overlapping_not_independent_taps": true
+  },
+  {
+    "fruit": "CAL-114",
+    "label": 2,
+    "ridge": "2_condenser.wav",
+    "start_44100": 103588,
+    "source": "data/external/caladcad_native/raw/CAL-114/2_condenser.wav",
+    "frame_samples": 4410,
+    "overlapping_not_independent_taps": true
+  },
+  {
+    "fruit": "CAL-114",
+    "label": 2,
+    "ridge": "2_condenser.wav",
+    "start_44100": 104690,
+    "source": "data/external/caladcad_native/raw/CAL-114/2_condenser.wav",
+    "frame_samples": 4410,
+    "overlapping_not_independent_taps": true
+  },
+  {
+    "fruit": "CAL-114",
+    "label": 2,
+    "ridge": "2_condenser.wav",
+    "start_44100": 109098,
+    "source": "data/external/caladcad_native/raw/CAL-114/2_condenser.wav",
+    "frame_samples": 4410,
+    "overlapping_not_independent_taps": true
+  },
+  {
+    "fruit": "CAL-114",
+    "label": 2,
+    "ridge": "2_condenser.wav",
+    "start_44100": 110200,
+    "source": "data/external/caladcad_native/raw/CAL-114/2_condenser.wav",
+    "frame_samples": 4410,
+    "overlapping_not_independent_taps": true
+  },
+  {
+    "fruit": "CAL-116",
+    "label": 2,
+    "ridge": "2_condenser.wav",
+    "start_44100": 17632,
+    "source": "data/external/caladcad_native/raw/CAL-116/2_condenser.wav",
+    "frame_samples": 4410,
+    "overlapping_not_independent_taps": true
+  },
+  {
+    "fruit": "CAL-116",
+    "label": 2,
+    "ridge": "2_condenser.wav",
+    "start_44100": 18734,
+    "source": "data/external/caladcad_native/raw/CAL-116/2_condenser.wav",
+    "frame_samples": 4410,
+    "overlapping_not_independent_taps": true
+  },
+  {
+    "fruit": "CAL-116",
+    "label": 2,
+    "ridge": "2_condenser.wav",
+    "start_44100": 19836,
+    "source": "data/external/caladcad_native/raw/CAL-116/2_condenser.wav",
+    "frame_samples": 4410,
+    "overlapping_not_independent_taps": true
+  },
+  {
+    "fruit": "CAL-116",
+    "label": 2,
+    "ridge": "2_condenser.wav",
+    "start_44100": 20938,
+    "source": "data/external/caladcad_native/raw/CAL-116/2_condenser.wav",
+    "frame_samples": 4410,
+    "overlapping_not_independent_taps": true
+  },
+  {
+    "fruit": "CAL-116",
+    "label": 2,
+    "ridge": "2_condenser.wav",
+    "start_44100": 27550,
+    "source": "data/external/caladcad_native/raw/CAL-116/2_condenser.wav",
+    "frame_samples": 4410,
+    "overlapping_not_independent_taps": true
+  },
+  {
+    "fruit": "CAL-116",
+    "label": 2,
+    "ridge": "2_condenser.wav",
+    "start_44100": 28652,
+    "source": "data/external/caladcad_native/raw/CAL-116/2_condenser.wav",
+    "frame_samples": 4410,
+    "overlapping_not_independent_taps": true
+  },
+  {
+    "fruit": "CAL-116",
+    "label": 2,
+    "ridge": "2_condenser.wav",
+    "start_44100": 60610,
+    "source": "data/external/caladcad_native/raw/CAL-116/2_condenser.wav",
+    "frame_samples": 4410,
+    "overlapping_not_independent_taps": true
+  },
+  {
+    "fruit": "CAL-116",
+    "label": 2,
+    "ridge": "2_condenser.wav",
+    "start_44100": 61712,
+    "source": "data/external/caladcad_native/raw/CAL-116/2_condenser.wav",
+    "frame_samples": 4410,
+    "overlapping_not_independent_taps": true
+  },
+  {
+    "fruit": "CAL-116",
+    "label": 2,
+    "ridge": "2_condenser.wav",
+    "start_44100": 80446,
+    "source": "data/external/caladcad_native/raw/CAL-116/2_condenser.wav",
+    "frame_samples": 4410,
+    "overlapping_not_independent_taps": true
+  },
+  {
+    "fruit": "CAL-116",
+    "label": 2,
+    "ridge": "2_condenser.wav",
+    "start_44100": 103588,
+    "source": "data/external/caladcad_native/raw/CAL-116/2_condenser.wav",
+    "frame_samples": 4410,
+    "overlapping_not_independent_taps": true
+  },
+  {
+    "fruit": "CAL-116",
+    "label": 2,
+    "ridge": "2_condenser.wav",
+    "start_44100": 122322,
+    "source": "data/external/caladcad_native/raw/CAL-116/2_condenser.wav",
+    "frame_samples": 4410,
+    "overlapping_not_independent_taps": true
+  },
+  {
+    "fruit": "CAL-116",
+    "label": 2,
+    "ridge": "2_condenser.wav",
+    "start_44100": 123424,
+    "source": "data/external/caladcad_native/raw/CAL-116/2_condenser.wav",
+    "frame_samples": 4410,
+    "overlapping_not_independent_taps": true
+  },
+  {
+    "fruit": "CAL-125",
+    "label": 2,
+    "ridge": "2_condenser.wav",
+    "start_44100": 13224,
+    "source": "data/external/caladcad_native/raw/CAL-125/2_condenser.wav",
+    "frame_samples": 4410,
+    "overlapping_not_independent_taps": true
+  },
+  {
+    "fruit": "CAL-125",
+    "label": 2,
+    "ridge": "2_condenser.wav",
+    "start_44100": 14326,
+    "source": "data/external/caladcad_native/raw/CAL-125/2_condenser.wav",
+    "frame_samples": 4410,
+    "overlapping_not_independent_taps": true
+  },
+  {
+    "fruit": "CAL-125",
+    "label": 2,
+    "ridge": "2_condenser.wav",
+    "start_44100": 15428,
+    "source": "data/external/caladcad_native/raw/CAL-125/2_condenser.wav",
+    "frame_samples": 4410,
+    "overlapping_not_independent_taps": true
+  },
+  {
+    "fruit": "CAL-125",
+    "label": 2,
+    "ridge": "2_condenser.wav",
+    "start_44100": 18734,
+    "source": "data/external/caladcad_native/raw/CAL-125/2_condenser.wav",
+    "frame_samples": 4410,
+    "overlapping_not_independent_taps": true
+  },
+  {
+    "fruit": "CAL-125",
+    "label": 2,
+    "ridge": "2_condenser.wav",
+    "start_44100": 19836,
+    "source": "data/external/caladcad_native/raw/CAL-125/2_condenser.wav",
+    "frame_samples": 4410,
+    "overlapping_not_independent_taps": true
+  },
+  {
+    "fruit": "CAL-125",
+    "label": 2,
+    "ridge": "2_condenser.wav",
+    "start_44100": 55100,
+    "source": "data/external/caladcad_native/raw/CAL-125/2_condenser.wav",
+    "frame_samples": 4410,
+    "overlapping_not_independent_taps": true
+  },
+  {
+    "fruit": "CAL-125",
+    "label": 2,
+    "ridge": "2_condenser.wav",
+    "start_44100": 56202,
+    "source": "data/external/caladcad_native/raw/CAL-125/2_condenser.wav",
+    "frame_samples": 4410,
+    "overlapping_not_independent_taps": true
+  },
+  {
+    "fruit": "CAL-125",
+    "label": 2,
+    "ridge": "2_condenser.wav",
+    "start_44100": 57304,
+    "source": "data/external/caladcad_native/raw/CAL-125/2_condenser.wav",
+    "frame_samples": 4410,
+    "overlapping_not_independent_taps": true
+  },
+  {
+    "fruit": "CAL-125",
+    "label": 2,
+    "ridge": "2_condenser.wav",
+    "start_44100": 62814,
+    "source": "data/external/caladcad_native/raw/CAL-125/2_condenser.wav",
+    "frame_samples": 4410,
+    "overlapping_not_independent_taps": true
+  },
+  {
+    "fruit": "CAL-125",
+    "label": 2,
+    "ridge": "2_condenser.wav",
+    "start_44100": 98078,
+    "source": "data/external/caladcad_native/raw/CAL-125/2_condenser.wav",
+    "frame_samples": 4410,
+    "overlapping_not_independent_taps": true
+  },
+  {
+    "fruit": "CAL-125",
+    "label": 2,
+    "ridge": "2_condenser.wav",
+    "start_44100": 99180,
+    "source": "data/external/caladcad_native/raw/CAL-125/2_condenser.wav",
+    "frame_samples": 4410,
+    "overlapping_not_independent_taps": true
+  },
+  {
+    "fruit": "CAL-125",
+    "label": 2,
+    "ridge": "2_condenser.wav",
+    "start_44100": 104690,
+    "source": "data/external/caladcad_native/raw/CAL-125/2_condenser.wav",
+    "frame_samples": 4410,
+    "overlapping_not_independent_taps": true
+  },
+  {
+    "fruit": "CAL-001",
+    "label": 0,
+    "ridge": "3_condenser.wav",
+    "start_44100": 31958,
+    "source": "data/external/caladcad_native/raw/CAL-001/3_condenser.wav",
+    "frame_samples": 4410,
+    "overlapping_not_independent_taps": true
+  },
+  {
+    "fruit": "CAL-001",
+    "label": 0,
+    "ridge": "3_condenser.wav",
+    "start_44100": 33060,
+    "source": "data/external/caladcad_native/raw/CAL-001/3_condenser.wav",
+    "frame_samples": 4410,
+    "overlapping_not_independent_taps": true
+  },
+  {
+    "fruit": "CAL-001",
+    "label": 0,
+    "ridge": "3_condenser.wav",
+    "start_44100": 35264,
+    "source": "data/external/caladcad_native/raw/CAL-001/3_condenser.wav",
+    "frame_samples": 4410,
+    "overlapping_not_independent_taps": true
+  },
+  {
+    "fruit": "CAL-001",
+    "label": 0,
+    "ridge": "3_condenser.wav",
+    "start_44100": 36366,
+    "source": "data/external/caladcad_native/raw/CAL-001/3_condenser.wav",
+    "frame_samples": 4410,
+    "overlapping_not_independent_taps": true
+  },
+  {
+    "fruit": "CAL-001",
+    "label": 0,
+    "ridge": "3_condenser.wav",
+    "start_44100": 37468,
+    "source": "data/external/caladcad_native/raw/CAL-001/3_condenser.wav",
+    "frame_samples": 4410,
+    "overlapping_not_independent_taps": true
+  },
+  {
+    "fruit": "CAL-001",
+    "label": 0,
+    "ridge": "3_condenser.wav",
+    "start_44100": 38570,
+    "source": "data/external/caladcad_native/raw/CAL-001/3_condenser.wav",
+    "frame_samples": 4410,
+    "overlapping_not_independent_taps": true
+  },
+  {
+    "fruit": "CAL-001",
+    "label": 0,
+    "ridge": "3_condenser.wav",
+    "start_44100": 80446,
+    "source": "data/external/caladcad_native/raw/CAL-001/3_condenser.wav",
+    "frame_samples": 4410,
+    "overlapping_not_independent_taps": true
+  },
+  {
+    "fruit": "CAL-001",
+    "label": 0,
+    "ridge": "3_condenser.wav",
+    "start_44100": 81548,
+    "source": "data/external/caladcad_native/raw/CAL-001/3_condenser.wav",
+    "frame_samples": 4410,
+    "overlapping_not_independent_taps": true
+  },
+  {
+    "fruit": "CAL-001",
+    "label": 0,
+    "ridge": "3_condenser.wav",
+    "start_44100": 83752,
+    "source": "data/external/caladcad_native/raw/CAL-001/3_condenser.wav",
+    "frame_samples": 4410,
+    "overlapping_not_independent_taps": true
+  },
+  {
+    "fruit": "CAL-001",
+    "label": 0,
+    "ridge": "3_condenser.wav",
+    "start_44100": 84854,
+    "source": "data/external/caladcad_native/raw/CAL-001/3_condenser.wav",
+    "frame_samples": 4410,
+    "overlapping_not_independent_taps": true
+  },
+  {
+    "fruit": "CAL-001",
+    "label": 0,
+    "ridge": "3_condenser.wav",
+    "start_44100": 85956,
+    "source": "data/external/caladcad_native/raw/CAL-001/3_condenser.wav",
+    "frame_samples": 4410,
+    "overlapping_not_independent_taps": true
+  },
+  {
+    "fruit": "CAL-001",
+    "label": 0,
+    "ridge": "3_condenser.wav",
+    "start_44100": 127832,
+    "source": "data/external/caladcad_native/raw/CAL-001/3_condenser.wav",
+    "frame_samples": 4410,
+    "overlapping_not_independent_taps": true
+  },
+  {
+    "fruit": "CAL-009",
+    "label": 1,
+    "ridge": "3_condenser.wav",
+    "start_44100": 31958,
+    "source": "data/external/caladcad_native/raw/CAL-009/3_condenser.wav",
+    "frame_samples": 4410,
+    "overlapping_not_independent_taps": true
+  },
+  {
+    "fruit": "CAL-009",
+    "label": 1,
+    "ridge": "3_condenser.wav",
+    "start_44100": 33060,
+    "source": "data/external/caladcad_native/raw/CAL-009/3_condenser.wav",
+    "frame_samples": 4410,
+    "overlapping_not_independent_taps": true
+  },
+  {
+    "fruit": "CAL-009",
+    "label": 1,
+    "ridge": "3_condenser.wav",
+    "start_44100": 34162,
+    "source": "data/external/caladcad_native/raw/CAL-009/3_condenser.wav",
+    "frame_samples": 4410,
+    "overlapping_not_independent_taps": true
+  },
+  {
+    "fruit": "CAL-009",
+    "label": 1,
+    "ridge": "3_condenser.wav",
+    "start_44100": 36366,
+    "source": "data/external/caladcad_native/raw/CAL-009/3_condenser.wav",
+    "frame_samples": 4410,
+    "overlapping_not_independent_taps": true
+  },
+  {
+    "fruit": "CAL-009",
+    "label": 1,
+    "ridge": "3_condenser.wav",
+    "start_44100": 37468,
+    "source": "data/external/caladcad_native/raw/CAL-009/3_condenser.wav",
+    "frame_samples": 4410,
+    "overlapping_not_independent_taps": true
+  },
+  {
+    "fruit": "CAL-009",
+    "label": 1,
+    "ridge": "3_condenser.wav",
+    "start_44100": 80446,
+    "source": "data/external/caladcad_native/raw/CAL-009/3_condenser.wav",
+    "frame_samples": 4410,
+    "overlapping_not_independent_taps": true
+  },
+  {
+    "fruit": "CAL-009",
+    "label": 1,
+    "ridge": "3_condenser.wav",
+    "start_44100": 81548,
+    "source": "data/external/caladcad_native/raw/CAL-009/3_condenser.wav",
+    "frame_samples": 4410,
+    "overlapping_not_independent_taps": true
+  },
+  {
+    "fruit": "CAL-009",
+    "label": 1,
+    "ridge": "3_condenser.wav",
+    "start_44100": 82650,
+    "source": "data/external/caladcad_native/raw/CAL-009/3_condenser.wav",
+    "frame_samples": 4410,
+    "overlapping_not_independent_taps": true
+  },
+  {
+    "fruit": "CAL-009",
+    "label": 1,
+    "ridge": "3_condenser.wav",
+    "start_44100": 83752,
+    "source": "data/external/caladcad_native/raw/CAL-009/3_condenser.wav",
+    "frame_samples": 4410,
+    "overlapping_not_independent_taps": true
+  },
+  {
+    "fruit": "CAL-009",
+    "label": 1,
+    "ridge": "3_condenser.wav",
+    "start_44100": 84854,
+    "source": "data/external/caladcad_native/raw/CAL-009/3_condenser.wav",
+    "frame_samples": 4410,
+    "overlapping_not_independent_taps": true
+  },
+  {
+    "fruit": "CAL-009",
+    "label": 1,
+    "ridge": "3_condenser.wav",
+    "start_44100": 85956,
+    "source": "data/external/caladcad_native/raw/CAL-009/3_condenser.wav",
+    "frame_samples": 4410,
+    "overlapping_not_independent_taps": true
+  },
+  {
+    "fruit": "CAL-009",
+    "label": 1,
+    "ridge": "3_condenser.wav",
+    "start_44100": 127832,
+    "source": "data/external/caladcad_native/raw/CAL-009/3_condenser.wav",
+    "frame_samples": 4410,
+    "overlapping_not_independent_taps": true
+  },
+  {
+    "fruit": "CAL-021",
+    "label": 1,
+    "ridge": "3_condenser.wav",
+    "start_44100": 16530,
+    "source": "data/external/caladcad_native/raw/CAL-021/3_condenser.wav",
+    "frame_samples": 4410,
+    "overlapping_not_independent_taps": true
+  },
+  {
+    "fruit": "CAL-021",
+    "label": 1,
+    "ridge": "3_condenser.wav",
+    "start_44100": 17632,
+    "source": "data/external/caladcad_native/raw/CAL-021/3_condenser.wav",
+    "frame_samples": 4410,
+    "overlapping_not_independent_taps": true
+  },
+  {
+    "fruit": "CAL-021",
+    "label": 1,
+    "ridge": "3_condenser.wav",
+    "start_44100": 18734,
+    "source": "data/external/caladcad_native/raw/CAL-021/3_condenser.wav",
+    "frame_samples": 4410,
+    "overlapping_not_independent_taps": true
+  },
+  {
+    "fruit": "CAL-021",
+    "label": 1,
+    "ridge": "3_condenser.wav",
+    "start_44100": 59508,
+    "source": "data/external/caladcad_native/raw/CAL-021/3_condenser.wav",
+    "frame_samples": 4410,
+    "overlapping_not_independent_taps": true
+  },
+  {
+    "fruit": "CAL-021",
+    "label": 1,
+    "ridge": "3_condenser.wav",
+    "start_44100": 62814,
+    "source": "data/external/caladcad_native/raw/CAL-021/3_condenser.wav",
+    "frame_samples": 4410,
+    "overlapping_not_independent_taps": true
+  },
+  {
+    "fruit": "CAL-021",
+    "label": 1,
+    "ridge": "3_condenser.wav",
+    "start_44100": 63916,
+    "source": "data/external/caladcad_native/raw/CAL-021/3_condenser.wav",
+    "frame_samples": 4410,
+    "overlapping_not_independent_taps": true
+  },
+  {
+    "fruit": "CAL-021",
+    "label": 1,
+    "ridge": "3_condenser.wav",
+    "start_44100": 65018,
+    "source": "data/external/caladcad_native/raw/CAL-021/3_condenser.wav",
+    "frame_samples": 4410,
+    "overlapping_not_independent_taps": true
+  },
+  {
+    "fruit": "CAL-021",
+    "label": 1,
+    "ridge": "3_condenser.wav",
+    "start_44100": 66120,
+    "source": "data/external/caladcad_native/raw/CAL-021/3_condenser.wav",
+    "frame_samples": 4410,
+    "overlapping_not_independent_taps": true
+  },
+  {
+    "fruit": "CAL-021",
+    "label": 1,
+    "ridge": "3_condenser.wav",
+    "start_44100": 105792,
+    "source": "data/external/caladcad_native/raw/CAL-021/3_condenser.wav",
+    "frame_samples": 4410,
+    "overlapping_not_independent_taps": true
+  },
+  {
+    "fruit": "CAL-021",
+    "label": 1,
+    "ridge": "3_condenser.wav",
+    "start_44100": 107996,
+    "source": "data/external/caladcad_native/raw/CAL-021/3_condenser.wav",
+    "frame_samples": 4410,
+    "overlapping_not_independent_taps": true
+  },
+  {
+    "fruit": "CAL-021",
+    "label": 1,
+    "ridge": "3_condenser.wav",
+    "start_44100": 109098,
+    "source": "data/external/caladcad_native/raw/CAL-021/3_condenser.wav",
+    "frame_samples": 4410,
+    "overlapping_not_independent_taps": true
+  },
+  {
+    "fruit": "CAL-021",
+    "label": 1,
+    "ridge": "3_condenser.wav",
+    "start_44100": 110200,
+    "source": "data/external/caladcad_native/raw/CAL-021/3_condenser.wav",
+    "frame_samples": 4410,
+    "overlapping_not_independent_taps": true
+  },
+  {
+    "fruit": "CAL-023",
+    "label": 1,
+    "ridge": "3_condenser.wav",
+    "start_44100": 16530,
+    "source": "data/external/caladcad_native/raw/CAL-023/3_condenser.wav",
+    "frame_samples": 4410,
+    "overlapping_not_independent_taps": true
+  },
+  {
+    "fruit": "CAL-023",
+    "label": 1,
+    "ridge": "3_condenser.wav",
+    "start_44100": 18734,
+    "source": "data/external/caladcad_native/raw/CAL-023/3_condenser.wav",
+    "frame_samples": 4410,
+    "overlapping_not_independent_taps": true
+  },
+  {
+    "fruit": "CAL-023",
+    "label": 1,
+    "ridge": "3_condenser.wav",
+    "start_44100": 19836,
+    "source": "data/external/caladcad_native/raw/CAL-023/3_condenser.wav",
+    "frame_samples": 4410,
+    "overlapping_not_independent_taps": true
+  },
+  {
+    "fruit": "CAL-023",
+    "label": 1,
+    "ridge": "3_condenser.wav",
+    "start_44100": 20938,
+    "source": "data/external/caladcad_native/raw/CAL-023/3_condenser.wav",
+    "frame_samples": 4410,
+    "overlapping_not_independent_taps": true
+  },
+  {
+    "fruit": "CAL-023",
+    "label": 1,
+    "ridge": "3_condenser.wav",
+    "start_44100": 22040,
+    "source": "data/external/caladcad_native/raw/CAL-023/3_condenser.wav",
+    "frame_samples": 4410,
+    "overlapping_not_independent_taps": true
+  },
+  {
+    "fruit": "CAL-023",
+    "label": 1,
+    "ridge": "3_condenser.wav",
+    "start_44100": 63916,
+    "source": "data/external/caladcad_native/raw/CAL-023/3_condenser.wav",
+    "frame_samples": 4410,
+    "overlapping_not_independent_taps": true
+  },
+  {
+    "fruit": "CAL-023",
+    "label": 1,
+    "ridge": "3_condenser.wav",
+    "start_44100": 110200,
+    "source": "data/external/caladcad_native/raw/CAL-023/3_condenser.wav",
+    "frame_samples": 4410,
+    "overlapping_not_independent_taps": true
+  },
+  {
+    "fruit": "CAL-023",
+    "label": 1,
+    "ridge": "3_condenser.wav",
+    "start_44100": 111302,
+    "source": "data/external/caladcad_native/raw/CAL-023/3_condenser.wav",
+    "frame_samples": 4410,
+    "overlapping_not_independent_taps": true
+  },
+  {
+    "fruit": "CAL-023",
+    "label": 1,
+    "ridge": "3_condenser.wav",
+    "start_44100": 112404,
+    "source": "data/external/caladcad_native/raw/CAL-023/3_condenser.wav",
+    "frame_samples": 4410,
+    "overlapping_not_independent_taps": true
+  },
+  {
+    "fruit": "CAL-023",
+    "label": 1,
+    "ridge": "3_condenser.wav",
+    "start_44100": 113506,
+    "source": "data/external/caladcad_native/raw/CAL-023/3_condenser.wav",
+    "frame_samples": 4410,
+    "overlapping_not_independent_taps": true
+  },
+  {
+    "fruit": "CAL-023",
+    "label": 1,
+    "ridge": "3_condenser.wav",
+    "start_44100": 114608,
+    "source": "data/external/caladcad_native/raw/CAL-023/3_condenser.wav",
+    "frame_samples": 4410,
+    "overlapping_not_independent_taps": true
+  },
+  {
+    "fruit": "CAL-023",
+    "label": 1,
+    "ridge": "3_condenser.wav",
+    "start_44100": 115710,
+    "source": "data/external/caladcad_native/raw/CAL-023/3_condenser.wav",
+    "frame_samples": 4410,
+    "overlapping_not_independent_taps": true
+  },
+  {
+    "fruit": "CAL-028",
+    "label": 1,
+    "ridge": "3_condenser.wav",
+    "start_44100": 15428,
+    "source": "data/external/caladcad_native/raw/CAL-028/3_condenser.wav",
+    "frame_samples": 4410,
+    "overlapping_not_independent_taps": true
+  },
+  {
+    "fruit": "CAL-028",
+    "label": 1,
+    "ridge": "3_condenser.wav",
+    "start_44100": 16530,
+    "source": "data/external/caladcad_native/raw/CAL-028/3_condenser.wav",
+    "frame_samples": 4410,
+    "overlapping_not_independent_taps": true
+  },
+  {
+    "fruit": "CAL-028",
+    "label": 1,
+    "ridge": "3_condenser.wav",
+    "start_44100": 17632,
+    "source": "data/external/caladcad_native/raw/CAL-028/3_condenser.wav",
+    "frame_samples": 4410,
+    "overlapping_not_independent_taps": true
+  },
+  {
+    "fruit": "CAL-028",
+    "label": 1,
+    "ridge": "3_condenser.wav",
+    "start_44100": 25346,
+    "source": "data/external/caladcad_native/raw/CAL-028/3_condenser.wav",
+    "frame_samples": 4410,
+    "overlapping_not_independent_taps": true
+  },
+  {
+    "fruit": "CAL-028",
+    "label": 1,
+    "ridge": "3_condenser.wav",
+    "start_44100": 26448,
+    "source": "data/external/caladcad_native/raw/CAL-028/3_condenser.wav",
+    "frame_samples": 4410,
+    "overlapping_not_independent_taps": true
+  },
+  {
+    "fruit": "CAL-028",
+    "label": 1,
+    "ridge": "3_condenser.wav",
+    "start_44100": 57304,
+    "source": "data/external/caladcad_native/raw/CAL-028/3_condenser.wav",
+    "frame_samples": 4410,
+    "overlapping_not_independent_taps": true
+  },
+  {
+    "fruit": "CAL-028",
+    "label": 1,
+    "ridge": "3_condenser.wav",
+    "start_44100": 58406,
+    "source": "data/external/caladcad_native/raw/CAL-028/3_condenser.wav",
+    "frame_samples": 4410,
+    "overlapping_not_independent_taps": true
+  },
+  {
+    "fruit": "CAL-028",
+    "label": 1,
+    "ridge": "3_condenser.wav",
+    "start_44100": 59508,
+    "source": "data/external/caladcad_native/raw/CAL-028/3_condenser.wav",
+    "frame_samples": 4410,
+    "overlapping_not_independent_taps": true
+  },
+  {
+    "fruit": "CAL-028",
+    "label": 1,
+    "ridge": "3_condenser.wav",
+    "start_44100": 99180,
+    "source": "data/external/caladcad_native/raw/CAL-028/3_condenser.wav",
+    "frame_samples": 4410,
+    "overlapping_not_independent_taps": true
+  },
+  {
+    "fruit": "CAL-028",
+    "label": 1,
+    "ridge": "3_condenser.wav",
+    "start_44100": 100282,
+    "source": "data/external/caladcad_native/raw/CAL-028/3_condenser.wav",
+    "frame_samples": 4410,
+    "overlapping_not_independent_taps": true
+  },
+  {
+    "fruit": "CAL-028",
+    "label": 1,
+    "ridge": "3_condenser.wav",
+    "start_44100": 101384,
+    "source": "data/external/caladcad_native/raw/CAL-028/3_condenser.wav",
+    "frame_samples": 4410,
+    "overlapping_not_independent_taps": true
+  },
+  {
+    "fruit": "CAL-028",
+    "label": 1,
+    "ridge": "3_condenser.wav",
+    "start_44100": 102486,
+    "source": "data/external/caladcad_native/raw/CAL-028/3_condenser.wav",
+    "frame_samples": 4410,
+    "overlapping_not_independent_taps": true
+  },
+  {
+    "fruit": "CAL-031",
+    "label": 1,
+    "ridge": "3_condenser.wav",
+    "start_44100": 22040,
+    "source": "data/external/caladcad_native/raw/CAL-031/3_condenser.wav",
+    "frame_samples": 4410,
+    "overlapping_not_independent_taps": true
+  },
+  {
+    "fruit": "CAL-031",
+    "label": 1,
+    "ridge": "3_condenser.wav",
+    "start_44100": 23142,
+    "source": "data/external/caladcad_native/raw/CAL-031/3_condenser.wav",
+    "frame_samples": 4410,
+    "overlapping_not_independent_taps": true
+  },
+  {
+    "fruit": "CAL-031",
+    "label": 1,
+    "ridge": "3_condenser.wav",
+    "start_44100": 24244,
+    "source": "data/external/caladcad_native/raw/CAL-031/3_condenser.wav",
+    "frame_samples": 4410,
+    "overlapping_not_independent_taps": true
+  },
+  {
+    "fruit": "CAL-031",
+    "label": 1,
+    "ridge": "3_condenser.wav",
+    "start_44100": 28652,
+    "source": "data/external/caladcad_native/raw/CAL-031/3_condenser.wav",
+    "frame_samples": 4410,
+    "overlapping_not_independent_taps": true
+  },
+  {
+    "fruit": "CAL-031",
+    "label": 1,
+    "ridge": "3_condenser.wav",
+    "start_44100": 29754,
+    "source": "data/external/caladcad_native/raw/CAL-031/3_condenser.wav",
+    "frame_samples": 4410,
+    "overlapping_not_independent_taps": true
+  },
+  {
+    "fruit": "CAL-031",
+    "label": 1,
+    "ridge": "3_condenser.wav",
+    "start_44100": 65018,
+    "source": "data/external/caladcad_native/raw/CAL-031/3_condenser.wav",
+    "frame_samples": 4410,
+    "overlapping_not_independent_taps": true
+  },
+  {
+    "fruit": "CAL-031",
+    "label": 1,
+    "ridge": "3_condenser.wav",
+    "start_44100": 66120,
+    "source": "data/external/caladcad_native/raw/CAL-031/3_condenser.wav",
+    "frame_samples": 4410,
+    "overlapping_not_independent_taps": true
+  },
+  {
+    "fruit": "CAL-031",
+    "label": 1,
+    "ridge": "3_condenser.wav",
+    "start_44100": 67222,
+    "source": "data/external/caladcad_native/raw/CAL-031/3_condenser.wav",
+    "frame_samples": 4410,
+    "overlapping_not_independent_taps": true
+  },
+  {
+    "fruit": "CAL-031",
+    "label": 1,
+    "ridge": "3_condenser.wav",
+    "start_44100": 106894,
+    "source": "data/external/caladcad_native/raw/CAL-031/3_condenser.wav",
+    "frame_samples": 4410,
+    "overlapping_not_independent_taps": true
+  },
+  {
+    "fruit": "CAL-031",
+    "label": 1,
+    "ridge": "3_condenser.wav",
+    "start_44100": 107996,
+    "source": "data/external/caladcad_native/raw/CAL-031/3_condenser.wav",
+    "frame_samples": 4410,
+    "overlapping_not_independent_taps": true
+  },
+  {
+    "fruit": "CAL-031",
+    "label": 1,
+    "ridge": "3_condenser.wav",
+    "start_44100": 109098,
+    "source": "data/external/caladcad_native/raw/CAL-031/3_condenser.wav",
+    "frame_samples": 4410,
+    "overlapping_not_independent_taps": true
+  },
+  {
+    "fruit": "CAL-031",
+    "label": 1,
+    "ridge": "3_condenser.wav",
+    "start_44100": 114608,
+    "source": "data/external/caladcad_native/raw/CAL-031/3_condenser.wav",
+    "frame_samples": 4410,
+    "overlapping_not_independent_taps": true
+  },
+  {
+    "fruit": "CAL-046",
+    "label": 2,
+    "ridge": "3_condenser.wav",
+    "start_44100": 16530,
+    "source": "data/external/caladcad_native/raw/CAL-046/3_condenser.wav",
+    "frame_samples": 4410,
+    "overlapping_not_independent_taps": true
+  },
+  {
+    "fruit": "CAL-046",
+    "label": 2,
+    "ridge": "3_condenser.wav",
+    "start_44100": 18734,
+    "source": "data/external/caladcad_native/raw/CAL-046/3_condenser.wav",
+    "frame_samples": 4410,
+    "overlapping_not_independent_taps": true
+  },
+  {
+    "fruit": "CAL-046",
+    "label": 2,
+    "ridge": "3_condenser.wav",
+    "start_44100": 19836,
+    "source": "data/external/caladcad_native/raw/CAL-046/3_condenser.wav",
+    "frame_samples": 4410,
+    "overlapping_not_independent_taps": true
+  },
+  {
+    "fruit": "CAL-046",
+    "label": 2,
+    "ridge": "3_condenser.wav",
+    "start_44100": 20938,
+    "source": "data/external/caladcad_native/raw/CAL-046/3_condenser.wav",
+    "frame_samples": 4410,
+    "overlapping_not_independent_taps": true
+  },
+  {
+    "fruit": "CAL-046",
+    "label": 2,
+    "ridge": "3_condenser.wav",
+    "start_44100": 22040,
+    "source": "data/external/caladcad_native/raw/CAL-046/3_condenser.wav",
+    "frame_samples": 4410,
+    "overlapping_not_independent_taps": true
+  },
+  {
+    "fruit": "CAL-046",
+    "label": 2,
+    "ridge": "3_condenser.wav",
+    "start_44100": 62814,
+    "source": "data/external/caladcad_native/raw/CAL-046/3_condenser.wav",
+    "frame_samples": 4410,
+    "overlapping_not_independent_taps": true
+  },
+  {
+    "fruit": "CAL-046",
+    "label": 2,
+    "ridge": "3_condenser.wav",
+    "start_44100": 63916,
+    "source": "data/external/caladcad_native/raw/CAL-046/3_condenser.wav",
+    "frame_samples": 4410,
+    "overlapping_not_independent_taps": true
+  },
+  {
+    "fruit": "CAL-046",
+    "label": 2,
+    "ridge": "3_condenser.wav",
+    "start_44100": 67222,
+    "source": "data/external/caladcad_native/raw/CAL-046/3_condenser.wav",
+    "frame_samples": 4410,
+    "overlapping_not_independent_taps": true
+  },
+  {
+    "fruit": "CAL-046",
+    "label": 2,
+    "ridge": "3_condenser.wav",
+    "start_44100": 68324,
+    "source": "data/external/caladcad_native/raw/CAL-046/3_condenser.wav",
+    "frame_samples": 4410,
+    "overlapping_not_independent_taps": true
+  },
+  {
+    "fruit": "CAL-046",
+    "label": 2,
+    "ridge": "3_condenser.wav",
+    "start_44100": 69426,
+    "source": "data/external/caladcad_native/raw/CAL-046/3_condenser.wav",
+    "frame_samples": 4410,
+    "overlapping_not_independent_taps": true
+  },
+  {
+    "fruit": "CAL-046",
+    "label": 2,
+    "ridge": "3_condenser.wav",
+    "start_44100": 110200,
+    "source": "data/external/caladcad_native/raw/CAL-046/3_condenser.wav",
+    "frame_samples": 4410,
+    "overlapping_not_independent_taps": true
+  },
+  {
+    "fruit": "CAL-046",
+    "label": 2,
+    "ridge": "3_condenser.wav",
+    "start_44100": 111302,
+    "source": "data/external/caladcad_native/raw/CAL-046/3_condenser.wav",
+    "frame_samples": 4410,
+    "overlapping_not_independent_taps": true
+  },
+  {
+    "fruit": "CAL-056",
+    "label": 2,
+    "ridge": "3_condenser.wav",
+    "start_44100": 17632,
+    "source": "data/external/caladcad_native/raw/CAL-056/3_condenser.wav",
+    "frame_samples": 4410,
+    "overlapping_not_independent_taps": true
+  },
+  {
+    "fruit": "CAL-056",
+    "label": 2,
+    "ridge": "3_condenser.wav",
+    "start_44100": 18734,
+    "source": "data/external/caladcad_native/raw/CAL-056/3_condenser.wav",
+    "frame_samples": 4410,
+    "overlapping_not_independent_taps": true
+  },
+  {
+    "fruit": "CAL-056",
+    "label": 2,
+    "ridge": "3_condenser.wav",
+    "start_44100": 19836,
+    "source": "data/external/caladcad_native/raw/CAL-056/3_condenser.wav",
+    "frame_samples": 4410,
+    "overlapping_not_independent_taps": true
+  },
+  {
+    "fruit": "CAL-056",
+    "label": 2,
+    "ridge": "3_condenser.wav",
+    "start_44100": 20938,
+    "source": "data/external/caladcad_native/raw/CAL-056/3_condenser.wav",
+    "frame_samples": 4410,
+    "overlapping_not_independent_taps": true
+  },
+  {
+    "fruit": "CAL-056",
+    "label": 2,
+    "ridge": "3_condenser.wav",
+    "start_44100": 65018,
+    "source": "data/external/caladcad_native/raw/CAL-056/3_condenser.wav",
+    "frame_samples": 4410,
+    "overlapping_not_independent_taps": true
+  },
+  {
+    "fruit": "CAL-056",
+    "label": 2,
+    "ridge": "3_condenser.wav",
+    "start_44100": 66120,
+    "source": "data/external/caladcad_native/raw/CAL-056/3_condenser.wav",
+    "frame_samples": 4410,
+    "overlapping_not_independent_taps": true
+  },
+  {
+    "fruit": "CAL-056",
+    "label": 2,
+    "ridge": "3_condenser.wav",
+    "start_44100": 67222,
+    "source": "data/external/caladcad_native/raw/CAL-056/3_condenser.wav",
+    "frame_samples": 4410,
+    "overlapping_not_independent_taps": true
+  },
+  {
+    "fruit": "CAL-056",
+    "label": 2,
+    "ridge": "3_condenser.wav",
+    "start_44100": 112404,
+    "source": "data/external/caladcad_native/raw/CAL-056/3_condenser.wav",
+    "frame_samples": 4410,
+    "overlapping_not_independent_taps": true
+  },
+  {
+    "fruit": "CAL-056",
+    "label": 2,
+    "ridge": "3_condenser.wav",
+    "start_44100": 113506,
+    "source": "data/external/caladcad_native/raw/CAL-056/3_condenser.wav",
+    "frame_samples": 4410,
+    "overlapping_not_independent_taps": true
+  },
+  {
+    "fruit": "CAL-056",
+    "label": 2,
+    "ridge": "3_condenser.wav",
+    "start_44100": 114608,
+    "source": "data/external/caladcad_native/raw/CAL-056/3_condenser.wav",
+    "frame_samples": 4410,
+    "overlapping_not_independent_taps": true
+  },
+  {
+    "fruit": "CAL-056",
+    "label": 2,
+    "ridge": "3_condenser.wav",
+    "start_44100": 115710,
+    "source": "data/external/caladcad_native/raw/CAL-056/3_condenser.wav",
+    "frame_samples": 4410,
+    "overlapping_not_independent_taps": true
+  },
+  {
+    "fruit": "CAL-056",
+    "label": 2,
+    "ridge": "3_condenser.wav",
+    "start_44100": 116812,
+    "source": "data/external/caladcad_native/raw/CAL-056/3_condenser.wav",
+    "frame_samples": 4410,
+    "overlapping_not_independent_taps": true
+  },
+  {
+    "fruit": "CAL-059",
+    "label": 2,
+    "ridge": "3_condenser.wav",
+    "start_44100": 16530,
+    "source": "data/external/caladcad_native/raw/CAL-059/3_condenser.wav",
+    "frame_samples": 4410,
+    "overlapping_not_independent_taps": true
+  },
+  {
+    "fruit": "CAL-059",
+    "label": 2,
+    "ridge": "3_condenser.wav",
+    "start_44100": 17632,
+    "source": "data/external/caladcad_native/raw/CAL-059/3_condenser.wav",
+    "frame_samples": 4410,
+    "overlapping_not_independent_taps": true
+  },
+  {
+    "fruit": "CAL-077",
+    "label": 2,
+    "ridge": "3_condenser.wav",
+    "start_44100": 18734,
+    "source": "data/external/caladcad_native/raw/CAL-077/3_condenser.wav",
+    "frame_samples": 4410,
+    "overlapping_not_independent_taps": true
+  },
+  {
+    "fruit": "CAL-077",
+    "label": 2,
+    "ridge": "3_condenser.wav",
+    "start_44100": 55100,
+    "source": "data/external/caladcad_native/raw/CAL-077/3_condenser.wav",
+    "frame_samples": 4410,
+    "overlapping_not_independent_taps": true
+  },
+  {
+    "fruit": "CAL-077",
+    "label": 2,
+    "ridge": "3_condenser.wav",
+    "start_44100": 56202,
+    "source": "data/external/caladcad_native/raw/CAL-077/3_condenser.wav",
+    "frame_samples": 4410,
+    "overlapping_not_independent_taps": true
+  },
+  {
+    "fruit": "CAL-077",
+    "label": 2,
+    "ridge": "3_condenser.wav",
+    "start_44100": 57304,
+    "source": "data/external/caladcad_native/raw/CAL-077/3_condenser.wav",
+    "frame_samples": 4410,
+    "overlapping_not_independent_taps": true
+  },
+  {
+    "fruit": "CAL-077",
+    "label": 2,
+    "ridge": "3_condenser.wav",
+    "start_44100": 58406,
+    "source": "data/external/caladcad_native/raw/CAL-077/3_condenser.wav",
+    "frame_samples": 4410,
+    "overlapping_not_independent_taps": true
+  },
+  {
+    "fruit": "CAL-077",
+    "label": 2,
+    "ridge": "3_condenser.wav",
+    "start_44100": 59508,
+    "source": "data/external/caladcad_native/raw/CAL-077/3_condenser.wav",
+    "frame_samples": 4410,
+    "overlapping_not_independent_taps": true
+  },
+  {
+    "fruit": "CAL-077",
+    "label": 2,
+    "ridge": "3_condenser.wav",
+    "start_44100": 60610,
+    "source": "data/external/caladcad_native/raw/CAL-077/3_condenser.wav",
+    "frame_samples": 4410,
+    "overlapping_not_independent_taps": true
+  },
+  {
+    "fruit": "CAL-077",
+    "label": 2,
+    "ridge": "3_condenser.wav",
+    "start_44100": 61712,
+    "source": "data/external/caladcad_native/raw/CAL-077/3_condenser.wav",
+    "frame_samples": 4410,
+    "overlapping_not_independent_taps": true
+  },
+  {
+    "fruit": "CAL-077",
+    "label": 2,
+    "ridge": "3_condenser.wav",
+    "start_44100": 98078,
+    "source": "data/external/caladcad_native/raw/CAL-077/3_condenser.wav",
+    "frame_samples": 4410,
+    "overlapping_not_independent_taps": true
+  },
+  {
+    "fruit": "CAL-077",
+    "label": 2,
+    "ridge": "3_condenser.wav",
+    "start_44100": 99180,
+    "source": "data/external/caladcad_native/raw/CAL-077/3_condenser.wav",
+    "frame_samples": 4410,
+    "overlapping_not_independent_taps": true
+  },
+  {
+    "fruit": "CAL-077",
+    "label": 2,
+    "ridge": "3_condenser.wav",
+    "start_44100": 101384,
+    "source": "data/external/caladcad_native/raw/CAL-077/3_condenser.wav",
+    "frame_samples": 4410,
+    "overlapping_not_independent_taps": true
+  },
+  {
+    "fruit": "CAL-077",
+    "label": 2,
+    "ridge": "3_condenser.wav",
+    "start_44100": 102486,
+    "source": "data/external/caladcad_native/raw/CAL-077/3_condenser.wav",
+    "frame_samples": 4410,
+    "overlapping_not_independent_taps": true
+  },
+  {
+    "fruit": "CAL-080",
+    "label": 2,
+    "ridge": "3_condenser.wav",
+    "start_44100": 14326,
+    "source": "data/external/caladcad_native/raw/CAL-080/3_condenser.wav",
+    "frame_samples": 4410,
+    "overlapping_not_independent_taps": true
+  },
+  {
+    "fruit": "CAL-080",
+    "label": 2,
+    "ridge": "3_condenser.wav",
+    "start_44100": 15428,
+    "source": "data/external/caladcad_native/raw/CAL-080/3_condenser.wav",
+    "frame_samples": 4410,
+    "overlapping_not_independent_taps": true
+  },
+  {
+    "fruit": "CAL-080",
+    "label": 2,
+    "ridge": "3_condenser.wav",
+    "start_44100": 57304,
+    "source": "data/external/caladcad_native/raw/CAL-080/3_condenser.wav",
+    "frame_samples": 4410,
+    "overlapping_not_independent_taps": true
+  },
+  {
+    "fruit": "CAL-080",
+    "label": 2,
+    "ridge": "3_condenser.wav",
+    "start_44100": 58406,
+    "source": "data/external/caladcad_native/raw/CAL-080/3_condenser.wav",
+    "frame_samples": 4410,
+    "overlapping_not_independent_taps": true
+  },
+  {
+    "fruit": "CAL-080",
+    "label": 2,
+    "ridge": "3_condenser.wav",
+    "start_44100": 59508,
+    "source": "data/external/caladcad_native/raw/CAL-080/3_condenser.wav",
+    "frame_samples": 4410,
+    "overlapping_not_independent_taps": true
+  },
+  {
+    "fruit": "CAL-080",
+    "label": 2,
+    "ridge": "3_condenser.wav",
+    "start_44100": 60610,
+    "source": "data/external/caladcad_native/raw/CAL-080/3_condenser.wav",
+    "frame_samples": 4410,
+    "overlapping_not_independent_taps": true
+  },
+  {
+    "fruit": "CAL-080",
+    "label": 2,
+    "ridge": "3_condenser.wav",
+    "start_44100": 61712,
+    "source": "data/external/caladcad_native/raw/CAL-080/3_condenser.wav",
+    "frame_samples": 4410,
+    "overlapping_not_independent_taps": true
+  },
+  {
+    "fruit": "CAL-080",
+    "label": 2,
+    "ridge": "3_condenser.wav",
+    "start_44100": 99180,
+    "source": "data/external/caladcad_native/raw/CAL-080/3_condenser.wav",
+    "frame_samples": 4410,
+    "overlapping_not_independent_taps": true
+  },
+  {
+    "fruit": "CAL-080",
+    "label": 2,
+    "ridge": "3_condenser.wav",
+    "start_44100": 100282,
+    "source": "data/external/caladcad_native/raw/CAL-080/3_condenser.wav",
+    "frame_samples": 4410,
+    "overlapping_not_independent_taps": true
+  },
+  {
+    "fruit": "CAL-080",
+    "label": 2,
+    "ridge": "3_condenser.wav",
+    "start_44100": 101384,
+    "source": "data/external/caladcad_native/raw/CAL-080/3_condenser.wav",
+    "frame_samples": 4410,
+    "overlapping_not_independent_taps": true
+  },
+  {
+    "fruit": "CAL-080",
+    "label": 2,
+    "ridge": "3_condenser.wav",
+    "start_44100": 103588,
+    "source": "data/external/caladcad_native/raw/CAL-080/3_condenser.wav",
+    "frame_samples": 4410,
+    "overlapping_not_independent_taps": true
+  },
+  {
+    "fruit": "CAL-080",
+    "label": 2,
+    "ridge": "3_condenser.wav",
+    "start_44100": 104690,
+    "source": "data/external/caladcad_native/raw/CAL-080/3_condenser.wav",
+    "frame_samples": 4410,
+    "overlapping_not_independent_taps": true
+  },
+  {
+    "fruit": "CAL-087",
+    "label": 2,
+    "ridge": "3_condenser.wav",
+    "start_44100": 16530,
+    "source": "data/external/caladcad_native/raw/CAL-087/3_condenser.wav",
+    "frame_samples": 4410,
+    "overlapping_not_independent_taps": true
+  },
+  {
+    "fruit": "CAL-087",
+    "label": 2,
+    "ridge": "3_condenser.wav",
+    "start_44100": 17632,
+    "source": "data/external/caladcad_native/raw/CAL-087/3_condenser.wav",
+    "frame_samples": 4410,
+    "overlapping_not_independent_taps": true
+  },
+  {
+    "fruit": "CAL-087",
+    "label": 2,
+    "ridge": "3_condenser.wav",
+    "start_44100": 57304,
+    "source": "data/external/caladcad_native/raw/CAL-087/3_condenser.wav",
+    "frame_samples": 4410,
+    "overlapping_not_independent_taps": true
+  },
+  {
+    "fruit": "CAL-087",
+    "label": 2,
+    "ridge": "3_condenser.wav",
+    "start_44100": 58406,
+    "source": "data/external/caladcad_native/raw/CAL-087/3_condenser.wav",
+    "frame_samples": 4410,
+    "overlapping_not_independent_taps": true
+  },
+  {
+    "fruit": "CAL-087",
+    "label": 2,
+    "ridge": "3_condenser.wav",
+    "start_44100": 59508,
+    "source": "data/external/caladcad_native/raw/CAL-087/3_condenser.wav",
+    "frame_samples": 4410,
+    "overlapping_not_independent_taps": true
+  },
+  {
+    "fruit": "CAL-087",
+    "label": 2,
+    "ridge": "3_condenser.wav",
+    "start_44100": 60610,
+    "source": "data/external/caladcad_native/raw/CAL-087/3_condenser.wav",
+    "frame_samples": 4410,
+    "overlapping_not_independent_taps": true
+  },
+  {
+    "fruit": "CAL-087",
+    "label": 2,
+    "ridge": "3_condenser.wav",
+    "start_44100": 99180,
+    "source": "data/external/caladcad_native/raw/CAL-087/3_condenser.wav",
+    "frame_samples": 4410,
+    "overlapping_not_independent_taps": true
+  },
+  {
+    "fruit": "CAL-087",
+    "label": 2,
+    "ridge": "3_condenser.wav",
+    "start_44100": 100282,
+    "source": "data/external/caladcad_native/raw/CAL-087/3_condenser.wav",
+    "frame_samples": 4410,
+    "overlapping_not_independent_taps": true
+  },
+  {
+    "fruit": "CAL-087",
+    "label": 2,
+    "ridge": "3_condenser.wav",
+    "start_44100": 101384,
+    "source": "data/external/caladcad_native/raw/CAL-087/3_condenser.wav",
+    "frame_samples": 4410,
+    "overlapping_not_independent_taps": true
+  },
+  {
+    "fruit": "CAL-087",
+    "label": 2,
+    "ridge": "3_condenser.wav",
+    "start_44100": 102486,
+    "source": "data/external/caladcad_native/raw/CAL-087/3_condenser.wav",
+    "frame_samples": 4410,
+    "overlapping_not_independent_taps": true
+  },
+  {
+    "fruit": "CAL-087",
+    "label": 2,
+    "ridge": "3_condenser.wav",
+    "start_44100": 105792,
+    "source": "data/external/caladcad_native/raw/CAL-087/3_condenser.wav",
+    "frame_samples": 4410,
+    "overlapping_not_independent_taps": true
+  },
+  {
+    "fruit": "CAL-087",
+    "label": 2,
+    "ridge": "3_condenser.wav",
+    "start_44100": 106894,
+    "source": "data/external/caladcad_native/raw/CAL-087/3_condenser.wav",
+    "frame_samples": 4410,
+    "overlapping_not_independent_taps": true
+  },
+  {
+    "fruit": "CAL-090",
+    "label": 2,
+    "ridge": "3_condenser.wav",
+    "start_44100": 22040,
+    "source": "data/external/caladcad_native/raw/CAL-090/3_condenser.wav",
+    "frame_samples": 4410,
+    "overlapping_not_independent_taps": true
+  },
+  {
+    "fruit": "CAL-090",
+    "label": 2,
+    "ridge": "3_condenser.wav",
+    "start_44100": 23142,
+    "source": "data/external/caladcad_native/raw/CAL-090/3_condenser.wav",
+    "frame_samples": 4410,
+    "overlapping_not_independent_taps": true
+  },
+  {
+    "fruit": "CAL-090",
+    "label": 2,
+    "ridge": "3_condenser.wav",
+    "start_44100": 24244,
+    "source": "data/external/caladcad_native/raw/CAL-090/3_condenser.wav",
+    "frame_samples": 4410,
+    "overlapping_not_independent_taps": true
+  },
+  {
+    "fruit": "CAL-090",
+    "label": 2,
+    "ridge": "3_condenser.wav",
+    "start_44100": 65018,
+    "source": "data/external/caladcad_native/raw/CAL-090/3_condenser.wav",
+    "frame_samples": 4410,
+    "overlapping_not_independent_taps": true
+  },
+  {
+    "fruit": "CAL-090",
+    "label": 2,
+    "ridge": "3_condenser.wav",
+    "start_44100": 66120,
+    "source": "data/external/caladcad_native/raw/CAL-090/3_condenser.wav",
+    "frame_samples": 4410,
+    "overlapping_not_independent_taps": true
+  },
+  {
+    "fruit": "CAL-090",
+    "label": 2,
+    "ridge": "3_condenser.wav",
+    "start_44100": 72732,
+    "source": "data/external/caladcad_native/raw/CAL-090/3_condenser.wav",
+    "frame_samples": 4410,
+    "overlapping_not_independent_taps": true
+  },
+  {
+    "fruit": "CAL-090",
+    "label": 2,
+    "ridge": "3_condenser.wav",
+    "start_44100": 73834,
+    "source": "data/external/caladcad_native/raw/CAL-090/3_condenser.wav",
+    "frame_samples": 4410,
+    "overlapping_not_independent_taps": true
+  },
+  {
+    "fruit": "CAL-090",
+    "label": 2,
+    "ridge": "3_condenser.wav",
+    "start_44100": 105792,
+    "source": "data/external/caladcad_native/raw/CAL-090/3_condenser.wav",
+    "frame_samples": 4410,
+    "overlapping_not_independent_taps": true
+  },
+  {
+    "fruit": "CAL-090",
+    "label": 2,
+    "ridge": "3_condenser.wav",
+    "start_44100": 106894,
+    "source": "data/external/caladcad_native/raw/CAL-090/3_condenser.wav",
+    "frame_samples": 4410,
+    "overlapping_not_independent_taps": true
+  },
+  {
+    "fruit": "CAL-090",
+    "label": 2,
+    "ridge": "3_condenser.wav",
+    "start_44100": 107996,
+    "source": "data/external/caladcad_native/raw/CAL-090/3_condenser.wav",
+    "frame_samples": 4410,
+    "overlapping_not_independent_taps": true
+  },
+  {
+    "fruit": "CAL-090",
+    "label": 2,
+    "ridge": "3_condenser.wav",
+    "start_44100": 109098,
+    "source": "data/external/caladcad_native/raw/CAL-090/3_condenser.wav",
+    "frame_samples": 4410,
+    "overlapping_not_independent_taps": true
+  },
+  {
+    "fruit": "CAL-090",
+    "label": 2,
+    "ridge": "3_condenser.wav",
+    "start_44100": 115710,
+    "source": "data/external/caladcad_native/raw/CAL-090/3_condenser.wav",
+    "frame_samples": 4410,
+    "overlapping_not_independent_taps": true
+  },
+  {
+    "fruit": "CAL-100",
+    "label": 2,
+    "ridge": "3_condenser.wav",
+    "start_44100": 19836,
+    "source": "data/external/caladcad_native/raw/CAL-100/3_condenser.wav",
+    "frame_samples": 4410,
+    "overlapping_not_independent_taps": true
+  },
+  {
+    "fruit": "CAL-100",
+    "label": 2,
+    "ridge": "3_condenser.wav",
+    "start_44100": 20938,
+    "source": "data/external/caladcad_native/raw/CAL-100/3_condenser.wav",
+    "frame_samples": 4410,
+    "overlapping_not_independent_taps": true
+  },
+  {
+    "fruit": "CAL-100",
+    "label": 2,
+    "ridge": "3_condenser.wav",
+    "start_44100": 22040,
+    "source": "data/external/caladcad_native/raw/CAL-100/3_condenser.wav",
+    "frame_samples": 4410,
+    "overlapping_not_independent_taps": true
+  },
+  {
+    "fruit": "CAL-100",
+    "label": 2,
+    "ridge": "3_condenser.wav",
+    "start_44100": 27550,
+    "source": "data/external/caladcad_native/raw/CAL-100/3_condenser.wav",
+    "frame_samples": 4410,
+    "overlapping_not_independent_taps": true
+  },
+  {
+    "fruit": "CAL-100",
+    "label": 2,
+    "ridge": "3_condenser.wav",
+    "start_44100": 62814,
+    "source": "data/external/caladcad_native/raw/CAL-100/3_condenser.wav",
+    "frame_samples": 4410,
+    "overlapping_not_independent_taps": true
+  },
+  {
+    "fruit": "CAL-100",
+    "label": 2,
+    "ridge": "3_condenser.wav",
+    "start_44100": 63916,
+    "source": "data/external/caladcad_native/raw/CAL-100/3_condenser.wav",
+    "frame_samples": 4410,
+    "overlapping_not_independent_taps": true
+  },
+  {
+    "fruit": "CAL-100",
+    "label": 2,
+    "ridge": "3_condenser.wav",
+    "start_44100": 68324,
+    "source": "data/external/caladcad_native/raw/CAL-100/3_condenser.wav",
+    "frame_samples": 4410,
+    "overlapping_not_independent_taps": true
+  },
+  {
+    "fruit": "CAL-100",
+    "label": 2,
+    "ridge": "3_condenser.wav",
+    "start_44100": 69426,
+    "source": "data/external/caladcad_native/raw/CAL-100/3_condenser.wav",
+    "frame_samples": 4410,
+    "overlapping_not_independent_taps": true
+  },
+  {
+    "fruit": "CAL-100",
+    "label": 2,
+    "ridge": "3_condenser.wav",
+    "start_44100": 104690,
+    "source": "data/external/caladcad_native/raw/CAL-100/3_condenser.wav",
+    "frame_samples": 4410,
+    "overlapping_not_independent_taps": true
+  },
+  {
+    "fruit": "CAL-100",
+    "label": 2,
+    "ridge": "3_condenser.wav",
+    "start_44100": 105792,
+    "source": "data/external/caladcad_native/raw/CAL-100/3_condenser.wav",
+    "frame_samples": 4410,
+    "overlapping_not_independent_taps": true
+  },
+  {
+    "fruit": "CAL-100",
+    "label": 2,
+    "ridge": "3_condenser.wav",
+    "start_44100": 110200,
+    "source": "data/external/caladcad_native/raw/CAL-100/3_condenser.wav",
+    "frame_samples": 4410,
+    "overlapping_not_independent_taps": true
+  },
+  {
+    "fruit": "CAL-100",
+    "label": 2,
+    "ridge": "3_condenser.wav",
+    "start_44100": 111302,
+    "source": "data/external/caladcad_native/raw/CAL-100/3_condenser.wav",
+    "frame_samples": 4410,
+    "overlapping_not_independent_taps": true
+  },
+  {
+    "fruit": "CAL-104",
+    "label": 2,
+    "ridge": "3_condenser.wav",
+    "start_44100": 11020,
+    "source": "data/external/caladcad_native/raw/CAL-104/3_condenser.wav",
+    "frame_samples": 4410,
+    "overlapping_not_independent_taps": true
+  },
+  {
+    "fruit": "CAL-104",
+    "label": 2,
+    "ridge": "3_condenser.wav",
+    "start_44100": 12122,
+    "source": "data/external/caladcad_native/raw/CAL-104/3_condenser.wav",
+    "frame_samples": 4410,
+    "overlapping_not_independent_taps": true
+  },
+  {
+    "fruit": "CAL-104",
+    "label": 2,
+    "ridge": "3_condenser.wav",
+    "start_44100": 30856,
+    "source": "data/external/caladcad_native/raw/CAL-104/3_condenser.wav",
+    "frame_samples": 4410,
+    "overlapping_not_independent_taps": true
+  },
+  {
+    "fruit": "CAL-104",
+    "label": 2,
+    "ridge": "3_condenser.wav",
+    "start_44100": 31958,
+    "source": "data/external/caladcad_native/raw/CAL-104/3_condenser.wav",
+    "frame_samples": 4410,
+    "overlapping_not_independent_taps": true
+  },
+  {
+    "fruit": "CAL-104",
+    "label": 2,
+    "ridge": "3_condenser.wav",
+    "start_44100": 53998,
+    "source": "data/external/caladcad_native/raw/CAL-104/3_condenser.wav",
+    "frame_samples": 4410,
+    "overlapping_not_independent_taps": true
+  },
+  {
+    "fruit": "CAL-104",
+    "label": 2,
+    "ridge": "3_condenser.wav",
+    "start_44100": 72732,
+    "source": "data/external/caladcad_native/raw/CAL-104/3_condenser.wav",
+    "frame_samples": 4410,
+    "overlapping_not_independent_taps": true
+  },
+  {
+    "fruit": "CAL-104",
+    "label": 2,
+    "ridge": "3_condenser.wav",
+    "start_44100": 73834,
+    "source": "data/external/caladcad_native/raw/CAL-104/3_condenser.wav",
+    "frame_samples": 4410,
+    "overlapping_not_independent_taps": true
+  },
+  {
+    "fruit": "CAL-104",
+    "label": 2,
+    "ridge": "3_condenser.wav",
+    "start_44100": 95874,
+    "source": "data/external/caladcad_native/raw/CAL-104/3_condenser.wav",
+    "frame_samples": 4410,
+    "overlapping_not_independent_taps": true
+  },
+  {
+    "fruit": "CAL-104",
+    "label": 2,
+    "ridge": "3_condenser.wav",
+    "start_44100": 96976,
+    "source": "data/external/caladcad_native/raw/CAL-104/3_condenser.wav",
+    "frame_samples": 4410,
+    "overlapping_not_independent_taps": true
+  },
+  {
+    "fruit": "CAL-104",
+    "label": 2,
+    "ridge": "3_condenser.wav",
+    "start_44100": 114608,
+    "source": "data/external/caladcad_native/raw/CAL-104/3_condenser.wav",
+    "frame_samples": 4410,
+    "overlapping_not_independent_taps": true
+  },
+  {
+    "fruit": "CAL-104",
+    "label": 2,
+    "ridge": "3_condenser.wav",
+    "start_44100": 115710,
+    "source": "data/external/caladcad_native/raw/CAL-104/3_condenser.wav",
+    "frame_samples": 4410,
+    "overlapping_not_independent_taps": true
+  },
+  {
+    "fruit": "CAL-104",
+    "label": 2,
+    "ridge": "3_condenser.wav",
+    "start_44100": 116812,
+    "source": "data/external/caladcad_native/raw/CAL-104/3_condenser.wav",
+    "frame_samples": 4410,
+    "overlapping_not_independent_taps": true
+  },
+  {
+    "fruit": "CAL-114",
+    "label": 2,
+    "ridge": "3_condenser.wav",
+    "start_44100": 16530,
+    "source": "data/external/caladcad_native/raw/CAL-114/3_condenser.wav",
+    "frame_samples": 4410,
+    "overlapping_not_independent_taps": true
+  },
+  {
+    "fruit": "CAL-114",
+    "label": 2,
+    "ridge": "3_condenser.wav",
+    "start_44100": 17632,
+    "source": "data/external/caladcad_native/raw/CAL-114/3_condenser.wav",
+    "frame_samples": 4410,
+    "overlapping_not_independent_taps": true
+  },
+  {
+    "fruit": "CAL-114",
+    "label": 2,
+    "ridge": "3_condenser.wav",
+    "start_44100": 18734,
+    "source": "data/external/caladcad_native/raw/CAL-114/3_condenser.wav",
+    "frame_samples": 4410,
+    "overlapping_not_independent_taps": true
+  },
+  {
+    "fruit": "CAL-114",
+    "label": 2,
+    "ridge": "3_condenser.wav",
+    "start_44100": 58406,
+    "source": "data/external/caladcad_native/raw/CAL-114/3_condenser.wav",
+    "frame_samples": 4410,
+    "overlapping_not_independent_taps": true
+  },
+  {
+    "fruit": "CAL-114",
+    "label": 2,
+    "ridge": "3_condenser.wav",
+    "start_44100": 59508,
+    "source": "data/external/caladcad_native/raw/CAL-114/3_condenser.wav",
+    "frame_samples": 4410,
+    "overlapping_not_independent_taps": true
+  },
+  {
+    "fruit": "CAL-114",
+    "label": 2,
+    "ridge": "3_condenser.wav",
+    "start_44100": 60610,
+    "source": "data/external/caladcad_native/raw/CAL-114/3_condenser.wav",
+    "frame_samples": 4410,
+    "overlapping_not_independent_taps": true
+  },
+  {
+    "fruit": "CAL-114",
+    "label": 2,
+    "ridge": "3_condenser.wav",
+    "start_44100": 61712,
+    "source": "data/external/caladcad_native/raw/CAL-114/3_condenser.wav",
+    "frame_samples": 4410,
+    "overlapping_not_independent_taps": true
+  },
+  {
+    "fruit": "CAL-114",
+    "label": 2,
+    "ridge": "3_condenser.wav",
+    "start_44100": 100282,
+    "source": "data/external/caladcad_native/raw/CAL-114/3_condenser.wav",
+    "frame_samples": 4410,
+    "overlapping_not_independent_taps": true
+  },
+  {
+    "fruit": "CAL-114",
+    "label": 2,
+    "ridge": "3_condenser.wav",
+    "start_44100": 101384,
+    "source": "data/external/caladcad_native/raw/CAL-114/3_condenser.wav",
+    "frame_samples": 4410,
+    "overlapping_not_independent_taps": true
+  },
+  {
+    "fruit": "CAL-114",
+    "label": 2,
+    "ridge": "3_condenser.wav",
+    "start_44100": 102486,
+    "source": "data/external/caladcad_native/raw/CAL-114/3_condenser.wav",
+    "frame_samples": 4410,
+    "overlapping_not_independent_taps": true
+  },
+  {
+    "fruit": "CAL-114",
+    "label": 2,
+    "ridge": "3_condenser.wav",
+    "start_44100": 103588,
+    "source": "data/external/caladcad_native/raw/CAL-114/3_condenser.wav",
+    "frame_samples": 4410,
+    "overlapping_not_independent_taps": true
+  },
+  {
+    "fruit": "CAL-114",
+    "label": 2,
+    "ridge": "3_condenser.wav",
+    "start_44100": 112404,
+    "source": "data/external/caladcad_native/raw/CAL-114/3_condenser.wav",
+    "frame_samples": 4410,
+    "overlapping_not_independent_taps": true
+  },
+  {
+    "fruit": "CAL-116",
+    "label": 2,
+    "ridge": "3_condenser.wav",
+    "start_44100": 17632,
+    "source": "data/external/caladcad_native/raw/CAL-116/3_condenser.wav",
+    "frame_samples": 4410,
+    "overlapping_not_independent_taps": true
+  },
+  {
+    "fruit": "CAL-116",
+    "label": 2,
+    "ridge": "3_condenser.wav",
+    "start_44100": 18734,
+    "source": "data/external/caladcad_native/raw/CAL-116/3_condenser.wav",
+    "frame_samples": 4410,
+    "overlapping_not_independent_taps": true
+  },
+  {
+    "fruit": "CAL-116",
+    "label": 2,
+    "ridge": "3_condenser.wav",
+    "start_44100": 19836,
+    "source": "data/external/caladcad_native/raw/CAL-116/3_condenser.wav",
+    "frame_samples": 4410,
+    "overlapping_not_independent_taps": true
+  },
+  {
+    "fruit": "CAL-116",
+    "label": 2,
+    "ridge": "3_condenser.wav",
+    "start_44100": 27550,
+    "source": "data/external/caladcad_native/raw/CAL-116/3_condenser.wav",
+    "frame_samples": 4410,
+    "overlapping_not_independent_taps": true
+  },
+  {
+    "fruit": "CAL-116",
+    "label": 2,
+    "ridge": "3_condenser.wav",
+    "start_44100": 28652,
+    "source": "data/external/caladcad_native/raw/CAL-116/3_condenser.wav",
+    "frame_samples": 4410,
+    "overlapping_not_independent_taps": true
+  },
+  {
+    "fruit": "CAL-116",
+    "label": 2,
+    "ridge": "3_condenser.wav",
+    "start_44100": 60610,
+    "source": "data/external/caladcad_native/raw/CAL-116/3_condenser.wav",
+    "frame_samples": 4410,
+    "overlapping_not_independent_taps": true
+  },
+  {
+    "fruit": "CAL-116",
+    "label": 2,
+    "ridge": "3_condenser.wav",
+    "start_44100": 61712,
+    "source": "data/external/caladcad_native/raw/CAL-116/3_condenser.wav",
+    "frame_samples": 4410,
+    "overlapping_not_independent_taps": true
+  },
+  {
+    "fruit": "CAL-116",
+    "label": 2,
+    "ridge": "3_condenser.wav",
+    "start_44100": 102486,
+    "source": "data/external/caladcad_native/raw/CAL-116/3_condenser.wav",
+    "frame_samples": 4410,
+    "overlapping_not_independent_taps": true
+  },
+  {
+    "fruit": "CAL-116",
+    "label": 2,
+    "ridge": "3_condenser.wav",
+    "start_44100": 103588,
+    "source": "data/external/caladcad_native/raw/CAL-116/3_condenser.wav",
+    "frame_samples": 4410,
+    "overlapping_not_independent_taps": true
+  },
+  {
+    "fruit": "CAL-116",
+    "label": 2,
+    "ridge": "3_condenser.wav",
+    "start_44100": 104690,
+    "source": "data/external/caladcad_native/raw/CAL-116/3_condenser.wav",
+    "frame_samples": 4410,
+    "overlapping_not_independent_taps": true
+  },
+  {
+    "fruit": "CAL-116",
+    "label": 2,
+    "ridge": "3_condenser.wav",
+    "start_44100": 113506,
+    "source": "data/external/caladcad_native/raw/CAL-116/3_condenser.wav",
+    "frame_samples": 4410,
+    "overlapping_not_independent_taps": true
+  },
+  {
+    "fruit": "CAL-116",
+    "label": 2,
+    "ridge": "3_condenser.wav",
+    "start_44100": 114608,
+    "source": "data/external/caladcad_native/raw/CAL-116/3_condenser.wav",
+    "frame_samples": 4410,
+    "overlapping_not_independent_taps": true
+  },
+  {
+    "fruit": "CAL-125",
+    "label": 2,
+    "ridge": "3_condenser.wav",
+    "start_44100": 13224,
+    "source": "data/external/caladcad_native/raw/CAL-125/3_condenser.wav",
+    "frame_samples": 4410,
+    "overlapping_not_independent_taps": true
+  },
+  {
+    "fruit": "CAL-125",
+    "label": 2,
+    "ridge": "3_condenser.wav",
+    "start_44100": 14326,
+    "source": "data/external/caladcad_native/raw/CAL-125/3_condenser.wav",
+    "frame_samples": 4410,
+    "overlapping_not_independent_taps": true
+  },
+  {
+    "fruit": "CAL-125",
+    "label": 2,
+    "ridge": "3_condenser.wav",
+    "start_44100": 15428,
+    "source": "data/external/caladcad_native/raw/CAL-125/3_condenser.wav",
+    "frame_samples": 4410,
+    "overlapping_not_independent_taps": true
+  },
+  {
+    "fruit": "CAL-125",
+    "label": 2,
+    "ridge": "3_condenser.wav",
+    "start_44100": 55100,
+    "source": "data/external/caladcad_native/raw/CAL-125/3_condenser.wav",
+    "frame_samples": 4410,
+    "overlapping_not_independent_taps": true
+  },
+  {
+    "fruit": "CAL-125",
+    "label": 2,
+    "ridge": "3_condenser.wav",
+    "start_44100": 56202,
+    "source": "data/external/caladcad_native/raw/CAL-125/3_condenser.wav",
+    "frame_samples": 4410,
+    "overlapping_not_independent_taps": true
+  },
+  {
+    "fruit": "CAL-125",
+    "label": 2,
+    "ridge": "3_condenser.wav",
+    "start_44100": 57304,
+    "source": "data/external/caladcad_native/raw/CAL-125/3_condenser.wav",
+    "frame_samples": 4410,
+    "overlapping_not_independent_taps": true
+  },
+  {
+    "fruit": "CAL-125",
+    "label": 2,
+    "ridge": "3_condenser.wav",
+    "start_44100": 61712,
+    "source": "data/external/caladcad_native/raw/CAL-125/3_condenser.wav",
+    "frame_samples": 4410,
+    "overlapping_not_independent_taps": true
+  },
+  {
+    "fruit": "CAL-125",
+    "label": 2,
+    "ridge": "3_condenser.wav",
+    "start_44100": 62814,
+    "source": "data/external/caladcad_native/raw/CAL-125/3_condenser.wav",
+    "frame_samples": 4410,
+    "overlapping_not_independent_taps": true
+  },
+  {
+    "fruit": "CAL-125",
+    "label": 2,
+    "ridge": "3_condenser.wav",
+    "start_44100": 65018,
+    "source": "data/external/caladcad_native/raw/CAL-125/3_condenser.wav",
+    "frame_samples": 4410,
+    "overlapping_not_independent_taps": true
+  },
+  {
+    "fruit": "CAL-125",
+    "label": 2,
+    "ridge": "3_condenser.wav",
+    "start_44100": 96976,
+    "source": "data/external/caladcad_native/raw/CAL-125/3_condenser.wav",
+    "frame_samples": 4410,
+    "overlapping_not_independent_taps": true
+  },
+  {
+    "fruit": "CAL-125",
+    "label": 2,
+    "ridge": "3_condenser.wav",
+    "start_44100": 98078,
+    "source": "data/external/caladcad_native/raw/CAL-125/3_condenser.wav",
+    "frame_samples": 4410,
+    "overlapping_not_independent_taps": true
+  },
+  {
+    "fruit": "CAL-125",
+    "label": 2,
+    "ridge": "3_condenser.wav",
+    "start_44100": 99180,
+    "source": "data/external/caladcad_native/raw/CAL-125/3_condenser.wav",
+    "frame_samples": 4410,
+    "overlapping_not_independent_taps": true
+  }
+]

@@ -1,0 +1,18 @@
+ESP-ROM:esp32s3-20210327
+Build:Mar 27 2021
+rst:0x15 (USB_UART_CHIP_RESET),boot:0x8 (SPI_FAST_FLASH_BOOT)
+Saved PC:0x40378bc2
+SPIWP:0xee
+mode:DIO, clock div:1
+load:0x3fce2820,len:0x10cc
+load:0x403c8700,len:0xc2c
+load:0x403cb700,len:0x30c0
+entry 0x403c88b8
+FULL_BOOT chip=ESP32-S3 rev=2 mac=a4:cb:8f:e4:78:c8 flash=16777216 flash_speed=80000000 psram=8388608 cpu=240 app_partition=4194304 app_offset=65536 app_bytes=676032 slot_headroom=3518272
+BOOT_SESSION count=0 pending=0 I2S=SKIPPED_NO_PINS sizeof_DspWork=221924
+FIXTURE_SHA256 8761c92080a2c77097511369ede672efe1b3f6c173b9ee257535509e06421a5c bytes=5812044
+MODEL_SHA256 44f73065c1051204211f5b8ceb00a27323da18be18eb585436cf9175f273f432
+BASELINE n=54 failures=0 class_changes=0 max_score_error=0.000000238 model_float32=1
+BUDGET label=baseline internal_free=271812 internal_min=267792 internal_largest=212980 psram_free=7972388 psram_min=7972388 stack_hwm_units=5336 stack_type_bytes=1 arena_used=42028
+BUDGET label=ready internal_free=339620 internal_min=267792 internal_largest=278516 psram_free=7972388 psram_min=7972388 stack_hwm_units=5336 stack_type_bytes=1 arena_used=0
+READY commands=M_matrix C_pipeline S_sessions F_faults R_begin_midreset T_status

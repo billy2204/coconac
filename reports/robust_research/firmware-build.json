@@ -1,0 +1,14 @@
+{
+  "firmware_bytes": 1557024,
+  "sha256": "cb69cdda7d4de18d73c3d462cecd815a17c2826aa0d85d8abcd4cae7bac9f3b4",
+  "actual_ota_slot_bytes": 4194304,
+  "slot_headroom_bytes": 2637280,
+  "fqbn": "esp32:esp32:esp32s3:CPUFreq=240,USBMode=hwcdc,CDCOnBoot=cdc,FlashSize=16M,PSRAM=opi,FlashMode=qio,PartitionScheme=custom",
+  "arduino_core": "3.3.10",
+  "extra_flags": "-ffp-contract=off",
+  "contains_pcm_fixtures": true,
+  "raw_pcm_and_firmware_kept_outside_git": true,
+  "native_dsp_max_feature_error": 8.67844e-05,
+  "initial_three_boot_firmware_sha256": "60f7bf9cdcf6e95551f82ccef882bcc97387364fc1c2e74c37ddcf5c66f20a0e",
+  "nonfinite_silence_null_guards": true
+}

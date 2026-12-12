@@ -1,0 +1,41 @@
+WARNING: All log messages before absl::InitializeLog() is called are written to STDERR
+E0000 00:00:1797032840.147627  116870 cuda_dnn.cc:8579] Unable to register cuDNN factory: Attempting to register factory for plugin cuDNN when one has already been registered
+E0000 00:00:1797032840.151051  116870 cuda_blas.cc:1407] Unable to register cuBLAS factory: Attempting to register factory for plugin cuBLAS when one has already been registered
+W0000 00:00:1797032840.160387  116870 computation_placer.cc:177] computation placer already registered. Please check linkage and avoid linking the same target more than once.
+W0000 00:00:1797032840.160404  116870 computation_placer.cc:177] computation placer already registered. Please check linkage and avoid linking the same target more than once.
+W0000 00:00:1797032840.160406  116870 computation_placer.cc:177] computation placer already registered. Please check linkage and avoid linking the same target more than once.
+W0000 00:00:1797032840.160407  116870 computation_placer.cc:177] computation placer already registered. Please check linkage and avoid linking the same target more than once.
+FRAME_INNER paper_clap_linear 0 2058 480
+FRAME_REFIT paper_clap_linear 0 1
+FRAME_RESULT {"candidate": "paper_clap_linear", "fold": 0, "epochs": 1, "clean": {"fruits": 36, "accuracy": 0.7777777777777778, "balanced_accuracy": 0.6342995169082125, "macro_f1": 0.6686429512516469, "confusion_matrix": [[1, 2, 0], [0, 7, 3], [0, 3, 20]], "cross_entropy": 0.6510016918182373}, "noise15db": {"fruits": 36, "accuracy": 0.6388888888888888, "balanced_accuracy": 0.4487922705314009, "macro_f1": 0.42654410578938884, "confusion_matrix": [[1, 1, 1], [1, 1, 8], [1, 1, 21]], "cross_entropy": 0.7029514312744141}, "robust_score": 0.5960132976129694, "seconds": 35.26269221305847}
+FRAME_INNER paper_clap_linear 1 2058 510
+FRAME_REFIT paper_clap_linear 1 1
+FRAME_RESULT {"candidate": "paper_clap_linear", "fold": 1, "epochs": 1, "clean": {"fruits": 36, "accuracy": 0.7777777777777778, "balanced_accuracy": 0.5444444444444444, "macro_f1": 0.5120772946859903, "confusion_matrix": [[0, 2, 0], [0, 8, 2], [0, 4, 20]], "cross_entropy": 0.48895296454429626}, "noise15db": {"fruits": 36, "accuracy": 0.75, "balanced_accuracy": 0.4916666666666667, "macro_f1": 0.48503611971104227, "confusion_matrix": [[0, 0, 2], [0, 6, 4], [0, 3, 21]], "cross_entropy": 0.6381386518478394}, "robust_score": 0.5039649421935058, "seconds": 38.599127531051636}
+FRAME_INNER paper_clap_linear 2 1992 510
+FRAME_REFIT paper_clap_linear 2 1
+FRAME_RESULT {"candidate": "paper_clap_linear", "fold": 2, "epochs": 1, "clean": {"fruits": 37, "accuracy": 0.918918918918919, "balanced_accuracy": 0.9583333333333334, "macro_f1": 0.9377777777777778, "confusion_matrix": [[2, 0, 0], [0, 11, 0], [0, 3, 21]], "cross_entropy": 0.47374626994132996}, "noise15db": {"fruits": 37, "accuracy": 0.6486486486486487, "balanced_accuracy": 0.6553030303030303, "macro_f1": 0.4820996613449444, "confusion_matrix": [[2, 0, 0], [2, 1, 8], [2, 1, 21]], "cross_entropy": 0.7718721032142639}, "robust_score": 0.8010743428479277, "seconds": 36.83886218070984}
+FRAME_INNER paper_clap_focal 0 2058 480
+I0000 00:00:1797032954.296541  116870 gpu_device.cc:2019] Created device /job:localhost/replica:0/task:0/device:GPU:0 with 5561 MB memory:  -> device: 0, name: NVIDIA GeForce RTX 3070, pci bus id: 0000:01:00.0, compute capability: 8.6
+WARNING: All log messages before absl::InitializeLog() is called are written to STDERR
+I0000 00:00:1797032955.826422  116929 service.cc:152] XLA service 0x792300023500 initialized for platform CUDA (this does not guarantee that XLA will be used). Devices:
+I0000 00:00:1797032955.826445  116929 service.cc:160]   StreamExecutor device (0): NVIDIA GeForce RTX 3070, Compute Capability 8.6
+I0000 00:00:1797032956.045755  116929 cuda_dnn.cc:529] Loaded cuDNN version 90300
+I0000 00:00:1797032957.927374  116929 device_compiler.h:188] Compiled cluster using XLA!  This line is logged at most once for the lifetime of the process.
+FRAME_REFIT paper_clap_focal 0 25
+FRAME_RESULT {"candidate": "paper_clap_focal", "fold": 0, "epochs": 25, "clean": {"fruits": 36, "accuracy": 0.75, "balanced_accuracy": 0.6009661835748793, "macro_f1": 0.613664596273292, "confusion_matrix": [[1, 2, 0], [1, 6, 3], [0, 3, 20]], "cross_entropy": 0.711783766746521}, "noise15db": {"fruits": 36, "accuracy": 0.6944444444444444, "balanced_accuracy": 0.5154589371980677, "macro_f1": 0.5608974358974359, "confusion_matrix": [[1, 1, 1], [0, 3, 7], [0, 2, 21]], "cross_entropy": 0.8397567272186279}, "robust_score": 0.5978344481605351, "seconds": 23.81504535675049}
+FRAME_INNER paper_clap_focal 1 2058 510
+FRAME_REFIT paper_clap_focal 1 2
+FRAME_RESULT {"candidate": "paper_clap_focal", "fold": 1, "epochs": 2, "clean": {"fruits": 36, "accuracy": 0.7222222222222222, "balanced_accuracy": 0.8222222222222223, "macro_f1": 0.7924297924297924, "confusion_matrix": [[2, 0, 0], [0, 8, 2], [0, 8, 16]], "cross_entropy": 0.8862681984901428}, "noise15db": {"fruits": 36, "accuracy": 0.4722222222222222, "balanced_accuracy": 0.5444444444444444, "macro_f1": 0.5314659197012138, "confusion_matrix": [[1, 1, 0], [0, 8, 2], [0, 16, 8]], "cross_entropy": 0.9676862359046936}, "robust_score": 0.7141406306112188, "seconds": 16.113551378250122}
+FRAME_INNER paper_clap_focal 2 1992 510
+FRAME_REFIT paper_clap_focal 2 3
+FRAME_RESULT {"candidate": "paper_clap_focal", "fold": 2, "epochs": 3, "clean": {"fruits": 37, "accuracy": 0.5945945945945946, "balanced_accuracy": 0.523989898989899, "macro_f1": 0.4575757575757576, "confusion_matrix": [[1, 1, 0], [4, 4, 3], [3, 4, 17]], "cross_entropy": 0.8683255910873413}, "noise15db": {"fruits": 37, "accuracy": 0.2972972972972973, "balanced_accuracy": 0.4583333333333333, "macro_f1": 0.2312008978675645, "confusion_matrix": [[2, 0, 0], [11, 0, 0], [12, 3, 9]], "cross_entropy": 1.115813970565796}, "robust_score": 0.38966329966329966, "seconds": 15.229652404785156}
+FRAME_INNER paper_cnn32_robust 0 2058 480
+FRAME_REFIT paper_cnn32_robust 0 14
+FRAME_RESULT {"candidate": "paper_cnn32_robust", "fold": 0, "epochs": 14, "clean": {"fruits": 36, "accuracy": 0.7777777777777778, "balanced_accuracy": 0.6154589371980675, "macro_f1": 0.6583333333333333, "confusion_matrix": [[1, 2, 0], [0, 6, 4], [0, 2, 21]], "cross_entropy": 0.6001436710357666}, "noise15db": {"fruits": 36, "accuracy": 0.6944444444444444, "balanced_accuracy": 0.4753623188405797, "macro_f1": 0.4513217279174726, "confusion_matrix": [[0, 2, 1], [0, 6, 4], [0, 4, 19]], "cross_entropy": 0.6873984932899475}, "robust_score": 0.5962298517085751, "seconds": 41.6565306186676}
+FRAME_INNER paper_cnn32_robust 1 2058 510
+FRAME_REFIT paper_cnn32_robust 1 4
+FRAME_RESULT {"candidate": "paper_cnn32_robust", "fold": 1, "epochs": 4, "clean": {"fruits": 36, "accuracy": 0.8055555555555556, "balanced_accuracy": 0.5777777777777778, "macro_f1": 0.5362962962962963, "confusion_matrix": [[0, 2, 0], [0, 9, 1], [0, 4, 20]], "cross_entropy": 0.5587075352668762}, "noise15db": {"fruits": 36, "accuracy": 0.7777777777777778, "balanced_accuracy": 0.7166666666666667, "macro_f1": 0.6857364341085271, "confusion_matrix": [[1, 1, 0], [0, 9, 1], [1, 5, 18]], "cross_entropy": 0.7102289795875549}, "robust_score": 0.5811283376399655, "seconds": 32.977224588394165}
+FRAME_INNER paper_cnn32_robust 2 1992 510
+FRAME_REFIT paper_cnn32_robust 2 49
+FRAME_RESULT {"candidate": "paper_cnn32_robust", "fold": 2, "epochs": 49, "clean": {"fruits": 37, "accuracy": 0.918918918918919, "balanced_accuracy": 0.7891414141414143, "macro_f1": 0.7891414141414143, "confusion_matrix": [[1, 0, 1], [1, 10, 0], [0, 1, 23]], "cross_entropy": 0.4156179130077362}, "noise15db": {"fruits": 37, "accuracy": 0.918918918918919, "balanced_accuracy": 0.8055555555555555, "macro_f1": 0.8398345153664302, "confusion_matrix": [[1, 0, 1], [0, 11, 0], [0, 2, 22]], "cross_entropy": 0.5234113335609436}, "robust_score": 0.8043493445089189, "seconds": 59.19930648803711}
+FRAME_STUDY_DONE

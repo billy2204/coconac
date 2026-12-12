@@ -1,0 +1,7 @@
+RESTORE_NATIVE_BEGIN
+RESTORE_NATIVE_DONE
+FEATURES development mel16 (1376, 40, 20, 1)
+FEATURES development mel32 (1376, 64, 20, 1)
+FEATURES development noise16 (1376, 40, 20, 1)
+FEATURES development noise32 (1376, 64, 20, 1)
+EVENTS_DONE development 1376 fruits 109

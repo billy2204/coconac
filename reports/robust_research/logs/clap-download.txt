@@ -1,0 +1,3 @@
+TORCH 2.9.1+cu128 GPU NVIDIA GeForce RTX 3070
+Fetching 4 files:   0%|          | 0/4 [00:00<?, ?it/s]Fetching 4 files:  25%|██▌       | 1/4 [00:00<00:01,  2.75it/s]Fetching 4 files: 100%|██████████| 4/4 [00:52<00:00, 13.13s/it]Fetching 4 files: 100%|██████████| 4/4 [00:52<00:00, 13.13s/it]
+SNAPSHOT /home/billy/.cache/huggingface/hub/models--laion--larger_clap_general/snapshots/ada0c23a36c4e8582805bb38fec3905903f18b41

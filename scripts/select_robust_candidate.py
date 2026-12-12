@@ -21,6 +21,8 @@ def scores(y,p):
     return {'accuracy':float(np.mean(y==pred)),'macro_f1':float(f1_score(y,pred,labels=[0,1,2],average='macro',zero_division=0)),'balanced_accuracy':float(balanced_accuracy_score(y,pred)),'confusion_matrix':confusion_matrix(y,pred,labels=[0,1,2]).tolist()}
 
 def main():
+    if (REP/'historical_test_evaluation.json').exists():
+        raise RuntimeError('Historical test already evaluated; selection is frozen. Use a separate experiment with a fresh confirmation protocol.')
     names=sorted({p.stem.rsplit('_fold',1)[0] for p in REP.glob('*_fold?.npz') if '_seed' not in p.name})
     ranking=[];caches={}
     for name in names:

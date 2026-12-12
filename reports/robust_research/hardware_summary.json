@@ -1,0 +1,73 @@
+{
+  "boots": 3,
+  "frames_per_boot": 54,
+  "numerical_failures": 0,
+  "class_failures": 0,
+  "max_feature_error": 8.6784e-05,
+  "max_score_error": 7.15e-07,
+  "arena_used": 61436,
+  "arena_reserve": 262144,
+  "free_internal": 347404,
+  "free_psram": 7946976,
+  "stack_free": 4584,
+  "dsp_median_us": 68057.0,
+  "invoke_median_us": 278613.0,
+  "invoke_p95_us": 278627.0,
+  "fault_guards_on_chip_passed": [
+    "silence",
+    "NaN",
+    "null"
+  ],
+  "current_board": "baseline_fullconfig_restored",
+  "current_model_sha256": "44f73065c1051204211f5b8ceb00a27323da18be18eb585436cf9175f273f432",
+  "restore_flash_hash_verified": true,
+  "only_cut_PCM_to_logmel_and_model_on_chip": true,
+  "new_raw_capture_detector_highpass_not_ported": true,
+  "per_boot": [
+    {
+      "n": 54,
+      "failures": 0,
+      "class_failures": 0,
+      "max_feature_error": 8.6784e-05,
+      "max_score_error": 7.15e-07,
+      "dsp_median_us": 68059,
+      "invoke_median_us": 278613,
+      "invoke_p95_us": 278624,
+      "bench30_median_us": 278446,
+      "bench30_p95_us": 278488,
+      "free_internal": 347404,
+      "free_psram": 7946976,
+      "stack_free": 4584
+    },
+    {
+      "n": 54,
+      "failures": 0,
+      "class_failures": 0,
+      "max_feature_error": 8.6784e-05,
+      "max_score_error": 7.15e-07,
+      "dsp_median_us": 68058,
+      "invoke_median_us": 278613,
+      "invoke_p95_us": 278628,
+      "bench30_median_us": 278449,
+      "bench30_p95_us": 278483,
+      "free_internal": 347404,
+      "free_psram": 7946976,
+      "stack_free": 4584
+    },
+    {
+      "n": 54,
+      "failures": 0,
+      "class_failures": 0,
+      "max_feature_error": 8.6784e-05,
+      "max_score_error": 7.15e-07,
+      "dsp_median_us": 68056,
+      "invoke_median_us": 278614,
+      "invoke_p95_us": 278627,
+      "bench30_median_us": 278450,
+      "bench30_p95_us": 278472,
+      "free_internal": 347404,
+      "free_psram": 7946976,
+      "stack_free": 4584
+    }
+  ]
+}

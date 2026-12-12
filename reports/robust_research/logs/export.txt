@@ -1,0 +1,84 @@
+WARNING: All log messages before absl::InitializeLog() is called are written to STDERR
+E0000 00:00:1797033471.260934  136862 cuda_dnn.cc:8579] Unable to register cuDNN factory: Attempting to register factory for plugin cuDNN when one has already been registered
+E0000 00:00:1797033471.263954  136862 cuda_blas.cc:1407] Unable to register cuBLAS factory: Attempting to register factory for plugin cuBLAS when one has already been registered
+W0000 00:00:1797033471.271450  136862 computation_placer.cc:177] computation placer already registered. Please check linkage and avoid linking the same target more than once.
+W0000 00:00:1797033471.271466  136862 computation_placer.cc:177] computation placer already registered. Please check linkage and avoid linking the same target more than once.
+W0000 00:00:1797033471.271467  136862 computation_placer.cc:177] computation placer already registered. Please check linkage and avoid linking the same target more than once.
+W0000 00:00:1797033471.271468  136862 computation_placer.cc:177] computation placer already registered. Please check linkage and avoid linking the same target more than once.
+I0000 00:00:1797033490.918360  136862 gpu_device.cc:2019] Created device /job:localhost/replica:0/task:0/device:GPU:0 with 5561 MB memory:  -> device: 0, name: NVIDIA GeForce RTX 3070, pci bus id: 0000:01:00.0, compute capability: 8.6
+WARNING: All log messages before absl::InitializeLog() is called are written to STDERR
+I0000 00:00:1797033492.341735  136926 service.cc:152] XLA service 0x75d274012a60 initialized for platform CUDA (this does not guarantee that XLA will be used). Devices:
+I0000 00:00:1797033492.341757  136926 service.cc:160]   StreamExecutor device (0): NVIDIA GeForce RTX 3070, Compute Capability 8.6
+I0000 00:00:1797033492.501353  136926 cuda_dnn.cc:529] Loaded cuDNN version 90300
+I0000 00:00:1797033494.899756  136926 device_compiler.h:188] Compiled cluster using XLA!  This line is logged at most once for the lifetime of the process.
+FINAL_REFIT 42 14
+FINAL_REFIT 17 14
+FINAL_REFIT 73 14
+Saved artifact at '/tmp/tmpl51q3fd4'. The following endpoints are available:
+
+* Endpoint 'serve'
+  args_0 (POSITIONAL_ONLY): TensorSpec(shape=(None, 64, 10, 1), dtype=tf.float32, name='robust_log_mel')
+Output Type:
+  TensorSpec(shape=(None, 3), dtype=tf.float32, name=None)
+Captures:
+  129548582990096: TensorSpec(shape=(), dtype=tf.resource, name=None)
+  129548582984336: TensorSpec(shape=(), dtype=tf.resource, name=None)
+  129548582986448: TensorSpec(shape=(), dtype=tf.resource, name=None)
+  129548582985680: TensorSpec(shape=(), dtype=tf.resource, name=None)
+  129548582984912: TensorSpec(shape=(), dtype=tf.resource, name=None)
+  129548582986832: TensorSpec(shape=(), dtype=tf.resource, name=None)
+  129548582984528: TensorSpec(shape=(), dtype=tf.resource, name=None)
+  129548582986256: TensorSpec(shape=(), dtype=tf.resource, name=None)
+  129548582983952: TensorSpec(shape=(), dtype=tf.resource, name=None)
+  129548582987024: TensorSpec(shape=(), dtype=tf.resource, name=None)
+  129548582982032: TensorSpec(shape=(), dtype=tf.resource, name=None)
+  129548582986064: TensorSpec(shape=(), dtype=tf.resource, name=None)
+  129548582983568: TensorSpec(shape=(), dtype=tf.resource, name=None)
+  129548582992976: TensorSpec(shape=(), dtype=tf.resource, name=None)
+  129548582991632: TensorSpec(shape=(), dtype=tf.resource, name=None)
+  129548582600784: TensorSpec(shape=(), dtype=tf.resource, name=None)
+  129548582601552: TensorSpec(shape=(), dtype=tf.resource, name=None)
+  129548582990672: TensorSpec(shape=(), dtype=tf.resource, name=None)
+  129548582983760: TensorSpec(shape=(), dtype=tf.resource, name=None)
+  129548582610768: TensorSpec(shape=(), dtype=tf.resource, name=None)
+  129548582988368: TensorSpec(shape=(), dtype=tf.resource, name=None)
+  129548582987792: TensorSpec(shape=(), dtype=tf.resource, name=None)
+  129548582603088: TensorSpec(shape=(), dtype=tf.resource, name=None)
+  129548582604240: TensorSpec(shape=(), dtype=tf.resource, name=None)
+  129548582601936: TensorSpec(shape=(), dtype=tf.resource, name=None)
+  129548582604624: TensorSpec(shape=(), dtype=tf.resource, name=None)
+  129548582605200: TensorSpec(shape=(), dtype=tf.resource, name=None)
+  129548582605008: TensorSpec(shape=(), dtype=tf.resource, name=None)
+  129548582610192: TensorSpec(shape=(), dtype=tf.resource, name=None)
+  129548582605392: TensorSpec(shape=(), dtype=tf.resource, name=None)
+  129548582604048: TensorSpec(shape=(), dtype=tf.resource, name=None)
+  129548582603280: TensorSpec(shape=(), dtype=tf.resource, name=None)
+  129548582602896: TensorSpec(shape=(), dtype=tf.resource, name=None)
+  129548582601168: TensorSpec(shape=(), dtype=tf.resource, name=None)
+  129548582614416: TensorSpec(shape=(), dtype=tf.resource, name=None)
+  129548582613456: TensorSpec(shape=(), dtype=tf.resource, name=None)
+  129548582613264: TensorSpec(shape=(), dtype=tf.resource, name=None)
+  129548582614224: TensorSpec(shape=(), dtype=tf.resource, name=None)
+  129548582608272: TensorSpec(shape=(), dtype=tf.resource, name=None)
+  129548582610960: TensorSpec(shape=(), dtype=tf.resource, name=None)
+  129548582605968: TensorSpec(shape=(), dtype=tf.resource, name=None)
+  129548582612880: TensorSpec(shape=(), dtype=tf.resource, name=None)
+  129548582611152: TensorSpec(shape=(), dtype=tf.resource, name=None)
+  129548582612304: TensorSpec(shape=(), dtype=tf.resource, name=None)
+  129548582613648: TensorSpec(shape=(), dtype=tf.resource, name=None)
+  129548582609424: TensorSpec(shape=(), dtype=tf.resource, name=None)
+  129548582611344: TensorSpec(shape=(), dtype=tf.resource, name=None)
+  129548582614032: TensorSpec(shape=(), dtype=tf.resource, name=None)
+  129548582612112: TensorSpec(shape=(), dtype=tf.resource, name=None)
+  129548582612688: TensorSpec(shape=(), dtype=tf.resource, name=None)
+  129548582612496: TensorSpec(shape=(), dtype=tf.resource, name=None)
+W0000 00:00:1797033555.241683  136862 tf_tfl_flatbuffer_helpers.cc:365] Ignored output_format.
+W0000 00:00:1797033555.241703  136862 tf_tfl_flatbuffer_helpers.cc:368] Ignored drop_control_dependency.
+I0000 00:00:1797033555.255145  136862 mlir_graph_optimization_pass.cc:425] MLIR V1 optimization pass is not enabled
+/home/billy/CoCo/.venv/lib/python3.12/site-packages/tensorflow/lite/python/interpreter.py:457: UserWarning:     Warning: tf.lite.Interpreter is deprecated and is scheduled for deletion in
+    TF 2.20. Please use the LiteRT interpreter from the ai_edge_litert package.
+    See the [migration guide](https://ai.google.dev/edge/litert/migration)
+    for details.
+    
+  warnings.warn(_INTERPRETER_DELETION_WARNING)
+EXPORT_DONE {"frontend_id": "robust-highband-frame-v2", "candidate": "paper_cnn32_robust_ensemble", "class_names": ["premature", "mature", "overmature"], "sample_rate": 32000, "window_samples": 3200, "feature_shape": [64, 10, 1], "n_mels": 64, "n_fft": 1024, "win_length": 800, "hop_length": 320, "fmin": 80, "fmax": 15000, "log_eps": 1e-06, "precision": "float32", "models": {"model_float32.tflite": "bf0aadc4efa6ff1d9eb72d292c629237e4e8ba63399bbd04fdb1f7b44194e743", "cnn_model.keras": "ad8c30a1cfc445663e0d3d46ad01c546c8b677b24e562ca25b0c0ad0612a4de6"}, "model_bytes": 152208, "lossless_bytes": 130855, "parameters": 34713, "seeds": [42, 17, 73], "epochs": 14, "aggregation": "ridge_mean", "temperature": 0.5629932742623275, "empirical_oof_rejection_policy": {"threshold": 0.8, "accepted": 63, "total": 109, "coverage": 0.5779816513761468, "errors": 5, "error_rate": 0.07936507936507936, "accepted_true_class_counts": [2, 11, 50]}, "calibration_scope": "selected development OOF only, not target-microphone calibrated", "keras_vs_tflite_max_error": 3.2782554626464844e-07, "operators": ["MUL", "ADD", "CONV_2D", "MAX_POOL_2D", "CONV_2D", "MAX_POOL_2D", "CONV_2D", "MAX_POOL_2D", "AVERAGE_POOL_2D", "SHAPE", "STRIDED_SLICE", "PACK", "RESHAPE", "FULLY_CONNECTED", "SOFTMAX", "MUL", "ADD", "CONV_2D", "MAX_POOL_2D", "CONV_2D", "MAX_POOL_2D", "CONV_2D", "MAX_POOL_2D", "AVERAGE_POOL_2D", "SHAPE", "STRIDED_SLICE", "PACK", "RESHAPE", "FULLY_CONNECTED", "SOFTMAX", "ADD", "MUL", "ADD", "CONV_2D", "MAX_POOL_2D", "CONV_2D", "MAX_POOL_2D", "CONV_2D", "MAX_POOL_2D", "AVERAGE_POOL_2D", "SHAPE", "STRIDED_SLICE", "PACK", "RESHAPE", "FULLY_CONNECTED", "SOFTMAX", "ADD", "MUL"], "deployment_status": "research_candidate_not_field_validated", "historical_test_not_opened_at_export": true}

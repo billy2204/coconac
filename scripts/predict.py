@@ -19,7 +19,7 @@ def main() -> None:
     parser.add_argument("wav_path", type=str, help="Path to input WAV file.")
     parser.add_argument("--config", type=str, default=None)
     parser.add_argument(
-        "--model", type=str, default="artifacts/ensemble/model_int8.tflite"
+        "--model", type=str, default="artifacts/ensemble/model_float32.tflite"
     )
     args = parser.parse_args()
 

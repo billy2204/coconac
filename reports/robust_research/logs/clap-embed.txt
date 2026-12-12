@@ -1,0 +1,32 @@
+`torch_dtype` is deprecated! Use `dtype` instead!
+MODEL_READY 68611864
+EMBED development clean 0 / 1376 seconds 0.8
+EMBED development clean 100 / 1376 seconds 3.8
+EMBED development clean 200 / 1376 seconds 6.3
+EMBED development clean 300 / 1376 seconds 8.7
+EMBED development clean 400 / 1376 seconds 11.3
+EMBED development clean 500 / 1376 seconds 14.0
+EMBED development clean 600 / 1376 seconds 16.6
+EMBED development clean 700 / 1376 seconds 19.2
+EMBED development clean 800 / 1376 seconds 22.1
+EMBED development clean 900 / 1376 seconds 24.8
+EMBED development clean 1000 / 1376 seconds 27.8
+EMBED development clean 1100 / 1376 seconds 30.8
+EMBED development clean 1200 / 1376 seconds 33.3
+EMBED development clean 1300 / 1376 seconds 35.7
+CACHE_DONE development clean (1376, 512)
+EMBED development noise 0 / 1376 seconds 37.8
+EMBED development noise 100 / 1376 seconds 40.2
+EMBED development noise 200 / 1376 seconds 42.9
+EMBED development noise 300 / 1376 seconds 45.4
+EMBED development noise 400 / 1376 seconds 47.9
+EMBED development noise 500 / 1376 seconds 50.7
+EMBED development noise 600 / 1376 seconds 53.4
+EMBED development noise 700 / 1376 seconds 56.1
+EMBED development noise 800 / 1376 seconds 58.5
+EMBED development noise 900 / 1376 seconds 61.2
+EMBED development noise 1000 / 1376 seconds 63.9
+EMBED development noise 1100 / 1376 seconds 66.6
+EMBED development noise 1200 / 1376 seconds 69.4
+EMBED development noise 1300 / 1376 seconds 71.8
+CACHE_DONE development noise (1376, 512)

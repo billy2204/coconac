@@ -26,6 +26,6 @@ for j,(f,r) in enumerate(zip(data['fruits'],data['ridges'])):
     if (f,r) not in seen:first.append(j);seen.add((f,r))
 assert len(first)==54
 v=np.array(first);waves=data['waves32' if manifest['sample_rate']==32000 else 'waves16'][v]
-np.savez_compressed(OUT/'hardware_verification.npz',inputs=x[v],probabilities=p[v],pcm_windows=waves,fruits=data['fruits'][v],labels=data['labels'][v],ridges=data['ridges'][v])
+np.savez_compressed(CACHE/'hardware_verification.npz',inputs=x[v],probabilities=p[v],pcm_windows=waves,fruits=data['fruits'][v],labels=data['labels'][v],ridges=data['ridges'][v])
 np.savez_compressed(REP/'historical_event_predictions.npz',fruits=data['fruits'],ridges=data['ridges'],labels=data['labels'],probabilities=p,noisy_probabilities=n)
 print('HISTORICAL_TEST_DONE',json.dumps(report),flush=True)

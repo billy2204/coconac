@@ -1,0 +1,23 @@
+WARNING: All log messages before absl::InitializeLog() is called are written to STDERR
+E0000 00:00:1797033277.012338  132174 cuda_dnn.cc:8579] Unable to register cuDNN factory: Attempting to register factory for plugin cuDNN when one has already been registered
+E0000 00:00:1797033277.015179  132174 cuda_blas.cc:1407] Unable to register cuBLAS factory: Attempting to register factory for plugin cuBLAS when one has already been registered
+W0000 00:00:1797033277.022502  132174 computation_placer.cc:177] computation placer already registered. Please check linkage and avoid linking the same target more than once.
+W0000 00:00:1797033277.022521  132174 computation_placer.cc:177] computation placer already registered. Please check linkage and avoid linking the same target more than once.
+W0000 00:00:1797033277.022522  132174 computation_placer.cc:177] computation placer already registered. Please check linkage and avoid linking the same target more than once.
+W0000 00:00:1797033277.022524  132174 computation_placer.cc:177] computation placer already registered. Please check linkage and avoid linking the same target more than once.
+ENSEMBLE_REFIT paper_cnn32_robust 0 17 14
+I0000 00:00:1797033289.701846  132174 gpu_device.cc:2019] Created device /job:localhost/replica:0/task:0/device:GPU:0 with 5561 MB memory:  -> device: 0, name: NVIDIA GeForce RTX 3070, pci bus id: 0000:01:00.0, compute capability: 8.6
+WARNING: All log messages before absl::InitializeLog() is called are written to STDERR
+I0000 00:00:1797033291.115342  132223 service.cc:152] XLA service 0x78dd54022ed0 initialized for platform CUDA (this does not guarantee that XLA will be used). Devices:
+I0000 00:00:1797033291.115365  132223 service.cc:160]   StreamExecutor device (0): NVIDIA GeForce RTX 3070, Compute Capability 8.6
+I0000 00:00:1797033291.279111  132223 cuda_dnn.cc:529] Loaded cuDNN version 90300
+I0000 00:00:1797033293.677688  132223 device_compiler.h:188] Compiled cluster using XLA!  This line is logged at most once for the lifetime of the process.
+ENSEMBLE_REFIT paper_cnn32_robust 0 73 14
+ENSEMBLE_RESULT {"candidate": "paper_cnn32_robust_ensemble", "fold": 0, "epochs": 14, "seeds": [42, 17, 73], "clean": {"fruits": 36, "accuracy": 0.7777777777777778, "balanced_accuracy": 0.6154589371980675, "macro_f1": 0.6583333333333333, "confusion_matrix": [[1, 2, 0], [0, 6, 4], [0, 2, 21]], "cross_entropy": 0.6016403436660767}, "noise15db": {"fruits": 36, "accuracy": 0.6944444444444444, "balanced_accuracy": 0.4753623188405797, "macro_f1": 0.4513217279174726, "confusion_matrix": [[0, 2, 1], [0, 6, 4], [0, 4, 19]], "cross_entropy": 0.679781436920166}, "robust_score": 0.5962298517085751}
+ENSEMBLE_REFIT paper_cnn32_robust 1 17 4
+ENSEMBLE_REFIT paper_cnn32_robust 1 73 4
+ENSEMBLE_RESULT {"candidate": "paper_cnn32_robust_ensemble", "fold": 1, "epochs": 4, "seeds": [42, 17, 73], "clean": {"fruits": 36, "accuracy": 0.8611111111111112, "balanced_accuracy": 0.7583333333333333, "macro_f1": 0.78743961352657, "confusion_matrix": [[1, 1, 0], [0, 9, 1], [0, 3, 21]], "cross_entropy": 0.5472775101661682}, "noise15db": {"fruits": 36, "accuracy": 0.7777777777777778, "balanced_accuracy": 0.8694444444444445, "macro_f1": 0.7420634920634921, "confusion_matrix": [[2, 0, 0], [0, 9, 1], [2, 5, 17]], "cross_entropy": 0.7407196760177612}, "robust_score": 0.7738267770876466}
+ENSEMBLE_REFIT paper_cnn32_robust 2 17 49
+ENSEMBLE_REFIT paper_cnn32_robust 2 73 49
+ENSEMBLE_RESULT {"candidate": "paper_cnn32_robust_ensemble", "fold": 2, "epochs": 49, "seeds": [42, 17, 73], "clean": {"fruits": 37, "accuracy": 0.8918918918918919, "balanced_accuracy": 0.7752525252525252, "macro_f1": 0.7685784767190872, "confusion_matrix": [[1, 0, 1], [1, 10, 0], [0, 2, 22]], "cross_entropy": 0.4364888072013855}, "noise15db": {"fruits": 37, "accuracy": 0.918918918918919, "balanced_accuracy": 0.8055555555555555, "macro_f1": 0.8398345153664302, "confusion_matrix": [[1, 0, 1], [0, 11, 0], [0, 2, 22]], "cross_entropy": 0.5317984223365784}, "robust_score": 0.7899552883132901}
+ENSEMBLE_STUDY_DONE

@@ -1,5 +1,7 @@
 # CoCo — bàn giao codebase cho agent phân tích
 
+> Cập nhật12/12/2026: xem [nghiên cứu robustness mới](../../reports/robust_research/REPORT.md) và [fullconfig audit](../../reports/esp32s3_fullconfig/REPORT.md). Ứng viên mới chưa được promote; board đã khôi phục baseline fullconfig. Nội dung bên dưới là snapshot bàn giao11/12.
+
 Ngày bàn giao: 11/12/2026, múi giờ Asia/Ho_Chi_Minh. Đọc file này trước, sau đó `PROPOSAL.md`, `PLAN.md`, `AGENT_REVIEW_PROMPT.md` và `STATUS.json` cùng thư mục.
 
 ## Mục tiêu và yêu cầu đã chốt

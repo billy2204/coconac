@@ -1,0 +1,100 @@
+ESP-ROM:esp32s3-20210327
+Build:Mar 27 2021
+rst:0x15 (USB_UART_CHIP_RESET),boot:0x8 (SPI_FAST_FLASH_BOOT)
+Saved PC:0x40378b36
+SPIWP:0xee
+mode:DIO, clock div:1
+load:0x3fce2820,len:0x10cc
+load:0x403c8700,len:0xc2c
+load:0x403cb700,len:0x30c0
+entry 0x403c88b8
+ROBUST_BEGIN chip=ESP32-S3 rev=2 efuse_mac_raw=c878e48fcba4 flash=16777216 psram=8388608 cpu=240 app_partition=4194304 app_bytes=1557024
+MODEL_SHA256 bf0aadc4efa6ff1d9eb72d292c629237e4e8ba63399bbd04fdb1f7b44194e743 match=1 raw=152208 packed=130855
+ALLOC arena_reserve=262144 arena_used=61436 free_internal=347668 free_psram=7946976 dsp_bytes=10244 stack_free=4844
+FAULTS no_signal_rejected=1 nan_rejected=1 null_rejected=1
+VECTOR i=0 pred=0 expected=0 feature_error=0.000007629 score_error=0.000000022 dsp_us=68249 invoke_us=278660
+VECTOR i=1 pred=0 expected=0 feature_error=0.000013351 score_error=0.000000179 dsp_us=68092 invoke_us=278607
+VECTOR i=2 pred=2 expected=2 feature_error=0.000003815 score_error=0.000000179 dsp_us=68018 invoke_us=278605
+VECTOR i=3 pred=2 expected=2 feature_error=0.000006199 score_error=0.000000238 dsp_us=68075 invoke_us=278608
+VECTOR i=4 pred=2 expected=2 feature_error=0.000022888 score_error=0.000000014 dsp_us=68050 invoke_us=278600
+VECTOR i=5 pred=0 expected=0 feature_error=0.000020981 score_error=0.000000119 dsp_us=68047 invoke_us=278600
+VECTOR i=6 pred=2 expected=2 feature_error=0.000010014 score_error=0.000000119 dsp_us=68049 invoke_us=278621
+VECTOR i=7 pred=2 expected=2 feature_error=0.000003815 score_error=0.000000003 dsp_us=68067 invoke_us=278614
+VECTOR i=8 pred=2 expected=2 feature_error=0.000004292 score_error=0.000000004 dsp_us=68067 invoke_us=278614
+VECTOR i=9 pred=2 expected=2 feature_error=0.000013351 score_error=0.000000089 dsp_us=68024 invoke_us=278616
+VECTOR i=10 pred=2 expected=2 feature_error=0.000037193 score_error=0.000000106 dsp_us=68078 invoke_us=278614
+VECTOR i=11 pred=2 expected=2 feature_error=0.000038147 score_error=0.000000012 dsp_us=68049 invoke_us=278616
+VECTOR i=12 pred=1 expected=1 feature_error=0.000013351 score_error=0.000000656 dsp_us=68051 invoke_us=278604
+VECTOR i=13 pred=2 expected=2 feature_error=0.000011444 score_error=0.000000179 dsp_us=68043 invoke_us=278617
+VECTOR i=14 pred=2 expected=2 feature_error=0.000015259 score_error=0.000000179 dsp_us=68075 invoke_us=278607
+VECTOR i=15 pred=2 expected=2 feature_error=0.000038147 score_error=0.000000007 dsp_us=68068 invoke_us=278593
+VECTOR i=16 pred=2 expected=2 feature_error=0.000013351 score_error=0.000000011 dsp_us=68044 invoke_us=278615
+VECTOR i=17 pred=2 expected=2 feature_error=0.000015259 score_error=0.000000015 dsp_us=68087 invoke_us=278619
+VECTOR i=18 pred=1 expected=1 feature_error=0.000007629 score_error=0.000000358 dsp_us=68054 invoke_us=278624
+VECTOR i=19 pred=0 expected=0 feature_error=0.000004292 score_error=0.000000358 dsp_us=68053 invoke_us=278613
+VECTOR i=20 pred=1 expected=1 feature_error=0.000005722 score_error=0.000000119 dsp_us=68051 invoke_us=278614
+VECTOR i=21 pred=2 expected=2 feature_error=0.000003815 score_error=0.000000119 dsp_us=68069 invoke_us=278613
+VECTOR i=22 pred=2 expected=2 feature_error=0.000017166 score_error=0.000000001 dsp_us=68046 invoke_us=278605
+VECTOR i=23 pred=0 expected=0 feature_error=0.000012398 score_error=0.000000238 dsp_us=68052 invoke_us=278620
+VECTOR i=24 pred=2 expected=2 feature_error=0.000005722 score_error=0.000000119 dsp_us=68065 invoke_us=278613
+VECTOR i=25 pred=2 expected=2 feature_error=0.000005245 score_error=0.000000004 dsp_us=68047 invoke_us=278595
+VECTOR i=26 pred=2 expected=2 feature_error=0.000015259 score_error=0.000000060 dsp_us=68062 invoke_us=278623
+VECTOR i=27 pred=0 expected=0 feature_error=0.000005722 score_error=0.000000060 dsp_us=68045 invoke_us=278628
+VECTOR i=28 pred=2 expected=2 feature_error=0.000086784 score_error=0.000000086 dsp_us=68081 invoke_us=278620
+VECTOR i=29 pred=2 expected=2 feature_error=0.000051498 score_error=0.000000000 dsp_us=68043 invoke_us=278615
+VECTOR i=30 pred=1 expected=1 feature_error=0.000013351 score_error=0.000000238 dsp_us=68075 invoke_us=278621
+VECTOR i=31 pred=2 expected=2 feature_error=0.000006676 score_error=0.000000045 dsp_us=68073 invoke_us=278605
+VECTOR i=32 pred=0 expected=0 feature_error=0.000029564 score_error=0.000000715 dsp_us=68028 invoke_us=278608
+VECTOR i=33 pred=2 expected=2 feature_error=0.000019073 score_error=0.000000060 dsp_us=68069 invoke_us=278612
+VECTOR i=34 pred=2 expected=2 feature_error=0.000024796 score_error=0.000000018 dsp_us=68038 invoke_us=278615
+VECTOR i=35 pred=2 expected=2 feature_error=0.000030518 score_error=0.000000119 dsp_us=68080 invoke_us=278595
+VECTOR i=36 pred=1 expected=1 feature_error=0.000010490 score_error=0.000000387 dsp_us=68035 invoke_us=278608
+VECTOR i=37 pred=1 expected=1 feature_error=0.000014305 score_error=0.000000477 dsp_us=68069 invoke_us=278627
+VECTOR i=38 pred=1 expected=1 feature_error=0.000008583 score_error=0.000000060 dsp_us=68064 invoke_us=278622
+VECTOR i=39 pred=2 expected=2 feature_error=0.000011444 score_error=0.000000123 dsp_us=68037 invoke_us=278623
+VECTOR i=40 pred=2 expected=2 feature_error=0.000020027 score_error=0.000000358 dsp_us=68068 invoke_us=278615
+VECTOR i=41 pred=1 expected=1 feature_error=0.000008106 score_error=0.000000179 dsp_us=68053 invoke_us=278608
+VECTOR i=42 pred=2 expected=2 feature_error=0.000017166 score_error=0.000000022 dsp_us=68057 invoke_us=278599
+VECTOR i=43 pred=2 expected=2 feature_error=0.000002861 score_error=0.000000000 dsp_us=68033 invoke_us=278613
+VECTOR i=44 pred=2 expected=2 feature_error=0.000011444 score_error=0.000000060 dsp_us=68071 invoke_us=278613
+VECTOR i=45 pred=2 expected=2 feature_error=0.000003815 score_error=0.000000179 dsp_us=68061 invoke_us=278611
+VECTOR i=46 pred=2 expected=2 feature_error=0.000055313 score_error=0.000000119 dsp_us=68049 invoke_us=278616
+VECTOR i=47 pred=2 expected=2 feature_error=0.000008583 score_error=0.000000020 dsp_us=68067 invoke_us=278627
+VECTOR i=48 pred=0 expected=0 feature_error=0.000020027 score_error=0.000000477 dsp_us=68065 invoke_us=278617
+VECTOR i=49 pred=2 expected=2 feature_error=0.000006676 score_error=0.000000030 dsp_us=68056 invoke_us=278607
+VECTOR i=50 pred=2 expected=2 feature_error=0.000009537 score_error=0.000000119 dsp_us=68041 invoke_us=278615
+VECTOR i=51 pred=2 expected=2 feature_error=0.000037193 score_error=0.000000004 dsp_us=68079 invoke_us=278603
+VECTOR i=52 pred=2 expected=2 feature_error=0.000010490 score_error=0.000000005 dsp_us=68016 invoke_us=278595
+VECTOR i=53 pred=2 expected=2 feature_error=0.000005722 score_error=0.000000022 dsp_us=68051 invoke_us=278611
+BENCH i=0 invoke_us=278539
+BENCH i=1 invoke_us=278446
+BENCH i=2 invoke_us=278445
+BENCH i=3 invoke_us=278450
+BENCH i=4 invoke_us=278472
+BENCH i=5 invoke_us=278423
+BENCH i=6 invoke_us=278447
+BENCH i=7 invoke_us=278456
+BENCH i=8 invoke_us=278470
+BENCH i=9 invoke_us=278432
+BENCH i=10 invoke_us=278453
+BENCH i=11 invoke_us=278431
+BENCH i=12 invoke_us=278449
+BENCH i=13 invoke_us=278452
+BENCH i=14 invoke_us=278457
+BENCH i=15 invoke_us=278453
+BENCH i=16 invoke_us=278436
+BENCH i=17 invoke_us=278449
+BENCH i=18 invoke_us=278466
+BENCH i=19 invoke_us=278452
+BENCH i=20 invoke_us=278447
+BENCH i=21 invoke_us=278433
+BENCH i=22 invoke_us=278433
+BENCH i=23 invoke_us=278450
+BENCH i=24 invoke_us=278450
+BENCH i=25 invoke_us=278442
+BENCH i=26 invoke_us=278454
+BENCH i=27 invoke_us=278426
+BENCH i=28 invoke_us=278439
+BENCH i=29 invoke_us=278465
+ROBUST_TEST n=54 failures=0 class_failures=0 max_feature_error=0.000086784 max_score_error=0.000000715 dsp_median_us=68056 invoke_median_us=278614 invoke_p95_us=278627 bench30_median_us=278450 bench30_p95_us=278472 free_internal=347404 free_psram=7946976 stack_free=4584
+ROBUST_READY

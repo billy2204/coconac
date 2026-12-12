@@ -1,0 +1,8 @@
+{
+  "source_recordings": 54,
+  "candidate_frames": 618,
+  "cli_frontend_exact_feature_parity": true,
+  "default_tflite_vs_reference_max_error": 4.76837158203125e-07,
+  "prediction_parity": true,
+  "not_a_new_accuracy_evaluation": true
+}
