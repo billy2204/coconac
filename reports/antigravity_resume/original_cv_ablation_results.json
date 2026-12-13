@@ -1,0 +1,182 @@
+[
+  {
+    "name": "0_Baseline_GAP_SingleTap",
+    "params": 6155,
+    "int8_kb": 11.55,
+    "ram_ub_kb": 14.41,
+    "keras_tap_acc": 0.7349,
+    "keras_tap_f1": 0.6414,
+    "int8_tap_acc": 0.7349,
+    "int8_tap_f1": 0.6381,
+    "keras_fruit_acc": 0.748,
+    "keras_fruit_f1": 0.6479,
+    "int8_fruit_acc": 0.7402,
+    "int8_fruit_f1": 0.6431,
+    "quant_drop_pct": 0.0,
+    "per_class_int8_fruit_f1": {
+      "premature": 0.5882,
+      "mature": 0.4923,
+      "overmature": 0.8488
+    }
+  },
+  {
+    "name": "1_Baseline_GAP_MultiTap",
+    "params": 6155,
+    "int8_kb": 11.55,
+    "ram_ub_kb": 14.41,
+    "keras_tap_acc": 0.7428,
+    "keras_tap_f1": 0.6437,
+    "int8_tap_acc": 0.7409,
+    "int8_tap_f1": 0.6434,
+    "keras_fruit_acc": 0.7874,
+    "keras_fruit_f1": 0.7149,
+    "int8_fruit_acc": 0.7795,
+    "int8_fruit_f1": 0.7098,
+    "quant_drop_pct": 0.181,
+    "per_class_int8_fruit_f1": {
+      "premature": 0.6154,
+      "mature": 0.6585,
+      "overmature": 0.8553
+    }
+  },
+  {
+    "name": "2_SpatialCNN_MultiTap_raw8k",
+    "params": 21171,
+    "int8_kb": 28.63,
+    "ram_ub_kb": 24.46,
+    "keras_tap_acc": 0.7745,
+    "keras_tap_f1": 0.6914,
+    "int8_tap_acc": 0.7745,
+    "int8_tap_f1": 0.6933,
+    "keras_fruit_acc": 0.7953,
+    "keras_fruit_f1": 0.7157,
+    "int8_fruit_acc": 0.7874,
+    "int8_fruit_f1": 0.6822,
+    "quant_drop_pct": 0.0,
+    "per_class_int8_fruit_f1": {
+      "premature": 0.5333,
+      "mature": 0.6389,
+      "overmature": 0.8743
+    }
+  },
+  {
+    "name": "3_SpatialCNN_MultiTap_peakdb8k",
+    "params": 21171,
+    "int8_kb": 28.63,
+    "ram_ub_kb": 24.46,
+    "keras_tap_acc": 0.75,
+    "keras_tap_f1": 0.6768,
+    "int8_tap_acc": 0.7545,
+    "int8_tap_f1": 0.6821,
+    "keras_fruit_acc": 0.8031,
+    "keras_fruit_f1": 0.7371,
+    "int8_fruit_acc": 0.811,
+    "int8_fruit_f1": 0.7448,
+    "quant_drop_pct": -0.453,
+    "per_class_int8_fruit_f1": {
+      "premature": 0.6667,
+      "mature": 0.6842,
+      "overmature": 0.8834
+    }
+  },
+  {
+    "name": "4_SpatialCNN_MultiTap_raw5k5",
+    "params": 21171,
+    "int8_kb": 28.63,
+    "ram_ub_kb": 24.46,
+    "keras_tap_acc": 0.7554,
+    "keras_tap_f1": 0.6703,
+    "int8_tap_acc": 0.7591,
+    "int8_tap_f1": 0.6779,
+    "keras_fruit_acc": 0.8189,
+    "keras_fruit_f1": 0.7415,
+    "int8_fruit_acc": 0.8189,
+    "int8_fruit_f1": 0.7415,
+    "quant_drop_pct": -0.362,
+    "per_class_int8_fruit_f1": {
+      "premature": 0.625,
+      "mature": 0.7105,
+      "overmature": 0.8889
+    }
+  },
+  {
+    "name": "5_CoCoNetS3_MultiTap_raw8k",
+    "params": 17555,
+    "int8_kb": 27.74,
+    "ram_ub_kb": 30.16,
+    "keras_tap_acc": 0.7654,
+    "keras_tap_f1": 0.6866,
+    "int8_tap_acc": 0.7681,
+    "int8_tap_f1": 0.6862,
+    "keras_fruit_acc": 0.7874,
+    "keras_fruit_f1": 0.689,
+    "int8_fruit_acc": 0.7874,
+    "int8_fruit_f1": 0.689,
+    "quant_drop_pct": -0.272,
+    "per_class_int8_fruit_f1": {
+      "premature": 0.5714,
+      "mature": 0.6197,
+      "overmature": 0.8757
+    }
+  },
+  {
+    "name": "6_CoCoNetS3_MultiTap_peakdb5k5",
+    "params": 17555,
+    "int8_kb": 27.74,
+    "ram_ub_kb": 30.16,
+    "keras_tap_acc": 0.7437,
+    "keras_tap_f1": 0.6554,
+    "int8_tap_acc": 0.7437,
+    "int8_tap_f1": 0.6548,
+    "keras_fruit_acc": 0.8031,
+    "keras_fruit_f1": 0.717,
+    "int8_fruit_acc": 0.7953,
+    "int8_fruit_f1": 0.7118,
+    "quant_drop_pct": 0.0,
+    "per_class_int8_fruit_f1": {
+      "premature": 0.5882,
+      "mature": 0.6667,
+      "overmature": 0.8805
+    }
+  },
+  {
+    "name": "7_DualPoolS3_MultiTap_raw8k",
+    "params": 22771,
+    "int8_kb": 32.46,
+    "ram_ub_kb": 27.27,
+    "keras_tap_acc": 0.7482,
+    "keras_tap_f1": 0.6549,
+    "int8_tap_acc": 0.7437,
+    "int8_tap_f1": 0.6543,
+    "keras_fruit_acc": 0.7874,
+    "keras_fruit_f1": 0.6829,
+    "int8_fruit_acc": 0.7874,
+    "int8_fruit_f1": 0.6829,
+    "quant_drop_pct": 0.453,
+    "per_class_int8_fruit_f1": {
+      "premature": 0.5,
+      "mature": 0.6824,
+      "overmature": 0.8662
+    }
+  },
+  {
+    "name": "8_DualPoolS3_MultiTap_peakdb8k",
+    "params": 22771,
+    "int8_kb": 32.46,
+    "ram_ub_kb": 27.27,
+    "keras_tap_acc": 0.7319,
+    "keras_tap_f1": 0.635,
+    "int8_tap_acc": 0.7283,
+    "int8_tap_f1": 0.6316,
+    "keras_fruit_acc": 0.7874,
+    "keras_fruit_f1": 0.6756,
+    "int8_fruit_acc": 0.7717,
+    "int8_fruit_f1": 0.6572,
+    "quant_drop_pct": 0.362,
+    "per_class_int8_fruit_f1": {
+      "premature": 0.4706,
+      "mature": 0.6316,
+      "overmature": 0.8696
+    }
+  }
+]

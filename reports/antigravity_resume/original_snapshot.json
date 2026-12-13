@@ -1,0 +1,657 @@
+{
+  "conversation": "99f57873-1ce4-4b6f-964e-a30d9a3463e1",
+  "archive": "/mnt/c/Users/Billy/Downloads/CoCo-Antigravity-resume-snapshot-20261213.zip",
+  "archive_sha256": "24aa8bb30d508d0e0ea7781ac53a0a8bb8d88b118fcf86c253e815e82509412a",
+  "files": [
+    {
+      "path": "antigravity-session/scratch/benchmark_models.py",
+      "bytes": 20492,
+      "sha256": "3d9f490128c952d6f376cd30819cd53c815a4384c54ceaeaaea2dc0c7ac52ff4"
+    },
+    {
+      "path": "antigravity-session/scratch/cv_ablation_results.json",
+      "bytes": 4641,
+      "sha256": "7b82d3f91443982393ff77dfaaf8a55a9471d3a55bcc259443051aa2d6e03123"
+    },
+    {
+      "path": "antigravity-session/scratch/hybrid_s3_results.json",
+      "bytes": 2045,
+      "sha256": "d86f494a8473cac6f14e1e4caa2dad705a4ea334a2207ae0e1a495c24d0645e9"
+    },
+    {
+      "path": "antigravity-session/scratch/inspect_caladcad_taps.py",
+      "bytes": 2593,
+      "sha256": "a95a107a71c7f8b248b1dea7cee818304459126288b3d909e84ded35df3f3734"
+    },
+    {
+      "path": "antigravity-session/scratch/shootout_s3.py",
+      "bytes": 9442,
+      "sha256": "849db514ae38f947780edd9bdb1fb3609a05f78cc212cf84f366010fcaa8f6ee"
+    },
+    {
+      "path": "antigravity-session/scratch/shootout_s3_results.json",
+      "bytes": 2866,
+      "sha256": "5857b30754960b9b6b29da6ede3f6d842280800d8158a2486a826ec8f93b6d1b"
+    },
+    {
+      "path": "antigravity-session/scratch/verify_hybrid_s3.py",
+      "bytes": 13911,
+      "sha256": "62e03e920f513eaae5ff59bad775743b3f00728a13efb9d6f3c37b482456a65e"
+    },
+    {
+      "path": "antigravity-session/.system_generated/tasks/task-104.log",
+      "bytes": 170,
+      "sha256": "0bfb0fcfcdab155cefa3ed7945c5c7a00f7df8d359985db78b2549d94049ea7a"
+    },
+    {
+      "path": "antigravity-session/.system_generated/tasks/task-114.log",
+      "bytes": 60332,
+      "sha256": "7e9ba7916458a2cd333684e0fbe82ff67a2ba56814f47984be9612ffe6561f01"
+    },
+    {
+      "path": "antigravity-session/.system_generated/tasks/task-157.log",
+      "bytes": 98227,
+      "sha256": "60e9c11162d96920fc13c025f1341cf97c2a980e0d0ec050da5984f3cc03ae8f"
+    },
+    {
+      "path": "antigravity-session/.system_generated/tasks/task-195.log",
+      "bytes": 1132,
+      "sha256": "64cd9d1107c8ad7019f3ad4980fd98bc8492225d99d77fb35e0c493e29f4e8d1"
+    },
+    {
+      "path": "antigravity-session/.system_generated/tasks/task-202.log",
+      "bytes": 260,
+      "sha256": "f6f61cd275ca45d7b714509dd1bee41b8cc1fbcf1ab543a92ffdd949763d4cbf"
+    },
+    {
+      "path": "antigravity-session/.system_generated/tasks/task-213.log",
+      "bytes": 5318,
+      "sha256": "f534a0727d3725583c9b6906a1fdca969504696e6ef8cff6948f5791507fc67b"
+    },
+    {
+      "path": "antigravity-session/.system_generated/tasks/task-216.log",
+      "bytes": 1489,
+      "sha256": "fcf9b38d9e939c3d54fed2c372c6cbb8508089008284b3aa7c8212ba1a47879c"
+    },
+    {
+      "path": "antigravity-session/.system_generated/tasks/task-239.log",
+      "bytes": 209,
+      "sha256": "b49aca31f78a46cf3694a139d0dd4e272bd19facda6db7b17981b2d4a7b42e97"
+    },
+    {
+      "path": "antigravity-session/.system_generated/tasks/task-249.log",
+      "bytes": 6753,
+      "sha256": "653b9ef5a93e0d88c05b14d4978d2314c3bfe666b7cbaecd39d16a1b47b163e0"
+    },
+    {
+      "path": "antigravity-session/.system_generated/tasks/task-26.log",
+      "bytes": 7302,
+      "sha256": "6e6642ed8db78b612e00508778b982ceb50664abc3edce732becc87b6df14f0f"
+    },
+    {
+      "path": "antigravity-session/.system_generated/tasks/task-276.log",
+      "bytes": 209,
+      "sha256": "8031fda72edeb2f9949c3c51866d0dd5299ced91e870cccbc7c4488545af65cd"
+    },
+    {
+      "path": "antigravity-session/.system_generated/tasks/task-280.log",
+      "bytes": 8179,
+      "sha256": "1eac517eeb4435f6420b26bec5f7ae142612a17f695a63553007415bc6df531b"
+    },
+    {
+      "path": "antigravity-session/.system_generated/tasks/task-293.log",
+      "bytes": 66046,
+      "sha256": "33822484dc48e0b96ee4106e820b0727cc0c730441a8b164b7b4f58ca1a6b631"
+    },
+    {
+      "path": "antigravity-session/.system_generated/tasks/task-319.log",
+      "bytes": 55768,
+      "sha256": "76c2173c2231cca5d84444d78154b8bcf28645bbe6948f680475d4ae700cd172"
+    },
+    {
+      "path": "antigravity-session/.system_generated/tasks/task-323.log",
+      "bytes": 6419,
+      "sha256": "7723b3a19fec783410419b6cdb1198685fe899f6ab965654304ef60ae4e68b33"
+    },
+    {
+      "path": "antigravity-session/.system_generated/tasks/task-327.log",
+      "bytes": 456,
+      "sha256": "24e500c33c06867c752b97893768c17a2e6bd1c7dd5ecd8e5593f5a794422adb"
+    },
+    {
+      "path": "antigravity-session/.system_generated/tasks/task-337.log",
+      "bytes": 7973,
+      "sha256": "101431bd98c2f8eb12e1717c20085da1c54c2f35fd7269f78ec44f939eed5bbe"
+    },
+    {
+      "path": "antigravity-session/.system_generated/tasks/task-38.log",
+      "bytes": 2651,
+      "sha256": "676bec7fd14be57b2b03a8be1c3777e755707e8acfc34a9684f2e3680590c08f"
+    },
+    {
+      "path": "antigravity-session/.system_generated/tasks/task-5.log",
+      "bytes": 1216,
+      "sha256": "e9a2d35bcd4cd491eb8a94a2a8866e253d20c831fe802b3bd417478098b76688"
+    },
+    {
+      "path": "antigravity-session/.system_generated/tasks/task-89.log",
+      "bytes": 18,
+      "sha256": "62171252bd4c92912c1735def0e3db908e7afd50c5af7bcffaabe60c1d638893"
+    },
+    {
+      "path": "coconac/firmware/esp32s3_coco/coco_dsp.h",
+      "bytes": 9453,
+      "sha256": "b7473aa03bdb876fe5a18042fc4dc6e7c55c2fdf6bd9f4fcf66ec0c1668403c5"
+    },
+    {
+      "path": "coconac/firmware/esp32s3_coco/dsp_tables.h",
+      "bytes": 17456,
+      "sha256": "c7b6e0288791ea574d5613903276bf00d4fcfd6c85c31da943d5ada39d2b4921"
+    },
+    {
+      "path": "coconac/firmware/esp32s3_coco/esp32s3_coco.ino",
+      "bytes": 19950,
+      "sha256": "7397e6ffb2a2801cc1f4d9bec55e5ebfe51f5038506d56242fa60f348ea44f54"
+    },
+    {
+      "path": "coconac/firmware/esp32s3_coco/model_data.cpp",
+      "bytes": 154600,
+      "sha256": "950744e310993372712b5572632e538c43734c70764f3eafb802335b3dca7dde"
+    },
+    {
+      "path": "coconac/firmware/esp32s3_coco/model_data.h",
+      "bytes": 218,
+      "sha256": "70607a6a9fc620bc21045a543732667ec524d97be29dd2827dd86eb4915ce593"
+    },
+    {
+      "path": "coconac/firmware/esp32s3_coco/test_vectors.h",
+      "bytes": 178553,
+      "sha256": "095b56cece8124d33fc9708f93f0b9e42114e7d7f82e0e2f9af4cbbf81ed8d9e"
+    },
+    {
+      "path": "coconac/artifacts/bench_tmp/0_Baseline_GAP_SingleTap_f0.tflite",
+      "bytes": 11824,
+      "sha256": "7f170b9f6fdcea9d0f587f346c330f628385a6eab1ec719315b1e1f7d80703c5"
+    },
+    {
+      "path": "coconac/artifacts/bench_tmp/0_Baseline_GAP_SingleTap_f1.tflite",
+      "bytes": 11824,
+      "sha256": "fca5680c2b4477f03864da5f4a1dd769d9a2ae29992d2b3a24f3da66745c96f8"
+    },
+    {
+      "path": "coconac/artifacts/bench_tmp/0_Baseline_GAP_SingleTap_f2.tflite",
+      "bytes": 11824,
+      "sha256": "fe0d2102c6d1eef44769dde0033c7bb28b70cc9a3866e6998118b590ee13ddc8"
+    },
+    {
+      "path": "coconac/artifacts/bench_tmp/0_Baseline_GAP_SingleTap_f3.tflite",
+      "bytes": 11824,
+      "sha256": "07050d705cd7357cf91a949812d31502a7befce908987b87512f7f3c65f84dba"
+    },
+    {
+      "path": "coconac/artifacts/bench_tmp/0_Baseline_GAP_SingleTap_f4.tflite",
+      "bytes": 11824,
+      "sha256": "47c19a098785fe05cc5571194593d3089ee7cd2e4bc29a1eed45a06637c745f3"
+    },
+    {
+      "path": "coconac/artifacts/bench_tmp/1_Baseline_GAP_MultiTap_f0.tflite",
+      "bytes": 11824,
+      "sha256": "d0ab98fcbabde28c79c4f5bb912a67c52cf11241c3603ef2c1b93341b478c74e"
+    },
+    {
+      "path": "coconac/artifacts/bench_tmp/1_Baseline_GAP_MultiTap_f1.tflite",
+      "bytes": 11824,
+      "sha256": "c6e21308f05839d09cdd3a545c7fa8c01e17c9ce3e4dbdf3c888743554acf07d"
+    },
+    {
+      "path": "coconac/artifacts/bench_tmp/1_Baseline_GAP_MultiTap_f2.tflite",
+      "bytes": 11824,
+      "sha256": "bd890aaaa71471e9b6d91061b70d9764bf27d15c5dec16d3753b22d02b20df56"
+    },
+    {
+      "path": "coconac/artifacts/bench_tmp/1_Baseline_GAP_MultiTap_f3.tflite",
+      "bytes": 11824,
+      "sha256": "172c8ae57e85cdf040424dd0aa41f1b2c62f0cdf4c7d22dbbd11098735f8b811"
+    },
+    {
+      "path": "coconac/artifacts/bench_tmp/1_Baseline_GAP_MultiTap_f4.tflite",
+      "bytes": 11824,
+      "sha256": "b2798ccd59620a0ce7870336b44ae6a499e4aedf37ad5782a4dc870cd6f821c1"
+    },
+    {
+      "path": "coconac/artifacts/bench_tmp/2_SpatialCNN_MultiTap_raw8k_f0.tflite",
+      "bytes": 29320,
+      "sha256": "091b78e0df54fbb3ae3880e2e27ec0d3f4993150c05ce5d388bdb9b5ede9afeb"
+    },
+    {
+      "path": "coconac/artifacts/bench_tmp/2_SpatialCNN_MultiTap_raw8k_f1.tflite",
+      "bytes": 29320,
+      "sha256": "61a1c44a29832ba4a38cf2f2a5ee1bf075ffa497fc7b87886a6579e4c7a98673"
+    },
+    {
+      "path": "coconac/artifacts/bench_tmp/2_SpatialCNN_MultiTap_raw8k_f2.tflite",
+      "bytes": 29320,
+      "sha256": "54f5261a981af3f508000bc8351e207bb6cd50dc9bcdecb19f1e120f8d3ae69c"
+    },
+    {
+      "path": "coconac/artifacts/bench_tmp/2_SpatialCNN_MultiTap_raw8k_f3.tflite",
+      "bytes": 29320,
+      "sha256": "fa5df8e999f23d9903f78524eaa86f8c3e437d6f80a092a99a5b94803e0ea7ae"
+    },
+    {
+      "path": "coconac/artifacts/bench_tmp/2_SpatialCNN_MultiTap_raw8k_f4.tflite",
+      "bytes": 29320,
+      "sha256": "a68798a1d60fe08fcbad35c4ae79887449c4993e36fdccf83156b73cf3c74c03"
+    },
+    {
+      "path": "coconac/artifacts/bench_tmp/3_SpatialCNN_MultiTap_peakdb8k_f0.tflite",
+      "bytes": 29320,
+      "sha256": "8bad8fc658ae109578615ea2db85db0d1d743195bc7d41559c6f85943eeceb76"
+    },
+    {
+      "path": "coconac/artifacts/bench_tmp/3_SpatialCNN_MultiTap_peakdb8k_f1.tflite",
+      "bytes": 29320,
+      "sha256": "d54894e43fd8c6e3ce76b5f73f786ce353bc56c11b4110e0a81674f8de97bf60"
+    },
+    {
+      "path": "coconac/artifacts/bench_tmp/3_SpatialCNN_MultiTap_peakdb8k_f2.tflite",
+      "bytes": 29320,
+      "sha256": "9bbff69ca7b9073f872bfbaea6789ec6ac9739e0ac44653826351b4593479b46"
+    },
+    {
+      "path": "coconac/artifacts/bench_tmp/3_SpatialCNN_MultiTap_peakdb8k_f3.tflite",
+      "bytes": 29320,
+      "sha256": "285917ec40182f29d0eef44e8e5b6e7391a8d1f01c196a44b1dd65d413efd381"
+    },
+    {
+      "path": "coconac/artifacts/bench_tmp/3_SpatialCNN_MultiTap_peakdb8k_f4.tflite",
+      "bytes": 29320,
+      "sha256": "a01a4c1d135fd5ea7a8808cec7b4b9754136bc50023bbbe9b69637aaf2965061"
+    },
+    {
+      "path": "coconac/artifacts/bench_tmp/4_SpatialCNN_MultiTap_raw5k5_f0.tflite",
+      "bytes": 29320,
+      "sha256": "c9052dae23120cf6c5683c14d0ed78576eb60fd3013032300a3026271476f624"
+    },
+    {
+      "path": "coconac/artifacts/bench_tmp/4_SpatialCNN_MultiTap_raw5k5_f1.tflite",
+      "bytes": 29320,
+      "sha256": "4bc1e3f8722956ea77ceb74e784bce06e8608556547285da396e7063f1e39c58"
+    },
+    {
+      "path": "coconac/artifacts/bench_tmp/4_SpatialCNN_MultiTap_raw5k5_f2.tflite",
+      "bytes": 29320,
+      "sha256": "41f64b5464f6b9eaf560736c6a81bea6cec9b2576478bb0a15f8c55f3f4913ec"
+    },
+    {
+      "path": "coconac/artifacts/bench_tmp/4_SpatialCNN_MultiTap_raw5k5_f3.tflite",
+      "bytes": 29320,
+      "sha256": "a4c22b78dc2a1669493fe29a3735f620829d2f7f985a21b8f63dc6f124c4b8fc"
+    },
+    {
+      "path": "coconac/artifacts/bench_tmp/4_SpatialCNN_MultiTap_raw5k5_f4.tflite",
+      "bytes": 29320,
+      "sha256": "9917f9aad63cc360657f44f3d3c22592fb6d3ddea78cd954a11597a2d8fd81a7"
+    },
+    {
+      "path": "coconac/artifacts/bench_tmp/5_CoCoNetS3_MultiTap_raw8k_f0.tflite",
+      "bytes": 28408,
+      "sha256": "f30cddf2d1adf8fabbe2b82bc5a1673e9db0590a122d42f8d7a9f6050272fbc4"
+    },
+    {
+      "path": "coconac/artifacts/bench_tmp/5_CoCoNetS3_MultiTap_raw8k_f1.tflite",
+      "bytes": 28408,
+      "sha256": "9698cc2dd4c6ca7f249d2d0733f1bb086ca2c4acec5ffe826d12e23f5e96312f"
+    },
+    {
+      "path": "coconac/artifacts/bench_tmp/5_CoCoNetS3_MultiTap_raw8k_f2.tflite",
+      "bytes": 28408,
+      "sha256": "79e233b9926190456e18feff7a60193b06c4c776d9b66fc3b22eeb9d5366ba38"
+    },
+    {
+      "path": "coconac/artifacts/bench_tmp/5_CoCoNetS3_MultiTap_raw8k_f3.tflite",
+      "bytes": 28408,
+      "sha256": "7dd1fcb3aee182eea6b03964a6091120d8d538a76659dba15312015b9580e249"
+    },
+    {
+      "path": "coconac/artifacts/bench_tmp/5_CoCoNetS3_MultiTap_raw8k_f4.tflite",
+      "bytes": 28408,
+      "sha256": "8b6de3846af343eea8be71a3b2e3c9cf6968c0ca2344d887766b0bcd042eed75"
+    },
+    {
+      "path": "coconac/artifacts/bench_tmp/6_CoCoNetS3_MultiTap_peakdb5k5_f0.tflite",
+      "bytes": 28408,
+      "sha256": "28b2a2ef9cdd53d80d63774c6d2c10317ea1f14b544b0066d95fd25decb9dd62"
+    },
+    {
+      "path": "coconac/artifacts/bench_tmp/6_CoCoNetS3_MultiTap_peakdb5k5_f1.tflite",
+      "bytes": 28408,
+      "sha256": "15497d7c5be62ead618b2d85f450c29e2839b72a56821c4a6a573e39fe656603"
+    },
+    {
+      "path": "coconac/artifacts/bench_tmp/6_CoCoNetS3_MultiTap_peakdb5k5_f2.tflite",
+      "bytes": 28408,
+      "sha256": "f27af5aaf941cd6d4483d7c19efca2572fb7373de797ea6e0b3a9e0f21b96031"
+    },
+    {
+      "path": "coconac/artifacts/bench_tmp/6_CoCoNetS3_MultiTap_peakdb5k5_f3.tflite",
+      "bytes": 28408,
+      "sha256": "60dd6df6d8e11edea8cef7cb02f5803c935cf83d27700a2ad61620d33f411592"
+    },
+    {
+      "path": "coconac/artifacts/bench_tmp/6_CoCoNetS3_MultiTap_peakdb5k5_f4.tflite",
+      "bytes": 28408,
+      "sha256": "8d43bcbbb2e3dd3461cf552f1b89a10e314898f3fd05fe6e0a5803abd23e26e7"
+    },
+    {
+      "path": "coconac/artifacts/bench_tmp/7_DualPoolS3_MultiTap_raw8k_f0.tflite",
+      "bytes": 33240,
+      "sha256": "a162d2c2a6023e9f50066311515881daf8519323d368a93d7d77a448dac90c00"
+    },
+    {
+      "path": "coconac/artifacts/bench_tmp/7_DualPoolS3_MultiTap_raw8k_f1.tflite",
+      "bytes": 33240,
+      "sha256": "0e04f81db52aa9d6c46adb10c51ce48506dccbcaadc78cd883a563bcc8b36f2d"
+    },
+    {
+      "path": "coconac/artifacts/bench_tmp/7_DualPoolS3_MultiTap_raw8k_f2.tflite",
+      "bytes": 33240,
+      "sha256": "ad415a381c11ccec5bb4fc13b544fd8603c23e9709d70dea7996ef8a5e8a819c"
+    },
+    {
+      "path": "coconac/artifacts/bench_tmp/7_DualPoolS3_MultiTap_raw8k_f3.tflite",
+      "bytes": 33240,
+      "sha256": "10db41812955bd21ac7b2cd80aa44b597aadc7afc7e4255c1052202715855425"
+    },
+    {
+      "path": "coconac/artifacts/bench_tmp/7_DualPoolS3_MultiTap_raw8k_f4.tflite",
+      "bytes": 33240,
+      "sha256": "106037d61567e043906f6f09f9d49718652f44a3cc2c7abe2dae86de2bb2419a"
+    },
+    {
+      "path": "coconac/artifacts/bench_tmp/8_DualPoolS3_MultiTap_peakdb8k_f0.tflite",
+      "bytes": 33240,
+      "sha256": "aefc7c4f5fc17436c62466707ef47b97f8ab6f07b40593cc1005ab3388a93df8"
+    },
+    {
+      "path": "coconac/artifacts/bench_tmp/8_DualPoolS3_MultiTap_peakdb8k_f1.tflite",
+      "bytes": 33240,
+      "sha256": "d18766874bcfbbed3dfd686aa50e1b634bb73b9a990456256644452fafaca17f"
+    },
+    {
+      "path": "coconac/artifacts/bench_tmp/8_DualPoolS3_MultiTap_peakdb8k_f2.tflite",
+      "bytes": 33240,
+      "sha256": "f67ed8c95a72f41e6ad127fd2e6abbf67aa9b9305eadc9c9a57956ace728ab3d"
+    },
+    {
+      "path": "coconac/artifacts/bench_tmp/8_DualPoolS3_MultiTap_peakdb8k_f3.tflite",
+      "bytes": 33240,
+      "sha256": "c3db10aab54cdea40267b32eb142b03322c1f591e4d32bd7fd51c85be2e88ec3"
+    },
+    {
+      "path": "coconac/artifacts/bench_tmp/8_DualPoolS3_MultiTap_peakdb8k_f4.tflite",
+      "bytes": 33240,
+      "sha256": "801a2596f5de655558451452b0783b11d91458796bee4e21441a11e57ba56718"
+    },
+    {
+      "path": "coconac/artifacts/bench_tmp/holdout_SpatialCNN_peakdb5k5.tflite",
+      "bytes": 29320,
+      "sha256": "c3d980c48ddcc5567f6d87b6f931f5c897e72e6d95f34521cc4d25562fe5dada"
+    },
+    {
+      "path": "coconac/artifacts/bench_tmp/holdout_SpatialDSCNN_S3_peakdb5k5.tflite",
+      "bytes": 24072,
+      "sha256": "53c2fd2e0ab9008c54167c596fc9c3430386222b51d064588bc1755455fcc8bf"
+    },
+    {
+      "path": "coconac/artifacts/bench_tmp/holdout_SpatialDSCNN_S3_peakdb8k.tflite",
+      "bytes": 24976,
+      "sha256": "274602f51e54fc87e4dd10e5eab8e346324f869f4ee6aa036785ef270ad8cdbb"
+    },
+    {
+      "path": "coconac/artifacts/bench_tmp/holdout_SpatialDSCNN_S3_raw5k5.tflite",
+      "bytes": 24072,
+      "sha256": "42c26e36617807e43448db92cb20884896e289da178e8259c09294ae86977911"
+    },
+    {
+      "path": "coconac/artifacts/bench_tmp/HybridSpatialS3_raw5k5_capped_cv0.tflite",
+      "bytes": 24352,
+      "sha256": "1f03f1cac333d91d292b0eb7389f064d741fd5ed1a6d483a8d530d20b990aab9"
+    },
+    {
+      "path": "coconac/artifacts/bench_tmp/HybridSpatialS3_raw5k5_capped_cv1.tflite",
+      "bytes": 24352,
+      "sha256": "794d68498d52f25a09b9ec6fb8268ee3a1acfa5782d23f9dfd67ae62a37e5f67"
+    },
+    {
+      "path": "coconac/artifacts/bench_tmp/HybridSpatialS3_raw5k5_capped_cv2.tflite",
+      "bytes": 24352,
+      "sha256": "436896ebb2c741aa40893ee32c2ac5cb2d28bc93d0a53c527be61c18d47d4024"
+    },
+    {
+      "path": "coconac/artifacts/bench_tmp/HybridSpatialS3_raw5k5_capped_cv3.tflite",
+      "bytes": 24352,
+      "sha256": "343bf0124fe2b40ff3a5f6cf0952fe122988cd416e89ec1fd05b1f1cd54a1c45"
+    },
+    {
+      "path": "coconac/artifacts/bench_tmp/HybridSpatialS3_raw5k5_capped_cv4.tflite",
+      "bytes": 24352,
+      "sha256": "73a2c6470b7f9ab2869ed764726e248b92ddc0c58032877d626daba90e649892"
+    },
+    {
+      "path": "coconac/artifacts/bench_tmp/HybridSpatialS3_raw5k5_capped_ho.tflite",
+      "bytes": 24352,
+      "sha256": "6b8c90e183ea1886085e9acda1adb436f20fb7650bfe54542b05b860d31be33d"
+    },
+    {
+      "path": "coconac/artifacts/bench_tmp/HybridSpatialS3_raw8k_capped_cv0.tflite",
+      "bytes": 24352,
+      "sha256": "398bbab116e28b5ce7bd4916f8ebaa8859a479069951bada2b8b2e8f51d686bc"
+    },
+    {
+      "path": "coconac/artifacts/bench_tmp/HybridSpatialS3_raw8k_capped_cv1.tflite",
+      "bytes": 24352,
+      "sha256": "83be10fa08c51f0acd2a2979b792c9efbd034951a8a7e4c966a9e21227c8a45c"
+    },
+    {
+      "path": "coconac/artifacts/bench_tmp/HybridSpatialS3_raw8k_capped_cv2.tflite",
+      "bytes": 24352,
+      "sha256": "82b19b901620bfd7bf335737aa6dd7ccca181d2f7c7c781f2930f871af15fefa"
+    },
+    {
+      "path": "coconac/artifacts/bench_tmp/HybridSpatialS3_raw8k_capped_cv3.tflite",
+      "bytes": 24352,
+      "sha256": "9a0bf3a09e9bd066f233984a2a69896e12a5c3d52b6e5cd0ff0c9969c99f6ea4"
+    },
+    {
+      "path": "coconac/artifacts/bench_tmp/HybridSpatialS3_raw8k_capped_cv4.tflite",
+      "bytes": 24352,
+      "sha256": "7fc4ee8db8cee2ef10ac5ecef5ed49ecf5c84a9f134298a93497d98cd8dff50e"
+    },
+    {
+      "path": "coconac/artifacts/bench_tmp/HybridSpatialS3_raw8k_capped_ho.tflite",
+      "bytes": 24352,
+      "sha256": "f35025939ac3b3356a8dd8489e8beb4502c6aacff80926bae91abc5765ca39dd"
+    },
+    {
+      "path": "coconac/artifacts/bench_tmp/SpatialCNN_peakdb5k5_f0.tflite",
+      "bytes": 29320,
+      "sha256": "a82948b850b30bf9242941c23bc17e0b5d7300cd9b2f3ce63c194552880975b3"
+    },
+    {
+      "path": "coconac/artifacts/bench_tmp/SpatialCNN_peakdb5k5_f1.tflite",
+      "bytes": 29320,
+      "sha256": "7d13a2275f523ae388e05d6bf5cd6457ce36ee231c3ebb3abe7a3db134509ea5"
+    },
+    {
+      "path": "coconac/artifacts/bench_tmp/SpatialCNN_peakdb5k5_f2.tflite",
+      "bytes": 29320,
+      "sha256": "2522c4dcdd092129366597f5ad9dcace78de01fb8ca796559f0a4ae8b8bb8773"
+    },
+    {
+      "path": "coconac/artifacts/bench_tmp/SpatialCNN_peakdb5k5_f3.tflite",
+      "bytes": 29320,
+      "sha256": "2d2dab8eb9fd48542b4c7f28232ed6fe80e6f3356a144894fff7ebddec917aef"
+    },
+    {
+      "path": "coconac/artifacts/bench_tmp/SpatialCNN_peakdb5k5_f4.tflite",
+      "bytes": 29320,
+      "sha256": "15c87cbfbe27e501c0108c2205b7c362f36420a039e8849ddccc7b1225623a5f"
+    },
+    {
+      "path": "coconac/artifacts/bench_tmp/SpatialCNN_raw5k5_capped_cv0.tflite",
+      "bytes": 29320,
+      "sha256": "9b06e389b853ccbf9e33c4d2f041a8f039e6827a834024b07953dcfa163eabbe"
+    },
+    {
+      "path": "coconac/artifacts/bench_tmp/SpatialCNN_raw5k5_capped_cv1.tflite",
+      "bytes": 29320,
+      "sha256": "ba21c4366a62ea07e76bf735f3081817187b0940e4da22d935dcd38fdb8d5a1b"
+    },
+    {
+      "path": "coconac/artifacts/bench_tmp/SpatialCNN_raw5k5_capped_cv2.tflite",
+      "bytes": 29320,
+      "sha256": "32a5c0d2554329ac7adda3b645966f6e22b0d0f9c80468d18ccf8832694bc3bc"
+    },
+    {
+      "path": "coconac/artifacts/bench_tmp/SpatialCNN_raw5k5_capped_cv3.tflite",
+      "bytes": 29320,
+      "sha256": "22698882358b38995efe46019583c9fa10fbdae52ccf3d50062e889bb5f98ab5"
+    },
+    {
+      "path": "coconac/artifacts/bench_tmp/SpatialCNN_raw5k5_capped_cv4.tflite",
+      "bytes": 29320,
+      "sha256": "56a22e8949653072eeabcda63f0c3cba55945533ac294f8694564d071ceb0bc0"
+    },
+    {
+      "path": "coconac/artifacts/bench_tmp/SpatialCNN_raw5k5_capped_ho.tflite",
+      "bytes": 29320,
+      "sha256": "7e700c09fa787957d98a547ddf228ae295ecedaa8615de039d099f64f4910267"
+    },
+    {
+      "path": "coconac/artifacts/bench_tmp/SpatialCNN_raw8k_capped_cv0.tflite",
+      "bytes": 29320,
+      "sha256": "953c6fc9e0c7f80939f6851b80dca63b5b15f6ffc36fcaef2c6d83e07be63e7a"
+    },
+    {
+      "path": "coconac/artifacts/bench_tmp/SpatialCNN_raw8k_capped_cv1.tflite",
+      "bytes": 29320,
+      "sha256": "6d1047d3aee834a4f72747ec629feed9b55f88b6d4baa5640d666f645b1489c6"
+    },
+    {
+      "path": "coconac/artifacts/bench_tmp/SpatialCNN_raw8k_capped_cv2.tflite",
+      "bytes": 29320,
+      "sha256": "6174b3309057d71663f0d41e7cb49465f2163a2ebb31f410cb4208d215657493"
+    },
+    {
+      "path": "coconac/artifacts/bench_tmp/SpatialCNN_raw8k_capped_cv3.tflite",
+      "bytes": 29320,
+      "sha256": "2d877ca411d0eec0a0045a29c781e59be4059d6c224f93333e772b6258fe3c96"
+    },
+    {
+      "path": "coconac/artifacts/bench_tmp/SpatialCNN_raw8k_capped_cv4.tflite",
+      "bytes": 29320,
+      "sha256": "bdc17ca16a3d0c79384db3b416fd80b2703ddb4e7abc773f7cf2b1d5161cb232"
+    },
+    {
+      "path": "coconac/artifacts/bench_tmp/SpatialCNN_raw8k_capped_ho.tflite",
+      "bytes": 29320,
+      "sha256": "d50fb1e6015f0409ebd59389a25684b65df23fc4124cb7694015a81ee1db4a02"
+    },
+    {
+      "path": "coconac/artifacts/bench_tmp/SpatialDSCNN_S3_peakdb5k5_f0.tflite",
+      "bytes": 24072,
+      "sha256": "a04984da089c98db313be15b79ac52910f511df935bd837445f18264fdba9c75"
+    },
+    {
+      "path": "coconac/artifacts/bench_tmp/SpatialDSCNN_S3_peakdb5k5_f1.tflite",
+      "bytes": 24072,
+      "sha256": "3c8a9d7827e755583cb8ba598cf6616793e822031c3d728260ea320394a3d1cc"
+    },
+    {
+      "path": "coconac/artifacts/bench_tmp/SpatialDSCNN_S3_peakdb5k5_f2.tflite",
+      "bytes": 24072,
+      "sha256": "6b8a90917f9c7c9a6b927dacbf6fd9ac3ec9c15fec48fd52b826aa3199f1ae41"
+    },
+    {
+      "path": "coconac/artifacts/bench_tmp/SpatialDSCNN_S3_peakdb5k5_f3.tflite",
+      "bytes": 24072,
+      "sha256": "898c0b066836ba502a2994f8c44a7ac46831c36287be3a0d8310d3316e6008f1"
+    },
+    {
+      "path": "coconac/artifacts/bench_tmp/SpatialDSCNN_S3_peakdb5k5_f4.tflite",
+      "bytes": 24072,
+      "sha256": "33d51cd9fe1ee589a06363158a0e05b18206cf1035a82889f9d39262d25e86a3"
+    },
+    {
+      "path": "coconac/artifacts/bench_tmp/SpatialDSCNN_S3_peakdb8k_f0.tflite",
+      "bytes": 24976,
+      "sha256": "55ed584592f2770c0113be1c817fea419ae5db687fb0db5924398d6ffdaeb3cf"
+    },
+    {
+      "path": "coconac/artifacts/bench_tmp/SpatialDSCNN_S3_peakdb8k_f1.tflite",
+      "bytes": 24976,
+      "sha256": "5d8ec6e153377c670ae456ad9a682d3c52b57dbfbadf5036e6e75af5df359247"
+    },
+    {
+      "path": "coconac/artifacts/bench_tmp/SpatialDSCNN_S3_peakdb8k_f2.tflite",
+      "bytes": 24976,
+      "sha256": "db06622d9ce06e12356e4a82f7ba37cc15d8b03cd3d709eca3c2b8f787526f46"
+    },
+    {
+      "path": "coconac/artifacts/bench_tmp/SpatialDSCNN_S3_peakdb8k_f3.tflite",
+      "bytes": 24976,
+      "sha256": "afca4e669515c1fc4ef6f136d7f205eb180071558be97558bbb35ea6828eb645"
+    },
+    {
+      "path": "coconac/artifacts/bench_tmp/SpatialDSCNN_S3_peakdb8k_f4.tflite",
+      "bytes": 24976,
+      "sha256": "af9801410c32ad5ad451994746705ab4a5d9aee6b85b274bbaf0d1b64defa459"
+    },
+    {
+      "path": "coconac/artifacts/bench_tmp/SpatialDSCNN_S3_raw5k5_f0.tflite",
+      "bytes": 24072,
+      "sha256": "3acc6a9f4ec44af1795ded190b6107d312539885743e3e1e11c0c5e7a63ab4f9"
+    },
+    {
+      "path": "coconac/artifacts/bench_tmp/SpatialDSCNN_S3_raw5k5_f1.tflite",
+      "bytes": 24072,
+      "sha256": "e4a63563e44e414c613f08979f86b834910adb5749b3ec1ce4925dd8afd895fe"
+    },
+    {
+      "path": "coconac/artifacts/bench_tmp/SpatialDSCNN_S3_raw5k5_f2.tflite",
+      "bytes": 24072,
+      "sha256": "a366c45dae484e20dfd40d7477534b6bb359f89736504f4a3b35fd5903334c5d"
+    },
+    {
+      "path": "coconac/artifacts/bench_tmp/SpatialDSCNN_S3_raw5k5_f3.tflite",
+      "bytes": 24072,
+      "sha256": "ef9c6c8846be7f6e887c5a39d82680145fbad5638b9e173fdd96733853552a41"
+    },
+    {
+      "path": "coconac/artifacts/bench_tmp/SpatialDSCNN_S3_raw5k5_f4.tflite",
+      "bytes": 24072,
+      "sha256": "6fc94459867ef65fd36eefe468caa21e9fc1a7f26c7f35bd1fd574cbe8965f8c"
+    },
+    {
+      "path": "coconac/reports/esp32s3_hil_baseline.json",
+      "bytes": 6033,
+      "sha256": "9927d18d12b65209034ecf274e904804e799fe2f0f1b68f1ae8f3f6b319cb1ad"
+    },
+    {
+      "path": "coconac/reports/esp32s3_hil_baseline_fast.json",
+      "bytes": 7281,
+      "sha256": "5dd170af7f8ca00572b6be032ca14171df76407173cdae130f6d3b018d54dd08"
+    },
+    {
+      "path": "coconac/scripts/verify_esp32_hil.py",
+      "bytes": 10227,
+      "sha256": "acef7bc28593ffd29855d5a29f00d76be7aebb78d79f0ac602d656edeae6c778"
+    },
+    {
+      "path": "coconac/src/coco/export_esp32_dsp.py",
+      "bytes": 10322,
+      "sha256": "910a54eef7fa73d855b19c12c434ee1cb5e6714ac2b28b68c5efa4f931b9c8bf"
+    }
+  ]
+}

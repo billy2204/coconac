@@ -1,0 +1,28 @@
+{
+  "steps": [
+    {
+      "status": "done",
+      "title": "Backup ESP32 flash and fetch dataset"
+    },
+    {
+      "status": "done",
+      "title": "Analyze dataset and benchmark ML architectures"
+    },
+    {
+      "status": "in_progress",
+      "title": "Upgrade coconac pipeline and export TFLite int8"
+    },
+    {
+      "status": "pending",
+      "title": "Build ESP32-S3 firmware with ESP-NN and ESP-DSP"
+    },
+    {
+      "status": "pending",
+      "title": "Flash to COM5 and run hardware verification"
+    },
+    {
+      "status": "pending",
+      "title": "Run full pytest suite and finalize reports"
+    }
+  ]
+}
