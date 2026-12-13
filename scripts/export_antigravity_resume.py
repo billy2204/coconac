@@ -12,6 +12,10 @@ def predict(it,x):
         it.set_tensor(ii,a[None].astype(np.float32));it.invoke();out.append(it.get_tensor(oi)[0].copy())
     return np.array(out)
 def main():
+    marker=R/'historical_test_opened.json'
+    if marker.exists():raise RuntimeError('Historical evaluation already opened; inspect saved outputs instead of repeating selection')
+    # Match F32 reference arithmetic; GPU TF32 caused a false parity failure.
+    tf.config.experimental.enable_tensor_float_32_execution(False)
     for g in tf.config.list_physical_devices('GPU'):tf.config.experimental.set_memory_growth(g,True)
     tf.config.threading.set_intra_op_parallelism_threads(4);tf.config.threading.set_inter_op_parallelism_threads(2)
     lockpath=R/'selection_locked.json';lockbytes=lockpath.read_bytes();lock=json.loads(lockbytes);selected=lock['selected'];conf=selected['candidate']
@@ -31,8 +35,6 @@ def main():
     manifest={'precision':'float32','compression':'lossless zlib; F32 weights restored bit-exact at boot','candidate':conf,'epochs':selected['refit_epochs'],'seed':42,'parameters':model.count_params(),'model_bytes':len(raw),'lossless_bytes':len(packed),'model_sha256':hashlib.sha256(raw).hexdigest(),'selection_lock_sha256':hashlib.sha256(lockbytes).hexdigest(),'keras_vs_tflite_max_error':error,'operators':[o['op_name'] for o in it._get_ops_details()],'frontend':'causal-multi-event-v3','input_shape':[1,40,20,1],'class_names':['premature','mature','overmature'],'aggregation':'mean within recording, then mean recordings per fruit','status':'experimental_pending_historical_evaluation_and_hardware_parity','historical_test_opened_at_export':False}
     write(O/'model_manifest.json',manifest);print('EXPORTED',json.dumps(manifest),flush=True)
     # This marker is written before any held-out file is decoded.
-    marker=R/'historical_test_opened.json'
-    if marker.exists():raise RuntimeError('Historical evaluation already opened; inspect saved outputs instead of repeating selection')
     write(marker,{'selection_lock_sha256':manifest['selection_lock_sha256'],'purpose':'one historical audit after architecture/epoch lock, not independent new-data evidence'})
     cfg=PipelineConfig.from_yaml('artifacts/ensemble/config.yaml');_,_,test=group_stratified_split(discover_dataset(cfg.paths.metadata_csv,cfg.paths.raw_dir),cfg.split)
     a=prepare(test,'historical_test');xx=np.stack([logmel(w,conf['fmax']) for w in a['waves']])[...,None];pp=predict(it,xx);score=metric(a['labels'],a['fruits'],a['ridges'],pp)

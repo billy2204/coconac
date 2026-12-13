@@ -1,0 +1,47 @@
+{
+  "state": "valid_current_full_backup",
+  "path_windows": "C:\\Users\\Billy\\CoCo-hardware-backups\\esp32s3-com5-before-resume-20261214.bin",
+  "bytes": 16777216,
+  "sha256": "adcfc6a51f33398c57669923d6618495f04325aa10400186e27f288e7b89222a",
+  "read_method": "esptool5.3 --no-stub ROM",
+  "seconds": 1142.0744219949993,
+  "before_partition_table": [
+    {
+      "name": "nvs",
+      "type": 1,
+      "subtype": 2,
+      "offset": 36864,
+      "size": 20480
+    },
+    {
+      "name": "otadata",
+      "type": 1,
+      "subtype": 0,
+      "offset": 57344,
+      "size": 8192
+    },
+    {
+      "name": "app0",
+      "type": 0,
+      "subtype": 16,
+      "offset": 65536,
+      "size": 3145728
+    },
+    {
+      "name": "spiffs",
+      "type": 1,
+      "subtype": 130,
+      "offset": 3211264,
+      "size": 917504
+    },
+    {
+      "name": "coredump",
+      "type": 1,
+      "subtype": 3,
+      "offset": 4128768,
+      "size": 65536
+    }
+  ],
+  "writes_performed_this_resume": false,
+  "record_scope": "Captured before first takeover flash; subsequent writes recorded in flash_20261214.json"
+}

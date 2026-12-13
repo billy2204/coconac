@@ -1,0 +1,22 @@
+{
+  "status": "built_and_unit_tested_pending_permission_to_retry_HIL",
+  "app_bytes": 695376,
+  "app_sha256": "7c55cc0413185297cf9d7074ee81e5f2f0411cedf0eb72c2e20e1b5a6f57cd82",
+  "currently_flashed_app_sha256": "f397a5b9065ae3bc736a4b64885f7cec871390366f2f044fd1b4703e27b1d195",
+  "model_sha256": "24655c7e088bb3d4a420255a1b98ae7324bacd4315918c9a95ba896fdaf1ae31",
+  "changes": [
+    "HWCDC RX/TX8192bytes instead of default256",
+    "Binary payload at most512bytes outstanding; cumulative ACK per block",
+    "CRC/timeout logs include actual and expected byte count/checksum",
+    "USB reset releases DTR before toggling RTS"
+  ],
+  "tests_passed": 31,
+  "hardware_retry_attempts_before_pause": 2,
+  "failures": [
+    "First host reset held DTR asserted and boot did not complete; fixed in host client",
+    "Next boot/model init succeeded, but first3200-byte FEAT returned CRC/timeout"
+  ],
+  "prompt_rule": "One step failing twice requires asking the user; request pending",
+  "numeric_tolerance_unchanged": 0.0001,
+  "weights_unchanged": true
+}

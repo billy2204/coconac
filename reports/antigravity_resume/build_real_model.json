@@ -1,0 +1,21 @@
+{
+  "app_bytes": 695376,
+  "app_sha256": "7c55cc0413185297cf9d7074ee81e5f2f0411cedf0eb72c2e20e1b5a6f57cd82",
+  "ota_slot_bytes": 4194304,
+  "ota_slot_headroom": 3498928,
+  "FQBN": "esp32:esp32:esp32s3:CPUFreq=240,USBMode=hwcdc,CDCOnBoot=cdc,FlashSize=16M,PSRAM=opi,FlashMode=qio,PartitionScheme=custom",
+  "float32_model_bytes": 88384,
+  "lossless_model_bytes": 79287,
+  "note": "Measurement build includes raw and packed F32 model copies for the memory placement matrix; actual boot/heap/timing pending",
+  "historical_fruit_wilson95": {
+    "14/18": [
+      0.5478541568378739,
+      0.9099907189139831
+    ],
+    "2/5": [
+      0.11762077423264783,
+      0.769275718723987
+    ]
+  },
+  "deployment_status": "USB ACK fix built, not flashed yet"
+}

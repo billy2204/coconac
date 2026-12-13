@@ -1,0 +1,10 @@
+{
+  "passed": true,
+  "existing_artifacts_unchanged": true,
+  "before_sha256": {
+    "model_float32.tflite": "24655c7e088bb3d4a420255a1b98ae7324bacd4315918c9a95ba896fdaf1ae31",
+    "model_float32.tflite.zlib": "be698458332ad9dbd10f1e82ca9187774ec2fbd33880a06668a35e9554e5fc0d",
+    "model_manifest.json": "3788e9240c9878c89e667fe3144904754b977e6c0309dc50e5cb1922e2f59cd6"
+  },
+  "test": "Reject repeat export/evaluation before any refit or write once historical test opened"
+}

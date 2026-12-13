@@ -1,13 +1,53 @@
 {
   "directory": "/home/billy/CoCo-training-cache/antigravity-resume-20261213",
   "files": {
+    "hil-reset1-first-timeout-serial.log": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "rom-full-backup-20261214.log": {
+      "bytes": 588,
+      "sha256": "e3be1ed5abe9ba90e18ddc15a5dc5b2714d6ce7b791575f4714756a334e676d2"
+    },
+    "native-final-20261214.log": {
+      "bytes": 2803,
+      "sha256": "cfb64e8d05c2df2b3262c290e7995c4c0769797b923dbb88d69ccaeb7f491bb5"
+    },
+    "pytest-final-20261214.log": {
+      "bytes": 1950,
+      "sha256": "9f74ac366e59e89a748715813468510ef60833e2bebddcc2b120a451c8f0855b"
+    },
     "full-backup-retry.log": {
       "bytes": 635,
       "sha256": "9ceb20ff45b380109687761d187c0addfaed36531ea9ba565911b7e6fdc0157c"
     },
+    "export-approved.log": {
+      "bytes": 6992,
+      "sha256": "9ff5235b3902c14be6eb536201d82e829cab187a7a30331cf7de181e094a5c3f"
+    },
     "export.log": {
       "bytes": 5926,
       "sha256": "e02cbcdaef23336ea5b9b33dac5b33e3c641aba00a47821fd11a349cb2b4cf03"
+    },
+    "rom-probe-20261214.log": {
+      "bytes": 6053,
+      "sha256": "6a1aa8d6c2ec05cbe458da6e9b6fad81e8722be92e72021192e54042434b520e"
+    },
+    "pre-flash-identity-20261214.log": {
+      "bytes": 658,
+      "sha256": "85dbda439f092436e1e8b951dfadb7dec978b558206ff633850b8708e1d7cfa3"
+    },
+    "pytest-20261214.log": {
+      "bytes": 1950,
+      "sha256": "157c3f165ba2e655aa7e49011e9d31f7eeea45f3488c34698c05604ec4c53b6b"
+    },
+    "pytest-usbfix-20261214.log": {
+      "bytes": 1950,
+      "sha256": "5c321ef8968708cd2a5577c25fa52c11acc334902729aa50ef3f4e71b34f1274"
+    },
+    "hil-reset1-serial.log": {
+      "bytes": 1267,
+      "sha256": "07b737ebbc0848afde28cd8bc8dd6441507fa52c9317a5bf512a2e32effa038b"
     },
     "pytest.log": {
       "bytes": 1950,
@@ -17,6 +57,10 @@
       "bytes": 12005,
       "sha256": "77f6a5be644106be8d38682ad7a6a4dfbfddc5eb1084e460a9f743ebf9f440f3"
     },
+    "pytest-ack-20261214.log": {
+      "bytes": 1950,
+      "sha256": "b495e23b63a0f714c05e9bacd61d0993ec50976477137885bcf7c2f5a975838d"
+    },
     "parity_diagnosis.log": {
       "bytes": 4187,
       "sha256": "ee7ee2f043d5d62bcea57c02188e437ad74d914b7abe071779d6bca40b044d10"
@@ -25,6 +69,10 @@
       "bytes": 676,
       "sha256": "efcc3159de08e7e64d550ad3a98419e5ead30f7cdbc1b6c7ce36bebd5da6dc51"
     },
+    "hil-reset1-process.log": {
+      "bytes": 647,
+      "sha256": "7d646ebd3055c23acd67ef50990115a28bb4c580b4b30ffd2e3d850761d71132"
+    },
     "native_score.log": {
       "bytes": 2803,
       "sha256": "a1626593985e81988c408709cdcde40d7e4daf6e3bc7cf62144ebcae9433dcfe"
@@ -32,6 +80,14 @@
     "native.log": {
       "bytes": 270,
       "sha256": "24c10150191f94322d82f6126b802cf093a6e2ee79c9d14e7a24ed2283d2ab7c"
+    },
+    "flash-float32-20261214.log": {
+      "bytes": 4885,
+      "sha256": "9b94b2b546a17263cf50f2c9ad82d079a5271bfc70f0dca6c8eb90c582b5cca9"
+    },
+    "hil-reset1-process-first-timeout.log": {
+      "bytes": 337,
+      "sha256": "c2920f8ce5e47a545bec2d45c4ccf4872f4b9342858bf4e907f8d88fea76674a"
     }
   }
 }

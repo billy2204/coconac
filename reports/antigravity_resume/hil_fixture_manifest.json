@@ -1,0 +1,8 @@
+{
+  "path": "/mnt/c/Users/Billy/CoCo-resume/hil_fixtures.json.gz",
+  "bytes": 6729009,
+  "sha256": "62236aa126270a0765315b3da89cf06ab137edecbc6133c3af09a0910d5ebf59",
+  "recordings": 54,
+  "events": 156,
+  "purpose": "fixture parity, not new target microphone accuracy"
+}

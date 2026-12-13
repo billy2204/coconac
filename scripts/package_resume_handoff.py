@@ -1,0 +1,30 @@
+"""Single review Markdown + full tracked source/artifacts ZIP in Windows Downloads."""
+from pathlib import Path
+import hashlib,json,subprocess,zipfile
+D=Path('/mnt/c/Users/Billy/Downloads');R=Path('reports/antigravity_resume');C=Path('/home/billy/CoCo-training-cache/antigravity-resume-20261213')
+head=subprocess.check_output(['git','rev-parse','HEAD'],text=True).strip();files=subprocess.check_output(['git','ls-files'],text=True).splitlines();parts=[f'# CoCo — codebase, plan và trạng thái tiếp quản\n\nCommit `{head}`\nBranch `resume/antigravity-float32-20261213`\n\n', (R/'RESUME_STATUS.md').read_text(),'\n## Phạm vi tài liệu\n\nSource được lấy từ Git branch WSL canonical. Phần web chưa được track trênMac\nkhông nằm trong bản source này. ZIP chứa source/artifact đã track; raw audio,\nenvironment, flash backup để ngoài. Các mảng weights/tables sinh tự động có trong\nZIP cùng hash; MD chứa generator và logic thay vì chép mảng số rất lớn.\n\n## Protocol đã khóa trước test\n\n',(R/'PROTOCOL.md').read_text()]
+code_ext={'.py','.h','.hpp','.cpp','.cc','.c','.ino','.ps1','.sh','.yaml','.yml','.toml','.ts','.tsx','.js','.jsx','.css','.html'};included=[];generated=[]
+for name in files:
+ p=Path(name)
+ if not p.is_file() or p.suffix not in code_ext or name.startswith(('data/','reports/')):continue
+ if p.name in {'assets.cpp','assets.h','model_data.cc','model_data.cpp','model_data.h','dsp_tables.h','test_vectors.h','verification_fixture.h'} or ('artifacts/' in name and p.suffix in {'.h','.cc','.cpp'}):
+  generated.append({'path':name,'bytes':p.stat().st_size,'sha256':hashlib.sha256(p.read_bytes()).hexdigest()});continue
+ try:s=p.read_text()
+ except UnicodeError:continue
+ fence='````';
+ while fence in s:fence+='`'
+ parts.append('\n## File: '+name+'\n\n'+fence+'\n'+s+'\n'+fence+'\n');included.append(name)
+for name in ['firmware/esp32s3_resume/README.md','reports/esp32s3_fullconfig/REPORT.md']:
+ parts.extend(['\n## Tài liệu: '+name+'\n\n',Path(name).read_text(),'\n'])
+parts.append('\n## Generated file manifest\n\n```json\n'+json.dumps(generated,indent=2)+'\n```\n')
+md=D/'CoCo-Antigravity-resume-20261214.md';md.write_text(''.join(parts));archive=D/'CoCo-Antigravity-resume-20261214.zip'
+with zipfile.ZipFile(archive,'w',zipfile.ZIP_DEFLATED) as z:
+ for name in files:
+  p=Path(name)
+  if p.is_file() and not name.startswith(('data/','.venv/')) and p.suffix!='.keras':z.write(p,'CoCo/'+name)
+ for p in C.glob('*.log'):z.write(p,'raw-logs/'+p.name)
+ if (C/'final_model.keras').exists():z.write(C/'final_model.keras','external-checkpoint/final_model.keras')
+ z.write(md,md.name)
+with zipfile.ZipFile(archive) as z:assert z.testzip() is None
+bundle=D/'CoCo-Antigravity-resume-20261214.bundle';subprocess.run(['git','bundle','create',str(bundle),'c1f6cb815aa72c8de5e7fb2e2fe0105880702c82..HEAD'],check=True)
+manifest={'commit':head,'source_files_in_md':len(included),'generated_files_hashed':len(generated),'files':[{'name':p.name,'bytes':p.stat().st_size,'sha256':hashlib.sha256(p.read_bytes()).hexdigest()} for p in [md,archive,bundle]]};(D/'CoCo-Antigravity-resume-20261214-files.json').write_text(json.dumps(manifest,indent=2)+'\n');print(json.dumps(manifest,indent=2))

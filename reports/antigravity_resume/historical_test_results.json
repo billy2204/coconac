@@ -1,0 +1,57 @@
+{
+  "all_events_ridge_balanced": {
+    "fruits": 18,
+    "accuracy": 0.7777777777777778,
+    "balanced_accuracy": 0.7722222222222221,
+    "macro_f1": 0.6822222222222222,
+    "confusion_matrix": [
+      [
+        1,
+        0,
+        0
+      ],
+      [
+        1,
+        2,
+        2
+      ],
+      [
+        0,
+        1,
+        11
+      ]
+    ],
+    "cross_entropy": 0.5320472717285156
+  },
+  "first_event_per_recording": {
+    "fruits": 18,
+    "accuracy": 0.7777777777777778,
+    "balanced_accuracy": 0.7722222222222221,
+    "macro_f1": 0.6822222222222222,
+    "confusion_matrix": [
+      [
+        1,
+        0,
+        0
+      ],
+      [
+        1,
+        2,
+        2
+      ],
+      [
+        0,
+        1,
+        11
+      ]
+    ],
+    "cross_entropy": 0.5700568556785583
+  },
+  "recordings": 54,
+  "event_windows": 156,
+  "old_baseline_fruit_accuracy": 0.7777777777777778,
+  "old_baseline_macro_f1": 0.6822222222222223,
+  "accuracy_gate_passed": true,
+  "promotion": "pending_hardware_parity",
+  "limitation": "Historical 18 fruits were reused by prior experiments; target microphone and hand-tap accuracy unmeasured"
+}

@@ -1,8 +1,8 @@
 {
-  "passed": 24,
+  "passed": 31,
   "warnings": 18,
+  "seconds": 18.39,
   "command": "CUDA_VISIBLE_DEVICES='' .venv/bin/python -m pytest -q",
-  "seconds": 20.08,
-  "log_sha256": "b07becd86b5addacbddd549ca04e88039accb99b92b746764b92618b8d8380b0",
-  "scope": "Windows Ubuntu WSL, existing full suite"
+  "log_sha256": "b495e23b63a0f714c05e9bacd61d0993ec50976477137885bcf7c2f5a975838d",
+  "scope": "Full Windows/WSL suite including framing, ACK flow control and strict label parity"
 }

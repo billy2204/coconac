@@ -1,0 +1,49 @@
+{
+  "precision": "float32",
+  "compression": "lossless zlib; F32 weights restored bit-exact at boot",
+  "candidate": {
+    "name": "Spatial8k",
+    "kind": "spatial",
+    "fmax": 8000.0
+  },
+  "epochs": 4,
+  "seed": 42,
+  "parameters": 21171,
+  "model_bytes": 88384,
+  "lossless_bytes": 79287,
+  "model_sha256": "24655c7e088bb3d4a420255a1b98ae7324bacd4315918c9a95ba896fdaf1ae31",
+  "selection_lock_sha256": "66c3d919cafee28ad53fffa3cc6dbbda384eab21af0c806665e8b3af517ec175",
+  "keras_vs_tflite_max_error": 7.152557373046875e-07,
+  "operators": [
+    "MUL",
+    "ADD",
+    "CONV_2D",
+    "MAX_POOL_2D",
+    "CONV_2D",
+    "MAX_POOL_2D",
+    "CONV_2D",
+    "MAX_POOL_2D",
+    "RESHAPE",
+    "FULLY_CONNECTED",
+    "FULLY_CONNECTED",
+    "SOFTMAX"
+  ],
+  "frontend": "causal-multi-event-v3",
+  "input_shape": [
+    1,
+    40,
+    20,
+    1
+  ],
+  "class_names": [
+    "premature",
+    "mature",
+    "overmature"
+  ],
+  "aggregation": "mean within recording, then mean recordings per fruit",
+  "status": "historical_accuracy_gate_passed_pending_hardware_parity",
+  "historical_test_opened_at_export": false,
+  "historical_accuracy_gate_passed": true,
+  "hardware_state": "Boot/hash/config verified once; serial numeric replay pending USB ACK firmware reflash",
+  "proposed_usb_firmware_not_flashed": true
+}

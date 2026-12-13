@@ -31,7 +31,9 @@ internal/PSRAM. Allocation failures emit an error; no class is emitted.
 ## Commands
 
 115200 USB CDC, ASCII command ending LF followed by exact binary payload when
-`SEND` is acknowledged. CRC32IEEE is eight hexadecimal digits over payload.
+`SEND` is acknowledged. Send at most512bytes at a time and wait for `ACK n`
+(cumulative bytes received) before the next block. Both USB queues reserve8192bytes;
+the ACK is the flow-control guarantee. CRC32IEEE is eight hexadecimal digits over payload.
 All integers/floats in payload are little-endian. No firmware writes are possible
 through this protocol.
 
@@ -42,6 +44,8 @@ through this protocol.
 - `RAW id bytes crc`:80..48000 PCM16 samples. Each detected event returns FEATURE
   and RESULT with onset. DONE terminates the recording. Detection time is reported
   separately and included in each event's DSP field; do not sum it multiple times.
+- `WAVEADD id sequence 12800 crc`: log-mel on chip, cache owned float32 features,
+  return QUEUED with DSP time. END performs inference afterward.
 - `BEGIN id`, `ADD id sequence 3200 crc`, `END id`: default5..7 taps, owned feature
   cache, strictly increasing sequence, no reuse of already processed scores.
 - `RESUME id`: add up to two new taps if five were uncertain. Seven still uncertain
@@ -75,3 +79,20 @@ recording and event, three-record fruit sessions and six memory placements with
 The 4MiB OTA slots and PCM data partition total16MiB; compare the actual current
 partition table before flashing. Never assume Antigravity's `huge_app` layout is
 this layout. The build script compiles only and does not flash.
+
+## Fault injection and verification limits
+
+`FAULT HASH` flips the computed comparison hash to exercise the fail-closed hash
+branch; it does not alter stored model weights. `FAULT ZLIB` supplies only the
+first half of the packed stream to the real decompressor. `FAULT ALLOC` injects
+a null arena allocation; it does not deliberately exhaust the operating heap.
+All disable inference until a successful `MEM` initialization. No result label
+is emitted for these faults. The client also sends actual malformed CRC, NaN
+features, silent CUT/RAW, wrong fruit/duplicate/overflow and cancel commands.
+
+`--reset` uses esptool's USB-aware hard reset, waits for the boot SHA/READY, then
+runs replay. Run it three times for independent-reset evidence. An allocation
+failure in a memory-matrix cell is explicitly recorded as unsupported, with no
+fabricated timing. Do not treat the six-cell matrix as fully measured if any
+cell cannot allocate. Reset-during-session and RESUME correctness are covered by
+the C++ state tests; the default independent-reset hardware test starts empty.
