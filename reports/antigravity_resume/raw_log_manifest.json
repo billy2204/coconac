@@ -1,0 +1,37 @@
+{
+  "directory": "/home/billy/CoCo-training-cache/antigravity-resume-20261213",
+  "files": {
+    "full-backup-retry.log": {
+      "bytes": 635,
+      "sha256": "9ceb20ff45b380109687761d187c0addfaed36531ea9ba565911b7e6fdc0157c"
+    },
+    "export.log": {
+      "bytes": 5926,
+      "sha256": "e02cbcdaef23336ea5b9b33dac5b33e3c641aba00a47821fd11a349cb2b4cf03"
+    },
+    "pytest.log": {
+      "bytes": 1950,
+      "sha256": "b07becd86b5addacbddd549ca04e88039accb99b92b746764b92618b8d8380b0"
+    },
+    "training.log": {
+      "bytes": 12005,
+      "sha256": "77f6a5be644106be8d38682ad7a6a4dfbfddc5eb1084e460a9f743ebf9f440f3"
+    },
+    "parity_diagnosis.log": {
+      "bytes": 4187,
+      "sha256": "ee7ee2f043d5d62bcea57c02188e437ad74d914b7abe071779d6bca40b044d10"
+    },
+    "full-backup.log": {
+      "bytes": 676,
+      "sha256": "efcc3159de08e7e64d550ad3a98419e5ead30f7cdbc1b6c7ce36bebd5da6dc51"
+    },
+    "native_score.log": {
+      "bytes": 2803,
+      "sha256": "a1626593985e81988c408709cdcde40d7e4daf6e3bc7cf62144ebcae9433dcfe"
+    },
+    "native.log": {
+      "bytes": 270,
+      "sha256": "24c10150191f94322d82f6126b802cf093a6e2ee79c9d14e7a24ed2283d2ab7c"
+    }
+  }
+}

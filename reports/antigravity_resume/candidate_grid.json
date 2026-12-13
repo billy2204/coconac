@@ -1,0 +1,27 @@
+[
+  {
+    "name": "Spatial8k",
+    "kind": "spatial",
+    "fmax": 8000.0
+  },
+  {
+    "name": "Spatial5k5",
+    "kind": "spatial",
+    "fmax": 5500.0
+  },
+  {
+    "name": "Hybrid8k",
+    "kind": "hybrid",
+    "fmax": 8000.0
+  },
+  {
+    "name": "Hybrid5k5",
+    "kind": "hybrid",
+    "fmax": 5500.0
+  },
+  {
+    "name": "DS8k",
+    "kind": "ds",
+    "fmax": 8000.0
+  }
+]

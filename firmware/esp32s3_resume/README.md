@@ -1,0 +1,77 @@
+# Float32 takeover firmware
+
+Experimental serial replay firmware for ESP32-S3 QFN56 rev0.2, 16MiB flash,
+8MiB OPI PSRAM and 240MHz. No target microphone or BLE delivery is tested here.
+Existing firmware, web and UUIDs remain in their original directories.
+
+The detector is **causal-multi-event-v3**, rather than the former approximate
+zero-phase filter: PCM16 /32768 -> two causal float32 SOS -> sequential RMS80,
+hop16 -> scipy-compatible height/distance/prominence selection -> at most four
+chronological events -> backtrack40ms -> 10ms before/190ms after -> peak normalize.
+Log-mel is 40x20, 16kHz, FFT512, periodic Hann400, hop160, constant centered
+padding, Slaney80..candidate fmax, power2 and natural log(x+1e-6).
+
+ESP-DSP performs ten complex FFTs for twenty real frames. Sparse float32 mel
+weights skip zero bins. Integer metadata, CRC and PCM16 are transport/indexing;
+model weights, activations and scores are float32. ESP-NN integer performance
+claims do not apply. Native C++ parity is separate from measured chip parity.
+
+`assets.*` are generated only after a verified model export. Both the raw F32
+model and its losslessly packed copy are included **for the memory matrix**.
+Consequently the benchmark app flash size includes both copies. Default runtime
+weights are decompressed into PSRAM and SHA256 checked. This build does not claim
+its flash occupancy is only the packed model size. A production build can omit
+the raw copy after the flash/PSRAM/internal measurements are complete.
+
+Raw/filter buffers and the immutable seven-window feature cache use PSRAM.
+Aligned FFT buffers use internal memory. Tensor arena reserves128KiB and reports
+actual use. `MEM 0/1/2 0/1` selects weights flash/PSRAM/internal and arena
+internal/PSRAM. Allocation failures emit an error; no class is emitted.
+
+## Commands
+
+115200 USB CDC, ASCII command ending LF followed by exact binary payload when
+`SEND` is acknowledged. CRC32IEEE is eight hexadecimal digits over payload.
+All integers/floats in payload are little-endian. No firmware writes are possible
+through this protocol.
+
+- `INFO`: identity, flash/PSRAM/CPU, app/headroom/heap/stack. Battery unknown.
+- `FEAT id 3200 crc`:800 float32 log-mel values, then RESULT.
+- `CUT id 12800 crc`:3200 float32 normalized waveform samples, then FEATURE
+  header,3200 binary bytes,LF and RESULT.
+- `RAW id bytes crc`:80..48000 PCM16 samples. Each detected event returns FEATURE
+  and RESULT with onset. DONE terminates the recording. Detection time is reported
+  separately and included in each event's DSP field; do not sum it multiple times.
+- `BEGIN id`, `ADD id sequence 3200 crc`, `END id`: default5..7 taps, owned feature
+  cache, strictly increasing sequence, no reuse of already processed scores.
+- `RESUME id`: add up to two new taps if five were uncertain. Seven still uncertain
+  yields class−1. `CANCEL` clears the session.
+- `BEGIN_TEST id`: explicit min3 functional fixture mode. It does not constitute
+  measurement of five/seven physical taps. `BEGIN` restores the default policy.
+
+Consensus thresholds .65 score/.20 margin/.80 agreement are engineering defaults,
+not calibrated correctness probabilities. Inference/CRC/NaN/allocation/hash errors
+emit ERR with no classification. No I2S pins or radio are configured.
+
+Generate fixtures and run the native Windows client only after the firmware has
+been built and flashed following a valid current full16MiB backup:
+
+```sh
+.venv/bin/python scripts/generate_resume_assets.py
+.venv/bin/python scripts/verify_resume_native.py
+.venv/bin/python scripts/create_resume_hil_fixtures.py
+```
+
+Copy this sketch into `%USERPROFILE%\CoCo-resume\esp32s3_resume` and invoke
+`build-windows.ps1`. Native Windows Python then runs:
+
+```powershell
+python verify_resume_hil.py --port COM5 --fixtures hil_fixtures.json.gz --output hil-reset1
+```
+
+Repeat after three independent resets. The client compares every historical
+recording and event, three-record fruit sessions and six memory placements with
+30 Invokes each. It cannot substitute predicted labels for ground-truth accuracy.
+The 4MiB OTA slots and PCM data partition total16MiB; compare the actual current
+partition table before flashing. Never assume Antigravity's `huge_app` layout is
+this layout. The build script compiles only and does not flash.

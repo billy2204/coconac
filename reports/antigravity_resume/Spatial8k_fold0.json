@@ -1,0 +1,59 @@
+{
+  "candidate": {
+    "name": "Spatial8k",
+    "kind": "spatial",
+    "fmax": 8000.0
+  },
+  "fold": 0,
+  "epochs": 4,
+  "clean": {
+    "fruits": 36,
+    "accuracy": 0.7222222222222222,
+    "balanced_accuracy": 0.6642512077294686,
+    "macro_f1": 0.6386243386243385,
+    "confusion_matrix": [
+      [
+        2,
+        1,
+        0
+      ],
+      [
+        2,
+        5,
+        3
+      ],
+      [
+        0,
+        4,
+        19
+      ]
+    ],
+    "cross_entropy": 0.6244762539863586
+  },
+  "noise15db": {
+    "fruits": 36,
+    "accuracy": 0.6666666666666666,
+    "balanced_accuracy": 0.6352657004830917,
+    "macro_f1": 0.6055572334642102,
+    "confusion_matrix": [
+      [
+        2,
+        1,
+        0
+      ],
+      [
+        2,
+        5,
+        3
+      ],
+      [
+        0,
+        6,
+        17
+      ]
+    ],
+    "cross_entropy": 0.6867502331733704
+  },
+  "score": 0.6287042070763,
+  "seconds": 29.68025541305542
+}

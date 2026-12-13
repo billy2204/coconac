@@ -1,0 +1,59 @@
+{
+  "candidate": {
+    "name": "Spatial5k5",
+    "kind": "spatial",
+    "fmax": 5500.0
+  },
+  "fold": 2,
+  "epochs": 21,
+  "clean": {
+    "fruits": 37,
+    "accuracy": 0.8648648648648649,
+    "balanced_accuracy": 0.7777777777777778,
+    "macro_f1": 0.7968574635241302,
+    "confusion_matrix": [
+      [
+        1,
+        1,
+        0
+      ],
+      [
+        0,
+        11,
+        0
+      ],
+      [
+        0,
+        4,
+        20
+      ]
+    ],
+    "cross_entropy": 0.29026228189468384
+  },
+  "noise15db": {
+    "fruits": 37,
+    "accuracy": 0.8378378378378378,
+    "balanced_accuracy": 0.9002525252525252,
+    "macro_f1": 0.8776223776223776,
+    "confusion_matrix": [
+      [
+        2,
+        0,
+        0
+      ],
+      [
+        0,
+        10,
+        1
+      ],
+      [
+        0,
+        5,
+        19
+      ]
+    ],
+    "cross_entropy": 0.4031035304069519
+  },
+  "score": 0.8210869377536044,
+  "seconds": 35.148273229599
+}

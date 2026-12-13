@@ -1,0 +1,12 @@
+{
+  "state": "blocked_waiting_for_usb_replug",
+  "attempts": 2,
+  "error": "Packet content transfer stopped after4096bytes",
+  "rates": [
+    460800,
+    115200
+  ],
+  "writes_performed_this_resume": false,
+  "full_backup_available_this_resume": false,
+  "do_not_flash_until_valid_backup": true
+}

@@ -1,0 +1,11 @@
+--- a/scripts/export_antigravity_resume.py
++++ b/scripts/export_antigravity_resume.py
+@@ -12,6 +12,8 @@
+         it.set_tensor(ii,a[None].astype(np.float32));it.invoke();out.append(it.get_tensor(oi)[0].copy())
+     return np.array(out)
+ def main():
++    # Match F32 reference arithmetic; GPU TF32 caused a false parity failure.
++    tf.config.experimental.enable_tensor_float_32_execution(False)
+     for g in tf.config.list_physical_devices('GPU'):tf.config.experimental.set_memory_growth(g,True)
+     tf.config.threading.set_intra_op_parallelism_threads(4);tf.config.threading.set_inter_op_parallelism_threads(2)
+     lockpath=R/'selection_locked.json';lockbytes=lockpath.read_bytes();lock=json.loads(lockbytes);selected=lock['selected'];conf=selected['candidate']

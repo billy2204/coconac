@@ -1,0 +1,59 @@
+{
+  "candidate": {
+    "name": "DS8k",
+    "kind": "ds",
+    "fmax": 8000.0
+  },
+  "fold": 1,
+  "epochs": 11,
+  "clean": {
+    "fruits": 36,
+    "accuracy": 0.8333333333333334,
+    "balanced_accuracy": 0.725,
+    "macro_f1": 0.7134387351778656,
+    "confusion_matrix": [
+      [
+        1,
+        1,
+        0
+      ],
+      [
+        1,
+        8,
+        1
+      ],
+      [
+        0,
+        3,
+        21
+      ]
+    ],
+    "cross_entropy": 0.45826563239097595
+  },
+  "noise15db": {
+    "fruits": 36,
+    "accuracy": 0.8333333333333334,
+    "balanced_accuracy": 0.7444444444444445,
+    "macro_f1": 0.7685185185185185,
+    "confusion_matrix": [
+      [
+        1,
+        1,
+        0
+      ],
+      [
+        0,
+        9,
+        1
+      ],
+      [
+        0,
+        4,
+        20
+      ]
+    ],
+    "cross_entropy": 0.5251891016960144
+  },
+  "score": 0.7299626701800614,
+  "seconds": 39.20422887802124
+}

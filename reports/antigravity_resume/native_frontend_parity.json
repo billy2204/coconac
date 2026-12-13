@@ -1,0 +1,2632 @@
+{
+  "recordings": 327,
+  "events": 948,
+  "model_sha256": "24655c7e088bb3d4a420255a1b98ae7324bacd4315918c9a95ba896fdaf1ae31",
+  "score_label_changes": 0,
+  "max_score_error": 1.9073486328125e-06,
+  "max_window_error": 0,
+  "max_feature_error": 0.0001068115234375,
+  "invalid_feature_inputs_rejected": true,
+  "silent_pcm_rejected": true,
+  "failures": [],
+  "vectors": [
+    {
+      "score_max_error": 3.725290298461914e-08,
+      "source": "data/raw/CAL-002/1_condenser.wav",
+      "events": 3,
+      "onsets_match": true,
+      "window_max_error": 0.0,
+      "feature_max_error": 1.239776611328125e-05
+    },
+    {
+      "score_max_error": 1.955777406692505e-08,
+      "source": "data/raw/CAL-002/2_condenser.wav",
+      "events": 3,
+      "onsets_match": true,
+      "window_max_error": 0.0,
+      "feature_max_error": 1.1444091796875e-05
+    },
+    {
+      "score_max_error": 1.210719347000122e-08,
+      "source": "data/raw/CAL-002/3_condenser.wav",
+      "events": 3,
+      "onsets_match": true,
+      "window_max_error": 0.0,
+      "feature_max_error": 1.049041748046875e-05
+    },
+    {
+      "score_max_error": 5.364418029785156e-07,
+      "source": "data/raw/CAL-003/1_condenser.wav",
+      "events": 3,
+      "onsets_match": true,
+      "window_max_error": 0.0,
+      "feature_max_error": 3.910064697265625e-05
+    },
+    {
+      "score_max_error": 1.1920928955078125e-07,
+      "source": "data/raw/CAL-003/2_condenser.wav",
+      "events": 3,
+      "onsets_match": true,
+      "window_max_error": 0.0,
+      "feature_max_error": 2.002716064453125e-05
+    },
+    {
+      "score_max_error": 4.172325134277344e-07,
+      "source": "data/raw/CAL-003/3_condenser.wav",
+      "events": 3,
+      "onsets_match": true,
+      "window_max_error": 0.0,
+      "feature_max_error": 2.765655517578125e-05
+    },
+    {
+      "score_max_error": 3.5762786865234375e-07,
+      "source": "data/raw/CAL-004/1_condenser.wav",
+      "events": 3,
+      "onsets_match": true,
+      "window_max_error": 0.0,
+      "feature_max_error": 7.82012939453125e-05
+    },
+    {
+      "score_max_error": 5.960464477539063e-08,
+      "source": "data/raw/CAL-004/2_condenser.wav",
+      "events": 3,
+      "onsets_match": true,
+      "window_max_error": 0.0,
+      "feature_max_error": 0.00010013580322265625
+    },
+    {
+      "score_max_error": 3.8743019104003906e-07,
+      "source": "data/raw/CAL-004/3_condenser.wav",
+      "events": 3,
+      "onsets_match": true,
+      "window_max_error": 0.0,
+      "feature_max_error": 6.580352783203125e-05
+    },
+    {
+      "score_max_error": 4.76837158203125e-07,
+      "source": "data/raw/CAL-005/1_condenser.wav",
+      "events": 3,
+      "onsets_match": true,
+      "window_max_error": 0.0,
+      "feature_max_error": 2.384185791015625e-05
+    },
+    {
+      "score_max_error": 1.1920928955078125e-07,
+      "source": "data/raw/CAL-005/2_condenser.wav",
+      "events": 3,
+      "onsets_match": true,
+      "window_max_error": 0.0,
+      "feature_max_error": 2.47955322265625e-05
+    },
+    {
+      "score_max_error": 2.980232238769531e-07,
+      "source": "data/raw/CAL-005/3_condenser.wav",
+      "events": 3,
+      "onsets_match": true,
+      "window_max_error": 0.0,
+      "feature_max_error": 4.76837158203125e-05
+    },
+    {
+      "score_max_error": 5.364418029785156e-07,
+      "source": "data/raw/CAL-006/1_condenser.wav",
+      "events": 3,
+      "onsets_match": true,
+      "window_max_error": 0.0,
+      "feature_max_error": 1.9073486328125e-05
+    },
+    {
+      "score_max_error": 4.470348358154297e-07,
+      "source": "data/raw/CAL-006/2_condenser.wav",
+      "events": 3,
+      "onsets_match": true,
+      "window_max_error": 0.0,
+      "feature_max_error": 2.002716064453125e-05
+    },
+    {
+      "score_max_error": 2.384185791015625e-07,
+      "source": "data/raw/CAL-006/3_condenser.wav",
+      "events": 3,
+      "onsets_match": true,
+      "window_max_error": 0.0,
+      "feature_max_error": 1.71661376953125e-05
+    },
+    {
+      "score_max_error": 7.450580596923828e-07,
+      "source": "data/raw/CAL-007/1_condenser.wav",
+      "events": 3,
+      "onsets_match": true,
+      "window_max_error": 0.0,
+      "feature_max_error": 3.62396240234375e-05
+    },
+    {
+      "score_max_error": 2.7474015951156616e-08,
+      "source": "data/raw/CAL-007/2_condenser.wav",
+      "events": 3,
+      "onsets_match": true,
+      "window_max_error": 0.0,
+      "feature_max_error": 3.147125244140625e-05
+    },
+    {
+      "score_max_error": 1.1920928955078125e-07,
+      "source": "data/raw/CAL-007/3_condenser.wav",
+      "events": 3,
+      "onsets_match": true,
+      "window_max_error": 0.0,
+      "feature_max_error": 1.621246337890625e-05
+    },
+    {
+      "score_max_error": 8.149072527885437e-10,
+      "source": "data/raw/CAL-008/1_condenser.wav",
+      "events": 3,
+      "onsets_match": true,
+      "window_max_error": 0.0,
+      "feature_max_error": 4.9591064453125e-05
+    },
+    {
+      "score_max_error": 9.080395102500916e-09,
+      "source": "data/raw/CAL-008/2_condenser.wav",
+      "events": 3,
+      "onsets_match": true,
+      "window_max_error": 0.0,
+      "feature_max_error": 2.47955322265625e-05
+    },
+    {
+      "score_max_error": 2.384185791015625e-07,
+      "source": "data/raw/CAL-008/3_condenser.wav",
+      "events": 3,
+      "onsets_match": true,
+      "window_max_error": 0.0,
+      "feature_max_error": 5.91278076171875e-05
+    },
+    {
+      "score_max_error": 1.7881393432617188e-07,
+      "source": "data/raw/CAL-010/1_condenser.wav",
+      "events": 3,
+      "onsets_match": true,
+      "window_max_error": 0.0,
+      "feature_max_error": 1.33514404296875e-05
+    },
+    {
+      "score_max_error": 5.960464477539062e-07,
+      "source": "data/raw/CAL-010/2_condenser.wav",
+      "events": 3,
+      "onsets_match": true,
+      "window_max_error": 0.0,
+      "feature_max_error": 2.47955322265625e-05
+    },
+    {
+      "score_max_error": 3.5762786865234375e-07,
+      "source": "data/raw/CAL-010/3_condenser.wav",
+      "events": 3,
+      "onsets_match": true,
+      "window_max_error": 0.0,
+      "feature_max_error": 2.765655517578125e-05
+    },
+    {
+      "score_max_error": 2.384185791015625e-07,
+      "source": "data/raw/CAL-011/1_condenser.wav",
+      "events": 3,
+      "onsets_match": true,
+      "window_max_error": 0.0,
+      "feature_max_error": 1.9073486328125e-05
+    },
+    {
+      "score_max_error": 7.152557373046875e-07,
+      "source": "data/raw/CAL-011/2_condenser.wav",
+      "events": 3,
+      "onsets_match": true,
+      "window_max_error": 0.0,
+      "feature_max_error": 3.337860107421875e-05
+    },
+    {
+      "score_max_error": 1.1920928955078125e-07,
+      "source": "data/raw/CAL-011/3_condenser.wav",
+      "events": 3,
+      "onsets_match": true,
+      "window_max_error": 0.0,
+      "feature_max_error": 1.239776611328125e-05
+    },
+    {
+      "score_max_error": 3.5762786865234375e-07,
+      "source": "data/raw/CAL-012/1_condenser.wav",
+      "events": 3,
+      "onsets_match": true,
+      "window_max_error": 0.0,
+      "feature_max_error": 6.4849853515625e-05
+    },
+    {
+      "score_max_error": 5.960464477539063e-08,
+      "source": "data/raw/CAL-012/2_condenser.wav",
+      "events": 3,
+      "onsets_match": true,
+      "window_max_error": 0.0,
+      "feature_max_error": 7.62939453125e-06
+    },
+    {
+      "score_max_error": 1.1920928955078125e-07,
+      "source": "data/raw/CAL-012/3_condenser.wav",
+      "events": 3,
+      "onsets_match": true,
+      "window_max_error": 0.0,
+      "feature_max_error": 1.52587890625e-05
+    },
+    {
+      "score_max_error": 2.384185791015625e-07,
+      "source": "data/raw/CAL-013/1_condenser.wav",
+      "events": 3,
+      "onsets_match": true,
+      "window_max_error": 0.0,
+      "feature_max_error": 1.621246337890625e-05
+    },
+    {
+      "score_max_error": 1.1920928955078125e-07,
+      "source": "data/raw/CAL-013/2_condenser.wav",
+      "events": 3,
+      "onsets_match": true,
+      "window_max_error": 0.0,
+      "feature_max_error": 2.002716064453125e-05
+    },
+    {
+      "score_max_error": 3.5762786865234375e-07,
+      "source": "data/raw/CAL-013/3_condenser.wav",
+      "events": 3,
+      "onsets_match": true,
+      "window_max_error": 0.0,
+      "feature_max_error": 2.002716064453125e-05
+    },
+    {
+      "score_max_error": 5.960464477539062e-07,
+      "source": "data/raw/CAL-014/1_condenser.wav",
+      "events": 3,
+      "onsets_match": true,
+      "window_max_error": 0.0,
+      "feature_max_error": 1.33514404296875e-05
+    },
+    {
+      "score_max_error": 1.1920928955078125e-07,
+      "source": "data/raw/CAL-014/2_condenser.wav",
+      "events": 3,
+      "onsets_match": true,
+      "window_max_error": 0.0,
+      "feature_max_error": 1.33514404296875e-05
+    },
+    {
+      "score_max_error": 3.5762786865234375e-07,
+      "source": "data/raw/CAL-014/3_condenser.wav",
+      "events": 3,
+      "onsets_match": true,
+      "window_max_error": 0.0,
+      "feature_max_error": 1.33514404296875e-05
+    },
+    {
+      "score_max_error": 5.960464477539063e-08,
+      "source": "data/raw/CAL-015/1_condenser.wav",
+      "events": 3,
+      "onsets_match": true,
+      "window_max_error": 0.0,
+      "feature_max_error": 1.430511474609375e-05
+    },
+    {
+      "score_max_error": 1.7881393432617188e-07,
+      "source": "data/raw/CAL-015/2_condenser.wav",
+      "events": 3,
+      "onsets_match": true,
+      "window_max_error": 0.0,
+      "feature_max_error": 1.9073486328125e-05
+    },
+    {
+      "score_max_error": 5.960464477539063e-08,
+      "source": "data/raw/CAL-015/3_condenser.wav",
+      "events": 3,
+      "onsets_match": true,
+      "window_max_error": 0.0,
+      "feature_max_error": 1.71661376953125e-05
+    },
+    {
+      "score_max_error": 3.129243850708008e-07,
+      "source": "data/raw/CAL-016/1_condenser.wav",
+      "events": 3,
+      "onsets_match": true,
+      "window_max_error": 0.0,
+      "feature_max_error": 1.430511474609375e-05
+    },
+    {
+      "score_max_error": 1.1920928955078125e-07,
+      "source": "data/raw/CAL-016/2_condenser.wav",
+      "events": 3,
+      "onsets_match": true,
+      "window_max_error": 0.0,
+      "feature_max_error": 1.1444091796875e-05
+    },
+    {
+      "score_max_error": 1.1920928955078125e-07,
+      "source": "data/raw/CAL-016/3_condenser.wav",
+      "events": 3,
+      "onsets_match": true,
+      "window_max_error": 0.0,
+      "feature_max_error": 1.1444091796875e-05
+    },
+    {
+      "score_max_error": 1.7881393432617188e-07,
+      "source": "data/raw/CAL-017/1_condenser.wav",
+      "events": 3,
+      "onsets_match": true,
+      "window_max_error": 0.0,
+      "feature_max_error": 2.288818359375e-05
+    },
+    {
+      "score_max_error": 1.1920928955078125e-07,
+      "source": "data/raw/CAL-017/2_condenser.wav",
+      "events": 3,
+      "onsets_match": true,
+      "window_max_error": 0.0,
+      "feature_max_error": 1.33514404296875e-05
+    },
+    {
+      "score_max_error": 2.980232238769531e-07,
+      "source": "data/raw/CAL-017/3_condenser.wav",
+      "events": 3,
+      "onsets_match": true,
+      "window_max_error": 0.0,
+      "feature_max_error": 8.58306884765625e-06
+    },
+    {
+      "score_max_error": 1.7881393432617188e-07,
+      "source": "data/raw/CAL-018/1_condenser.wav",
+      "events": 3,
+      "onsets_match": true,
+      "window_max_error": 0.0,
+      "feature_max_error": 1.049041748046875e-05
+    },
+    {
+      "score_max_error": 1.7881393432617188e-07,
+      "source": "data/raw/CAL-018/2_condenser.wav",
+      "events": 3,
+      "onsets_match": true,
+      "window_max_error": 0.0,
+      "feature_max_error": 7.62939453125e-06
+    },
+    {
+      "score_max_error": 1.7881393432617188e-07,
+      "source": "data/raw/CAL-018/3_condenser.wav",
+      "events": 3,
+      "onsets_match": true,
+      "window_max_error": 0.0,
+      "feature_max_error": 1.239776611328125e-05
+    },
+    {
+      "score_max_error": 2.384185791015625e-07,
+      "source": "data/raw/CAL-019/1_condenser.wav",
+      "events": 3,
+      "onsets_match": true,
+      "window_max_error": 0.0,
+      "feature_max_error": 7.62939453125e-06
+    },
+    {
+      "score_max_error": 5.960464477539063e-08,
+      "source": "data/raw/CAL-019/2_condenser.wav",
+      "events": 3,
+      "onsets_match": true,
+      "window_max_error": 0.0,
+      "feature_max_error": 8.58306884765625e-06
+    },
+    {
+      "score_max_error": 1.7881393432617188e-07,
+      "source": "data/raw/CAL-019/3_condenser.wav",
+      "events": 3,
+      "onsets_match": true,
+      "window_max_error": 0.0,
+      "feature_max_error": 6.67572021484375e-06
+    },
+    {
+      "score_max_error": 2.384185791015625e-07,
+      "source": "data/raw/CAL-020/1_condenser.wav",
+      "events": 3,
+      "onsets_match": true,
+      "window_max_error": 0.0,
+      "feature_max_error": 1.049041748046875e-05
+    },
+    {
+      "score_max_error": 1.7881393432617188e-07,
+      "source": "data/raw/CAL-020/2_condenser.wav",
+      "events": 3,
+      "onsets_match": true,
+      "window_max_error": 0.0,
+      "feature_max_error": 1.33514404296875e-05
+    },
+    {
+      "score_max_error": 1.1175870895385742e-07,
+      "source": "data/raw/CAL-020/3_condenser.wav",
+      "events": 3,
+      "onsets_match": true,
+      "window_max_error": 0.0,
+      "feature_max_error": 1.049041748046875e-05
+    },
+    {
+      "score_max_error": 1.1920928955078125e-07,
+      "source": "data/raw/CAL-022/1_condenser.wav",
+      "events": 2,
+      "onsets_match": true,
+      "window_max_error": 0.0,
+      "feature_max_error": 5.7220458984375e-06
+    },
+    {
+      "score_max_error": 8.344650268554688e-07,
+      "source": "data/raw/CAL-022/2_condenser.wav",
+      "events": 3,
+      "onsets_match": true,
+      "window_max_error": 0.0,
+      "feature_max_error": 2.6702880859375e-05
+    },
+    {
+      "score_max_error": 2.384185791015625e-07,
+      "source": "data/raw/CAL-022/3_condenser.wav",
+      "events": 3,
+      "onsets_match": true,
+      "window_max_error": 0.0,
+      "feature_max_error": 1.049041748046875e-05
+    },
+    {
+      "score_max_error": 4.172325134277344e-07,
+      "source": "data/raw/CAL-024/1_condenser.wav",
+      "events": 2,
+      "onsets_match": true,
+      "window_max_error": 0.0,
+      "feature_max_error": 3.147125244140625e-05
+    },
+    {
+      "score_max_error": 2.384185791015625e-07,
+      "source": "data/raw/CAL-024/2_condenser.wav",
+      "events": 3,
+      "onsets_match": true,
+      "window_max_error": 0.0,
+      "feature_max_error": 3.24249267578125e-05
+    },
+    {
+      "score_max_error": 1.7881393432617188e-07,
+      "source": "data/raw/CAL-024/3_condenser.wav",
+      "events": 3,
+      "onsets_match": true,
+      "window_max_error": 0.0,
+      "feature_max_error": 1.811981201171875e-05
+    },
+    {
+      "score_max_error": 2.086162567138672e-07,
+      "source": "data/raw/CAL-025/1_condenser.wav",
+      "events": 3,
+      "onsets_match": true,
+      "window_max_error": 0.0,
+      "feature_max_error": 0.0001068115234375
+    },
+    {
+      "score_max_error": 4.172325134277344e-07,
+      "source": "data/raw/CAL-025/2_condenser.wav",
+      "events": 3,
+      "onsets_match": true,
+      "window_max_error": 0.0,
+      "feature_max_error": 7.05718994140625e-05
+    },
+    {
+      "score_max_error": 6.854534149169922e-07,
+      "source": "data/raw/CAL-025/3_condenser.wav",
+      "events": 3,
+      "onsets_match": true,
+      "window_max_error": 0.0,
+      "feature_max_error": 8.58306884765625e-05
+    },
+    {
+      "score_max_error": 4.172325134277344e-07,
+      "source": "data/raw/CAL-026/1_condenser.wav",
+      "events": 3,
+      "onsets_match": true,
+      "window_max_error": 0.0,
+      "feature_max_error": 2.002716064453125e-05
+    },
+    {
+      "score_max_error": 4.172325134277344e-07,
+      "source": "data/raw/CAL-026/2_condenser.wav",
+      "events": 3,
+      "onsets_match": true,
+      "window_max_error": 0.0,
+      "feature_max_error": 2.193450927734375e-05
+    },
+    {
+      "score_max_error": 6.258487701416016e-07,
+      "source": "data/raw/CAL-026/3_condenser.wav",
+      "events": 3,
+      "onsets_match": true,
+      "window_max_error": 0.0,
+      "feature_max_error": 2.765655517578125e-05
+    },
+    {
+      "score_max_error": 2.980232238769531e-07,
+      "source": "data/raw/CAL-027/1_condenser.wav",
+      "events": 3,
+      "onsets_match": true,
+      "window_max_error": 0.0,
+      "feature_max_error": 2.47955322265625e-05
+    },
+    {
+      "score_max_error": 2.384185791015625e-07,
+      "source": "data/raw/CAL-027/2_condenser.wav",
+      "events": 3,
+      "onsets_match": true,
+      "window_max_error": 0.0,
+      "feature_max_error": 9.918212890625e-05
+    },
+    {
+      "score_max_error": 3.8743019104003906e-07,
+      "source": "data/raw/CAL-027/3_condenser.wav",
+      "events": 3,
+      "onsets_match": true,
+      "window_max_error": 0.0,
+      "feature_max_error": 7.43865966796875e-05
+    },
+    {
+      "score_max_error": 3.5762786865234375e-07,
+      "source": "data/raw/CAL-029/1_condenser.wav",
+      "events": 3,
+      "onsets_match": true,
+      "window_max_error": 0.0,
+      "feature_max_error": 1.239776611328125e-05
+    },
+    {
+      "score_max_error": 1.7881393432617188e-07,
+      "source": "data/raw/CAL-029/2_condenser.wav",
+      "events": 3,
+      "onsets_match": true,
+      "window_max_error": 0.0,
+      "feature_max_error": 2.002716064453125e-05
+    },
+    {
+      "score_max_error": 1.341104507446289e-07,
+      "source": "data/raw/CAL-029/3_condenser.wav",
+      "events": 4,
+      "onsets_match": true,
+      "window_max_error": 0.0,
+      "feature_max_error": 2.384185791015625e-05
+    },
+    {
+      "score_max_error": 1.7881393432617188e-07,
+      "source": "data/raw/CAL-030/1_condenser.wav",
+      "events": 3,
+      "onsets_match": true,
+      "window_max_error": 0.0,
+      "feature_max_error": 1.621246337890625e-05
+    },
+    {
+      "score_max_error": 1.7881393432617188e-07,
+      "source": "data/raw/CAL-030/2_condenser.wav",
+      "events": 3,
+      "onsets_match": true,
+      "window_max_error": 0.0,
+      "feature_max_error": 2.002716064453125e-05
+    },
+    {
+      "score_max_error": 1.7881393432617188e-07,
+      "source": "data/raw/CAL-030/3_condenser.wav",
+      "events": 3,
+      "onsets_match": true,
+      "window_max_error": 0.0,
+      "feature_max_error": 1.71661376953125e-05
+    },
+    {
+      "score_max_error": 1.1920928955078125e-07,
+      "source": "data/raw/CAL-032/1_condenser.wav",
+      "events": 3,
+      "onsets_match": true,
+      "window_max_error": 0.0,
+      "feature_max_error": 2.09808349609375e-05
+    },
+    {
+      "score_max_error": 1.7881393432617188e-07,
+      "source": "data/raw/CAL-032/2_condenser.wav",
+      "events": 3,
+      "onsets_match": true,
+      "window_max_error": 0.0,
+      "feature_max_error": 1.52587890625e-05
+    },
+    {
+      "score_max_error": 3.129243850708008e-07,
+      "source": "data/raw/CAL-032/3_condenser.wav",
+      "events": 3,
+      "onsets_match": true,
+      "window_max_error": 0.0,
+      "feature_max_error": 1.239776611328125e-05
+    },
+    {
+      "score_max_error": 1.1920928955078125e-07,
+      "source": "data/raw/CAL-033/1_condenser.wav",
+      "events": 3,
+      "onsets_match": true,
+      "window_max_error": 0.0,
+      "feature_max_error": 1.239776611328125e-05
+    },
+    {
+      "score_max_error": 2.682209014892578e-07,
+      "source": "data/raw/CAL-033/2_condenser.wav",
+      "events": 3,
+      "onsets_match": true,
+      "window_max_error": 0.0,
+      "feature_max_error": 1.811981201171875e-05
+    },
+    {
+      "score_max_error": 3.427267074584961e-07,
+      "source": "data/raw/CAL-033/3_condenser.wav",
+      "events": 4,
+      "onsets_match": true,
+      "window_max_error": 0.0,
+      "feature_max_error": 2.47955322265625e-05
+    },
+    {
+      "score_max_error": 1.1920928955078125e-07,
+      "source": "data/raw/CAL-034/1_condenser.wav",
+      "events": 3,
+      "onsets_match": true,
+      "window_max_error": 0.0,
+      "feature_max_error": 2.09808349609375e-05
+    },
+    {
+      "score_max_error": 2.980232238769531e-07,
+      "source": "data/raw/CAL-034/2_condenser.wav",
+      "events": 3,
+      "onsets_match": true,
+      "window_max_error": 0.0,
+      "feature_max_error": 2.956390380859375e-05
+    },
+    {
+      "score_max_error": 1.7881393432617188e-07,
+      "source": "data/raw/CAL-034/3_condenser.wav",
+      "events": 4,
+      "onsets_match": true,
+      "window_max_error": 0.0,
+      "feature_max_error": 1.1444091796875e-05
+    },
+    {
+      "score_max_error": 3.5762786865234375e-07,
+      "source": "data/raw/CAL-035/1_condenser.wav",
+      "events": 3,
+      "onsets_match": true,
+      "window_max_error": 0.0,
+      "feature_max_error": 1.811981201171875e-05
+    },
+    {
+      "score_max_error": 1.4901161193847656e-07,
+      "source": "data/raw/CAL-035/2_condenser.wav",
+      "events": 3,
+      "onsets_match": true,
+      "window_max_error": 0.0,
+      "feature_max_error": 1.430511474609375e-05
+    },
+    {
+      "score_max_error": 1.1920928955078125e-07,
+      "source": "data/raw/CAL-035/3_condenser.wav",
+      "events": 3,
+      "onsets_match": true,
+      "window_max_error": 0.0,
+      "feature_max_error": 1.33514404296875e-05
+    },
+    {
+      "score_max_error": 5.066394805908203e-07,
+      "source": "data/raw/CAL-036/1_condenser.wav",
+      "events": 3,
+      "onsets_match": true,
+      "window_max_error": 0.0,
+      "feature_max_error": 2.09808349609375e-05
+    },
+    {
+      "score_max_error": 3.5762786865234375e-07,
+      "source": "data/raw/CAL-036/2_condenser.wav",
+      "events": 3,
+      "onsets_match": true,
+      "window_max_error": 0.0,
+      "feature_max_error": 1.621246337890625e-05
+    },
+    {
+      "score_max_error": 3.5762786865234375e-07,
+      "source": "data/raw/CAL-036/3_condenser.wav",
+      "events": 3,
+      "onsets_match": true,
+      "window_max_error": 0.0,
+      "feature_max_error": 2.574920654296875e-05
+    },
+    {
+      "score_max_error": 6.258487701416016e-07,
+      "source": "data/raw/CAL-037/1_condenser.wav",
+      "events": 2,
+      "onsets_match": true,
+      "window_max_error": 0.0,
+      "feature_max_error": 2.288818359375e-05
+    },
+    {
+      "score_max_error": 1.7881393432617188e-07,
+      "source": "data/raw/CAL-037/2_condenser.wav",
+      "events": 3,
+      "onsets_match": true,
+      "window_max_error": 0.0,
+      "feature_max_error": 6.008148193359375e-05
+    },
+    {
+      "score_max_error": 3.501772880554199e-07,
+      "source": "data/raw/CAL-037/3_condenser.wav",
+      "events": 3,
+      "onsets_match": true,
+      "window_max_error": 0.0,
+      "feature_max_error": 7.62939453125e-05
+    },
+    {
+      "score_max_error": 3.8743019104003906e-07,
+      "source": "data/raw/CAL-038/1_condenser.wav",
+      "events": 3,
+      "onsets_match": true,
+      "window_max_error": 0.0,
+      "feature_max_error": 3.4332275390625e-05
+    },
+    {
+      "score_max_error": 7.450580596923828e-07,
+      "source": "data/raw/CAL-038/2_condenser.wav",
+      "events": 3,
+      "onsets_match": true,
+      "window_max_error": 0.0,
+      "feature_max_error": 3.528594970703125e-05
+    },
+    {
+      "score_max_error": 2.384185791015625e-07,
+      "source": "data/raw/CAL-038/3_condenser.wav",
+      "events": 3,
+      "onsets_match": true,
+      "window_max_error": 0.0,
+      "feature_max_error": 3.910064697265625e-05
+    },
+    {
+      "score_max_error": 1.7881393432617188e-07,
+      "source": "data/raw/CAL-039/1_condenser.wav",
+      "events": 3,
+      "onsets_match": true,
+      "window_max_error": 0.0,
+      "feature_max_error": 5.245208740234375e-05
+    },
+    {
+      "score_max_error": 1.1920928955078125e-07,
+      "source": "data/raw/CAL-039/2_condenser.wav",
+      "events": 3,
+      "onsets_match": true,
+      "window_max_error": 0.0,
+      "feature_max_error": 2.288818359375e-05
+    },
+    {
+      "score_max_error": 1.6391277313232422e-07,
+      "source": "data/raw/CAL-039/3_condenser.wav",
+      "events": 3,
+      "onsets_match": true,
+      "window_max_error": 0.0,
+      "feature_max_error": 1.71661376953125e-05
+    },
+    {
+      "score_max_error": 2.682209014892578e-07,
+      "source": "data/raw/CAL-040/1_condenser.wav",
+      "events": 2,
+      "onsets_match": true,
+      "window_max_error": 0.0,
+      "feature_max_error": 3.337860107421875e-05
+    },
+    {
+      "score_max_error": 2.980232238769531e-07,
+      "source": "data/raw/CAL-040/2_condenser.wav",
+      "events": 3,
+      "onsets_match": true,
+      "window_max_error": 0.0,
+      "feature_max_error": 1.811981201171875e-05
+    },
+    {
+      "score_max_error": 3.5762786865234375e-07,
+      "source": "data/raw/CAL-040/3_condenser.wav",
+      "events": 3,
+      "onsets_match": true,
+      "window_max_error": 0.0,
+      "feature_max_error": 3.147125244140625e-05
+    },
+    {
+      "score_max_error": 1.7881393432617188e-07,
+      "source": "data/raw/CAL-041/1_condenser.wav",
+      "events": 3,
+      "onsets_match": true,
+      "window_max_error": 0.0,
+      "feature_max_error": 3.337860107421875e-05
+    },
+    {
+      "score_max_error": 1.4901161193847656e-07,
+      "source": "data/raw/CAL-041/2_condenser.wav",
+      "events": 3,
+      "onsets_match": true,
+      "window_max_error": 0.0,
+      "feature_max_error": 5.054473876953125e-05
+    },
+    {
+      "score_max_error": 3.5762786865234375e-07,
+      "source": "data/raw/CAL-041/3_condenser.wav",
+      "events": 3,
+      "onsets_match": true,
+      "window_max_error": 0.0,
+      "feature_max_error": 3.147125244140625e-05
+    },
+    {
+      "score_max_error": 4.470348358154297e-07,
+      "source": "data/raw/CAL-042/1_condenser.wav",
+      "events": 3,
+      "onsets_match": true,
+      "window_max_error": 0.0,
+      "feature_max_error": 3.0517578125e-05
+    },
+    {
+      "score_max_error": 4.172325134277344e-07,
+      "source": "data/raw/CAL-042/2_condenser.wav",
+      "events": 3,
+      "onsets_match": true,
+      "window_max_error": 0.0,
+      "feature_max_error": 4.100799560546875e-05
+    },
+    {
+      "score_max_error": 5.662441253662109e-07,
+      "source": "data/raw/CAL-042/3_condenser.wav",
+      "events": 3,
+      "onsets_match": true,
+      "window_max_error": 0.0,
+      "feature_max_error": 4.100799560546875e-05
+    },
+    {
+      "score_max_error": 8.046627044677734e-07,
+      "source": "data/raw/CAL-043/1_condenser.wav",
+      "events": 2,
+      "onsets_match": true,
+      "window_max_error": 0.0,
+      "feature_max_error": 2.6702880859375e-05
+    },
+    {
+      "score_max_error": 6.556510925292969e-07,
+      "source": "data/raw/CAL-043/2_condenser.wav",
+      "events": 3,
+      "onsets_match": true,
+      "window_max_error": 0.0,
+      "feature_max_error": 5.817413330078125e-05
+    },
+    {
+      "score_max_error": 3.2782554626464844e-07,
+      "source": "data/raw/CAL-043/3_condenser.wav",
+      "events": 3,
+      "onsets_match": true,
+      "window_max_error": 0.0,
+      "feature_max_error": 5.14984130859375e-05
+    },
+    {
+      "score_max_error": 1.7881393432617188e-07,
+      "source": "data/raw/CAL-044/1_condenser.wav",
+      "events": 3,
+      "onsets_match": true,
+      "window_max_error": 0.0,
+      "feature_max_error": 3.4332275390625e-05
+    },
+    {
+      "score_max_error": 1.6391277313232422e-07,
+      "source": "data/raw/CAL-044/2_condenser.wav",
+      "events": 3,
+      "onsets_match": true,
+      "window_max_error": 0.0,
+      "feature_max_error": 2.6702880859375e-05
+    },
+    {
+      "score_max_error": 3.8743019104003906e-07,
+      "source": "data/raw/CAL-044/3_condenser.wav",
+      "events": 3,
+      "onsets_match": true,
+      "window_max_error": 0.0,
+      "feature_max_error": 7.343292236328125e-05
+    },
+    {
+      "score_max_error": 1.1920928955078125e-07,
+      "source": "data/raw/CAL-045/1_condenser.wav",
+      "events": 3,
+      "onsets_match": true,
+      "window_max_error": 0.0,
+      "feature_max_error": 8.58306884765625e-06
+    },
+    {
+      "score_max_error": 2.384185791015625e-07,
+      "source": "data/raw/CAL-045/2_condenser.wav",
+      "events": 3,
+      "onsets_match": true,
+      "window_max_error": 0.0,
+      "feature_max_error": 1.811981201171875e-05
+    },
+    {
+      "score_max_error": 1.7881393432617188e-07,
+      "source": "data/raw/CAL-045/3_condenser.wav",
+      "events": 3,
+      "onsets_match": true,
+      "window_max_error": 0.0,
+      "feature_max_error": 5.7220458984375e-06
+    },
+    {
+      "score_max_error": 6.332993507385254e-08,
+      "source": "data/raw/CAL-047/1_condenser.wav",
+      "events": 3,
+      "onsets_match": true,
+      "window_max_error": 0.0,
+      "feature_max_error": 1.811981201171875e-05
+    },
+    {
+      "score_max_error": 1.9371509552001953e-07,
+      "source": "data/raw/CAL-047/2_condenser.wav",
+      "events": 3,
+      "onsets_match": true,
+      "window_max_error": 0.0,
+      "feature_max_error": 5.7220458984375e-06
+    },
+    {
+      "score_max_error": 2.384185791015625e-07,
+      "source": "data/raw/CAL-047/3_condenser.wav",
+      "events": 3,
+      "onsets_match": true,
+      "window_max_error": 0.0,
+      "feature_max_error": 5.245208740234375e-06
+    },
+    {
+      "score_max_error": 3.5762786865234375e-07,
+      "source": "data/raw/CAL-048/1_condenser.wav",
+      "events": 3,
+      "onsets_match": true,
+      "window_max_error": 0.0,
+      "feature_max_error": 7.62939453125e-06
+    },
+    {
+      "score_max_error": 2.384185791015625e-07,
+      "source": "data/raw/CAL-048/2_condenser.wav",
+      "events": 3,
+      "onsets_match": true,
+      "window_max_error": 0.0,
+      "feature_max_error": 1.049041748046875e-05
+    },
+    {
+      "score_max_error": 3.8743019104003906e-07,
+      "source": "data/raw/CAL-048/3_condenser.wav",
+      "events": 3,
+      "onsets_match": true,
+      "window_max_error": 0.0,
+      "feature_max_error": 8.58306884765625e-06
+    },
+    {
+      "score_max_error": 3.5762786865234375e-07,
+      "source": "data/raw/CAL-049/1_condenser.wav",
+      "events": 4,
+      "onsets_match": true,
+      "window_max_error": 0.0,
+      "feature_max_error": 2.002716064453125e-05
+    },
+    {
+      "score_max_error": 5.960464477539063e-08,
+      "source": "data/raw/CAL-049/2_condenser.wav",
+      "events": 3,
+      "onsets_match": true,
+      "window_max_error": 0.0,
+      "feature_max_error": 8.58306884765625e-06
+    },
+    {
+      "score_max_error": 2.086162567138672e-07,
+      "source": "data/raw/CAL-049/3_condenser.wav",
+      "events": 3,
+      "onsets_match": true,
+      "window_max_error": 0.0,
+      "feature_max_error": 1.71661376953125e-05
+    },
+    {
+      "score_max_error": 1.043081283569336e-07,
+      "source": "data/raw/CAL-050/1_condenser.wav",
+      "events": 3,
+      "onsets_match": true,
+      "window_max_error": 0.0,
+      "feature_max_error": 1.049041748046875e-05
+    },
+    {
+      "score_max_error": 2.682209014892578e-07,
+      "source": "data/raw/CAL-050/2_condenser.wav",
+      "events": 3,
+      "onsets_match": true,
+      "window_max_error": 0.0,
+      "feature_max_error": 5.7220458984375e-06
+    },
+    {
+      "score_max_error": 1.6391277313232422e-07,
+      "source": "data/raw/CAL-050/3_condenser.wav",
+      "events": 2,
+      "onsets_match": true,
+      "window_max_error": 0.0,
+      "feature_max_error": 8.58306884765625e-06
+    },
+    {
+      "score_max_error": 8.940696716308594e-08,
+      "source": "data/raw/CAL-051/1_condenser.wav",
+      "events": 3,
+      "onsets_match": true,
+      "window_max_error": 0.0,
+      "feature_max_error": 7.62939453125e-06
+    },
+    {
+      "score_max_error": 2.384185791015625e-07,
+      "source": "data/raw/CAL-051/2_condenser.wav",
+      "events": 3,
+      "onsets_match": true,
+      "window_max_error": 0.0,
+      "feature_max_error": 1.71661376953125e-05
+    },
+    {
+      "score_max_error": 1.7881393432617188e-07,
+      "source": "data/raw/CAL-051/3_condenser.wav",
+      "events": 3,
+      "onsets_match": true,
+      "window_max_error": 0.0,
+      "feature_max_error": 7.62939453125e-06
+    },
+    {
+      "score_max_error": 2.086162567138672e-07,
+      "source": "data/raw/CAL-052/1_condenser.wav",
+      "events": 3,
+      "onsets_match": true,
+      "window_max_error": 0.0,
+      "feature_max_error": 2.09808349609375e-05
+    },
+    {
+      "score_max_error": 4.76837158203125e-07,
+      "source": "data/raw/CAL-052/2_condenser.wav",
+      "events": 3,
+      "onsets_match": true,
+      "window_max_error": 0.0,
+      "feature_max_error": 7.62939453125e-06
+    },
+    {
+      "score_max_error": 1.7881393432617188e-07,
+      "source": "data/raw/CAL-052/3_condenser.wav",
+      "events": 3,
+      "onsets_match": true,
+      "window_max_error": 0.0,
+      "feature_max_error": 1.1444091796875e-05
+    },
+    {
+      "score_max_error": 1.1920928955078125e-07,
+      "source": "data/raw/CAL-053/1_condenser.wav",
+      "events": 3,
+      "onsets_match": true,
+      "window_max_error": 0.0,
+      "feature_max_error": 1.52587890625e-05
+    },
+    {
+      "score_max_error": 2.60770320892334e-08,
+      "source": "data/raw/CAL-053/2_condenser.wav",
+      "events": 3,
+      "onsets_match": true,
+      "window_max_error": 0.0,
+      "feature_max_error": 9.5367431640625e-06
+    },
+    {
+      "score_max_error": 2.384185791015625e-07,
+      "source": "data/raw/CAL-053/3_condenser.wav",
+      "events": 3,
+      "onsets_match": true,
+      "window_max_error": 0.0,
+      "feature_max_error": 1.049041748046875e-05
+    },
+    {
+      "score_max_error": 2.384185791015625e-07,
+      "source": "data/raw/CAL-054/1_condenser.wav",
+      "events": 3,
+      "onsets_match": true,
+      "window_max_error": 0.0,
+      "feature_max_error": 7.62939453125e-06
+    },
+    {
+      "score_max_error": 1.7881393432617188e-07,
+      "source": "data/raw/CAL-054/2_condenser.wav",
+      "events": 3,
+      "onsets_match": true,
+      "window_max_error": 0.0,
+      "feature_max_error": 1.430511474609375e-05
+    },
+    {
+      "score_max_error": 2.384185791015625e-07,
+      "source": "data/raw/CAL-054/3_condenser.wav",
+      "events": 3,
+      "onsets_match": true,
+      "window_max_error": 0.0,
+      "feature_max_error": 1.1444091796875e-05
+    },
+    {
+      "score_max_error": 4.511093720793724e-10,
+      "source": "data/raw/CAL-055/1_condenser.wav",
+      "events": 3,
+      "onsets_match": true,
+      "window_max_error": 0.0,
+      "feature_max_error": 1.1444091796875e-05
+    },
+    {
+      "score_max_error": 1.1920928955078125e-07,
+      "source": "data/raw/CAL-055/2_condenser.wav",
+      "events": 3,
+      "onsets_match": true,
+      "window_max_error": 0.0,
+      "feature_max_error": 6.67572021484375e-06
+    },
+    {
+      "score_max_error": 8.526512829121202e-13,
+      "source": "data/raw/CAL-055/3_condenser.wav",
+      "events": 3,
+      "onsets_match": true,
+      "window_max_error": 0.0,
+      "feature_max_error": 6.67572021484375e-06
+    },
+    {
+      "score_max_error": 1.7881393432617188e-07,
+      "source": "data/raw/CAL-057/1_condenser.wav",
+      "events": 3,
+      "onsets_match": true,
+      "window_max_error": 0.0,
+      "feature_max_error": 4.76837158203125e-05
+    },
+    {
+      "score_max_error": 2.384185791015625e-07,
+      "source": "data/raw/CAL-057/2_condenser.wav",
+      "events": 3,
+      "onsets_match": true,
+      "window_max_error": 0.0,
+      "feature_max_error": 1.811981201171875e-05
+    },
+    {
+      "score_max_error": 1.0132789611816406e-06,
+      "source": "data/raw/CAL-057/3_condenser.wav",
+      "events": 3,
+      "onsets_match": true,
+      "window_max_error": 0.0,
+      "feature_max_error": 4.38690185546875e-05
+    },
+    {
+      "score_max_error": 3.5762786865234375e-07,
+      "source": "data/raw/CAL-058/1_condenser.wav",
+      "events": 3,
+      "onsets_match": true,
+      "window_max_error": 0.0,
+      "feature_max_error": 1.811981201171875e-05
+    },
+    {
+      "score_max_error": 3.91155481338501e-08,
+      "source": "data/raw/CAL-058/2_condenser.wav",
+      "events": 3,
+      "onsets_match": true,
+      "window_max_error": 0.0,
+      "feature_max_error": 1.52587890625e-05
+    },
+    {
+      "score_max_error": 1.1920928955078125e-07,
+      "source": "data/raw/CAL-058/3_condenser.wav",
+      "events": 3,
+      "onsets_match": true,
+      "window_max_error": 0.0,
+      "feature_max_error": 7.62939453125e-06
+    },
+    {
+      "score_max_error": 2.086162567138672e-07,
+      "source": "data/raw/CAL-060/1_condenser.wav",
+      "events": 2,
+      "onsets_match": true,
+      "window_max_error": 0.0,
+      "feature_max_error": 3.337860107421875e-06
+    },
+    {
+      "score_max_error": 1.1175870895385742e-08,
+      "source": "data/raw/CAL-060/2_condenser.wav",
+      "events": 1,
+      "onsets_match": true,
+      "window_max_error": 0.0,
+      "feature_max_error": 7.62939453125e-06
+    },
+    {
+      "score_max_error": 1.1920928955078125e-07,
+      "source": "data/raw/CAL-060/3_condenser.wav",
+      "events": 1,
+      "onsets_match": true,
+      "window_max_error": 0.0,
+      "feature_max_error": 2.288818359375e-05
+    },
+    {
+      "score_max_error": 1.1920928955078125e-07,
+      "source": "data/raw/CAL-061/1_condenser.wav",
+      "events": 1,
+      "onsets_match": true,
+      "window_max_error": 0.0,
+      "feature_max_error": 2.09808349609375e-05
+    },
+    {
+      "score_max_error": 2.9802322387695312e-08,
+      "source": "data/raw/CAL-061/2_condenser.wav",
+      "events": 1,
+      "onsets_match": true,
+      "window_max_error": 0.0,
+      "feature_max_error": 1.049041748046875e-05
+    },
+    {
+      "score_max_error": 1.1920928955078125e-07,
+      "source": "data/raw/CAL-061/3_condenser.wav",
+      "events": 1,
+      "onsets_match": true,
+      "window_max_error": 0.0,
+      "feature_max_error": 1.811981201171875e-05
+    },
+    {
+      "score_max_error": 2.3283064365386963e-09,
+      "source": "data/raw/CAL-062/1_condenser.wav",
+      "events": 1,
+      "onsets_match": true,
+      "window_max_error": 0.0,
+      "feature_max_error": 5.7220458984375e-06
+    },
+    {
+      "score_max_error": 4.656612873077393e-10,
+      "source": "data/raw/CAL-062/2_condenser.wav",
+      "events": 1,
+      "onsets_match": true,
+      "window_max_error": 0.0,
+      "feature_max_error": 2.86102294921875e-06
+    },
+    {
+      "score_max_error": 5.587935447692871e-09,
+      "source": "data/raw/CAL-062/3_condenser.wav",
+      "events": 1,
+      "onsets_match": true,
+      "window_max_error": 0.0,
+      "feature_max_error": 5.7220458984375e-06
+    },
+    {
+      "score_max_error": 6.984919309616089e-09,
+      "source": "data/raw/CAL-063/1_condenser.wav",
+      "events": 1,
+      "onsets_match": true,
+      "window_max_error": 0.0,
+      "feature_max_error": 3.814697265625e-06
+    },
+    {
+      "score_max_error": 1.3969838619232178e-08,
+      "source": "data/raw/CAL-063/2_condenser.wav",
+      "events": 1,
+      "onsets_match": true,
+      "window_max_error": 0.0,
+      "feature_max_error": 9.5367431640625e-07
+    },
+    {
+      "score_max_error": 5.820766091346741e-10,
+      "source": "data/raw/CAL-063/3_condenser.wav",
+      "events": 1,
+      "onsets_match": true,
+      "window_max_error": 0.0,
+      "feature_max_error": 2.384185791015625e-06
+    },
+    {
+      "score_max_error": 1.7881393432617188e-07,
+      "source": "data/raw/CAL-064/1_condenser.wav",
+      "events": 3,
+      "onsets_match": true,
+      "window_max_error": 0.0,
+      "feature_max_error": 1.33514404296875e-05
+    },
+    {
+      "score_max_error": 1.1920928955078125e-07,
+      "source": "data/raw/CAL-064/2_condenser.wav",
+      "events": 3,
+      "onsets_match": true,
+      "window_max_error": 0.0,
+      "feature_max_error": 1.621246337890625e-05
+    },
+    {
+      "score_max_error": 2.682209014892578e-07,
+      "source": "data/raw/CAL-064/3_condenser.wav",
+      "events": 3,
+      "onsets_match": true,
+      "window_max_error": 0.0,
+      "feature_max_error": 1.049041748046875e-05
+    },
+    {
+      "score_max_error": 7.152557373046875e-07,
+      "source": "data/raw/CAL-065/1_condenser.wav",
+      "events": 3,
+      "onsets_match": true,
+      "window_max_error": 0.0,
+      "feature_max_error": 1.33514404296875e-05
+    },
+    {
+      "score_max_error": 3.5762786865234375e-07,
+      "source": "data/raw/CAL-065/2_condenser.wav",
+      "events": 3,
+      "onsets_match": true,
+      "window_max_error": 0.0,
+      "feature_max_error": 2.384185791015625e-05
+    },
+    {
+      "score_max_error": 2.384185791015625e-07,
+      "source": "data/raw/CAL-065/3_condenser.wav",
+      "events": 3,
+      "onsets_match": true,
+      "window_max_error": 0.0,
+      "feature_max_error": 1.811981201171875e-05
+    },
+    {
+      "score_max_error": 2.384185791015625e-07,
+      "source": "data/raw/CAL-066/1_condenser.wav",
+      "events": 3,
+      "onsets_match": true,
+      "window_max_error": 0.0,
+      "feature_max_error": 2.384185791015625e-05
+    },
+    {
+      "score_max_error": 1.1920928955078125e-07,
+      "source": "data/raw/CAL-066/2_condenser.wav",
+      "events": 3,
+      "onsets_match": true,
+      "window_max_error": 0.0,
+      "feature_max_error": 4.100799560546875e-05
+    },
+    {
+      "score_max_error": 8.344650268554688e-07,
+      "source": "data/raw/CAL-066/3_condenser.wav",
+      "events": 4,
+      "onsets_match": true,
+      "window_max_error": 0.0,
+      "feature_max_error": 2.956390380859375e-05
+    },
+    {
+      "score_max_error": 1.6391277313232422e-07,
+      "source": "data/raw/CAL-068/1_condenser.wav",
+      "events": 3,
+      "onsets_match": true,
+      "window_max_error": 0.0,
+      "feature_max_error": 1.71661376953125e-05
+    },
+    {
+      "score_max_error": 2.561137080192566e-09,
+      "source": "data/raw/CAL-068/2_condenser.wav",
+      "events": 3,
+      "onsets_match": true,
+      "window_max_error": 0.0,
+      "feature_max_error": 6.67572021484375e-06
+    },
+    {
+      "score_max_error": 6.556510925292969e-07,
+      "source": "data/raw/CAL-068/3_condenser.wav",
+      "events": 3,
+      "onsets_match": true,
+      "window_max_error": 0.0,
+      "feature_max_error": 6.389617919921875e-05
+    },
+    {
+      "score_max_error": 1.1920928955078125e-07,
+      "source": "data/raw/CAL-069/1_condenser.wav",
+      "events": 3,
+      "onsets_match": true,
+      "window_max_error": 0.0,
+      "feature_max_error": 1.430511474609375e-05
+    },
+    {
+      "score_max_error": 1.1920928955078125e-07,
+      "source": "data/raw/CAL-069/2_condenser.wav",
+      "events": 3,
+      "onsets_match": true,
+      "window_max_error": 0.0,
+      "feature_max_error": 7.62939453125e-06
+    },
+    {
+      "score_max_error": 2.980232238769531e-07,
+      "source": "data/raw/CAL-069/3_condenser.wav",
+      "events": 3,
+      "onsets_match": true,
+      "window_max_error": 0.0,
+      "feature_max_error": 8.96453857421875e-05
+    },
+    {
+      "score_max_error": 3.5762786865234375e-07,
+      "source": "data/raw/CAL-070/1_condenser.wav",
+      "events": 3,
+      "onsets_match": true,
+      "window_max_error": 0.0,
+      "feature_max_error": 1.9073486328125e-05
+    },
+    {
+      "score_max_error": 2.086162567138672e-07,
+      "source": "data/raw/CAL-070/2_condenser.wav",
+      "events": 4,
+      "onsets_match": true,
+      "window_max_error": 0.0,
+      "feature_max_error": 7.62939453125e-06
+    },
+    {
+      "score_max_error": 1.7881393432617188e-07,
+      "source": "data/raw/CAL-070/3_condenser.wav",
+      "events": 3,
+      "onsets_match": true,
+      "window_max_error": 0.0,
+      "feature_max_error": 1.811981201171875e-05
+    },
+    {
+      "score_max_error": 1.2665987014770508e-07,
+      "source": "data/raw/CAL-071/1_condenser.wav",
+      "events": 3,
+      "onsets_match": true,
+      "window_max_error": 0.0,
+      "feature_max_error": 1.049041748046875e-05
+    },
+    {
+      "score_max_error": 8.344650268554688e-07,
+      "source": "data/raw/CAL-071/2_condenser.wav",
+      "events": 3,
+      "onsets_match": true,
+      "window_max_error": 0.0,
+      "feature_max_error": 3.24249267578125e-05
+    },
+    {
+      "score_max_error": 1.7881393432617188e-07,
+      "source": "data/raw/CAL-071/3_condenser.wav",
+      "events": 3,
+      "onsets_match": true,
+      "window_max_error": 0.0,
+      "feature_max_error": 1.33514404296875e-05
+    },
+    {
+      "score_max_error": 6.752088665962219e-09,
+      "source": "data/raw/CAL-072/1_condenser.wav",
+      "events": 3,
+      "onsets_match": true,
+      "window_max_error": 0.0,
+      "feature_max_error": 2.288818359375e-05
+    },
+    {
+      "score_max_error": 2.3283064365386963e-09,
+      "source": "data/raw/CAL-072/2_condenser.wav",
+      "events": 2,
+      "onsets_match": true,
+      "window_max_error": 0.0,
+      "feature_max_error": 2.288818359375e-05
+    },
+    {
+      "score_max_error": 8.847564458847046e-09,
+      "source": "data/raw/CAL-072/3_condenser.wav",
+      "events": 3,
+      "onsets_match": true,
+      "window_max_error": 0.0,
+      "feature_max_error": 6.008148193359375e-05
+    },
+    {
+      "score_max_error": 2.2351741790771484e-08,
+      "source": "data/raw/CAL-073/1_condenser.wav",
+      "events": 3,
+      "onsets_match": true,
+      "window_max_error": 0.0,
+      "feature_max_error": 9.5367431640625e-06
+    },
+    {
+      "score_max_error": 5.029141902923584e-08,
+      "source": "data/raw/CAL-073/2_condenser.wav",
+      "events": 3,
+      "onsets_match": true,
+      "window_max_error": 0.0,
+      "feature_max_error": 2.86102294921875e-05
+    },
+    {
+      "score_max_error": 1.1920928955078125e-07,
+      "source": "data/raw/CAL-073/3_condenser.wav",
+      "events": 4,
+      "onsets_match": true,
+      "window_max_error": 0.0,
+      "feature_max_error": 7.62939453125e-06
+    },
+    {
+      "score_max_error": 1.4551915228366852e-10,
+      "source": "data/raw/CAL-074/1_condenser.wav",
+      "events": 3,
+      "onsets_match": true,
+      "window_max_error": 0.0,
+      "feature_max_error": 6.67572021484375e-06
+    },
+    {
+      "score_max_error": 3.2014213502407074e-10,
+      "source": "data/raw/CAL-074/2_condenser.wav",
+      "events": 3,
+      "onsets_match": true,
+      "window_max_error": 0.0,
+      "feature_max_error": 2.86102294921875e-06
+    },
+    {
+      "score_max_error": 1.3387762010097504e-09,
+      "source": "data/raw/CAL-074/3_condenser.wav",
+      "events": 3,
+      "onsets_match": true,
+      "window_max_error": 0.0,
+      "feature_max_error": 5.7220458984375e-06
+    },
+    {
+      "score_max_error": 6.631016731262207e-07,
+      "source": "data/raw/CAL-075/1_condenser.wav",
+      "events": 3,
+      "onsets_match": true,
+      "window_max_error": 0.0,
+      "feature_max_error": 2.002716064453125e-05
+    },
+    {
+      "score_max_error": 1.7881393432617188e-07,
+      "source": "data/raw/CAL-075/2_condenser.wav",
+      "events": 3,
+      "onsets_match": true,
+      "window_max_error": 0.0,
+      "feature_max_error": 4.482269287109375e-05
+    },
+    {
+      "score_max_error": 3.3527612686157227e-08,
+      "source": "data/raw/CAL-075/3_condenser.wav",
+      "events": 3,
+      "onsets_match": true,
+      "window_max_error": 0.0,
+      "feature_max_error": 6.67572021484375e-05
+    },
+    {
+      "score_max_error": 4.172325134277344e-07,
+      "source": "data/raw/CAL-076/1_condenser.wav",
+      "events": 3,
+      "onsets_match": true,
+      "window_max_error": 0.0,
+      "feature_max_error": 4.863739013671875e-05
+    },
+    {
+      "score_max_error": 1.1920928955078125e-07,
+      "source": "data/raw/CAL-076/2_condenser.wav",
+      "events": 3,
+      "onsets_match": true,
+      "window_max_error": 0.0,
+      "feature_max_error": 8.58306884765625e-06
+    },
+    {
+      "score_max_error": 3.725290298461914e-08,
+      "source": "data/raw/CAL-076/3_condenser.wav",
+      "events": 3,
+      "onsets_match": true,
+      "window_max_error": 0.0,
+      "feature_max_error": 7.343292236328125e-05
+    },
+    {
+      "score_max_error": 4.172325134277344e-07,
+      "source": "data/raw/CAL-078/1_condenser.wav",
+      "events": 3,
+      "onsets_match": true,
+      "window_max_error": 0.0,
+      "feature_max_error": 5.91278076171875e-05
+    },
+    {
+      "score_max_error": 1.1920928955078125e-07,
+      "source": "data/raw/CAL-078/2_condenser.wav",
+      "events": 3,
+      "onsets_match": true,
+      "window_max_error": 0.0,
+      "feature_max_error": 6.580352783203125e-05
+    },
+    {
+      "score_max_error": 2.5331974029541016e-07,
+      "source": "data/raw/CAL-078/3_condenser.wav",
+      "events": 3,
+      "onsets_match": true,
+      "window_max_error": 0.0,
+      "feature_max_error": 5.53131103515625e-05
+    },
+    {
+      "score_max_error": 2.8312206268310547e-07,
+      "source": "data/raw/CAL-079/1_condenser.wav",
+      "events": 3,
+      "onsets_match": true,
+      "window_max_error": 0.0,
+      "feature_max_error": 7.05718994140625e-05
+    },
+    {
+      "score_max_error": 2.5331974029541016e-07,
+      "source": "data/raw/CAL-079/2_condenser.wav",
+      "events": 3,
+      "onsets_match": true,
+      "window_max_error": 0.0,
+      "feature_max_error": 3.62396240234375e-05
+    },
+    {
+      "score_max_error": 2.384185791015625e-07,
+      "source": "data/raw/CAL-079/3_condenser.wav",
+      "events": 3,
+      "onsets_match": true,
+      "window_max_error": 0.0,
+      "feature_max_error": 3.910064697265625e-05
+    },
+    {
+      "score_max_error": 1.1920928955078125e-07,
+      "source": "data/raw/CAL-081/1_condenser.wav",
+      "events": 3,
+      "onsets_match": true,
+      "window_max_error": 0.0,
+      "feature_max_error": 5.626678466796875e-05
+    },
+    {
+      "score_max_error": 2.7939677238464355e-08,
+      "source": "data/raw/CAL-081/2_condenser.wav",
+      "events": 3,
+      "onsets_match": true,
+      "window_max_error": 0.0,
+      "feature_max_error": 5.7220458984375e-05
+    },
+    {
+      "score_max_error": 1.7229467630386353e-08,
+      "source": "data/raw/CAL-081/3_condenser.wav",
+      "events": 3,
+      "onsets_match": true,
+      "window_max_error": 0.0,
+      "feature_max_error": 2.956390380859375e-05
+    },
+    {
+      "score_max_error": 1.1920928955078125e-07,
+      "source": "data/raw/CAL-082/1_condenser.wav",
+      "events": 3,
+      "onsets_match": true,
+      "window_max_error": 0.0,
+      "feature_max_error": 5.817413330078125e-05
+    },
+    {
+      "score_max_error": 7.152557373046875e-07,
+      "source": "data/raw/CAL-082/2_condenser.wav",
+      "events": 3,
+      "onsets_match": true,
+      "window_max_error": 0.0,
+      "feature_max_error": 5.53131103515625e-05
+    },
+    {
+      "score_max_error": 1.0132789611816406e-06,
+      "source": "data/raw/CAL-082/3_condenser.wav",
+      "events": 3,
+      "onsets_match": true,
+      "window_max_error": 0.0,
+      "feature_max_error": 5.817413330078125e-05
+    },
+    {
+      "score_max_error": 2.980232238769531e-07,
+      "source": "data/raw/CAL-083/1_condenser.wav",
+      "events": 3,
+      "onsets_match": true,
+      "window_max_error": 0.0,
+      "feature_max_error": 9.250640869140625e-05
+    },
+    {
+      "score_max_error": 3.427267074584961e-07,
+      "source": "data/raw/CAL-083/2_condenser.wav",
+      "events": 3,
+      "onsets_match": true,
+      "window_max_error": 0.0,
+      "feature_max_error": 6.4849853515625e-05
+    },
+    {
+      "score_max_error": 1.9073486328125e-06,
+      "source": "data/raw/CAL-083/3_condenser.wav",
+      "events": 3,
+      "onsets_match": true,
+      "window_max_error": 0.0,
+      "feature_max_error": 5.340576171875e-05
+    },
+    {
+      "score_max_error": 7.152557373046875e-07,
+      "source": "data/raw/CAL-084/1_condenser.wav",
+      "events": 3,
+      "onsets_match": true,
+      "window_max_error": 0.0,
+      "feature_max_error": 4.9591064453125e-05
+    },
+    {
+      "score_max_error": 8.940696716308594e-07,
+      "source": "data/raw/CAL-084/2_condenser.wav",
+      "events": 3,
+      "onsets_match": true,
+      "window_max_error": 0.0,
+      "feature_max_error": 8.96453857421875e-05
+    },
+    {
+      "score_max_error": 2.980232238769531e-07,
+      "source": "data/raw/CAL-084/3_condenser.wav",
+      "events": 3,
+      "onsets_match": true,
+      "window_max_error": 0.0,
+      "feature_max_error": 4.863739013671875e-05
+    },
+    {
+      "score_max_error": 5.774199962615967e-08,
+      "source": "data/raw/CAL-085/1_condenser.wav",
+      "events": 3,
+      "onsets_match": true,
+      "window_max_error": 0.0,
+      "feature_max_error": 7.2479248046875e-05
+    },
+    {
+      "score_max_error": 2.2351741790771484e-08,
+      "source": "data/raw/CAL-085/2_condenser.wav",
+      "events": 3,
+      "onsets_match": true,
+      "window_max_error": 0.0,
+      "feature_max_error": 3.910064697265625e-05
+    },
+    {
+      "score_max_error": 1.4156103134155273e-07,
+      "source": "data/raw/CAL-085/3_condenser.wav",
+      "events": 3,
+      "onsets_match": true,
+      "window_max_error": 0.0,
+      "feature_max_error": 2.002716064453125e-05
+    },
+    {
+      "score_max_error": 5.066394805908203e-07,
+      "source": "data/raw/CAL-088/1_condenser.wav",
+      "events": 3,
+      "onsets_match": true,
+      "window_max_error": 0.0,
+      "feature_max_error": 2.765655517578125e-05
+    },
+    {
+      "score_max_error": 3.8743019104003906e-07,
+      "source": "data/raw/CAL-088/2_condenser.wav",
+      "events": 3,
+      "onsets_match": true,
+      "window_max_error": 0.0,
+      "feature_max_error": 2.384185791015625e-05
+    },
+    {
+      "score_max_error": 4.76837158203125e-07,
+      "source": "data/raw/CAL-088/3_condenser.wav",
+      "events": 4,
+      "onsets_match": true,
+      "window_max_error": 0.0,
+      "feature_max_error": 2.288818359375e-05
+    },
+    {
+      "score_max_error": 1.7881393432617188e-07,
+      "source": "data/raw/CAL-089/1_condenser.wav",
+      "events": 3,
+      "onsets_match": true,
+      "window_max_error": 0.0,
+      "feature_max_error": 2.193450927734375e-05
+    },
+    {
+      "score_max_error": 1.1920928955078125e-07,
+      "source": "data/raw/CAL-089/2_condenser.wav",
+      "events": 3,
+      "onsets_match": true,
+      "window_max_error": 0.0,
+      "feature_max_error": 3.719329833984375e-05
+    },
+    {
+      "score_max_error": 6.556510925292969e-07,
+      "source": "data/raw/CAL-089/3_condenser.wav",
+      "events": 3,
+      "onsets_match": true,
+      "window_max_error": 0.0,
+      "feature_max_error": 1.71661376953125e-05
+    },
+    {
+      "score_max_error": 1.2665987014770508e-07,
+      "source": "data/raw/CAL-091/1_condenser.wav",
+      "events": 3,
+      "onsets_match": true,
+      "window_max_error": 0.0,
+      "feature_max_error": 2.956390380859375e-05
+    },
+    {
+      "score_max_error": 2.682209014892578e-07,
+      "source": "data/raw/CAL-091/2_condenser.wav",
+      "events": 3,
+      "onsets_match": true,
+      "window_max_error": 0.0,
+      "feature_max_error": 1.52587890625e-05
+    },
+    {
+      "score_max_error": 1.1920928955078125e-07,
+      "source": "data/raw/CAL-091/3_condenser.wav",
+      "events": 3,
+      "onsets_match": true,
+      "window_max_error": 0.0,
+      "feature_max_error": 1.049041748046875e-05
+    },
+    {
+      "score_max_error": 1.7881393432617188e-07,
+      "source": "data/raw/CAL-092/1_condenser.wav",
+      "events": 4,
+      "onsets_match": true,
+      "window_max_error": 0.0,
+      "feature_max_error": 1.9073486328125e-05
+    },
+    {
+      "score_max_error": 5.960464477539062e-07,
+      "source": "data/raw/CAL-092/2_condenser.wav",
+      "events": 3,
+      "onsets_match": true,
+      "window_max_error": 0.0,
+      "feature_max_error": 4.863739013671875e-05
+    },
+    {
+      "score_max_error": 2.086162567138672e-07,
+      "source": "data/raw/CAL-092/3_condenser.wav",
+      "events": 3,
+      "onsets_match": true,
+      "window_max_error": 0.0,
+      "feature_max_error": 2.86102294921875e-05
+    },
+    {
+      "score_max_error": 1.1920928955078125e-07,
+      "source": "data/raw/CAL-093/1_condenser.wav",
+      "events": 3,
+      "onsets_match": true,
+      "window_max_error": 0.0,
+      "feature_max_error": 3.147125244140625e-05
+    },
+    {
+      "score_max_error": 1.1920928955078125e-07,
+      "source": "data/raw/CAL-093/2_condenser.wav",
+      "events": 3,
+      "onsets_match": true,
+      "window_max_error": 0.0,
+      "feature_max_error": 3.337860107421875e-05
+    },
+    {
+      "score_max_error": 4.6566128730773926e-08,
+      "source": "data/raw/CAL-093/3_condenser.wav",
+      "events": 3,
+      "onsets_match": true,
+      "window_max_error": 0.0,
+      "feature_max_error": 3.147125244140625e-05
+    },
+    {
+      "score_max_error": 1.1920928955078125e-07,
+      "source": "data/raw/CAL-094/1_condenser.wav",
+      "events": 3,
+      "onsets_match": true,
+      "window_max_error": 0.0,
+      "feature_max_error": 2.193450927734375e-05
+    },
+    {
+      "score_max_error": 1.1920928955078125e-07,
+      "source": "data/raw/CAL-094/2_condenser.wav",
+      "events": 3,
+      "onsets_match": true,
+      "window_max_error": 0.0,
+      "feature_max_error": 6.198883056640625e-05
+    },
+    {
+      "score_max_error": 1.1920928955078125e-07,
+      "source": "data/raw/CAL-094/3_condenser.wav",
+      "events": 3,
+      "onsets_match": true,
+      "window_max_error": 0.0,
+      "feature_max_error": 8.0108642578125e-05
+    },
+    {
+      "score_max_error": 2.384185791015625e-07,
+      "source": "data/raw/CAL-095/1_condenser.wav",
+      "events": 3,
+      "onsets_match": true,
+      "window_max_error": 0.0,
+      "feature_max_error": 4.1961669921875e-05
+    },
+    {
+      "score_max_error": 1.7881393432617188e-07,
+      "source": "data/raw/CAL-095/2_condenser.wav",
+      "events": 3,
+      "onsets_match": true,
+      "window_max_error": 0.0,
+      "feature_max_error": 2.288818359375e-05
+    },
+    {
+      "score_max_error": 3.2782554626464844e-07,
+      "source": "data/raw/CAL-095/3_condenser.wav",
+      "events": 2,
+      "onsets_match": true,
+      "window_max_error": 0.0,
+      "feature_max_error": 9.059906005859375e-05
+    },
+    {
+      "score_max_error": 2.980232238769531e-07,
+      "source": "data/raw/CAL-096/1_condenser.wav",
+      "events": 3,
+      "onsets_match": true,
+      "window_max_error": 0.0,
+      "feature_max_error": 1.1444091796875e-05
+    },
+    {
+      "score_max_error": 5.960464477539063e-08,
+      "source": "data/raw/CAL-096/2_condenser.wav",
+      "events": 3,
+      "onsets_match": true,
+      "window_max_error": 0.0,
+      "feature_max_error": 1.811981201171875e-05
+    },
+    {
+      "score_max_error": 1.7881393432617188e-07,
+      "source": "data/raw/CAL-096/3_condenser.wav",
+      "events": 4,
+      "onsets_match": true,
+      "window_max_error": 0.0,
+      "feature_max_error": 2.384185791015625e-05
+    },
+    {
+      "score_max_error": 3.8743019104003906e-07,
+      "source": "data/raw/CAL-097/1_condenser.wav",
+      "events": 4,
+      "onsets_match": true,
+      "window_max_error": 0.0,
+      "feature_max_error": 1.430511474609375e-05
+    },
+    {
+      "score_max_error": 5.662441253662109e-07,
+      "source": "data/raw/CAL-097/2_condenser.wav",
+      "events": 3,
+      "onsets_match": true,
+      "window_max_error": 0.0,
+      "feature_max_error": 1.1444091796875e-05
+    },
+    {
+      "score_max_error": 2.384185791015625e-07,
+      "source": "data/raw/CAL-097/3_condenser.wav",
+      "events": 3,
+      "onsets_match": true,
+      "window_max_error": 0.0,
+      "feature_max_error": 1.1444091796875e-05
+    },
+    {
+      "score_max_error": 4.842877388000488e-08,
+      "source": "data/raw/CAL-098/1_condenser.wav",
+      "events": 3,
+      "onsets_match": true,
+      "window_max_error": 0.0,
+      "feature_max_error": 1.71661376953125e-05
+    },
+    {
+      "score_max_error": 1.280568540096283e-09,
+      "source": "data/raw/CAL-098/2_condenser.wav",
+      "events": 3,
+      "onsets_match": true,
+      "window_max_error": 0.0,
+      "feature_max_error": 1.1444091796875e-05
+    },
+    {
+      "score_max_error": 1.1920928955078125e-07,
+      "source": "data/raw/CAL-098/3_condenser.wav",
+      "events": 3,
+      "onsets_match": true,
+      "window_max_error": 0.0,
+      "feature_max_error": 1.52587890625e-05
+    },
+    {
+      "score_max_error": 2.7008354663848877e-08,
+      "source": "data/raw/CAL-099/1_condenser.wav",
+      "events": 3,
+      "onsets_match": true,
+      "window_max_error": 0.0,
+      "feature_max_error": 2.6702880859375e-05
+    },
+    {
+      "score_max_error": 1.6298145055770874e-09,
+      "source": "data/raw/CAL-099/2_condenser.wav",
+      "events": 3,
+      "onsets_match": true,
+      "window_max_error": 0.0,
+      "feature_max_error": 1.239776611328125e-05
+    },
+    {
+      "score_max_error": 4.0978193283081055e-08,
+      "source": "data/raw/CAL-099/3_condenser.wav",
+      "events": 3,
+      "onsets_match": true,
+      "window_max_error": 0.0,
+      "feature_max_error": 3.4332275390625e-05
+    },
+    {
+      "score_max_error": 1.4901161193847656e-07,
+      "source": "data/raw/CAL-101/1_condenser.wav",
+      "events": 3,
+      "onsets_match": true,
+      "window_max_error": 0.0,
+      "feature_max_error": 2.09808349609375e-05
+    },
+    {
+      "score_max_error": 5.364418029785156e-07,
+      "source": "data/raw/CAL-101/2_condenser.wav",
+      "events": 3,
+      "onsets_match": true,
+      "window_max_error": 0.0,
+      "feature_max_error": 1.9073486328125e-05
+    },
+    {
+      "score_max_error": 1.1920928955078125e-07,
+      "source": "data/raw/CAL-101/3_condenser.wav",
+      "events": 3,
+      "onsets_match": true,
+      "window_max_error": 0.0,
+      "feature_max_error": 3.0517578125e-05
+    },
+    {
+      "score_max_error": 1.825392246246338e-07,
+      "source": "data/raw/CAL-102/1_condenser.wav",
+      "events": 3,
+      "onsets_match": true,
+      "window_max_error": 0.0,
+      "feature_max_error": 2.193450927734375e-05
+    },
+    {
+      "score_max_error": 2.384185791015625e-07,
+      "source": "data/raw/CAL-102/2_condenser.wav",
+      "events": 3,
+      "onsets_match": true,
+      "window_max_error": 0.0,
+      "feature_max_error": 2.288818359375e-05
+    },
+    {
+      "score_max_error": 6.28642737865448e-09,
+      "source": "data/raw/CAL-102/3_condenser.wav",
+      "events": 3,
+      "onsets_match": true,
+      "window_max_error": 0.0,
+      "feature_max_error": 1.430511474609375e-05
+    },
+    {
+      "score_max_error": 3.129243850708008e-07,
+      "source": "data/raw/CAL-103/1_condenser.wav",
+      "events": 2,
+      "onsets_match": true,
+      "window_max_error": 0.0,
+      "feature_max_error": 7.2479248046875e-05
+    },
+    {
+      "score_max_error": 8.381903171539307e-09,
+      "source": "data/raw/CAL-103/2_condenser.wav",
+      "events": 3,
+      "onsets_match": true,
+      "window_max_error": 0.0,
+      "feature_max_error": 2.193450927734375e-05
+    },
+    {
+      "score_max_error": 3.026798367500305e-09,
+      "source": "data/raw/CAL-103/3_condenser.wav",
+      "events": 3,
+      "onsets_match": true,
+      "window_max_error": 0.0,
+      "feature_max_error": 1.811981201171875e-05
+    },
+    {
+      "score_max_error": 1.1920928955078125e-07,
+      "source": "data/raw/CAL-105/1_condenser.wav",
+      "events": 3,
+      "onsets_match": true,
+      "window_max_error": 0.0,
+      "feature_max_error": 2.574920654296875e-05
+    },
+    {
+      "score_max_error": 3.166496753692627e-08,
+      "source": "data/raw/CAL-105/2_condenser.wav",
+      "events": 3,
+      "onsets_match": true,
+      "window_max_error": 0.0,
+      "feature_max_error": 4.482269287109375e-05
+    },
+    {
+      "score_max_error": 1.1920928955078125e-07,
+      "source": "data/raw/CAL-105/3_condenser.wav",
+      "events": 3,
+      "onsets_match": true,
+      "window_max_error": 0.0,
+      "feature_max_error": 4.00543212890625e-05
+    },
+    {
+      "score_max_error": 5.960464477539062e-07,
+      "source": "data/raw/CAL-106/1_condenser.wav",
+      "events": 3,
+      "onsets_match": true,
+      "window_max_error": 0.0,
+      "feature_max_error": 3.528594970703125e-05
+    },
+    {
+      "score_max_error": 5.960464477539062e-07,
+      "source": "data/raw/CAL-106/2_condenser.wav",
+      "events": 3,
+      "onsets_match": true,
+      "window_max_error": 0.0,
+      "feature_max_error": 3.528594970703125e-05
+    },
+    {
+      "score_max_error": 7.450580596923828e-08,
+      "source": "data/raw/CAL-106/3_condenser.wav",
+      "events": 3,
+      "onsets_match": true,
+      "window_max_error": 0.0,
+      "feature_max_error": 3.910064697265625e-05
+    },
+    {
+      "score_max_error": 2.8312206268310547e-07,
+      "source": "data/raw/CAL-107/1_condenser.wav",
+      "events": 1,
+      "onsets_match": true,
+      "window_max_error": 0.0,
+      "feature_max_error": 4.673004150390625e-05
+    },
+    {
+      "score_max_error": 3.5762786865234375e-07,
+      "source": "data/raw/CAL-107/2_condenser.wav",
+      "events": 3,
+      "onsets_match": true,
+      "window_max_error": 0.0,
+      "feature_max_error": 7.2479248046875e-05
+    },
+    {
+      "score_max_error": 1.2665987014770508e-07,
+      "source": "data/raw/CAL-107/3_condenser.wav",
+      "events": 2,
+      "onsets_match": true,
+      "window_max_error": 0.0,
+      "feature_max_error": 7.62939453125e-05
+    },
+    {
+      "score_max_error": 1.564621925354004e-07,
+      "source": "data/raw/CAL-108/1_condenser.wav",
+      "events": 3,
+      "onsets_match": true,
+      "window_max_error": 0.0,
+      "feature_max_error": 3.62396240234375e-05
+    },
+    {
+      "score_max_error": 2.980232238769531e-07,
+      "source": "data/raw/CAL-108/2_condenser.wav",
+      "events": 3,
+      "onsets_match": true,
+      "window_max_error": 0.0,
+      "feature_max_error": 3.910064697265625e-05
+    },
+    {
+      "score_max_error": 2.4586915969848633e-07,
+      "source": "data/raw/CAL-108/3_condenser.wav",
+      "events": 3,
+      "onsets_match": true,
+      "window_max_error": 0.0,
+      "feature_max_error": 4.100799560546875e-05
+    },
+    {
+      "score_max_error": 1.1920928955078125e-07,
+      "source": "data/raw/CAL-109/1_condenser.wav",
+      "events": 4,
+      "onsets_match": true,
+      "window_max_error": 0.0,
+      "feature_max_error": 1.621246337890625e-05
+    },
+    {
+      "score_max_error": 3.427267074584961e-07,
+      "source": "data/raw/CAL-109/2_condenser.wav",
+      "events": 3,
+      "onsets_match": true,
+      "window_max_error": 0.0,
+      "feature_max_error": 1.430511474609375e-05
+    },
+    {
+      "score_max_error": 2.5331974029541016e-07,
+      "source": "data/raw/CAL-109/3_condenser.wav",
+      "events": 3,
+      "onsets_match": true,
+      "window_max_error": 0.0,
+      "feature_max_error": 2.6702880859375e-05
+    },
+    {
+      "score_max_error": 3.725290298461914e-08,
+      "source": "data/raw/CAL-110/1_condenser.wav",
+      "events": 3,
+      "onsets_match": true,
+      "window_max_error": 0.0,
+      "feature_max_error": 3.337860107421875e-05
+    },
+    {
+      "score_max_error": 1.1920928955078125e-07,
+      "source": "data/raw/CAL-110/2_condenser.wav",
+      "events": 3,
+      "onsets_match": true,
+      "window_max_error": 0.0,
+      "feature_max_error": 6.198883056640625e-05
+    },
+    {
+      "score_max_error": 4.172325134277344e-07,
+      "source": "data/raw/CAL-110/3_condenser.wav",
+      "events": 3,
+      "onsets_match": true,
+      "window_max_error": 0.0,
+      "feature_max_error": 4.9591064453125e-05
+    },
+    {
+      "score_max_error": 1.1920928955078125e-07,
+      "source": "data/raw/CAL-111/1_condenser.wav",
+      "events": 3,
+      "onsets_match": true,
+      "window_max_error": 0.0,
+      "feature_max_error": 3.4332275390625e-05
+    },
+    {
+      "score_max_error": 1.7881393432617188e-07,
+      "source": "data/raw/CAL-111/2_condenser.wav",
+      "events": 3,
+      "onsets_match": true,
+      "window_max_error": 0.0,
+      "feature_max_error": 4.291534423828125e-05
+    },
+    {
+      "score_max_error": 4.76837158203125e-07,
+      "source": "data/raw/CAL-111/3_condenser.wav",
+      "events": 3,
+      "onsets_match": true,
+      "window_max_error": 0.0,
+      "feature_max_error": 4.291534423828125e-05
+    },
+    {
+      "score_max_error": 1.1920928955078125e-07,
+      "source": "data/raw/CAL-112/1_condenser.wav",
+      "events": 2,
+      "onsets_match": true,
+      "window_max_error": 0.0,
+      "feature_max_error": 3.0517578125e-05
+    },
+    {
+      "score_max_error": 1.1920928955078125e-07,
+      "source": "data/raw/CAL-112/2_condenser.wav",
+      "events": 3,
+      "onsets_match": true,
+      "window_max_error": 0.0,
+      "feature_max_error": 3.814697265625e-05
+    },
+    {
+      "score_max_error": 1.1920928955078125e-07,
+      "source": "data/raw/CAL-112/3_condenser.wav",
+      "events": 1,
+      "onsets_match": true,
+      "window_max_error": 0.0,
+      "feature_max_error": 2.6702880859375e-05
+    },
+    {
+      "score_max_error": 1.6370904631912708e-11,
+      "source": "data/raw/CAL-113/1_condenser.wav",
+      "events": 1,
+      "onsets_match": true,
+      "window_max_error": 0.0,
+      "feature_max_error": 1.71661376953125e-05
+    },
+    {
+      "score_max_error": 1.1920928955078125e-07,
+      "source": "data/raw/CAL-113/2_condenser.wav",
+      "events": 3,
+      "onsets_match": true,
+      "window_max_error": 0.0,
+      "feature_max_error": 2.765655517578125e-05
+    },
+    {
+      "score_max_error": 1.1920928955078125e-07,
+      "source": "data/raw/CAL-113/3_condenser.wav",
+      "events": 3,
+      "onsets_match": true,
+      "window_max_error": 0.0,
+      "feature_max_error": 3.719329833984375e-05
+    },
+    {
+      "score_max_error": 3.4924596548080444e-09,
+      "source": "data/raw/CAL-115/1_condenser.wav",
+      "events": 3,
+      "onsets_match": true,
+      "window_max_error": 0.0,
+      "feature_max_error": 3.0517578125e-05
+    },
+    {
+      "score_max_error": 1.6763806343078613e-08,
+      "source": "data/raw/CAL-115/2_condenser.wav",
+      "events": 3,
+      "onsets_match": true,
+      "window_max_error": 0.0,
+      "feature_max_error": 1.33514404296875e-05
+    },
+    {
+      "score_max_error": 3.5762786865234375e-07,
+      "source": "data/raw/CAL-115/3_condenser.wav",
+      "events": 3,
+      "onsets_match": true,
+      "window_max_error": 0.0,
+      "feature_max_error": 7.05718994140625e-05
+    },
+    {
+      "score_max_error": 4.172325134277344e-07,
+      "source": "data/raw/CAL-117/1_condenser.wav",
+      "events": 3,
+      "onsets_match": true,
+      "window_max_error": 0.0,
+      "feature_max_error": 1.430511474609375e-05
+    },
+    {
+      "score_max_error": 2.1606683731079102e-07,
+      "source": "data/raw/CAL-117/2_condenser.wav",
+      "events": 3,
+      "onsets_match": true,
+      "window_max_error": 0.0,
+      "feature_max_error": 7.343292236328125e-05
+    },
+    {
+      "score_max_error": 2.3283064365386963e-08,
+      "source": "data/raw/CAL-117/3_condenser.wav",
+      "events": 3,
+      "onsets_match": true,
+      "window_max_error": 0.0,
+      "feature_max_error": 4.1961669921875e-05
+    },
+    {
+      "score_max_error": 3.5762786865234375e-07,
+      "source": "data/raw/CAL-118/1_condenser.wav",
+      "events": 3,
+      "onsets_match": true,
+      "window_max_error": 0.0,
+      "feature_max_error": 5.817413330078125e-05
+    },
+    {
+      "score_max_error": 1.4901161193847656e-07,
+      "source": "data/raw/CAL-118/2_condenser.wav",
+      "events": 3,
+      "onsets_match": true,
+      "window_max_error": 0.0,
+      "feature_max_error": 1.811981201171875e-05
+    },
+    {
+      "score_max_error": 1.341104507446289e-06,
+      "source": "data/raw/CAL-118/3_condenser.wav",
+      "events": 3,
+      "onsets_match": true,
+      "window_max_error": 0.0,
+      "feature_max_error": 3.719329833984375e-05
+    },
+    {
+      "score_max_error": 1.7881393432617188e-07,
+      "source": "data/raw/CAL-119/1_condenser.wav",
+      "events": 3,
+      "onsets_match": true,
+      "window_max_error": 0.0,
+      "feature_max_error": 4.863739013671875e-05
+    },
+    {
+      "score_max_error": 2.682209014892578e-07,
+      "source": "data/raw/CAL-119/2_condenser.wav",
+      "events": 3,
+      "onsets_match": true,
+      "window_max_error": 0.0,
+      "feature_max_error": 3.0517578125e-05
+    },
+    {
+      "score_max_error": 2.384185791015625e-07,
+      "source": "data/raw/CAL-119/3_condenser.wav",
+      "events": 3,
+      "onsets_match": true,
+      "window_max_error": 0.0,
+      "feature_max_error": 3.24249267578125e-05
+    },
+    {
+      "score_max_error": 1.7881393432617188e-07,
+      "source": "data/raw/CAL-120/1_condenser.wav",
+      "events": 3,
+      "onsets_match": true,
+      "window_max_error": 0.0,
+      "feature_max_error": 2.956390380859375e-05
+    },
+    {
+      "score_max_error": 2.60770320892334e-07,
+      "source": "data/raw/CAL-120/2_condenser.wav",
+      "events": 3,
+      "onsets_match": true,
+      "window_max_error": 0.0,
+      "feature_max_error": 3.24249267578125e-05
+    },
+    {
+      "score_max_error": 5.066394805908203e-07,
+      "source": "data/raw/CAL-120/3_condenser.wav",
+      "events": 3,
+      "onsets_match": true,
+      "window_max_error": 0.0,
+      "feature_max_error": 3.814697265625e-05
+    },
+    {
+      "score_max_error": 1.5832483768463135e-08,
+      "source": "data/raw/CAL-121/1_condenser.wav",
+      "events": 1,
+      "onsets_match": true,
+      "window_max_error": 0.0,
+      "feature_max_error": 1.239776611328125e-05
+    },
+    {
+      "score_max_error": 1.4901161193847656e-08,
+      "source": "data/raw/CAL-121/2_condenser.wav",
+      "events": 3,
+      "onsets_match": true,
+      "window_max_error": 0.0,
+      "feature_max_error": 2.384185791015625e-05
+    },
+    {
+      "score_max_error": 1.1920928955078125e-07,
+      "source": "data/raw/CAL-121/3_condenser.wav",
+      "events": 3,
+      "onsets_match": true,
+      "window_max_error": 0.0,
+      "feature_max_error": 1.33514404296875e-05
+    },
+    {
+      "score_max_error": 3.5762786865234375e-07,
+      "source": "data/raw/CAL-122/1_condenser.wav",
+      "events": 3,
+      "onsets_match": true,
+      "window_max_error": 0.0,
+      "feature_max_error": 3.62396240234375e-05
+    },
+    {
+      "score_max_error": 1.1920928955078125e-07,
+      "source": "data/raw/CAL-122/2_condenser.wav",
+      "events": 3,
+      "onsets_match": true,
+      "window_max_error": 0.0,
+      "feature_max_error": 2.384185791015625e-05
+    },
+    {
+      "score_max_error": 2.421438694000244e-08,
+      "source": "data/raw/CAL-122/3_condenser.wav",
+      "events": 3,
+      "onsets_match": true,
+      "window_max_error": 0.0,
+      "feature_max_error": 2.47955322265625e-05
+    },
+    {
+      "score_max_error": 2.086162567138672e-07,
+      "source": "data/raw/CAL-123/1_condenser.wav",
+      "events": 3,
+      "onsets_match": true,
+      "window_max_error": 0.0,
+      "feature_max_error": 4.57763671875e-05
+    },
+    {
+      "score_max_error": 7.450580596923828e-08,
+      "source": "data/raw/CAL-123/2_condenser.wav",
+      "events": 3,
+      "onsets_match": true,
+      "window_max_error": 0.0,
+      "feature_max_error": 2.193450927734375e-05
+    },
+    {
+      "score_max_error": 1.4901161193847656e-07,
+      "source": "data/raw/CAL-123/3_condenser.wav",
+      "events": 3,
+      "onsets_match": true,
+      "window_max_error": 0.0,
+      "feature_max_error": 6.198883056640625e-05
+    },
+    {
+      "score_max_error": 4.76837158203125e-07,
+      "source": "data/raw/CAL-124/1_condenser.wav",
+      "events": 3,
+      "onsets_match": true,
+      "window_max_error": 0.0,
+      "feature_max_error": 6.008148193359375e-05
+    },
+    {
+      "score_max_error": 1.7881393432617188e-07,
+      "source": "data/raw/CAL-124/2_condenser.wav",
+      "events": 3,
+      "onsets_match": true,
+      "window_max_error": 0.0,
+      "feature_max_error": 3.24249267578125e-05
+    },
+    {
+      "score_max_error": 2.8312206268310547e-07,
+      "source": "data/raw/CAL-124/3_condenser.wav",
+      "events": 3,
+      "onsets_match": true,
+      "window_max_error": 0.0,
+      "feature_max_error": 2.956390380859375e-05
+    },
+    {
+      "score_max_error": 1.3969838619232178e-08,
+      "source": "data/raw/CAL-126/1_condenser.wav",
+      "events": 2,
+      "onsets_match": true,
+      "window_max_error": 0.0,
+      "feature_max_error": 2.09808349609375e-05
+    },
+    {
+      "score_max_error": 2.384185791015625e-07,
+      "source": "data/raw/CAL-126/2_condenser.wav",
+      "events": 3,
+      "onsets_match": true,
+      "window_max_error": 0.0,
+      "feature_max_error": 7.152557373046875e-05
+    },
+    {
+      "score_max_error": 2.5331974029541016e-07,
+      "source": "data/raw/CAL-126/3_condenser.wav",
+      "events": 3,
+      "onsets_match": true,
+      "window_max_error": 0.0,
+      "feature_max_error": 7.152557373046875e-05
+    },
+    {
+      "score_max_error": 1.955777406692505e-08,
+      "source": "data/raw/CAL-127/1_condenser.wav",
+      "events": 1,
+      "onsets_match": true,
+      "window_max_error": 0.0,
+      "feature_max_error": 1.52587890625e-05
+    },
+    {
+      "score_max_error": 1.1920928955078125e-07,
+      "source": "data/raw/CAL-127/2_condenser.wav",
+      "events": 3,
+      "onsets_match": true,
+      "window_max_error": 0.0,
+      "feature_max_error": 3.719329833984375e-05
+    },
+    {
+      "score_max_error": 5.960464477539063e-08,
+      "source": "data/raw/CAL-127/3_condenser.wav",
+      "events": 3,
+      "onsets_match": true,
+      "window_max_error": 0.0,
+      "feature_max_error": 5.817413330078125e-05
+    },
+    {
+      "score_max_error": 1.2479722499847412e-07,
+      "source": "data/raw/CAL-128/1_condenser.wav",
+      "events": 3,
+      "onsets_match": true,
+      "window_max_error": 0.0,
+      "feature_max_error": 3.24249267578125e-05
+    },
+    {
+      "score_max_error": 6.28642737865448e-09,
+      "source": "data/raw/CAL-128/2_condenser.wav",
+      "events": 3,
+      "onsets_match": true,
+      "window_max_error": 0.0,
+      "feature_max_error": 3.0517578125e-05
+    },
+    {
+      "score_max_error": 7.450580596923828e-09,
+      "source": "data/raw/CAL-128/3_condenser.wav",
+      "events": 3,
+      "onsets_match": true,
+      "window_max_error": 0.0,
+      "feature_max_error": 2.09808349609375e-05
+    },
+    {
+      "score_max_error": 1.4435499906539917e-08,
+      "source": "data/raw/CAL-129/1_condenser.wav",
+      "events": 3,
+      "onsets_match": true,
+      "window_max_error": 0.0,
+      "feature_max_error": 4.291534423828125e-05
+    },
+    {
+      "score_max_error": 3.5762786865234375e-07,
+      "source": "data/raw/CAL-129/2_condenser.wav",
+      "events": 3,
+      "onsets_match": true,
+      "window_max_error": 0.0,
+      "feature_max_error": 4.100799560546875e-05
+    },
+    {
+      "score_max_error": 2.980232238769531e-07,
+      "source": "data/raw/CAL-129/3_condenser.wav",
+      "events": 3,
+      "onsets_match": true,
+      "window_max_error": 0.0,
+      "feature_max_error": 3.337860107421875e-05
+    }
+  ],
+  "scope": "native Linux C++, not ESP32 hardware",
+  "passed": true
+}

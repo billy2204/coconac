@@ -1,0 +1,53 @@
+{
+  "passed": true,
+  "scope": "compile/link check with placeholder DSP-test assets; not a deployable candidate-model firmware",
+  "app_bytes": 512656,
+  "app_sha256": "eaa1aa8211006a11c0e5c8f4c740792bde200f6b7233764bf3d8ccbfacb74781",
+  "partition_table": [
+    {
+      "name": "nvs",
+      "type": 1,
+      "subtype": 2,
+      "offset": 36864,
+      "size": 20480
+    },
+    {
+      "name": "otadata",
+      "type": 1,
+      "subtype": 0,
+      "offset": 57344,
+      "size": 8192
+    },
+    {
+      "name": "app0",
+      "type": 0,
+      "subtype": 16,
+      "offset": 65536,
+      "size": 4194304
+    },
+    {
+      "name": "app1",
+      "type": 0,
+      "subtype": 17,
+      "offset": 4259840,
+      "size": 4194304
+    },
+    {
+      "name": "pcmdata",
+      "type": 1,
+      "subtype": 64,
+      "offset": 8454144,
+      "size": 8257536
+    },
+    {
+      "name": "coredump",
+      "type": 1,
+      "subtype": 3,
+      "offset": 16711680,
+      "size": 65536
+    }
+  ],
+  "actual_ota_slot_bytes": 4194304,
+  "cli_maximum_flash_bytes_is_not_ota_slot_size": true,
+  "flash_written": false
+}

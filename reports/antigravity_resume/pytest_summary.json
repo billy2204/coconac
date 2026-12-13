@@ -1,0 +1,8 @@
+{
+  "passed": 24,
+  "warnings": 18,
+  "command": "CUDA_VISIBLE_DEVICES='' .venv/bin/python -m pytest -q",
+  "seconds": 20.08,
+  "log_sha256": "b07becd86b5addacbddd549ca04e88039accb99b92b746764b92618b8d8380b0",
+  "scope": "Windows Ubuntu WSL, existing full suite"
+}

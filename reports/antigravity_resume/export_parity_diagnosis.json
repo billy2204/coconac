@@ -1,0 +1,14 @@
+{
+  "gpu_tf32": {
+    "max_error": 0.00045043230056762695,
+    "labels_changed": 0
+  },
+  "gpu_float32": {
+    "max_error": 7.152557373046875e-07,
+    "labels_changed": 0
+  },
+  "cpu_float32": {
+    "max_error": 8.344650268554688e-07,
+    "labels_changed": 0
+  }
+}

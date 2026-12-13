@@ -1,0 +1,59 @@
+{
+  "candidate": {
+    "name": "Hybrid8k",
+    "kind": "hybrid",
+    "fmax": 8000.0
+  },
+  "fold": 0,
+  "epochs": 33,
+  "clean": {
+    "fruits": 36,
+    "accuracy": 0.75,
+    "balanced_accuracy": 0.5821256038647342,
+    "macro_f1": 0.6004385964912281,
+    "confusion_matrix": [
+      [
+        1,
+        2,
+        0
+      ],
+      [
+        1,
+        5,
+        4
+      ],
+      [
+        0,
+        2,
+        21
+      ]
+    ],
+    "cross_entropy": 0.6735057830810547
+  },
+  "noise15db": {
+    "fruits": 36,
+    "accuracy": 0.7222222222222222,
+    "balanced_accuracy": 0.5864734299516908,
+    "macro_f1": 0.6266464032421478,
+    "confusion_matrix": [
+      [
+        1,
+        1,
+        1
+      ],
+      [
+        0,
+        6,
+        4
+      ],
+      [
+        0,
+        4,
+        19
+      ]
+    ],
+    "cross_entropy": 0.6095897555351257
+  },
+  "score": 0.6083009385165039,
+  "seconds": 50.98228144645691
+}

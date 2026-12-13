@@ -1,0 +1,74 @@
+{
+  "selected": {
+    "candidate": {
+      "name": "Spatial8k",
+      "kind": "spatial",
+      "fmax": 8000.0
+    },
+    "mean_score": 0.7543633683970725,
+    "mean_clean_f1": 0.7683981289778391,
+    "mean_noise_f1": 0.7216155937086169,
+    "refit_epochs": 4
+  },
+  "ranking": [
+    {
+      "candidate": {
+        "name": "Spatial8k",
+        "kind": "spatial",
+        "fmax": 8000.0
+      },
+      "mean_score": 0.7543633683970725,
+      "mean_clean_f1": 0.7683981289778391,
+      "mean_noise_f1": 0.7216155937086169,
+      "refit_epochs": 4
+    },
+    {
+      "candidate": {
+        "name": "Spatial5k5",
+        "kind": "spatial",
+        "fmax": 5500.0
+      },
+      "mean_score": 0.7366756256828136,
+      "mean_clean_f1": 0.7147453771010995,
+      "mean_noise_f1": 0.7878462057068135,
+      "refit_epochs": 7
+    },
+    {
+      "candidate": {
+        "name": "DS8k",
+        "kind": "ds",
+        "fmax": 8000.0
+      },
+      "mean_score": 0.6959817093564195,
+      "mean_clean_f1": 0.6854133836231023,
+      "mean_noise_f1": 0.7206411360674926,
+      "refit_epochs": 11
+    },
+    {
+      "candidate": {
+        "name": "Hybrid8k",
+        "kind": "hybrid",
+        "fmax": 8000.0
+      },
+      "mean_score": 0.6658511104945944,
+      "mean_clean_f1": 0.6682943469785575,
+      "mean_noise_f1": 0.6601502253653474,
+      "refit_epochs": 18
+    },
+    {
+      "candidate": {
+        "name": "Hybrid5k5",
+        "kind": "hybrid",
+        "fmax": 5500.0
+      },
+      "mean_score": 0.6256809697859995,
+      "mean_clean_f1": 0.6204108743941643,
+      "mean_noise_f1": 0.6379778590336153,
+      "refit_epochs": 7
+    }
+  ],
+  "historical_test_opened_this_round": false,
+  "precision": "float32",
+  "seed": 42,
+  "promotion_gate": "fruit_accuracy>=14/18 and macroF1>=0.6822 plus hardware numeric parity"
+}

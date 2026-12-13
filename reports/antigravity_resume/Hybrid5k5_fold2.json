@@ -1,0 +1,59 @@
+{
+  "candidate": {
+    "name": "Hybrid5k5",
+    "kind": "hybrid",
+    "fmax": 5500.0
+  },
+  "fold": 2,
+  "epochs": 7,
+  "clean": {
+    "fruits": 37,
+    "accuracy": 0.7837837837837838,
+    "balanced_accuracy": 0.8396464646464646,
+    "macro_f1": 0.8309178743961353,
+    "confusion_matrix": [
+      [
+        2,
+        0,
+        0
+      ],
+      [
+        0,
+        8,
+        3
+      ],
+      [
+        0,
+        5,
+        19
+      ]
+    ],
+    "cross_entropy": 0.4662722051143646
+  },
+  "noise15db": {
+    "fruits": 37,
+    "accuracy": 0.7567567567567568,
+    "balanced_accuracy": 0.8585858585858586,
+    "macro_f1": 0.823380992430614,
+    "confusion_matrix": [
+      [
+        2,
+        0,
+        0
+      ],
+      [
+        0,
+        10,
+        1
+      ],
+      [
+        0,
+        8,
+        16
+      ]
+    ],
+    "cross_entropy": 0.5807360410690308
+  },
+  "score": 0.8286568098064788,
+  "seconds": 31.512124061584473
+}
