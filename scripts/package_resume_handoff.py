@@ -2,12 +2,12 @@
 from pathlib import Path
 import hashlib,json,subprocess,zipfile
 D=Path('/mnt/c/Users/Billy/Downloads');R=Path('reports/antigravity_resume');C=Path('/home/billy/CoCo-training-cache/antigravity-resume-20261213')
-head=subprocess.check_output(['git','rev-parse','HEAD'],text=True).strip();files=subprocess.check_output(['git','ls-files'],text=True).splitlines();parts=[f'# CoCo — codebase, plan và trạng thái tiếp quản\n\nCommit `{head}`\nBranch `resume/antigravity-float32-20261213`\n\n', (R/'RESUME_STATUS.md').read_text(),'\n## Phạm vi tài liệu\n\nSource được lấy từ Git branch WSL canonical. Phần web chưa được track trênMac\nkhông nằm trong bản source này. ZIP chứa source/artifact đã track; raw audio,\nenvironment, flash backup để ngoài. Các mảng weights/tables sinh tự động có trong\nZIP cùng hash; MD chứa generator và logic thay vì chép mảng số rất lớn.\n\n## Protocol đã khóa trước test\n\n',(R/'PROTOCOL.md').read_text()]
+head=subprocess.check_output(['git','rev-parse','HEAD'],text=True).strip();files=subprocess.check_output(['git','ls-files'],text=True).splitlines();parts=[f'# CoCo — codebase, plan và trạng thái tiếp quản\n\nCommit `{head}`\nBranch `resume/antigravity-float32-20261213`\n\n', (R/'RESUME_STATUS.md').read_text(),'\n## Phạm vi tài liệu\n\nSource được lấy từ Git branch WSL canonical. Phần web chưa được track trênMac\nkhông nằm trong bản source này. ZIP chứa source/artifact đã track; dataset raw/environment/flash backup để ngoài.\nCác golden fixture C++ đã track từ trước vẫn giữ trong ZIP source. Các mảng weights/tables sinh tự động có trong\nZIP cùng hash; MD chứa generator và logic thay vì chép mảng số rất lớn.\n\n## Protocol đã khóa trước test\n\n',(R/'PROTOCOL.md').read_text()]
 code_ext={'.py','.h','.hpp','.cpp','.cc','.c','.ino','.ps1','.sh','.yaml','.yml','.toml','.ts','.tsx','.js','.jsx','.css','.html'};included=[];generated=[]
 for name in files:
  p=Path(name)
  if not p.is_file() or p.suffix not in code_ext or name.startswith(('data/','reports/')):continue
- if p.name in {'assets.cpp','assets.h','model_data.cc','model_data.cpp','model_data.h','dsp_tables.h','test_vectors.h','verification_fixture.h'} or ('artifacts/' in name and p.suffix in {'.h','.cc','.cpp'}):
+ if p.name in {'assets.cpp','assets.h','model_data.cc','model_data.cpp','model_data.h','dsp_tables.h','test_vectors.h','verification_fixture.h','model_blob.cpp','model_blob.h','float_fixtures.h','full_test.h'} or ('artifacts/' in name and p.suffix in {'.h','.cc','.cpp'}):
   generated.append({'path':name,'bytes':p.stat().st_size,'sha256':hashlib.sha256(p.read_bytes()).hexdigest()});continue
  try:s=p.read_text()
  except UnicodeError:continue
