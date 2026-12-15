@@ -63,7 +63,8 @@ static bool inferTap(const float* f,uint32_t& elapsed) {
 static int capabilities(int i) { return i; }
 static void* heap_caps_malloc(unsigned n,int) { return malloc(n); }
 static void heap_caps_free(void* p) { free(p); }
-static int64_t esp_timer_get_time() { return 0; }
+static int64_t clockUs=0;
+static int64_t esp_timer_get_time() { return clockUs; }
 static void delay(int) {}
 #include "live_session.h"
 
@@ -138,5 +139,36 @@ int main() {
   for(unsigned i=5;i<7;++i) assert(session->submit(primary,primary));
   assert(!session->next() && session->result().class_id==0);
   assert(!session->result().conflict && !session->resume(8));
+  unsigned id=0;
+  for(const char* badId: {"","0","-1","+1","11x","1 2","4294967296","4294967297"})
+    assert(!live::parseId(badId,id));
+  assert(live::parseId("4294967295",id) && id==UINT32_MAX);
+  live::begin(90,false);
+  clockUs=20000001;
+  live::expire();
+  assert(live::state==live::State::Idle && session->count()==0);
+  live::end(90); Serial.expect("ERR live_expired");
+  live::begin(91,false);
+  append(3); live::end<acceptFixture>(91);
+  assert(session->count()==3 && live::state==live::State::Waiting);
+  clockUs+=60000001;
+  live::begin(91,true); Serial.expect("ERR live_expired");
+  live::begin(92,false); Serial.expect("retained_taps=0");
+  live::cancel();
+  float dissent[3]={.01f,.98f,.01f}, tie[3]={.5f,.5f,0}, malformed[3]={.05f,.05f,.05f};
+  for(const float* split: {dissent,tie}) {
+    session->begin(93);
+    for(unsigned i=0;i<5;++i) assert(session->enqueue(93,i,features,true));
+    assert(session->finish(93));
+    assert(!session->submit(malformed,primary));
+    for(unsigned i=0;i<5;++i) assert(session->submit(i==2?split:primary,primary));
+    auto five=session->result();
+    assert(!five.conflict && five.class_id==-1 && five.agreement==.8f);
+    for(unsigned i=5;i<7;++i) {
+      assert(session->resume(93) && session->enqueue(93,i,features,true));
+      assert(session->finish(93) && session->submit(primary,primary));
+      assert(!session->next() && session->result().class_id==(i==6?0:-1));
+    }
+  }
   puts("PASS");
 }

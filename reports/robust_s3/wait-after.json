@@ -1,0 +1,26 @@
+[
+  [
+    "LIVE BEGIN 8310",
+    "LISTEN id=8310 retained_taps=0 max_ms=20000"
+  ],
+  [
+    "LIVE END 8310",
+    "LIVE id=8310 state=insufficient class=-1 taps=0 new=0 spectrum_rejected=0 more=1 conflict=0 agreement=0.0000 noise=0.00019236468 clipped=0 dropout=0 weak=0 incomplete=0 dsp_us=26503 invoke_us=0 total_us=26508"
+  ],
+  [
+    "LIVE MORE 8310",
+    "ERR live_expired"
+  ],
+  [
+    "LIVE BEGIN 8311",
+    "LISTEN id=8311 retained_taps=0 max_ms=20000"
+  ],
+  [
+    "CANCEL",
+    "OK CANCEL"
+  ],
+  [
+    "MICSTAT",
+    "MICSTAT active=1 rate=16000 slot_bits=32 payload_bits=24 channel=left philips=1 bclk=42 ws=40 din=41 rx_core=0 dma_desc=6 dma_frames=240 samples=1768128 retained=480000 capacity=480000 blocks=6907 read_errors=0 dma_events=7401 dma_bytes=7104960 dma_overflows=0 warmup_left=0 zeros=57 clips=0 rms=0.00220687711 dc=-0.00208026823 peak=0.00361657143 task_stack_free=2080"
+  ]
+]

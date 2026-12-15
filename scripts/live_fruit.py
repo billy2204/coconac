@@ -30,8 +30,13 @@ def session(c, fruit):
     live = False
     try:
         while True:
+            if command == "MORE":
+                print("Tiếp tục cùng trái trong 60 giây. Đổi trái thì nhấn Ctrl+C.")
             input("Nhấn Enter khi đã sẵn sàng. ")
             ack = query(c, f"LIVE {command} {fruit}")
+            if ack == "ERR live_expired":
+                print("Phiên đã hết hạn và đã xóa các lần gõ cũ. Hãy bắt đầu lại.")
+                return
             if not ack.startswith("LISTEN "):
                 raise RuntimeError(ack)
             live = True
@@ -40,6 +45,9 @@ def session(c, fruit):
             print(f"Đợi nửa giây rồi gõ {need} lần, cách nhau khoảng 0,7 giây.")
             input("Đợi nửa giây sau lần cuối rồi nhấn Enter. Mỗi lượt tối đa 20 giây. ")
             result = query(c, f"LIVE END {fruit}")
+            if result == "ERR live_expired":
+                print("Đã quá 20 giây thu. Phiên đã bị hủy, hãy bắt đầu lại.")
+                return
             data = parse(result)
             if not result.startswith("LIVE ") or int(data["id"]) != fruit:
                 raise RuntimeError(result)
@@ -48,6 +56,8 @@ def session(c, fruit):
                   "· Tín hiệu yếu",data["weak"],"· Sát biên",data["incomplete"])
             if data.get("conflict")=="1":
                 print("Hai mô hình dự đoán khác lớp.")
+            if int(data["taps"]) >= 5 and float(data["agreement"]) < 1:
+                print("Các lần gõ cho kết quả khác nhau.")
             if data["more"] == "1":
                 print("Chưa đủ bằng chứng. Giữ nguyên trái này.")
                 command = "MORE"

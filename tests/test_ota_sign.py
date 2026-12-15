@@ -45,14 +45,15 @@ def test_reject(image, release):
         ota_sign.sign(ec.generate_private_key(ec.SECP256R1()), image, release)
 
 
-def test_installed_release():
+@pytest.mark.parametrize('release', [2026121502, 2026121503])
+def test_installed_release(release):
     root = Path(__file__).resolve().parents[1]
-    blob = (root / f'artifacts/ota/CoCo-S3-{RELEASE}.ota.bin').read_bytes()
+    blob = (root / f'artifacts/ota/CoCo-S3-{release}.ota.bin').read_bytes()
     header = (root / 'firmware/esp32s3_resume/ota_public.h').read_text()
     der = bytes(map(int, header.split('{')[1].split('}')[0].split(',')))
     pub = ota_sign.ser.load_der_public_key(der)
     pub.verify(blob[49:49+blob[48]], blob[:48], ec.ECDSA(hashes.SHA256()))
     assert struct.unpack('<8sII32s', blob[:48]) == (
-        b'COCOS3V1', RELEASE, len(blob)-128, hashlib.sha256(blob[128:]).digest())
+        b'COCOS3V1', release, len(blob)-128, hashlib.sha256(blob[128:]).digest())
     assert b'BRIDGE ' not in blob[128:]
-    assert f'COCO-S3-OTA:{RELEASE}\0'.encode() in blob[128:]
+    assert f'COCO-S3-OTA:{release}\0'.encode() in blob[128:]

@@ -41,3 +41,14 @@
   reports and packages. Never ship test bridge or failure injection builds.
 - Mac Safari uploaded through a USB HTTP relay. Direct iPhone Wi-Fi testing
   remains open. The web app lives outside Git, with a patch under docs/.
+
+## CoCo hand taps · 2026-12-15
+
+- Current release 2026121503 runs in app0. Previous 2026121502 stays in app1.
+  Use reports/robust_s3/REPORT.md and the signed binary in artifacts/ota.
+  Increase the release next time. Check USB identity each session.
+- Paired inference requires unanimous primary votes before seven taps and
+  six of seven at capacity. Both networks must still agree on the mean.
+  Live capture expires after 20 s. Waiting for more expires after 60 s.
+- Validation used 109 development fruits and cached out-of-fold predictions.
+  Report abstention alongside conditional accuracy. No labeled live fruit yet.

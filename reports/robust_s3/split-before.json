@@ -1,0 +1,82 @@
+[
+  [
+    "INFO",
+    "INFO protocol=COCO_F32_3 chip=ESP32-S3 rev=2 efuse_mac_raw=c878e48fcba4 flash=16777216 psram=8388608 cpu=240 flash_mode_enum=0 app_partition=4194304 app_bytes=1419680 headroom=2774624 internal_free=105936 psram_free=5894660 stack_free=6120 battery=unknown mic=i2s_running ready=1"
+  ],
+  [
+    "OTA INFO",
+    "OTA COCO-S3-OTA:2026121502 ssid=CoCo-78C8 slot=app1 pending=0 active=0"
+  ],
+  [
+    "MICSTAT",
+    "MICSTAT active=1 rate=16000 slot_bits=32 payload_bits=24 channel=left philips=1 bclk=42 ws=40 din=41 rx_core=0 dma_desc=6 dma_frames=240 samples=462272 retained=462272 capacity=480000 blocks=1806 read_errors=0 dma_events=1960 dma_bytes=1881600 dma_overflows=0 warmup_left=0 zeros=13 clips=0 rms=0.000161799719 dc=-1.98977068e-05 peak=0.000424146652 task_stack_free=2080"
+  ],
+  [
+    "BEGIN 431",
+    "OK BEGIN"
+  ],
+  [
+    "PAIR_END 431",
+    "PAIRED id=431 taps=5 new=5 class=0 conflict=0 total_us=1099922 p=0.788262904,0.163844556,0.0478925779"
+  ],
+  [
+    "RESUME 431",
+    "ERR resume"
+  ],
+  [
+    "CANCEL",
+    "OK CANCEL"
+  ],
+  [
+    "BEGIN 431",
+    "OK BEGIN"
+  ],
+  [
+    "PAIR_END 431",
+    "PAIRED id=431 taps=5 new=5 class=0 conflict=0 total_us=1099915 p=0.788262904,0.163844556,0.0478925779"
+  ],
+  [
+    "RESUME 431",
+    "ERR resume"
+  ],
+  [
+    "CANCEL",
+    "OK CANCEL"
+  ],
+  [
+    "LIVE BEGIN -1",
+    "LISTEN id=4294967295 retained_taps=0 max_ms=20000"
+  ],
+  [
+    "CANCEL",
+    "OK CANCEL"
+  ],
+  [
+    "LIVE BEGIN 4294967297",
+    "LISTEN id=4294967295 retained_taps=0 max_ms=20000"
+  ],
+  [
+    "CANCEL",
+    "OK CANCEL"
+  ],
+  [
+    "LIVE BEGIN 0",
+    "ERR live_state"
+  ],
+  [
+    "CANCEL",
+    "OK CANCEL"
+  ],
+  [
+    "LIVE BEGIN 1x",
+    "ERR live_command"
+  ],
+  [
+    "CANCEL",
+    "OK CANCEL"
+  ],
+  [
+    "MICSTAT",
+    "MICSTAT active=1 rate=16000 slot_bits=32 payload_bits=24 channel=left philips=1 bclk=42 ws=40 din=41 rx_core=0 dma_desc=6 dma_frames=240 samples=501184 retained=480000 capacity=480000 blocks=1958 read_errors=0 dma_events=2122 dma_bytes=2037120 dma_overflows=0 warmup_left=0 zeros=15 clips=0 rms=0.000439827942 dc=0.000363070518 peak=0.000752449036 task_stack_free=2080"
+  ]
+]

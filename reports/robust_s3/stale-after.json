@@ -1,0 +1,30 @@
+[
+  [
+    "OTA INFO",
+    "OTA COCO-S3-OTA:2026121503 ssid=CoCo-78C8 slot=app0 pending=0 active=0"
+  ],
+  [
+    "LIVE BEGIN 8301",
+    "LISTEN id=8301 retained_taps=0 max_ms=20000"
+  ],
+  [
+    "LIVE BEGIN 8302",
+    "LISTEN id=8302 retained_taps=0 max_ms=20000"
+  ],
+  [
+    "LIVE END 8301",
+    "ERR live_state"
+  ],
+  [
+    "LIVE END 8302",
+    "LIVE id=8302 state=insufficient class=-1 taps=0 new=0 spectrum_rejected=2 more=1 conflict=0 agreement=0.0000 noise=0.00015811471 clipped=0 dropout=0 weak=0 incomplete=0 dsp_us=105691 invoke_us=0 total_us=105697"
+  ],
+  [
+    "CANCEL",
+    "OK CANCEL"
+  ],
+  [
+    "MICSTAT",
+    "MICSTAT active=1 rate=16000 slot_bits=32 payload_bits=24 channel=left philips=1 bclk=42 ws=40 din=41 rx_core=0 dma_desc=6 dma_frames=240 samples=765632 retained=480000 capacity=480000 blocks=2991 read_errors=0 dma_events=3224 dma_bytes=3095040 dma_overflows=0 warmup_left=0 zeros=31 clips=0 rms=0.0114003411 dc=0.011319818 peak=0.013740778 task_stack_free=2080"
+  ]
+]

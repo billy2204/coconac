@@ -1,0 +1,439 @@
+{
+  "scope": "109 development fruits, 3 fruit-disjoint folds, 128 permutations per fruit. At most 7 existing events, no duplication within a trial. Conditional correctness is for decisions only. Selection analysis, no live gate, no historical test. Noise from cached stress predictions only.",
+  "clean": {
+    "previous": {
+      "all": {
+        "fruits": 109,
+        "coverage": 0.5974053899082569,
+        "correct_when_decided": 0.9055788842231554,
+        "wrong_per_fruit": 0.05640768348623853,
+        "correct_per_fruit": 0.5409977064220184,
+        "decided_after_five": 0.5791284403669725
+      },
+      "by_label": {
+        "0": {
+          "fruits": 7,
+          "coverage": 0.2265625,
+          "correct_when_decided": 0.6798029556650246,
+          "wrong_per_fruit": 0.07254464285714286,
+          "correct_per_fruit": 0.15401785714285715,
+          "decided_after_five": 0.20758928571428573
+        },
+        "1": {
+          "fruits": 31,
+          "coverage": 0.5516633064516129,
+          "correct_when_decided": 0.7633622658748287,
+          "wrong_per_fruit": 0.1305443548387097,
+          "correct_per_fruit": 0.42111895161290325,
+          "decided_after_five": 0.5196572580645161
+        },
+        "2": {
+          "fruits": 71,
+          "coverage": 0.6539392605633803,
+          "correct_when_decided": 0.9656739020696617,
+          "wrong_per_fruit": 0.02244718309859155,
+          "correct_per_fruit": 0.6314920774647887,
+          "decided_after_five": 0.641725352112676
+        }
+      }
+    },
+    "leave_one_out": {
+      "all": {
+        "fruits": 109,
+        "coverage": 0.5783400229357798,
+        "correct_when_decided": 0.9063080927004585,
+        "wrong_per_fruit": 0.05418577981651376,
+        "correct_per_fruit": 0.5241542431192661,
+        "decided_after_five": 0.5536840596330275
+      },
+      "by_label": {
+        "0": {
+          "fruits": 7,
+          "coverage": 0.22433035714285715,
+          "correct_when_decided": 0.6865671641791045,
+          "wrong_per_fruit": 0.0703125,
+          "correct_per_fruit": 0.15401785714285715,
+          "decided_after_five": 0.20535714285714285
+        },
+        "1": {
+          "fruits": 31,
+          "coverage": 0.5347782258064516,
+          "correct_when_decided": 0.760603204524034,
+          "wrong_per_fruit": 0.1280241935483871,
+          "correct_per_fruit": 0.4067540322580645,
+          "decided_after_five": 0.4894153225806452
+        },
+        "2": {
+          "fruits": 71,
+          "coverage": 0.632262323943662,
+          "correct_when_decided": 0.9678036895231465,
+          "wrong_per_fruit": 0.020356514084507043,
+          "correct_per_fruit": 0.6119058098591549,
+          "decided_after_five": 0.616087147887324
+        }
+      }
+    },
+    "unanimous_early": {
+      "all": {
+        "fruits": 109,
+        "coverage": 0.549956995412844,
+        "correct_when_decided": 0.9195881662974065,
+        "wrong_per_fruit": 0.04422305045871559,
+        "correct_per_fruit": 0.5057339449541285,
+        "decided_after_five": 0.4681766055045872
+      },
+      "by_label": {
+        "0": {
+          "fruits": 7,
+          "coverage": 0.20647321428571427,
+          "correct_when_decided": 0.6972972972972973,
+          "wrong_per_fruit": 0.0625,
+          "correct_per_fruit": 0.14397321428571427,
+          "decided_after_five": 0.17299107142857142
+        },
+        "1": {
+          "fruits": 31,
+          "coverage": 0.5120967741935484,
+          "correct_when_decided": 0.7534448818897638,
+          "wrong_per_fruit": 0.12626008064516128,
+          "correct_per_fruit": 0.3858366935483871,
+          "decided_after_five": 0.36920362903225806
+        },
+        "2": {
+          "fruits": 71,
+          "coverage": 0.6003521126760564,
+          "correct_when_decided": 0.9890029325513197,
+          "wrong_per_fruit": 0.006602112676056338,
+          "correct_per_fruit": 0.59375,
+          "decided_after_five": 0.5404929577464789
+        }
+      }
+    },
+    "legacy_majority": {
+      "all": {
+        "fruits": 109,
+        "coverage": 0.5818520642201835,
+        "correct_when_decided": 0.9049026853904902,
+        "wrong_per_fruit": 0.05533256880733945,
+        "correct_per_fruit": 0.526519495412844,
+        "decided_after_five": 0.5649369266055045
+      },
+      "by_label": {
+        "0": {
+          "fruits": 7,
+          "coverage": 0.22433035714285715,
+          "correct_when_decided": 0.6865671641791045,
+          "wrong_per_fruit": 0.0703125,
+          "correct_per_fruit": 0.15401785714285715,
+          "decided_after_five": 0.20535714285714285
+        },
+        "1": {
+          "fruits": 31,
+          "coverage": 0.5453629032258065,
+          "correct_when_decided": 0.7615526802218114,
+          "wrong_per_fruit": 0.13004032258064516,
+          "correct_per_fruit": 0.4153225806451613,
+          "decided_after_five": 0.5115927419354839
+        },
+        "2": {
+          "fruits": 71,
+          "coverage": 0.6330325704225352,
+          "correct_when_decided": 0.9664522857639493,
+          "wrong_per_fruit": 0.021236795774647887,
+          "correct_per_fruit": 0.6117957746478874,
+          "decided_after_five": 0.6236795774647887
+        }
+      }
+    },
+    "majority_and_unanimous": {
+      "all": {
+        "fruits": 109,
+        "coverage": 0.5364822247706422,
+        "correct_when_decided": 0.9178356713426854,
+        "wrong_per_fruit": 0.044079701834862386,
+        "correct_per_fruit": 0.4924025229357798,
+        "decided_after_five": 0.45871559633027525
+      },
+      "by_label": {
+        "0": {
+          "fruits": 7,
+          "coverage": 0.20647321428571427,
+          "correct_when_decided": 0.6972972972972973,
+          "wrong_per_fruit": 0.0625,
+          "correct_per_fruit": 0.14397321428571427,
+          "decided_after_five": 0.17299107142857142
+        },
+        "1": {
+          "fruits": 31,
+          "coverage": 0.5055443548387096,
+          "correct_when_decided": 0.751246261216351,
+          "wrong_per_fruit": 0.12575604838709678,
+          "correct_per_fruit": 0.3797883064516129,
+          "decided_after_five": 0.3636592741935484
+        },
+        "2": {
+          "fruits": 71,
+          "coverage": 0.5825264084507042,
+          "correct_when_decided": 0.988666414809218,
+          "wrong_per_fruit": 0.006602112676056338,
+          "correct_per_fruit": 0.5759242957746479,
+          "decided_after_five": 0.5283890845070423
+        }
+      }
+    },
+    "stable_and_unanimous": {
+      "all": {
+        "fruits": 109,
+        "coverage": 0.5357654816513762,
+        "correct_when_decided": 0.9195986622073579,
+        "wrong_per_fruit": 0.043076261467889905,
+        "correct_per_fruit": 0.49268922018348627,
+        "decided_after_five": 0.45362672018348627
+      },
+      "by_label": {
+        "0": {
+          "fruits": 7,
+          "coverage": 0.20647321428571427,
+          "correct_when_decided": 0.6972972972972973,
+          "wrong_per_fruit": 0.0625,
+          "correct_per_fruit": 0.14397321428571427,
+          "decided_after_five": 0.17299107142857142
+        },
+        "1": {
+          "fruits": 31,
+          "coverage": 0.49924395161290325,
+          "correct_when_decided": 0.7516405855628471,
+          "wrong_per_fruit": 0.12399193548387097,
+          "correct_per_fruit": 0.37525201612903225,
+          "decided_after_five": 0.3470262096774194
+        },
+        "2": {
+          "fruits": 71,
+          "coverage": 0.5841769366197183,
+          "correct_when_decided": 0.9900169523450744,
+          "wrong_per_fruit": 0.005831866197183099,
+          "correct_per_fruit": 0.5783450704225352,
+          "decided_after_five": 0.5278389084507042
+        }
+      }
+    }
+  },
+  "noise15": {
+    "previous": {
+      "all": {
+        "fruits": 109,
+        "coverage": 0.4817947247706422,
+        "correct_when_decided": 0.8760785480511752,
+        "wrong_per_fruit": 0.059704701834862386,
+        "correct_per_fruit": 0.4220900229357798,
+        "decided_after_five": 0.4582855504587156
+      },
+      "by_label": {
+        "0": {
+          "fruits": 7,
+          "coverage": 0.24665178571428573,
+          "correct_when_decided": 0.9773755656108597,
+          "wrong_per_fruit": 0.005580357142857143,
+          "correct_per_fruit": 0.24107142857142858,
+          "decided_after_five": 0.21986607142857142
+        },
+        "1": {
+          "fruits": 31,
+          "coverage": 0.44506048387096775,
+          "correct_when_decided": 0.840317100792752,
+          "wrong_per_fruit": 0.07106854838709678,
+          "correct_per_fruit": 0.37399193548387094,
+          "decided_after_five": 0.40372983870967744
+        },
+        "2": {
+          "fruits": 71,
+          "coverage": 0.5210167253521126,
+          "correct_when_decided": 0.8846884899683211,
+          "wrong_per_fruit": 0.06007922535211268,
+          "correct_per_fruit": 0.4609375,
+          "decided_after_five": 0.5056117957746479
+        }
+      }
+    },
+    "leave_one_out": {
+      "all": {
+        "fruits": 109,
+        "coverage": 0.4485378440366973,
+        "correct_when_decided": 0.8854266538830298,
+        "wrong_per_fruit": 0.05139048165137615,
+        "correct_per_fruit": 0.3971473623853211,
+        "decided_after_five": 0.41585435779816515
+      },
+      "by_label": {
+        "0": {
+          "fruits": 7,
+          "coverage": 0.19866071428571427,
+          "correct_when_decided": 0.9719101123595506,
+          "wrong_per_fruit": 0.005580357142857143,
+          "correct_per_fruit": 0.19308035714285715,
+          "decided_after_five": 0.17745535714285715
+        },
+        "1": {
+          "fruits": 31,
+          "coverage": 0.4251512096774194,
+          "correct_when_decided": 0.8369887374036752,
+          "wrong_per_fruit": 0.06930443548387097,
+          "correct_per_fruit": 0.3558467741935484,
+          "decided_after_five": 0.3755040322580645
+        },
+        "2": {
+          "fruits": 71,
+          "coverage": 0.48338468309859156,
+          "correct_when_decided": 0.900523560209424,
+          "wrong_per_fruit": 0.048085387323943664,
+          "correct_per_fruit": 0.4352992957746479,
+          "decided_after_five": 0.4569762323943662
+        }
+      }
+    },
+    "unanimous_early": {
+      "all": {
+        "fruits": 109,
+        "coverage": 0.39793577981651373,
+        "correct_when_decided": 0.9106628242074928,
+        "wrong_per_fruit": 0.03555045871559633,
+        "correct_per_fruit": 0.3623853211009174,
+        "decided_after_five": 0.28891915137614677
+      },
+      "by_label": {
+        "0": {
+          "fruits": 7,
+          "coverage": 0.16183035714285715,
+          "correct_when_decided": 0.9862068965517241,
+          "wrong_per_fruit": 0.002232142857142857,
+          "correct_per_fruit": 0.15959821428571427,
+          "decided_after_five": 0.06808035714285714
+        },
+        "1": {
+          "fruits": 31,
+          "coverage": 0.3492943548387097,
+          "correct_when_decided": 0.8556998556998557,
+          "wrong_per_fruit": 0.05040322580645161,
+          "correct_per_fruit": 0.29889112903225806,
+          "decided_after_five": 0.23235887096774194
+        },
+        "2": {
+          "fruits": 71,
+          "coverage": 0.44245158450704225,
+          "correct_when_decided": 0.926883859736384,
+          "wrong_per_fruit": 0.032350352112676055,
+          "correct_per_fruit": 0.4101012323943662,
+          "decided_after_five": 0.335387323943662
+        }
+      }
+    },
+    "legacy_majority": {
+      "all": {
+        "fruits": 109,
+        "coverage": 0.45126146788990823,
+        "correct_when_decided": 0.886594663278272,
+        "wrong_per_fruit": 0.05117545871559633,
+        "correct_per_fruit": 0.4000860091743119,
+        "decided_after_five": 0.42682052752293576
+      },
+      "by_label": {
+        "0": {
+          "fruits": 7,
+          "coverage": 0.24665178571428573,
+          "correct_when_decided": 0.9773755656108597,
+          "wrong_per_fruit": 0.005580357142857143,
+          "correct_per_fruit": 0.24107142857142858,
+          "decided_after_five": 0.21875
+        },
+        "1": {
+          "fruits": 31,
+          "coverage": 0.4251512096774194,
+          "correct_when_decided": 0.8399525785417902,
+          "wrong_per_fruit": 0.06804435483870967,
+          "correct_per_fruit": 0.3571068548387097,
+          "decided_after_five": 0.3828125
+        },
+        "2": {
+          "fruits": 71,
+          "coverage": 0.4828345070422535,
+          "correct_when_decided": 0.899954421148587,
+          "wrong_per_fruit": 0.048305457746478875,
+          "correct_per_fruit": 0.4345290492957746,
+          "decided_after_five": 0.4665492957746479
+        }
+      }
+    },
+    "majority_and_unanimous": {
+      "all": {
+        "fruits": 109,
+        "coverage": 0.38367259174311924,
+        "correct_when_decided": 0.9159349897253877,
+        "wrong_per_fruit": 0.032253440366972475,
+        "correct_per_fruit": 0.35141915137614677,
+        "decided_after_five": 0.27766628440366975
+      },
+      "by_label": {
+        "0": {
+          "fruits": 7,
+          "coverage": 0.16183035714285715,
+          "correct_when_decided": 0.9862068965517241,
+          "wrong_per_fruit": 0.002232142857142857,
+          "correct_per_fruit": 0.15959821428571427,
+          "decided_after_five": 0.06808035714285714
+        },
+        "1": {
+          "fruits": 31,
+          "coverage": 0.33618951612903225,
+          "correct_when_decided": 0.8508245877061469,
+          "wrong_per_fruit": 0.05015120967741935,
+          "correct_per_fruit": 0.2860383064516129,
+          "decided_after_five": 0.2283266129032258
+        },
+        "2": {
+          "fruits": 71,
+          "coverage": 0.42627640845070425,
+          "correct_when_decided": 0.9357253484770264,
+          "wrong_per_fruit": 0.027398767605633804,
+          "correct_per_fruit": 0.39887764084507044,
+          "decided_after_five": 0.31987235915492956
+        }
+      }
+    },
+    "stable_and_unanimous": {
+      "all": {
+        "fruits": 109,
+        "coverage": 0.38510607798165136,
+        "correct_when_decided": 0.9143867485576028,
+        "wrong_per_fruit": 0.03297018348623853,
+        "correct_per_fruit": 0.3521358944954128,
+        "decided_after_five": 0.2758744266055046
+      },
+      "by_label": {
+        "0": {
+          "fruits": 7,
+          "coverage": 0.11160714285714286,
+          "correct_when_decided": 0.98,
+          "wrong_per_fruit": 0.002232142857142857,
+          "correct_per_fruit": 0.109375,
+          "decided_after_five": 0.046875
+        },
+        "1": {
+          "fruits": 31,
+          "coverage": 0.34349798387096775,
+          "correct_when_decided": 0.8539985326485693,
+          "wrong_per_fruit": 0.05015120967741935,
+          "correct_per_fruit": 0.2933467741935484,
+          "decided_after_five": 0.22681451612903225
+        },
+        "2": {
+          "fruits": 71,
+          "coverage": 0.430237676056338,
+          "correct_when_decided": 0.9337595907928389,
+          "wrong_per_fruit": 0.02849911971830986,
+          "correct_per_fruit": 0.4017385563380282,
+          "decided_after_five": 0.31987235915492956
+        }
+      }
+    }
+  }
+}

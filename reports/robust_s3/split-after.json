@@ -1,0 +1,106 @@
+[
+  [
+    "INFO",
+    "INFO protocol=COCO_F32_3 chip=ESP32-S3 rev=2 efuse_mac_raw=c878e48fcba4 flash=16777216 psram=8388608 cpu=240 flash_mode_enum=0 app_partition=4194304 app_bytes=1420160 headroom=2774144 internal_free=105656 psram_free=5894660 stack_free=5572 battery=unknown mic=i2s_running ready=1"
+  ],
+  [
+    "OTA INFO",
+    "OTA COCO-S3-OTA:2026121503 ssid=CoCo-78C8 slot=app0 pending=0 active=0"
+  ],
+  [
+    "MICSTAT",
+    "MICSTAT active=1 rate=16000 slot_bits=32 payload_bits=24 channel=left philips=1 bclk=42 ws=40 din=41 rx_core=0 dma_desc=6 dma_frames=240 samples=104384 retained=104384 capacity=480000 blocks=408 read_errors=0 dma_events=469 dma_bytes=450240 dma_overflows=0 warmup_left=0 zeros=2 clips=0 rms=0.000582315086 dc=0.000515409745 peak=0.00119805336 task_stack_free=2080"
+  ],
+  [
+    "BEGIN 431",
+    "OK BEGIN"
+  ],
+  [
+    "PAIR_END 431",
+    "PAIRED id=431 taps=5 new=5 class=-1 conflict=0 agreement=0.8000 total_us=1099912 p=0.788262904,0.163844556,0.0478925779"
+  ],
+  [
+    "RESUME 431",
+    "OK RESUME"
+  ],
+  [
+    "PAIR_END 431",
+    "PAIRED id=431 taps=6 new=1 class=-1 conflict=0 agreement=0.8333 total_us=219917 p=0.8009969,0.145267144,0.0537359752"
+  ],
+  [
+    "RESUME 431",
+    "OK RESUME"
+  ],
+  [
+    "PAIR_END 431",
+    "PAIRED id=431 taps=7 new=1 class=0 conflict=0 agreement=0.8571 total_us=219920 p=0.828594208,0.125320196,0.0460856371"
+  ],
+  [
+    "CANCEL",
+    "OK CANCEL"
+  ],
+  [
+    "BEGIN 431",
+    "OK BEGIN"
+  ],
+  [
+    "PAIR_END 431",
+    "PAIRED id=431 taps=5 new=5 class=-1 conflict=0 agreement=0.8000 total_us=1099920 p=0.788262904,0.163844556,0.0478925779"
+  ],
+  [
+    "RESUME 431",
+    "OK RESUME"
+  ],
+  [
+    "PAIR_END 431",
+    "PAIRED id=431 taps=6 new=1 class=-1 conflict=0 agreement=0.6667 total_us=219922 p=0.657804847,0.264895499,0.0772996917"
+  ],
+  [
+    "RESUME 431",
+    "OK RESUME"
+  ],
+  [
+    "PAIR_END 431",
+    "PAIRED id=431 taps=7 new=1 class=-1 conflict=0 agreement=0.7143 total_us=219917 p=0.705858111,0.227858767,0.0662831068"
+  ],
+  [
+    "CANCEL",
+    "OK CANCEL"
+  ],
+  [
+    "LIVE BEGIN -1",
+    "ERR live_command"
+  ],
+  [
+    "CANCEL",
+    "OK CANCEL"
+  ],
+  [
+    "LIVE BEGIN 4294967297",
+    "ERR live_command"
+  ],
+  [
+    "CANCEL",
+    "OK CANCEL"
+  ],
+  [
+    "LIVE BEGIN 0",
+    "ERR live_command"
+  ],
+  [
+    "CANCEL",
+    "OK CANCEL"
+  ],
+  [
+    "LIVE BEGIN 1x",
+    "ERR live_command"
+  ],
+  [
+    "CANCEL",
+    "OK CANCEL"
+  ],
+  [
+    "MICSTAT",
+    "MICSTAT active=1 rate=16000 slot_bits=32 payload_bits=24 channel=left philips=1 bclk=42 ws=40 din=41 rx_core=0 dma_desc=6 dma_frames=240 samples=159424 retained=159424 capacity=480000 blocks=623 read_errors=0 dma_events=698 dma_bytes=670080 dma_overflows=0 warmup_left=0 zeros=3 clips=0 rms=0.001893115 dc=0.00187831279 peak=0.00257349014 task_stack_free=2080"
+  ]
+]

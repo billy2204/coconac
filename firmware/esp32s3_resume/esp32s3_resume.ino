@@ -84,8 +84,10 @@ void setup(){
  info();Serial.println("READY");
 }
 void loop(){
+ live::expire();
  if(ota::tick(live::state==live::State::Idle))return;
  if(!Serial.available()){delay(1);return;}String line=Serial.readStringUntil('\n');line.trim();unsigned id=0,n=0,crc=0,seq=0;
+ live::expire();
  if(line=="OTA INFO"){ota::identity();return;}
  if(line=="OTA START"){
   if(live::state!=live::State::Idle){Serial.println("ERR live_busy");return;}
@@ -98,10 +100,9 @@ void loop(){
  if(line.startsWith("LIVE ")){
   if(!dual::enabled){Serial.println("ERR dual_unavailable");return;}
   if(!ready){Serial.println("ERR not_ready");return;}
-  char extra;
-  if(sscanf(line.c_str(),"LIVE BEGIN %u %c",&id,&extra)==1)live::begin(id,false);
-  else if(sscanf(line.c_str(),"LIVE MORE %u %c",&id,&extra)==1)live::begin(id,true);
-  else if(sscanf(line.c_str(),"LIVE END %u %c",&id,&extra)==1)live::end(id);
+  if(line.startsWith("LIVE BEGIN ") && live::parseId(line.c_str()+11,id))live::begin(id,false);
+  else if(line.startsWith("LIVE MORE ") && live::parseId(line.c_str()+10,id))live::begin(id,true);
+  else if(line.startsWith("LIVE END ") && live::parseId(line.c_str()+9,id))live::end(id);
   else Serial.println("ERR live_command");
   return;
  }
@@ -136,8 +137,8 @@ void loop(){
    ++processed; delay(1);
   }
   auto r=session->result();
-  Serial.printf("PAIRED id=%u taps=%u new=%u class=%d conflict=%u total_us=%u p=%.9g,%.9g,%.9g\n",
-                id,r.taps,processed,r.class_id,r.conflict,unsigned(esp_timer_get_time()-start),r.scores[0],r.scores[1],r.scores[2]);
+  Serial.printf("PAIRED id=%u taps=%u new=%u class=%d conflict=%u agreement=%.4f total_us=%u p=%.9g,%.9g,%.9g\n",
+                id,r.taps,processed,r.class_id,r.conflict,r.agreement,unsigned(esp_timer_get_time()-start),r.scores[0],r.scores[1],r.scores[2]);
   return;
  }
  if(sscanf(line.c_str(),"TAPCHECK %u %u %x",&id,&n,&crc)==3&&n>=12800&&n<=96000&&n%2==0){

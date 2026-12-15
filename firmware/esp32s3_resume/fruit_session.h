@@ -77,7 +77,7 @@ class TypedFruitSession {
       if (!std::isfinite(probabilities[c]) || probabilities[c]<0 || probabilities[c]>1.01f) return false;
       sum+=probabilities[c];
     }
-    if (!(sum>0)) return false;
+    if (!(sum>0) || (legacy && std::abs(sum-1.f)>0.001f)) return false;
     for(int c=0;c<3;++c) scores_[processed_][c]=probabilities[c]/sum;
     paired_=legacy!=nullptr;
     if(paired_) for(int c=0;c<3;++c) legacySum_[c]+=legacy[c]/secondSum;
@@ -93,14 +93,21 @@ class TypedFruitSession {
     unsigned agree=0;
     for(unsigned i=0;i<processed_;++i) {
       int winner=0; for(int c=1;c<3;++c) if(scores_[i][c]>scores_[i][winner]) winner=c;
-      if(winner==top) ++agree;
+      // A tie is not evidence for the lowest-numbered class.
+      bool decisive=winner==top;
+      if(paired_) for(int c=0;c<3;++c)
+        if(c!=top && scores_[i][c]>=scores_[i][top]) decisive=false;
+      if(decisive) ++agree;
     }
     r.agreement=processed_?float(agree)/processed_:0;
     // Spatial8k remains primary. Require the full ensemble to confirm its
     // mean winner. An exact tie in the second model never confirms a class.
     if(paired_) for(int c=0;c<3;++c)
       if(c!=top && legacySum_[c]>=legacySum_[top]) r.conflict=true;
-    bool accepted=!r.conflict && processed_>=policy_.min_taps && r.scores[top]>=policy_.min_score &&
+    // With another tap available, never stop on a split primary vote.
+    // At capacity the original 80% rule still requires six of seven.
+    bool earlySplit=paired_ && processed_<kCapacity && agree!=processed_;
+    bool accepted=!earlySplit && !r.conflict && processed_>=policy_.min_taps && r.scores[top]>=policy_.min_score &&
       r.scores[top]-second>=policy_.min_margin && r.agreement>=policy_.min_agreement;
     r.state=accepted?FruitState::Accepted:FruitState::Uncertain;
     r.class_id=accepted?top:-1;

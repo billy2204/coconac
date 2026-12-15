@@ -7,22 +7,48 @@
 namespace live {
 enum class State { Idle, Recording, Waiting };
 static State state=State::Idle;
-static unsigned fruit=0;
+static unsigned fruit=0, expiredFruit=0;
+static int64_t deadline=0;
+static constexpr int64_t kRecordUs=int64_t(coco_live::kMaxSamples)*1000000/16000;
+static constexpr int64_t kWaitUs=60000000;
 static coco_audio::I2SInput::Stats start={};
 
 static void cancel() {
   state=State::Idle;
-  fruit=0;
+  fruit=expiredFruit=0;
+  deadline=0;
   if(session) session=new(session)coco::FloatFruitSession();
+}
+// No asynchronous serial output. A late END/MORE can still report expiry.
+static void expire() {
+  if(state==State::Idle || esp_timer_get_time()<=deadline) return;
+  unsigned old=fruit;
+  cancel();
+  expiredFruit=old;
+}
+static void invalid(unsigned id) {
+  Serial.println(id && id==expiredFruit ? "ERR live_expired" : "ERR live_state");
 }
 static void abortWith(const char* reason) {
   cancel();
   Serial.printf("ERR live_%s\n",reason);
 }
 
+static bool parseId(const char* input, unsigned& id) {
+  unsigned value=0;
+  for(;*input;++input) {
+    unsigned digit=unsigned(*input-'0');
+    if(digit>9 || value>(UINT32_MAX-digit)/10) return false;
+    value=value*10+digit;
+  }
+  id=value;
+  return id!=0;
+}
+
 static void begin(unsigned id, bool more) {
+  expire();
   if(!id || (more ? (state!=State::Waiting || id!=fruit) : state!=State::Idle)) {
-    Serial.println("ERR live_state");
+    invalid(id);
     return;
   }
   auto s=microphone.stats();
@@ -36,6 +62,7 @@ static void begin(unsigned id, bool more) {
     return;
   }
   start=s;
+  deadline=esp_timer_get_time()+kRecordUs;
   state=State::Recording;
   Serial.printf("LISTEN id=%u retained_taps=%u max_ms=20000\n",id,session->count());
 }
@@ -76,7 +103,8 @@ static void check(unsigned n) {
 
 template<bool (*gate)(const float*) = coco_live::passSpectrum>
 static void end(unsigned id) {
-  if(state!=State::Recording || id!=fruit) { Serial.println("ERR live_state"); return; }
+  expire();
+  if(state!=State::Recording || id!=fruit) { invalid(id); return; }
   auto stop=microphone.stats();
   if(!stop.active || stop.samples<start.samples || stop.read_errors!=start.read_errors ||
      stop.dma_overflows!=start.dma_overflows) { abortWith("capture_gap"); return; }
@@ -134,7 +162,10 @@ static void end(unsigned id) {
   Serial.printf("LIVE id=%u state=%s class=%d taps=%u new=%u spectrum_rejected=%u more=%u conflict=%u agreement=%.4f noise=%.8g clipped=%u dropout=%u weak=%u incomplete=%u dsp_us=%u invoke_us=%u total_us=%u\n",
                 id,status,label,total,accepted,d.count-accepted,more,conflict,agreement,d.noise,d.clipped,d.dropout,
                 d.weak,d.incomplete,dsp,infer,unsigned(esp_timer_get_time()-t));
-  if(more) state=State::Waiting;
+  if(more) {
+    deadline=esp_timer_get_time()+kWaitUs;
+    state=State::Waiting;
+  }
   else cancel();
 }
 }

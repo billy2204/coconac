@@ -9,7 +9,11 @@ C=Path('../CoCo-training-cache/dual-core')
 R=Path('reports/dual_core')
 A=Path('artifacts/dual_core')
 app=A/'esp32s3_resume.ino.bin'
+robust = '--robust' in sys.argv
 ota = '--ota' in sys.argv
+if robust:
+    C, R = C.parent/'robust-s3', R.parent/'robust_s3'
+    app = C/'final.app.bin'
 if ota:
     C, R, A = C.parent/'ota', R.parent/'ota', A.parent/'ota'
     app = C/'final.app.bin'
@@ -40,7 +44,7 @@ def pairs(lines,mode):
     for key,name in [('a','spatial'),('b','legacy')]:
         errors[name]=max(match(r[key],ref[name][int(r['id'])]) for r in rows)
     return dict(wall=stats([int(r['wall_us']) for r in rows]),max_error=errors)
-ref=json.loads(Path('reports/dual_core/reference.json').read_text()) if ota else read('reference.json')
+ref=json.loads(Path('reports/dual_core/reference.json').read_text()) if (ota or robust) else read('reference.json')
 legacy=sha(Path('artifacts/ensemble/model_float32.tflite'))
 spatial=sha(Path('artifacts/antigravity_resume/model_float32.tflite'))
 runs=read('dual.json')
@@ -76,6 +80,39 @@ for k,line in usb['checks'].items():
     assert int(result['passed'])==expected[k]['passed']
 ambient=[parse(line) for _,line in usb['commands'] if line.startswith('LIVE ')]
 assert len(ambient)==2 and all(s['class']=='-1' and s['taps']=='0' for s in ambient)
+if robust:
+    pkg=Path("artifacts/ota/CoCo-S3-2026121503.ota.bin")
+    assert pkg.read_bytes()[128:]==app.read_bytes()
+    assert 'slot=app0 pending=0 active=0' in (C/'first-boot.log').read_text()
+    assert (C/'app0-verify.log').read_text().count('digest matched')==2
+    assert 'ERR live_state' in read('stale-before.json')[1]
+    after=read('stale-after.json')
+    assert 'retained_taps=0' in after[2][1] and after[3][1]=='ERR live_state'
+    assert 'class=-1' in after[4][1] and 'invoke_us=0' in after[4][1]
+    waiting=read('wait-after.json')
+    assert waiting[2][1]=='ERR live_expired' and 'retained_taps=0' in waiting[3][1]
+    for stage in ('before','after'):
+        lines=read('split-'+stage+'.json')
+        outputs=[parse(response) for q,response in lines if q.startswith('PAIR_END ')]
+        assert [int(s['class']) for s in outputs]==([0,0] if stage=='before' else [-1,-1,0,-1,-1,-1])
+        if stage=='after':
+            assert [int(s['new']) for s in outputs]==[5,1,1,5,1,1]
+            assert [response for q,response in lines if q.startswith('LIVE BEGIN ')]==['ERR live_command']*4
+        for _,s in lines:
+            if s.startswith('MICSTAT'):
+                assert parse(s)['read_errors']==parse(s)['dma_overflows']=='0'
+    summary=dict(release=2026121503, app_bytes=app.stat().st_size,app_sha256=sha(app),
+                 package_sha256=sha(pkg),legacy_sha256=legacy,spatial_sha256=spatial,
+                 resets=len(runs),sequential=sequential,parallel=parallel,read_errors=0,
+                 dma_overflows=0,matched_detector_replays=len(expected),ambient_no_label=len(ambient),
+                 cached_session_times={k:stats(v) for k,v in times.items()},
+                 accuracy_on_physical_fruit=None)
+    for name in ['dual','usb','split-before','split-after','stale-before','stale-after','wait-after']:
+        shutil.copyfile(C/(name+'.json'),R/(name+'.json'))
+    save(R/'summary.json',summary)
+    print(json.dumps(summary,indent=2))
+    sys.exit(0)
+
 if ota:
     pkg = A/'CoCo-S3-2026121502.ota.bin'
     assert pkg.read_bytes()[128:]==app.read_bytes()
