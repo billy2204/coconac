@@ -52,6 +52,6 @@
   "old_baseline_fruit_accuracy": 0.7777777777777778,
   "old_baseline_macro_f1": 0.6822222222222223,
   "accuracy_gate_passed": true,
-  "promotion": "pending_hardware_parity",
+  "promotion": "hardware_numeric_gate_passed_research_candidate; labeled fruit validation on target microphone pending",
   "limitation": "Historical 18 fruits were reused by prior experiments; target microphone and hand-tap accuracy unmeasured"
 }

@@ -1,130 +1,122 @@
-# CoCo — Antigravity takeover, 14/12/2026
+# CoCo trên ESP32-S3 · 15/12/2026
 
-Đã train/xuất model float32, lấy backup đủ16MiB, nạp firmware và xác minh model
-khởi động trên board thật. **Chưa hoàn tất HIL**: reset USB đã sửa; lượt tiếp theo
-boot tốt nhưng gói feature đầu tiên trả CRC/timeout. Bản sửa USB có ACK đã build,
-31 pytest đạt, chưa nạp lại vì quy tắc dừng sau hai lỗi trong prompt người dùng.
-Đã gửi yêu cầu cho phép retry và tự sửa lỗi phần mềm HIL đến khi hoàn tất.
+**Đã xác nhận thu được tín hiệu nền từ INMP441 trong khi chạy mô hình float32.**
+Trên 18 trái của tập kiểm tra cũ, mô hình dự đoán đúng 14 trái, ngang bản gốc.
+Riêng lớp mature chỉ đúng 2/5. Chưa có tiếng gõ tay trên trái có nhãn từ micro này
+để kết luận về độ chính xác thực tế.
 
-## Sáu bước kế thừa
+## Hai lần thu tín hiệu thật
 
-| Bước | Trạng thái và bằng chứng |
-|---|---|
-|1 Backup/fetch data|Đạt. Backup mới đủ16,777,216bytes bằng esptool5.3 ROM `--no-stub`, không còn lỗi dừng4096bytes. Dataset canonical sẵn có.|
-|2 So sánh model|Đạt.5 cấu hình float32×3 outer folds; epoch từ inner validation; CAL040/041 trùng được gộp; train/val/test không chia chéo group/hash.|
-|3 Pipeline/export|Đạt, đổi int8 của Antigravity sang float32 theo yêu cầu người dùng. Spatial8k refit4epochs/seed42, xuất88384bytes; zlib lossless79287bytes.|
-|4 Build firmware|Đạt compile/link với model thật, ESP-DSP FFT và sparse mel float32. Bản sửa USB mới695376bytes, chưa nạp.|
-|5 Flash/hardware|Đã nạp bản F32 trước sửa USB, SHA model khớp, runtime đúng16MB/8MB/240MHz. Replay54 recording/156event, ma trận6ô và3reset chưa hoàn tất.|
-|6 Test/report|31 pytest đạt; C++327 recording/948event và state/cache tests đạt. Báo cáo HIL cuối chờ bước5.|
+ESP32-S3 dùng Arduino-ESP32 3.3.10 và `ESP_I2S.h` ở chế độ master RX, chuẩn
+Philips, 16 kHz, kênh trái. BCLK nối GPIO 42, WS nối GPIO 40 và DIN nối GPIO 41.
+DMA trên lõi 0 ghi 480.000 mẫu vào bộ đệm vòng 30 giây trong PSRAM.
+Lõi 1 chạy mô hình. Khi bật nguồn, board tự thu và ghi đè mẫu cũ trong RAM.
 
-## Model so với full model
+| Ngày và máy đọc USB | Mẫu | RMS (dBFS) | Đỉnh (dBFS) | Mẫu bằng 0 | Mẫu bão hòa |
+|---|---:|---:|---:|---:|---:|
+| 14/12 · Windows COM5 | 48000 | -35.04 | -22.59 | 0 | 0 |
+| 15/12 · Mac /dev/cu.usbmodem101 | 48000 | -62.14 | -51.46 | 5 | 0 |
 
-Ứng viên Spatial8k:21171tham số,40×20log-mel,16kHz,FFT512/Hann400/hop160,
-Slaney80–8000Hz,log(x+1e-6). Front-end causal-multi-event-v3 được mô tả ởREADME
-firmware; đây là đổi kiến trúc/front-end, không được gọi là chỉ nén baseline cũ.
+Cả hai tệp WAV 24 bit dài 3 giây giữ nguyên 24 bit cao của từng slot 32 bit.
+Mẫu thứ hai có tối đa 1 mẫu bằng 0 liên tiếp. Trong ba lượt kiểm tra dài
+trước đó, số mẫu bằng 0 thay đổi giữa các lượt. Chỉ có bộ đếm tổng cho các lượt
+này nên chưa xác định được nguyên nhân hay độ dài các đoạn yên lặng.
+Chênh lệch mức nền chưa đủ để kết luận về độ nhạy hoặc tỷ lệ tín hiệu trên nhiễu.
 
-- F32 gốc88384bytes; packed79287bytes (giảm10.29%). Giải nén đúng từng byte/SHA256.
-- Keras GPU float32 so với TFLite score lệch tối đa7.15e-7, không đổi nhãn.
-- Không có tensor int8/uint8/int16; PCM16/CRC/index thuộc vận chuyển dữ liệu.
-- Model SHA256: `24655c7e088bb3d4a420255a1b98ae7324bacd4315918c9a95ba896fdaf1ae31`.
+Trong lúc chip chạy 30 lần suy luận trên đặc trưng đã biết, bộ đếm tăng khoảng
+16006 mẫu/giây, trung bình 129.2 ms/lần suy luận.
+Bộ đếm cập nhật theo khối 256 mẫu. Cả hai lần thu đều không báo tràn DMA hay lỗi đọc.
+Dữ liệu nền được lưu riêng, không gán nhãn hoặc đưa vào tập huấn luyện.
 
-Trên18 trái test cũ: **14/18, macroF1=0.682222**, ngang baseline full cũ90428bytes.
-Mature chỉ2/5; premature1/1, overmature11/12. Ma trận theo hàng nhãn thật:
-`[[1,0,0],[1,2,2],[0,1,11]]`. Gộp mọi event theo recording/trái và lấy event đầu
-cho cùng số trái đúng; cross entropy lần lượt0.5320/0.5701. Chưa có bằng chứng
-chính xác hơn baseline hoặc robust với micro đích. Wilson95% cho14/18 là54.8–91.0%;
-cho2/5 là11.8–76.9%. Bộ18 trái đã bị dùng lại ở nghiên cứu trước, không độc lập mới.
+## Sáu bước tiếp quản phiên Antigravity
 
-Selection và epochs đã khóa trước khi mở test trong lượt này. Không chọn lại theo
-test. Lệnh export từ chối chạy lại ngay từ đầu nếu historical marker tồn tại, đã
-kiểm artifact không đổi khi bị từ chối. Baseline/artifacts/web giữ nguyên.
+1. Sao lưu đủ 16 MiB flash trước khi ghi bằng ROM `--no-stub`. SHA-256 của bản sao là
+   `adcfc6a51f33398c57669923d6618495f04325aa10400186e27f288e7b89222a`.
+2. So sánh 5 cấu hình qua 3 lượt chia nhóm theo trái. Chọn số epoch bằng tập
+   validation bên trong mỗi lượt. Giữ CAL040 và CAL041 trùng dữ liệu cùng nhóm.
+3. Chọn Spatial8k bằng dữ liệu phát triển, huấn luyện lại 4 epoch với seed 42.
+   Tệp float32 có 88,384 byte. Nén zlib còn 79,287 byte.
+   Giải nén khôi phục từng byte và chip kiểm tra SHA-256 khi khởi động.
+4. Biên dịch cho ESP32-S3 240 MHz, flash 16 MiB, OPI PSRAM 8 MiB. Dùng ESP-DSP
+   cho FFT. Trọng số và phép suy luận giữ float32.
+5. Nạp firmware qua COM5. Sau mỗi lần trong 3 lần reset độc lập, phát lại 54 bản ghi
+   với 156 sự kiện. Mọi nhãn sự kiện khớp PC. Sai lệch tuyệt đối lớn nhất
+   là 9.4031e-06 cho điểm dự đoán và 0.00056076 cho đặc trưng.
+6. Trên Windows/WSL, 33 kiểm thử pytest đạt. Đối chiếu C++ trên 327 bản ghi
+   phát triển với 948 sự kiện. Trên chip, kiểm tra CRC, NaN, im lặng, tràn hàng đợi,
+   nhầm mã trái, hủy và reset giữa phiên. Mô phỏng lỗi hash, giải nén và cấp phát
+   bộ nhớ để kiểm tra hành vi từ chối trả nhãn.
 
-| Candidate | Mean clean fruit macroF1 |15dB stress macroF1 |0.7clean+0.3stress | Epochs |
-|---|---:|---:|---:|---:|
-|Spatial8k|0.768398|0.721616|0.754363|4|
-|Spatial5k5|0.714745|0.787846|0.736676|7|
-|DS8k|0.685413|0.720641|0.695982|11|
-|Hybrid8k|0.668294|0.660150|0.665851|18|
-|Hybrid5k5|0.620411|0.637978|0.625681|7|
+## So với mô hình gốc
 
-Stress thêm ESC50 sau khi cắt event, không chứng minh onset trong tiếng ồn phòng.
-Data chỉ127 trái, mất cân bằng mạnh. Nhiều event/recording không tạo thêm trái độc
-lập. CV trước của Antigravity có duplicate chéo fold và holdout dùng để so nhiều
-kiến trúc; kết quả15/18 trước không phải xác nhận độc lập của model chọn.
+| Mô hình | Dung lượng trước nén | Đúng theo trái | Macro F1 |
+|---|---:|---:|---:|
+| Baseline float32 | 90.428 byte | 14/18 | 0,6822 |
+| Spatial8k float32 | 88.384 byte | 14/18 | 0,6822 |
 
-## Backup và trạng thái board thật
+Spatial8k có 21.171 tham số và đầu vào log-mel 40 × 20. Kiến trúc và cách xử lý
+âm thanh đã thay đổi so với baseline. Nén zlib chỉ thay đổi cách lưu Spatial8k.
+Tập 18 trái đã được dùng trong các nghiên cứu trước. Khoảng tin cậy Wilson 95%
+cho 14/18 là 54,8–91,0%, cho 2/5 là 11,8–76,9%.
 
-Backup Windows `C:\Users\Billy\CoCo-hardware-backups\esp32s3-com5-before-resume-20261214.bin`,
-16,777,216bytes, SHA256
-`adcfc6a51f33398c57669923d6618495f04325aa10400186e27f288e7b89222a`.
-Đã chép sang `Documents/CoCo-hardware-backups/` trên Mac và đối chiếu cùng SHA.
-ROM đọc mất1142s; source esptool đọc từng64bytes. Hai lỗi stub trước giữ trong log.
+Trên dữ liệu phát triển, macro F1 trung bình là 0.7684 khi sạch
+và 0.7216 khi thêm nhiễu ESC-50 ở 15 dB sau khi cắt sự kiện.
+Thử nghiệm này chưa đánh giá khả năng tìm thời điểm gõ trong phòng có nhiễu.
 
-Đúng ESP32-S3 QFN56 rev0.2, MACa4:cb:8f:e4:78:c8, COM5. Trước nạp, bảnghuge_app
-chỉ dùng4MiB đầu: app0=3MiB, SPIFFS896KiB. Bảng mới: app0/app1 mỗi4MiB,
-PCM8,257,536bytes và coredump64KiB, kết thúc đúng16MiB. NVS giữ nguyên.
+## Firmware và bộ nhớ
 
-Runtime đã đo (một boot thành công, chưa phải3 lần HIL đạt):
+Ứng dụng chiếm 726,864 byte trong mỗi vùng OTA 4 MiB khi cài đặt.
+SHA-256 của ứng dụng là `295fe7d921f7c8f2a6fe81d3aa8ba2167633386c032aa50decfffcf88a629a3e`.
+Bản đo chứa cả mô hình thô lẫn bản nén để thử sáu cách đặt bộ nhớ.
+Mặc định trọng số và vùng nhớ làm việc đều ở PSRAM để dành RAM nội cho DMA và USB.
 
-|Mục|Kết quả|
-|---|---|
-|Flash/PSRAM/CPU|16,777,216 /8,388,608bytes /240MHz|
-|Flash mode|enum0=QIO; bootloader DIO header theoArduino generated flash_args|
-|PSRAM mode|active qio_opi sdkconfig.h: OCT,80MHz (build/sdkconfig generic QUAD không phải header đang dùng)|
-|App partition/headroom|4,194,304 /3,499,120bytes|
-|App đang nạp|695184bytes, SHA `f397a5b9065ae3bc736a4b64885f7cec871390366f2f044fd1b4703e27b1d195`|
-|Tensor arena|PSRAM66352bytes thực dùng,131072bytes reserve; flash/internal init66348bytes|
-|Heap sau boot mặc định|RAM nội339196bytes,PSRAM7791700bytes|
-|Stack high water|6188, theoAPI Arduino/FreeRTOS; không suy là stack dùng toàn bộ|
-|Battery/micro|unknown /unconfigured|
+| Trọng số | Vùng nhớ làm việc | Số lần suy luận | Trung vị (µs) | p95 (µs) |
+|---|---|---:|---:|---:|
+|flash|internal|90|128133.0|128253|
+|flash|PSRAM|90|131252.0|131338|
+|PSRAM|internal|90|126767.5|126837|
+|PSRAM|PSRAM|90|129491.5|129553|
+|internal|internal|90|125701.5|125728|
+|internal|PSRAM|90|127618.0|127658|
 
-Heap/mode sẽ đổi khi tăng USB buffer ở bản sửa, nên đây không phải budget bản mới.
-Chưa có Invoke timing hay label parity trên board: FEAT đầu thất bại ở vận chuyển,
-không được thay bằng số đo PC hoặc timing int8 trước của Antigravity.
+## Thời gian xử lý các cửa sổ đã lưu
 
-## Bản sửa USB sẵn sàng để nạp
+| Cửa sổ | DSP (µs) | Suy luận (µs) | Tổng tính toán (µs) |
+|---|---:|---:|---:|
+|5|24302|646340|671517|
+|7|33904|904870|939914|
 
-- HWCDC RX/TX8192bytes; SDK mặc định256bytes.
-- Host gửi tối đa512bytes, chờ `ACK n` cumulative trước khối tiếp theo. CRC32 vẫn
-  kiểm toàn payload; ACK là flow control, không thay CRC hay ngưỡng score1e-4.
-- Log lỗi thêm số byte nhận/CRC thực để phân biệt mất gói và sai checksum.
-- Reset host nhảDTR trướcRTS; một boot sau sửa reset đã xác minhSPI_FAST_FLASH_BOOT.
-- App mới695376bytes, SHA256
-  `7c55cc0413185297cf9d7074ee81e5f2f0411cedf0eb72c2e20e1b5a6f57cd82`.
-- Artifact trong `artifacts/antigravity_resume/esp32/` là **bản mới chưa nạp**;
-  `flash_20261214.json` mô tả bản cũ đang nạp. Không nhầm hai hash.
+Đây là trung vị từ dữ liệu phát lại. Thời gian chờ người gõ nằm ngoài phép đo.
+Mỗi phiên kiểm tra chức năng dùng 3 bản ghi khác nhau của cùng một trái.
+Chế độ mặc định lưu tối đa 7 cửa sổ trong 22.400 byte PSRAM. Sau 5 lần gõ,
+nếu thiếu đồng thuận có thể thêm 2 lần mà vẫn giữ các điểm đã tính.
+Nếu vẫn chưa chắc chắn, trả về lớp −1. Các ngưỡng 0,65 cho điểm, 0,20 cho
+chênh lệch và 0,80 cho đồng thuận chưa được hiệu chuẩn với micro này.
 
-## Các kiểm tra đã đạt ngoài chip
+## Kế hoạch kiểm chứng trên trái thật
 
-C++ trên Windows/WSL:327 WAV development/948event có onset và waveform bit-exact
-với Python; feature maxerror0.000106812; score qua cùng TFLite maxerror0.00000190735,
-không đổi nhãn. Đây không phải đo ESP32. Kiểm null/NaN/silence và C++ cache state
-(ownership, duplicate, mixed fruit, overflow, reset, resume5→7, abstain) đạt.
-31 pytest gồm framing nhị phân có byte xuống dòng, CRC sai, payload ngắn, NaN,
-score delta nhỏ nhưng class đổi, cumulative ACK đúng/sai. `pytest_summary.json`
-và `raw_log_manifest.json` ghi hash log.
+Đường thu micro và đường phân loại bằng dữ liệu phát lại đã được kiểm tra riêng.
+Bước tiếp theo là kiểm tra phát hiện từng lần gõ từ bộ đệm với kích thích có
+thời điểm đã biết. Sau đó thu 5–7 lần gõ tay mỗi trái, ghi mã trái, phiên, thiết bị,
+vị trí gõ và nhãn độc lập. Chia nhóm theo trái trước khi huấn luyện. Chỉ dùng
+dữ liệu huấn luyện cho tăng cường và hiệu chuẩn. Chọn mô hình trên validation.
+Khóa tập kiểm tra mới và báo cáo riêng tỷ lệ từ chối, macro F1 và kết quả từng lớp.
 
-## Những bước còn lại sau chấp thuận
+## Tái lập và bằng chứng
 
-1. Giữ log hai lỗi, chuyển `hil-reset1` lỗi sang tên khác; nạp bản ACK đã build bằng
-   `scripts/flash_resume_windows.py` (tự kiểm backup/hash/MAC/partition trước ghi).
-2. Native Windows Python chạy `verify_resume_hil.py --port COM5 --fixtures
-   hil_fixtures.json.gz --output hil-reset1 --reset`. Model/float tolerance giữ nguyên.
-3. Nếu đạt: chạy reset2 với `--queue-before-reset` để kiểm bỏ phiên dang dở; reset3
-   độc lập. Mỗi lượt replay54 recording/156event, sáu memory placement×30Invoke,
-   fault injection,18 phiênmin3 và timing cache5/7. Không bịa timing nếu ô không cấp
-   phát được. Nếu chỉ một lỗi phần mềm mới, sửa có regression phù hợp.
-4. `scripts/report_resume_completion.py` chỉ chạy được khi đủ3 results đã đạt.
-   Cập nhật artifact/hash/report; commit riêng, bundle vềMac, push branch và xuất
-   mộtMD cùngZIPsource vàoWindowsDownloads.
+Xem `firmware/esp32s3_resume/I2S_INPUT.md` và `reports/antigravity_resume/`.
+Các tệp `hardware_summary.json`, `i2s_signal_analysis.json`, `i2s_recheck_20261215.json`
+và `raw_log_manifest.json` ghi chỉ số và mã kiểm tra. Hai tệp WAV giữ riêng trong
+Downloads trên Windows và Mac. Phần web và BLE nằm ngoài đợt kiểm tra này.
 
-Mặc định phiên5–7 lần gõ, cache22400bytes feature ởPSRAM; thiếu đồng thuận trả
-uncertain/class−1. Policy.65/.20/.80 chưa hiệu chuẩn micro. Min3 dành cho bài chức
-năng đúng3recording/trái. Các5/7window timing lưu sẵn không phải5/7 tiếng gõ tay
-độc lập, không tự nhân fixture thành dữ liệu thật. I2S/BLE chưa kiểm, không hỏi lại
-micro vì người dùng đã nói khỏi. Không có bằng chứng target-microphone accuracy.
-
-Tài liệu reviewA1–A9 trước nằm ở `reports/esp32s3_fullconfig/REPORT.md`; số đo cũ
-là lịch sử và không thay cho HIL ứng viên mới. Nhánh hiện tại
-`resume/antigravity-float32-20261213`; ML source canonical `/home/billy/CoCo`.
-MD/ZIP snapshot có source; raw data/checkpoint/backup không vàoGit.
+```sh
+cd /home/billy/CoCo
+CUDA_VISIBLE_DEVICES='' .venv/bin/python -m pytest -q
+.venv/bin/python scripts/audit_i2s_snapshot.py ../CoCo-training-cache/mic-20261215
+# Trên Windows, dùng đúng cổng hiện tại và firmware đã nạp để tạo ba bộ kết quả
+# python verify_resume_hil.py --port COM5 --fixtures hil_fixtures.json.gz --output hil-reset1 --reset
+# python verify_resume_hil.py --port COM5 --fixtures hil_fixtures.json.gz --output hil-reset2 --reset --queue-before-reset
+# python verify_resume_hil.py --port COM5 --fixtures hil_fixtures.json.gz --output hil-reset3 --reset
+# Tổng hợp lại trên WSL
+.venv/bin/python scripts/report_resume_completion.py
+```

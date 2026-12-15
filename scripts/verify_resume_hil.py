@@ -50,6 +50,8 @@ def main():
     client.s.reset_input_buffer();client.command('INFO');info=client.line();assert 'protocol=COCO_F32_3' in info and 'ready=1' in info
     if args.queue_before_reset:
         client.command('END 424242');assert client.line(allow_error=True)=='ERR finish'
+    c_mic={}
+    client.command('MICSTAT');c_mic['before']=parse(client.line());assert c_mic['before']['active']=='1'
     rows=[];bench=[];matrix=[];sessions=[];raw_records=[]
     for weight in range(3):
         for arena in range(2):
@@ -100,5 +102,6 @@ def main():
     for id,seq in [(2000,7),(2001,8)]:
         client.payload('ADD',id,base64.b64decode(all_events[0]['features']),seq);assert client.line(allow_error=True)=='ERR enqueue'
     client.command('CANCEL');assert client.line()=='OK CANCEL';expect('END 2000','ERR finish')
-    client.s.close();report={'status':'passed','info':info,'records':len(data['records']),'vectors':rows,'raw_records':raw_records,'memory_matrix':matrix,'benchmarks':bench,'sessions':sessions,'fault_results':fault_results,'cache_timings':cache_timings,'boot_log':boot,'independent_reset_performed':args.reset,'queued_session_discarded_by_hardware_reset':args.queue_before_reset,'physical_microphone_verified':False};(args.output/'results.json').write_text(json.dumps(report,indent=2)+'\n');print('HIL_PASSED',len(rows),'vectors',len(bench),'timings')
+    client.command('MICSTAT');c_mic['after']=parse(client.line());assert int(c_mic['after']['samples'])>int(c_mic['before']['samples']);assert int(c_mic['after']['dma_overflows'])==0 and int(c_mic['after']['read_errors'])==0
+    client.s.close();report={'status':'passed','info':info,'records':len(data['records']),'vectors':rows,'raw_records':raw_records,'memory_matrix':matrix,'benchmarks':bench,'sessions':sessions,'fault_results':fault_results,'cache_timings':cache_timings,'boot_log':boot,'independent_reset_performed':args.reset,'queued_session_discarded_by_hardware_reset':args.queue_before_reset,'physical_microphone_accuracy_verified':False,'continuous_i2s':c_mic};(args.output/'results.json').write_text(json.dumps(report,indent=2)+'\n');print('HIL_PASSED',len(rows),'vectors',len(bench),'timings')
 if __name__=='__main__':main()

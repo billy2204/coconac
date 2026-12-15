@@ -1,8 +1,8 @@
 {
-  "passed": 31,
+  "passed": 33,
   "warnings": 18,
-  "seconds": 18.39,
+  "seconds": 24.77,
   "command": "CUDA_VISIBLE_DEVICES='' .venv/bin/python -m pytest -q",
-  "log_sha256": "b495e23b63a0f714c05e9bacd61d0993ec50976477137885bcf7c2f5a975838d",
-  "scope": "Full Windows/WSL suite including framing, ACK flow control and strict label parity"
+  "log_sha256": "20463ba9b8a302d199129224ee7bfcec1d46550a36c5aaa9b01fcc2625676e90",
+  "scope": "WSL suite including C++ audio ring, USB ACK framing, WAV round trip, zero runs and CRC rejection"
 }

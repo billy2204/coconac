@@ -41,9 +41,10 @@
     "overmature"
   ],
   "aggregation": "mean within recording, then mean recordings per fruit",
-  "status": "historical_accuracy_gate_passed_pending_hardware_parity",
+  "status": "hardware_verified_replay_and_I2S_signal_not_real_fruit_accuracy_validated",
   "historical_test_opened_at_export": false,
   "historical_accuracy_gate_passed": true,
-  "hardware_state": "Boot/hash/config verified once; serial numeric replay pending USB ACK firmware reflash",
-  "proposed_usb_firmware_not_flashed": true
+  "hardware_state": "3 independent replay resets and continuous INMP441 capture verified",
+  "hardware_numeric_parity_passed": true,
+  "accuracy_improvement_over_old_baseline": false
 }

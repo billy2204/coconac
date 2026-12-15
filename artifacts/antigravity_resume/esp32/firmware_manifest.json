@@ -1,22 +1,32 @@
 {
-  "status": "built_and_unit_tested_pending_permission_to_retry_HIL",
-  "app_bytes": 695376,
-  "app_sha256": "7c55cc0413185297cf9d7074ee81e5f2f0411cedf0eb72c2e20e1b5a6f57cd82",
-  "currently_flashed_app_sha256": "f397a5b9065ae3bc736a4b64885f7cec871390366f2f044fd1b4703e27b1d195",
+  "status": "flashed_verified_replay_and_background_capture",
+  "app_bytes": 726864,
+  "app_sha256": "295fe7d921f7c8f2a6fe81d3aa8ba2167633386c032aa50decfffcf88a629a3e",
   "model_sha256": "24655c7e088bb3d4a420255a1b98ae7324bacd4315918c9a95ba896fdaf1ae31",
-  "changes": [
-    "HWCDC RX/TX8192bytes instead of default256",
-    "Binary payload at most512bytes outstanding; cumulative ACK per block",
-    "CRC/timeout logs include actual and expected byte count/checksum",
-    "USB reset releases DTR before toggling RTS"
-  ],
-  "tests_passed": 31,
-  "hardware_retry_attempts_before_pause": 2,
-  "failures": [
-    "First host reset held DTR asserted and boot did not complete; fixed in host client",
-    "Next boot/model init succeeded, but first3200-byte FEAT returned CRC/timeout"
-  ],
-  "prompt_rule": "One step failing twice requires asking the user; request pending",
-  "numeric_tolerance_unchanged": 0.0001,
-  "weights_unchanged": true
+  "precision": "float32",
+  "images": {
+    "boot_app0.bin": {
+      "bytes": 8192,
+      "sha256": "f94c5d786a7a8fab06ac5d10e33bf37711a6697636dc037559ea19cc410a17f0"
+    },
+    "esp32s3_resume.ino.bin": {
+      "bytes": 726864,
+      "sha256": "295fe7d921f7c8f2a6fe81d3aa8ba2167633386c032aa50decfffcf88a629a3e"
+    },
+    "esp32s3_resume.ino.bootloader.bin": {
+      "bytes": 19984,
+      "sha256": "b41be55ae9a52aeeb21645c51b86c14027f84c2c91bf67bee6aa0e1b15d18e8b"
+    },
+    "esp32s3_resume.ino.partitions.bin": {
+      "bytes": 3072,
+      "sha256": "26abc0117f7ff8dd62bb5ee95af5ff1c747bcfacc3c4f418063e31ccc4822673"
+    }
+  },
+  "framework": "Arduino-ESP32 3.3.10",
+  "FQBN": "esp32:esp32:esp32s3:CPUFreq=240,USBMode=hwcdc,CDCOnBoot=cdc,FlashSize=16M,PSRAM=opi,FlashMode=qio,PartitionScheme=custom",
+  "tests_passed": 33,
+  "independent_resets": 3,
+  "physical_fruit_accuracy_verified": false,
+  "microphone": "INMP441 left, 16000 Hz, 32-bit slots, BCLK 42, WS 40, DIN 41",
+  "evidence": "reports/antigravity_resume/hardware_summary.json"
 }

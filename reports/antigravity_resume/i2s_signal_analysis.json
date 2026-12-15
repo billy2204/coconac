@@ -1,0 +1,41 @@
+{
+  "source": "real INMP441/I2S signal capture on Windows COM5; background, no fruit",
+  "samples": 48000,
+  "seconds": 3.0,
+  "wav_subtype": "PCM_24",
+  "rms": 0.017692994326353073,
+  "rms_dbfs": -35.04397323511726,
+  "peak": 0.07421159744262695,
+  "peak_dbfs": -22.590564397988153,
+  "dc": -0.000212285274756141,
+  "clipped_samples": 0,
+  "zero_samples": 0,
+  "adjacent_equal_fraction": 6.250130211046063e-05,
+  "wav_matches_signed24_slot_shift8_exactly": true,
+  "dominant_spectral_bins_hz": [
+    148.4375,
+    140.625,
+    93.75,
+    101.5625,
+    54.6875
+  ],
+  "sample_rate_during_30_invoke": 16006.3523152321,
+  "dma_overflows": 0,
+  "read_errors": 0,
+  "concurrent_invoke_mean_us": 129173.63333333333,
+  "task_stack_free_raw": 2088,
+  "maturity_ground_truth": null,
+  "maturity_accuracy_evaluated": false,
+  "acoustic_tap_response_verified": false,
+  "capture_directory": "/mnt/c/Users/Billy/CoCo-mic-recordings/20261214-background",
+  "files": {
+    "capture.s32le": {
+      "bytes": 192000,
+      "sha256": "022a46d415b1eb5cc7c3ad5898ec8a5794bf9c7bedb286da1b0a3bd913f878c6"
+    },
+    "capture-24bit.wav": {
+      "bytes": 144044,
+      "sha256": "e3bcca698be49144be83b159b732a4103c4418588ca6ded6ff705be82326c654"
+    }
+  }
+}

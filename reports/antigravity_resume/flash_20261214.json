@@ -3,8 +3,8 @@
   "port": "COM5",
   "expected_mac": "a4:cb:8f:e4:78:c8",
   "backup_sha256": "adcfc6a51f33398c57669923d6618495f04325aa10400186e27f288e7b89222a",
-  "app_bytes": 695184,
-  "app_sha256": "f397a5b9065ae3bc736a4b64885f7cec871390366f2f044fd1b4703e27b1d195",
+  "app_bytes": 726864,
+  "app_sha256": "295fe7d921f7c8f2a6fe81d3aa8ba2167633386c032aa50decfffcf88a629a3e",
   "partitions": [
     [
       "nvs",
@@ -37,7 +37,7 @@
       65536
     ]
   ],
-  "flash_log_sha256": "9b94b2b546a17263cf50f2c9ad82d079a5271bfc70f0dca6c8eb90c582b5cca9",
+  "flash_log_sha256": "8c5366f0d43ce67e5c73a0353cb8c38e31f1ceb47e48cadf01b58d763ddabf2b",
   "configured_FlashMode": "qio (Arduino bootloader upload uses dio header per generated flash_args)",
-  "next": "runtime identity, numeric parity, three resets; not yet verified"
+  "verification": "Three resets passed. See hardware_summary.json and hil_reset1..3.json."
 }

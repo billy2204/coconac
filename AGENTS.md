@@ -4,3 +4,21 @@
 - Mac workspace is used to review and synchronize changes. Do not run training on the Mac.
 - Commit source changes and compact deployment artifacts on a dedicated branch so they can be pulled back to the Mac. Keep raw data, environments and training checkpoints out of Git.
 - Keep fruit groups disjoint, augment/calibrate only from train, select on validation, and report held-out test results honestly. Never substitute synthetic results for real-data evaluation.
+
+## ESP32-S3 audio hardware (confirmed 14 December2026)
+
+- Board identity: ESP32-S3 QFN56 rev0.2, MAC `a4:cb:8f:e4:78:c8`,16MiB flash,
+  8MiB OPI PSRAM,240MHz. HIL ran on Windows COM5. On 15 Dec 2026 the same board was on Mac `/dev/cu.usbmodem101`. Verify current
+  port/USBserial/MAC each session rather than assuming the port is unchanged.
+- INMP441-compatible I2S mic is now wired: VDD3.3V/GND; L/R=GND(left);
+  BCLK GPIO42,WS GPIO40,SD GPIO41. Do not ask again for those pins or mic model.
+- Actual framework Arduino-ESP323.3.10: use `ESP_I2S.h`, STD Philips/master/RX,
+  mono left32-bit slots at16000Hz. High24bits are signed audio, low8bits are not
+  valid payload. Keep model inference float32; audioPCM16/24 is not quantization.
+- `firmware/esp32s3_resume/audio_input.h` captures via DMA oncore0; model/session
+  owner stays oncore1. Raw30-second PSRAM ring is separate from7-window float cache.
+  Capture task must never write the interpreter or fruit-session feature cache.
+- User currently has no fruit and requested a signal test. Recordings are unlabeled;
+  do not turn model predictions into ground truth or claim fruit accuracy from them.
+  Raw samples stay outsideGit, currently `C:\Users\Billy\CoCo-mic-recordings`.
+  Evidence/spec: `reports/antigravity_resume/` and `firmware/esp32s3_resume/I2S_INPUT.md`.

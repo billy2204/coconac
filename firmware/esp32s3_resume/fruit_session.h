@@ -20,8 +20,9 @@ struct FruitResult {
   float scores[3];  // mean model scores, not calibrated correctness probability
   float agreement;
 };
-// Single-owner task API. The future I2S producer must queue immutable windows
-// to this owner; no simultaneous writes to session/interpreter are supported.
+// Single-owner feature/session API. I2S task owns only the raw PCM ring; it
+// never writes the feature cache or interpreter. Feature/session calls stay
+// on the model owner; simultaneous session/interpreter writes are unsupported.
 template <typename FeatureType>
 class TypedFruitSession {
  public:

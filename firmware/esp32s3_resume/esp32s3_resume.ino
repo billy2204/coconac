@@ -11,6 +11,7 @@
 #include "assets.h"
 #include "frontend.h"
 #include "fruit_session.h"
+#include "audio_input.h"
 using namespace coco_resume;
 constexpr unsigned kArena=128*1024;
 static tflite::MicroMutableOpResolver<14> resolver;
@@ -19,17 +20,20 @@ static uint8_t *weights=nullptr,*arena=nullptr;
 static RawWork* raw=nullptr;static MelWork* mel=nullptr;
 static float *window=nullptr,*features=nullptr;static uint8_t* transport=nullptr;
 static coco::FloatFruitSession* session=nullptr;
+static coco_audio::I2SInput microphone;
+static bool lastFeatureReady=false;
 static bool ready=false;static unsigned modeWeight=1,modeArena=1;
 static unsigned capabilities(unsigned mode){return (mode?MALLOC_CAP_SPIRAM:MALLOC_CAP_INTERNAL)|MALLOC_CAP_8BIT;}
 static bool finite(const float* x,unsigned n){if(!x)return false;for(unsigned i=0;i<n;++i)if(!std::isfinite(x[i]))return false;return true;}
 static uint32_t crc32(const uint8_t* p,unsigned n){uint32_t c=0xffffffff;for(unsigned i=0;i<n;++i){c^=p[i];for(unsigned j=0;j<8;++j)c=(c>>1)^((c&1)?0xedb88320:0);}return c^0xffffffff;}
 static bool receive(unsigned bytes,uint32_t crc){
+ lastFeatureReady=false;
  if(bytes>96000){Serial.println("ERR size");return false;}Serial.println("SEND");unsigned n=0;uint32_t begin=millis();
  while(n<bytes&&millis()-begin<15000){int available=Serial.available();if(available){unsigned take=std::min(unsigned(available),bytes-n);n+=Serial.readBytes(transport+n,take);if(n==bytes||n%512==0)Serial.printf("ACK %u\n",n);}else delay(1);}
  if(n!=bytes||crc32(transport,bytes)!=crc){Serial.printf("ERR transport_crc_or_timeout received=%u expected=%u crc=%08x expected_crc=%08x\n",n,bytes,crc32(transport,n),crc);return false;}return true;
 }
 static bool initialize(unsigned wm,unsigned am,unsigned fault=0){
- ready=false;if(kRawModelSize<1024){Serial.println("ERR placeholder_model");return false;}if(interpreter){delete interpreter;interpreter=nullptr;}heap_caps_free(weights);weights=nullptr;heap_caps_free(arena);arena=nullptr;
+ ready=false;lastFeatureReady=false;if(kRawModelSize<1024){Serial.println("ERR placeholder_model");return false;}if(interpreter){delete interpreter;interpreter=nullptr;}heap_caps_free(weights);weights=nullptr;heap_caps_free(arena);arena=nullptr;
  session->begin(0);const uint8_t* modelData=nullptr;
  if(wm==0)modelData=kModelRaw;
  else{
@@ -48,19 +52,36 @@ static bool invoke(const float* f,float scores[3],uint32_t& elapsed){
 }
 static bool result(unsigned id,unsigned event,unsigned onset,const float* f,unsigned dsp){float p[3];uint32_t us;if(!invoke(f,p,us)){Serial.println("ERR inference");return false;}Serial.printf("RESULT id=%u event=%u onset=%u dsp_us=%u invoke_us=%u p=%.9g,%.9g,%.9g\n",id,event,onset,dsp,us,p[0],p[1],p[2]);return true;}
 static void featureOutput(unsigned id,unsigned event,const float* f){Serial.printf("FEATURE id=%u event=%u crc=%08x bytes=3200\n",id,event,crc32((const uint8_t*)f,3200));Serial.write((const uint8_t*)f,3200);Serial.write(uint8_t(10));}
-static void info(){auto* p=esp_ota_get_running_partition();Serial.printf("INFO protocol=COCO_F32_3 chip=%s rev=%d efuse_mac_raw=%012llx flash=%u psram=%u cpu=%u flash_mode_enum=%u app_partition=%u app_bytes=%u headroom=%u internal_free=%u psram_free=%u stack_free=%u battery=unknown mic=unconfigured ready=%u\n",ESP.getChipModel(),ESP.getChipRevision(),(unsigned long long)ESP.getEfuseMac(),ESP.getFlashChipSize(),ESP.getPsramSize(),getCpuFrequencyMhz(),unsigned(ESP.getFlashChipMode()),p?unsigned(p->size):0,ESP.getSketchSize(),p?unsigned(p->size-ESP.getSketchSize()):0,heap_caps_get_free_size(MALLOC_CAP_INTERNAL),heap_caps_get_free_size(MALLOC_CAP_SPIRAM),unsigned(uxTaskGetStackHighWaterMark(nullptr)),ready);}
+static void info(){auto* p=esp_ota_get_running_partition();Serial.printf("INFO protocol=COCO_F32_3 chip=%s rev=%d efuse_mac_raw=%012llx flash=%u psram=%u cpu=%u flash_mode_enum=%u app_partition=%u app_bytes=%u headroom=%u internal_free=%u psram_free=%u stack_free=%u battery=unknown mic=%s ready=%u\n",ESP.getChipModel(),ESP.getChipRevision(),(unsigned long long)ESP.getEfuseMac(),ESP.getFlashChipSize(),ESP.getPsramSize(),getCpuFrequencyMhz(),unsigned(ESP.getFlashChipMode()),p?unsigned(p->size):0,ESP.getSketchSize(),p?unsigned(p->size-ESP.getSketchSize()):0,heap_caps_get_free_size(MALLOC_CAP_INTERNAL),heap_caps_get_free_size(MALLOC_CAP_SPIRAM),unsigned(uxTaskGetStackHighWaterMark(nullptr)),microphone.active()?"i2s_running":"i2s_configured_stopped",ready);}
+static void micStats(){auto s=microphone.stats();Serial.printf("MICSTAT active=%u rate=16000 slot_bits=32 payload_bits=24 channel=left philips=1 bclk=42 ws=40 din=41 rx_core=0 dma_desc=6 dma_frames=240 samples=%llu retained=%u capacity=%u blocks=%u read_errors=%u dma_events=%u dma_bytes=%u dma_overflows=%u warmup_left=%u zeros=%u clips=%u rms=%.9g dc=%.9g peak=%.9g task_stack_free=%u\n",s.active,(unsigned long long)s.samples,s.retained,coco_audio::I2SInput::kCapacity,s.blocks,s.read_errors,s.dma_events,s.dma_bytes,s.dma_overflows,s.warmup_left,s.zero_samples,s.clipped,s.rms,s.dc,s.peak,s.task_stack_free);}
+static void micRead(unsigned ms){
+ if(ms<20||ms>30000){Serial.println("ERR mic_duration");return;}unsigned n=ms*16,bytes=n*4;int32_t* buffer=(int32_t*)heap_caps_malloc(bytes,MALLOC_CAP_SPIRAM|MALLOC_CAP_8BIT);if(!buffer){Serial.println("ERR mic_snapshot_alloc");return;}uint64_t first=0;
+ if(!microphone.latest(n,buffer,first)){heap_caps_free(buffer);Serial.println("ERR mic_not_enough_samples");return;}
+ Serial.printf("AUDIO format=s32le rate=16000 payload_bits=24 shift=8 frames=%u first=%llu bytes=%u crc=%08x\n",n,(unsigned long long)first,bytes,crc32((const uint8_t*)buffer,bytes));unsigned sent=0;uint32_t begin=millis();
+ while(sent<bytes&&millis()-begin<15000){unsigned chunk=std::min(1024u,bytes-sent);size_t wrote=Serial.write(((const uint8_t*)buffer)+sent,chunk);sent+=wrote;if(!wrote)delay(1);}heap_caps_free(buffer);Serial.write(uint8_t(10));Serial.printf("AUDIO_DONE sent=%u expected=%u\n",sent,bytes);
+}
 void setup(){
  size_t rx=Serial.setRxBufferSize(8192),tx=Serial.setTxBufferSize(8192);Serial.begin(115200);Serial.setTimeout(1000);delay(1800);setCpuFrequencyMhz(240);if(!rx||!tx){Serial.println("ERR usb_buffer_alloc");return;}
  raw=(RawWork*)heap_caps_malloc(sizeof(RawWork),capabilities(1));mel=(MelWork*)heap_caps_aligned_alloc(16,sizeof(MelWork),capabilities(0));window=(float*)heap_caps_malloc(12800,capabilities(1));features=(float*)heap_caps_malloc(3200,capabilities(1));transport=(uint8_t*)heap_caps_malloc(96000,capabilities(1));void* cache=heap_caps_malloc(sizeof(coco::FloatFruitSession),capabilities(1));if(!raw||!mel||!window||!features||!transport||!cache||!initDsp()){Serial.println("ERR startup_alloc_dsp");return;}session=new(cache)coco::FloatFruitSession();
- resolver.AddMul();resolver.AddAdd();resolver.AddConv2D();resolver.AddDepthwiseConv2D();resolver.AddMaxPool2D();resolver.AddAveragePool2D();resolver.AddReshape();resolver.AddFullyConnected();resolver.AddSoftmax();resolver.AddMean();resolver.AddShape();resolver.AddStridedSlice();resolver.AddPack();resolver.AddRelu();initialize(1,1);info();Serial.println("READY");
+ resolver.AddMul();resolver.AddAdd();resolver.AddConv2D();resolver.AddDepthwiseConv2D();resolver.AddMaxPool2D();resolver.AddAveragePool2D();resolver.AddReshape();resolver.AddFullyConnected();resolver.AddSoftmax();resolver.AddMean();resolver.AddShape();resolver.AddStridedSlice();resolver.AddPack();resolver.AddRelu();initialize(1,1);if(!microphone.start())Serial.println("MIC_UNAVAILABLE");info();Serial.println("READY");
 }
 void loop(){
  if(!Serial.available()){delay(1);return;}String line=Serial.readStringUntil('\n');line.trim();unsigned id=0,n=0,crc=0,seq=0;
  if(line=="INFO"){info();return;}
+ if(line=="MIC START"){Serial.println(microphone.start()?"OK MIC_START":"ERR mic_start");return;}
+ if(line=="MIC STOP"){Serial.println(microphone.stop()?"OK MIC_STOP":"ERR mic_stop");return;}
+ if(line=="MICSTAT"){micStats();return;}
+ if(sscanf(line.c_str(),"MIC READ %u",&n)==1){micRead(n);return;}
  if(line=="FAULT HASH"||line=="FAULT ZLIB"||line=="FAULT ALLOC"){if(!session){Serial.println("ERR startup_failed");return;}initialize(1,1,line=="FAULT HASH"?1:line=="FAULT ZLIB"?2:3);return;}
  if(line.startsWith("MEM ")){if(!session){Serial.println("ERR startup_failed");return;}unsigned w=0,a=0;if(sscanf(line.c_str(),"MEM %u %u",&w,&a)==2&&w<=2&&a<=1)initialize(w,a);else Serial.println("ERR memory_mode");return;}
  if(!ready){Serial.println("ERR not_ready");return;}
- if(sscanf(line.c_str(),"FEAT %u %u %x",&id,&n,&crc)==3&&n==3200){if(receive(n,crc))result(id,0,0,(float*)transport,0);return;}
+ if(sscanf(line.c_str(),"MIC BENCH %u",&n)==1&&n>=1&&n<=60){
+  if(!lastFeatureReady){Serial.println("ERR mic_bench_needs_feature");return;}auto before=microphone.stats();uint64_t begin=esp_timer_get_time();unsigned sum=0;float scores[3]={};
+  for(unsigned i=0;i<n;++i){uint32_t us;if(!invoke(features,scores,us)){Serial.println("ERR mic_bench_inference");return;}sum+=us;if(i%4==3)delay(1);}
+  unsigned wall=esp_timer_get_time()-begin;auto after=microphone.stats();Serial.printf("MICBENCH n=%u invoke_us=%u wall_us=%u samples_before=%llu samples_after=%llu dma_overflows_before=%u dma_overflows_after=%u read_errors_before=%u read_errors_after=%u p=%.9g,%.9g,%.9g\n",n,sum,wall,(unsigned long long)before.samples,(unsigned long long)after.samples,before.dma_overflows,after.dma_overflows,before.read_errors,after.read_errors,scores[0],scores[1],scores[2]);return;
+ }
+
+ if(sscanf(line.c_str(),"FEAT %u %u %x",&id,&n,&crc)==3&&n==3200){if(receive(n,crc)){if(!finite((float*)transport,800)){Serial.println("ERR inference");return;}memcpy(features,transport,3200);lastFeatureReady=true;result(id,0,0,features,0);}return;}
  if(sscanf(line.c_str(),"CUT %u %u %x",&id,&n,&crc)==3&&n==12800){if(!receive(n,crc))return;int64_t start=esp_timer_get_time();if(!logMel((float*)transport,features,*mel)){Serial.println("ERR cut_signal");return;}unsigned ds=esp_timer_get_time()-start;featureOutput(id,0,features);result(id,0,0,features,ds);return;}
  if(sscanf(line.c_str(),"RAW %u %u %x",&id,&n,&crc)==3&&n>=160&&n<=96000&&n%2==0){if(!receive(n,crc))return;unsigned onsets[4];int64_t start=esp_timer_get_time();unsigned count=detect((int16_t*)transport,n/2,onsets,*raw);unsigned detection=esp_timer_get_time()-start;if(!count){Serial.println("ERR no_signal");return;}for(unsigned i=0;i<count;++i){start=esp_timer_get_time();if(!cut(*raw,n/2,onsets[i],window)||!logMel(window,features,*mel)){Serial.println("ERR raw_dsp");return;}unsigned ds=esp_timer_get_time()-start;featureOutput(id,i,features);if(!result(id,i,onsets[i],features,ds+detection))return;}Serial.printf("DONE id=%u events=%u detect_us=%u\n",id,count,detection);return;}
  if(sscanf(line.c_str(),"BEGIN_TEST %u",&id)==1){coco::FruitPolicy policy;policy.min_taps=3;session=new(session)coco::FloatFruitSession(policy);session->begin(id);Serial.println("OK BEGIN_TEST min_taps=3 fixture_only");return;}

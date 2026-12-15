@@ -4,7 +4,7 @@ import base64,hashlib,json,struct,subprocess
 R=Path('reports/antigravity_resume');C=Path('/home/billy/CoCo-training-cache/antigravity-resume-20261213');B=Path('/mnt/c/Users/Billy/CoCo-resume/build')
 def ps(command,name):
     command="$ProgressPreference='SilentlyContinue'; Set-Location $env:USERPROFILE; "+command
-    r=subprocess.run(['powershell.exe','-NoProfile','-EncodedCommand',base64.b64encode(command.encode('utf-16le')).decode()],capture_output=True,text=True)
+    r=subprocess.run(['powershell.exe','-NoProfile','-EncodedCommand',base64.b64encode(command.encode('utf-16le')).decode()],capture_output=True,text=True,stdin=subprocess.DEVNULL)
     text=r.stdout+r.stderr;(C/name).write_text(text);print(text[-4500:]);assert r.returncode==0,(name,r.returncode);return text
 backup=json.loads((R/'hardware_backup_20261214.json').read_text());p=Path('/mnt/c/Users/Billy/CoCo-hardware-backups/esp32s3-com5-before-resume-20261214.bin');assert p.stat().st_size==16777216 and hashlib.sha256(p.read_bytes()).hexdigest()==backup['sha256']
 app=B/'esp32s3_resume.ino.bin';assert 1024<app.stat().st_size<4194304

@@ -1,7 +1,9 @@
 # Float32 takeover firmware
 
 Experimental serial replay firmware for ESP32-S3 QFN56 rev0.2, 16MiB flash,
-8MiB OPI PSRAM and 240MHz. No target microphone or BLE delivery is tested here.
+8MiB OPI PSRAM and 240MHz. INMP441 input is implemented in `audio_input.h`;
+see `I2S_INPUT.md` for GPIO42/40/41, DMA ownership and actual signal measurements.
+BLE delivery is not tested here.
 Existing firmware, web and UUIDs remain in their original directories.
 
 The detector is **causal-multi-event-v3**, rather than the former approximate
@@ -55,7 +57,7 @@ through this protocol.
 
 Consensus thresholds .65 score/.20 margin/.80 agreement are engineering defaults,
 not calibrated correctness probabilities. Inference/CRC/NaN/allocation/hash errors
-emit ERR with no classification. No I2S pins or radio are configured.
+emit ERR with no classification. I2S is configured for the user-supplied pins and starts at boot; no radio is configured.
 
 Generate fixtures and run the native Windows client only after the firmware has
 been built and flashed following a valid current full16MiB backup:
@@ -94,5 +96,5 @@ features, silent CUT/RAW, wrong fruit/duplicate/overflow and cancel commands.
 runs replay. Run it three times for independent-reset evidence. An allocation
 failure in a memory-matrix cell is explicitly recorded as unsupported, with no
 fabricated timing. Do not treat the six-cell matrix as fully measured if any
-cell cannot allocate. Reset-during-session and RESUME correctness are covered by
-the C++ state tests; the default independent-reset hardware test starts empty.
+cell cannot allocate. RESUME correctness is covered by C++ state tests; reset2 additionally arms a
+queued session before hardware reset and checks that it cannot be finished afterward.

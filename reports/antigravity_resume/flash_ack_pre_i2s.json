@@ -1,0 +1,43 @@
+{
+  "flashed": true,
+  "port": "COM5",
+  "expected_mac": "a4:cb:8f:e4:78:c8",
+  "backup_sha256": "adcfc6a51f33398c57669923d6618495f04325aa10400186e27f288e7b89222a",
+  "app_bytes": 695376,
+  "app_sha256": "7c55cc0413185297cf9d7074ee81e5f2f0411cedf0eb72c2e20e1b5a6f57cd82",
+  "partitions": [
+    [
+      "nvs",
+      36864,
+      20480
+    ],
+    [
+      "otadata",
+      57344,
+      8192
+    ],
+    [
+      "app0",
+      65536,
+      4194304
+    ],
+    [
+      "app1",
+      4259840,
+      4194304
+    ],
+    [
+      "pcmdata",
+      8454144,
+      8257536
+    ],
+    [
+      "coredump",
+      16711680,
+      65536
+    ]
+  ],
+  "flash_log_sha256": "5249c3bb97c212ca0ea0c81468648e089bfb98b8a7647914158727ff7aac0d0f",
+  "configured_FlashMode": "qio (Arduino bootloader upload uses dio header per generated flash_args)",
+  "next": "runtime identity, numeric parity, three resets; not yet verified"
+}

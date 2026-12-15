@@ -1,0 +1,708 @@
+{
+  "device": "ESP32-S3 rev0.2 a4:cb:8f:e4:78:c8, Windows COM5",
+  "independent_resets": 3,
+  "recordings_per_reset": 54,
+  "event_windows_per_reset": 156,
+  "score_max_error": 9.403099792471004e-06,
+  "feature_max_error": 0.000560760498046875,
+  "all_event_labels_match_pc": true,
+  "scope": "PCM replay numeric parity, not acoustic accuracy",
+  "memory_matrix": [
+    {
+      "weights": "flash",
+      "arena": "internal",
+      "status": "measured",
+      "runs": [
+        {
+          "status": "measured",
+          "weight_mode": "0",
+          "arena_mode": "0",
+          "arena_used": "66356",
+          "arena_reserve": "131072",
+          "internal_free": "183924",
+          "psram_free": "6075220"
+        },
+        {
+          "status": "measured",
+          "weight_mode": "0",
+          "arena_mode": "0",
+          "arena_used": "66356",
+          "arena_reserve": "131072",
+          "internal_free": "183924",
+          "psram_free": "6075220"
+        },
+        {
+          "status": "measured",
+          "weight_mode": "0",
+          "arena_mode": "0",
+          "arena_used": "66356",
+          "arena_reserve": "131072",
+          "internal_free": "183924",
+          "psram_free": "6075220"
+        }
+      ],
+      "n": 90,
+      "median_us": 128133.0,
+      "p95_us": 128253,
+      "score_max_error": 5.964331051266925e-08
+    },
+    {
+      "weights": "flash",
+      "arena": "PSRAM",
+      "status": "measured",
+      "runs": [
+        {
+          "status": "measured",
+          "weight_mode": "0",
+          "arena_mode": "1",
+          "arena_used": "66352",
+          "arena_reserve": "131072",
+          "internal_free": "318864",
+          "psram_free": "5940048"
+        },
+        {
+          "status": "measured",
+          "weight_mode": "0",
+          "arena_mode": "1",
+          "arena_used": "66352",
+          "arena_reserve": "131072",
+          "internal_free": "318864",
+          "psram_free": "5940048"
+        },
+        {
+          "status": "measured",
+          "weight_mode": "0",
+          "arena_mode": "1",
+          "arena_used": "66352",
+          "arena_reserve": "131072",
+          "internal_free": "318864",
+          "psram_free": "5940048"
+        }
+      ],
+      "n": 90,
+      "median_us": 131252.0,
+      "p95_us": 131338,
+      "score_max_error": 5.964331051266925e-08
+    },
+    {
+      "weights": "PSRAM",
+      "arena": "internal",
+      "status": "measured",
+      "runs": [
+        {
+          "status": "measured",
+          "weight_mode": "1",
+          "arena_mode": "0",
+          "arena_used": "66356",
+          "arena_reserve": "131072",
+          "internal_free": "183692",
+          "psram_free": "5985104"
+        },
+        {
+          "status": "measured",
+          "weight_mode": "1",
+          "arena_mode": "0",
+          "arena_used": "66356",
+          "arena_reserve": "131072",
+          "internal_free": "183692",
+          "psram_free": "5985104"
+        },
+        {
+          "status": "measured",
+          "weight_mode": "1",
+          "arena_mode": "0",
+          "arena_used": "66356",
+          "arena_reserve": "131072",
+          "internal_free": "183692",
+          "psram_free": "5985104"
+        }
+      ],
+      "n": 90,
+      "median_us": 126767.5,
+      "p95_us": 126837,
+      "score_max_error": 5.964331051266925e-08
+    },
+    {
+      "weights": "PSRAM",
+      "arena": "PSRAM",
+      "status": "measured",
+      "runs": [
+        {
+          "status": "measured",
+          "weight_mode": "1",
+          "arena_mode": "1",
+          "arena_used": "66356",
+          "arena_reserve": "131072",
+          "internal_free": "318864",
+          "psram_free": "5849932"
+        },
+        {
+          "status": "measured",
+          "weight_mode": "1",
+          "arena_mode": "1",
+          "arena_used": "66356",
+          "arena_reserve": "131072",
+          "internal_free": "318864",
+          "psram_free": "5849932"
+        },
+        {
+          "status": "measured",
+          "weight_mode": "1",
+          "arena_mode": "1",
+          "arena_used": "66356",
+          "arena_reserve": "131072",
+          "internal_free": "318864",
+          "psram_free": "5849932"
+        }
+      ],
+      "n": 90,
+      "median_us": 129491.5,
+      "p95_us": 129553,
+      "score_max_error": 5.964331051266925e-08
+    },
+    {
+      "weights": "internal",
+      "arena": "internal",
+      "status": "measured",
+      "runs": [
+        {
+          "status": "measured",
+          "weight_mode": "2",
+          "arena_mode": "0",
+          "arena_used": "66352",
+          "arena_reserve": "131072",
+          "internal_free": "93576",
+          "psram_free": "6075220"
+        },
+        {
+          "status": "measured",
+          "weight_mode": "2",
+          "arena_mode": "0",
+          "arena_used": "66352",
+          "arena_reserve": "131072",
+          "internal_free": "93576",
+          "psram_free": "6075220"
+        },
+        {
+          "status": "measured",
+          "weight_mode": "2",
+          "arena_mode": "0",
+          "arena_used": "66352",
+          "arena_reserve": "131072",
+          "internal_free": "93576",
+          "psram_free": "6075220"
+        }
+      ],
+      "n": 90,
+      "median_us": 125701.5,
+      "p95_us": 125728,
+      "score_max_error": 5.964331051266925e-08
+    },
+    {
+      "weights": "internal",
+      "arena": "PSRAM",
+      "status": "measured",
+      "runs": [
+        {
+          "status": "measured",
+          "weight_mode": "2",
+          "arena_mode": "1",
+          "arena_used": "66352",
+          "arena_reserve": "131072",
+          "internal_free": "228748",
+          "psram_free": "5940048"
+        },
+        {
+          "status": "measured",
+          "weight_mode": "2",
+          "arena_mode": "1",
+          "arena_used": "66352",
+          "arena_reserve": "131072",
+          "internal_free": "228748",
+          "psram_free": "5940048"
+        },
+        {
+          "status": "measured",
+          "weight_mode": "2",
+          "arena_mode": "1",
+          "arena_used": "66352",
+          "arena_reserve": "131072",
+          "internal_free": "228748",
+          "psram_free": "5940048"
+        }
+      ],
+      "n": 90,
+      "median_us": 127618.0,
+      "p95_us": 127658,
+      "score_max_error": 5.964331051266925e-08
+    }
+  ],
+  "cache_sessions": [
+    {
+      "windows": 5,
+      "scope": "stored software fixtures; not independent physical hand taps",
+      "dsp": {
+        "n": 3,
+        "median_us": 24302,
+        "p95_us": 24331
+      },
+      "invoke": {
+        "n": 3,
+        "median_us": 646340,
+        "p95_us": 646540
+      },
+      "end_invoke_and_aggregation": {
+        "n": 3,
+        "median_us": 647186,
+        "p95_us": 647386
+      },
+      "total_compute": {
+        "n": 3,
+        "median_us": 671517,
+        "p95_us": 671600
+      }
+    },
+    {
+      "windows": 7,
+      "scope": "stored software fixtures; not independent physical hand taps",
+      "dsp": {
+        "n": 3,
+        "median_us": 33904,
+        "p95_us": 33935
+      },
+      "invoke": {
+        "n": 3,
+        "median_us": 904870,
+        "p95_us": 904965
+      },
+      "end_invoke_and_aggregation": {
+        "n": 3,
+        "median_us": 906010,
+        "p95_us": 906104
+      },
+      "total_compute": {
+        "n": 3,
+        "median_us": 939914,
+        "p95_us": 940039
+      }
+    }
+  ],
+  "raw_3s_processing": {
+    "detection": {
+      "n": 162,
+      "median_us": 25503.5,
+      "p95_us": 25657
+    },
+    "DSP_all_events": {
+      "n": 162,
+      "median_us": 44188.5,
+      "p95_us": 44358
+    },
+    "Invoke_all_events": {
+      "n": 162,
+      "median_us": 390890.0,
+      "p95_us": 391007
+    }
+  },
+  "info_after_reset": [
+    "INFO protocol=COCO_F32_3 chip=ESP32-S3 rev=2 efuse_mac_raw=c878e48fcba4 flash=16777216 psram=8388608 cpu=240 flash_mode_enum=0 app_partition=4194304 app_bytes=726864 headroom=3467440 internal_free=319128 psram_free=5849932 stack_free=6156 battery=unknown mic=i2s_running ready=1",
+    "INFO protocol=COCO_F32_3 chip=ESP32-S3 rev=2 efuse_mac_raw=c878e48fcba4 flash=16777216 psram=8388608 cpu=240 flash_mode_enum=0 app_partition=4194304 app_bytes=726864 headroom=3467440 internal_free=319128 psram_free=5849932 stack_free=6108 battery=unknown mic=i2s_running ready=1",
+    "INFO protocol=COCO_F32_3 chip=ESP32-S3 rev=2 efuse_mac_raw=c878e48fcba4 flash=16777216 psram=8388608 cpu=240 flash_mode_enum=0 app_partition=4194304 app_bytes=726864 headroom=3467440 internal_free=319128 psram_free=5849932 stack_free=6156 battery=unknown mic=i2s_running ready=1"
+  ],
+  "fault_tests_per_reset": [
+    [
+      {
+        "command": "FAULT HASH",
+        "response": "ERR model_hash"
+      },
+      {
+        "command": "FAULT ZLIB",
+        "response": "ERR decompress"
+      },
+      {
+        "command": "FAULT ALLOC",
+        "response": "ERR arena_alloc"
+      },
+      {
+        "command": "FEAT invalid payload",
+        "response": "ERR inference"
+      },
+      {
+        "command": "CUT invalid payload",
+        "response": "ERR cut_signal"
+      },
+      {
+        "command": "RAW invalid payload",
+        "response": "ERR no_signal"
+      },
+      {
+        "command": "ADD 1005 4 3200 cb7b98a6",
+        "response": "SEND"
+      },
+      {
+        "command": "ADD 1007 6 3200 cb7b98a6",
+        "response": "SEND"
+      },
+      {
+        "command": "END 2000",
+        "response": "ERR finish"
+      }
+    ],
+    [
+      {
+        "command": "FAULT HASH",
+        "response": "ERR model_hash"
+      },
+      {
+        "command": "FAULT ZLIB",
+        "response": "ERR decompress"
+      },
+      {
+        "command": "FAULT ALLOC",
+        "response": "ERR arena_alloc"
+      },
+      {
+        "command": "FEAT invalid payload",
+        "response": "ERR inference"
+      },
+      {
+        "command": "CUT invalid payload",
+        "response": "ERR cut_signal"
+      },
+      {
+        "command": "RAW invalid payload",
+        "response": "ERR no_signal"
+      },
+      {
+        "command": "ADD 1005 4 3200 cb7b98a6",
+        "response": "SEND"
+      },
+      {
+        "command": "ADD 1007 6 3200 cb7b98a6",
+        "response": "SEND"
+      },
+      {
+        "command": "END 2000",
+        "response": "ERR finish"
+      }
+    ],
+    [
+      {
+        "command": "FAULT HASH",
+        "response": "ERR model_hash"
+      },
+      {
+        "command": "FAULT ZLIB",
+        "response": "ERR decompress"
+      },
+      {
+        "command": "FAULT ALLOC",
+        "response": "ERR arena_alloc"
+      },
+      {
+        "command": "FEAT invalid payload",
+        "response": "ERR inference"
+      },
+      {
+        "command": "CUT invalid payload",
+        "response": "ERR cut_signal"
+      },
+      {
+        "command": "RAW invalid payload",
+        "response": "ERR no_signal"
+      },
+      {
+        "command": "ADD 1005 4 3200 cb7b98a6",
+        "response": "SEND"
+      },
+      {
+        "command": "ADD 1007 6 3200 cb7b98a6",
+        "response": "SEND"
+      },
+      {
+        "command": "END 2000",
+        "response": "ERR finish"
+      }
+    ]
+  ],
+  "continuous_i2s": [
+    {
+      "before": {
+        "active": "1",
+        "rate": "16000",
+        "slot_bits": "32",
+        "payload_bits": "24",
+        "channel": "left",
+        "philips": "1",
+        "bclk": "42",
+        "ws": "40",
+        "din": "41",
+        "rx_core": "0",
+        "dma_desc": "6",
+        "dma_frames": "240",
+        "samples": "0",
+        "retained": "0",
+        "capacity": "480000",
+        "blocks": "0",
+        "read_errors": "0",
+        "dma_events": "15",
+        "dma_bytes": "14400",
+        "dma_overflows": "0",
+        "warmup_left": "4416",
+        "zeros": "0",
+        "clips": "0",
+        "rms": "0",
+        "dc": "0",
+        "peak": "0",
+        "task_stack_free": "2088"
+      },
+      "after": {
+        "active": "1",
+        "rate": "16000",
+        "slot_bits": "32",
+        "payload_bits": "24",
+        "channel": "left",
+        "philips": "1",
+        "bclk": "42",
+        "ws": "40",
+        "din": "41",
+        "rx_core": "0",
+        "dma_desc": "6",
+        "dma_frames": "240",
+        "samples": "2312128",
+        "retained": "480000",
+        "capacity": "480000",
+        "blocks": "9032",
+        "read_errors": "0",
+        "dma_events": "9668",
+        "dma_bytes": "9281280",
+        "dma_overflows": "0",
+        "warmup_left": "0",
+        "zeros": "26490",
+        "clips": "0",
+        "rms": "0.00930293184",
+        "dc": "-0.00906657614",
+        "peak": "0.0124020576",
+        "task_stack_free": "2088"
+      }
+    },
+    {
+      "before": {
+        "active": "1",
+        "rate": "16000",
+        "slot_bits": "32",
+        "payload_bits": "24",
+        "channel": "left",
+        "philips": "1",
+        "bclk": "42",
+        "ws": "40",
+        "din": "41",
+        "rx_core": "0",
+        "dma_desc": "6",
+        "dma_frames": "240",
+        "samples": "0",
+        "retained": "0",
+        "capacity": "480000",
+        "blocks": "0",
+        "read_errors": "0",
+        "dma_events": "15",
+        "dma_bytes": "14400",
+        "dma_overflows": "0",
+        "warmup_left": "4416",
+        "zeros": "0",
+        "clips": "0",
+        "rms": "0",
+        "dc": "0",
+        "peak": "0",
+        "task_stack_free": "2088"
+      },
+      "after": {
+        "active": "1",
+        "rate": "16000",
+        "slot_bits": "32",
+        "payload_bits": "24",
+        "channel": "left",
+        "philips": "1",
+        "bclk": "42",
+        "ws": "40",
+        "din": "41",
+        "rx_core": "0",
+        "dma_desc": "6",
+        "dma_frames": "240",
+        "samples": "2314688",
+        "retained": "480000",
+        "capacity": "480000",
+        "blocks": "9042",
+        "read_errors": "0",
+        "dma_events": "9678",
+        "dma_bytes": "9290880",
+        "dma_overflows": "0",
+        "warmup_left": "0",
+        "zeros": "60148",
+        "clips": "0",
+        "rms": "0.0160774905",
+        "dc": "0.0110173319",
+        "peak": "0.0416874886",
+        "task_stack_free": "2088"
+      }
+    },
+    {
+      "before": {
+        "active": "1",
+        "rate": "16000",
+        "slot_bits": "32",
+        "payload_bits": "24",
+        "channel": "left",
+        "philips": "1",
+        "bclk": "42",
+        "ws": "40",
+        "din": "41",
+        "rx_core": "0",
+        "dma_desc": "6",
+        "dma_frames": "240",
+        "samples": "0",
+        "retained": "0",
+        "capacity": "480000",
+        "blocks": "0",
+        "read_errors": "0",
+        "dma_events": "15",
+        "dma_bytes": "14400",
+        "dma_overflows": "0",
+        "warmup_left": "4416",
+        "zeros": "0",
+        "clips": "0",
+        "rms": "0",
+        "dc": "0",
+        "peak": "0",
+        "task_stack_free": "2088"
+      },
+      "after": {
+        "active": "1",
+        "rate": "16000",
+        "slot_bits": "32",
+        "payload_bits": "24",
+        "channel": "left",
+        "philips": "1",
+        "bclk": "42",
+        "ws": "40",
+        "din": "41",
+        "rx_core": "0",
+        "dma_desc": "6",
+        "dma_frames": "240",
+        "samples": "2315456",
+        "retained": "480000",
+        "capacity": "480000",
+        "blocks": "9045",
+        "read_errors": "0",
+        "dma_events": "9682",
+        "dma_bytes": "9294720",
+        "dma_overflows": "0",
+        "warmup_left": "0",
+        "zeros": "92153",
+        "clips": "0",
+        "rms": "3.03903334e-06",
+        "dc": "4.71249223e-07",
+        "peak": "4.529953e-06",
+        "task_stack_free": "2088"
+      }
+    }
+  ],
+  "physical_signal_capture": {
+    "source": "real INMP441/I2S signal capture on Windows COM5; background, no fruit",
+    "samples": 48000,
+    "seconds": 3.0,
+    "wav_subtype": "PCM_24",
+    "rms": 0.017692994326353073,
+    "rms_dbfs": -35.04397323511726,
+    "peak": 0.07421159744262695,
+    "peak_dbfs": -22.590564397988153,
+    "dc": -0.000212285274756141,
+    "clipped_samples": 0,
+    "zero_samples": 0,
+    "adjacent_equal_fraction": 6.250130211046063e-05,
+    "wav_matches_signed24_slot_shift8_exactly": true,
+    "dominant_spectral_bins_hz": [
+      148.4375,
+      140.625,
+      93.75,
+      101.5625,
+      54.6875
+    ],
+    "sample_rate_during_30_invoke": 16006.3523152321,
+    "dma_overflows": 0,
+    "read_errors": 0,
+    "concurrent_invoke_mean_us": 129173.63333333333,
+    "task_stack_free_raw": 2088,
+    "maturity_ground_truth": null,
+    "maturity_accuracy_evaluated": false,
+    "acoustic_tap_response_verified": false,
+    "capture_directory": "/mnt/c/Users/Billy/CoCo-mic-recordings/20261214-background",
+    "files": {
+      "capture.s32le": {
+        "bytes": 192000,
+        "sha256": "022a46d415b1eb5cc7c3ad5898ec8a5794bf9c7bedb286da1b0a3bd913f878c6"
+      },
+      "capture-24bit.wav": {
+        "bytes": 144044,
+        "sha256": "e3bcca698be49144be83b159b732a4103c4418588ca6ded6ff705be82326c654"
+      }
+    }
+  },
+  "second_background_capture": {
+    "source": "INMP441, ESP32-S3 raw USB snapshot, background only",
+    "maturity_accuracy_evaluated": false,
+    "acoustic_tap_response_verified": false,
+    "header": {
+      "format": "s32le",
+      "rate": "16000",
+      "payload_bits": "24",
+      "shift": "8",
+      "frames": "48000",
+      "first": "3839040",
+      "bytes": "192000",
+      "crc": "2091ec21"
+    },
+    "final_counters": {
+      "active": "1",
+      "rate": "16000",
+      "slot_bits": "32",
+      "payload_bits": "24",
+      "channel": "left",
+      "philips": "1",
+      "bclk": "42",
+      "ws": "40",
+      "din": "41",
+      "rx_core": "0",
+      "dma_desc": "6",
+      "dma_frames": "240",
+      "samples": "3891136",
+      "retained": "480000",
+      "capacity": "480000",
+      "blocks": "15200",
+      "read_errors": "0",
+      "dma_events": "16247",
+      "dma_bytes": "15597120",
+      "dma_overflows": "0",
+      "warmup_left": "0",
+      "zeros": "205",
+      "clips": "0",
+      "rms": "0.00106495467",
+      "dc": "0.00100610685",
+      "peak": "0.00183701515",
+      "task_stack_free": "2088"
+    },
+    "crc32_verified": true,
+    "wav_round_trip_exact": true,
+    "samples": 48000,
+    "seconds": 3.0,
+    "rms_dbfs": -62.13560564708529,
+    "peak_dbfs": -51.45643807970005,
+    "dc": 0.00010561492542425792,
+    "clipped_samples": 0,
+    "zero_samples": 5,
+    "max_consecutive_zeros": 1,
+    "raw_sha256": "feaa52b9c492657c7ca6777a52c72f9c3fe10fbc35bbe183b75fa3d6a882ca59",
+    "wav_sha256": "3555abc87091cb40fe5ee56710c0bb8153dbd4070a6755119ce7d5995e8a9019",
+    "serial_log_sha256": "6fff1c258a56bd7f4c0dc2604a4ef8bb0040bff5a647beac84c38b910c22c833"
+  }
+}
