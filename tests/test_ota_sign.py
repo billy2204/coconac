@@ -45,7 +45,7 @@ def test_reject(image, release):
         ota_sign.sign(ec.generate_private_key(ec.SECP256R1()), image, release)
 
 
-@pytest.mark.parametrize('release', [2026121502, 2026121503])
+@pytest.mark.parametrize('release', [2026121502, 2026121503, 2026121505])
 def test_installed_release(release):
     root = Path(__file__).resolve().parents[1]
     blob = (root / f'artifacts/ota/CoCo-S3-{release}.ota.bin').read_bytes()

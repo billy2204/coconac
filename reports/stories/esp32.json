@@ -1,0 +1,70 @@
+{
+  "transport": "Mac localhost to USB to on-chip HTTP",
+  "matched_reference": true,
+  "samples": [
+    {
+      "prompt": "V:Xin chào",
+      "answer": "Chào bạn! Mình là CoCo. Bạn muốn hỏi gì?",
+      "output_tokens": 12,
+      "input_tokens": 4,
+      "ms": 713,
+      "first_ms": 160
+    },
+    {
+      "prompt": "V:Bạn là ai?",
+      "answer": "Mình là CoCo, một trợ lý nhỏ chạy ngay trên ESP32-S3.",
+      "output_tokens": 13,
+      "input_tokens": 5,
+      "ms": 802,
+      "first_ms": 200
+    },
+    {
+      "prompt": "V:Bạn đang chạy ở đâu?",
+      "answer": "Mình chạy ngay trên chip ESP32-S3. Máy tính chỉ chuyển tin nhắn.",
+      "output_tokens": 14,
+      "input_tokens": 7,
+      "ms": 933,
+      "first_ms": 280
+    },
+    {
+      "prompt": "V:Gõ dừa mấy lần?",
+      "answer": "Gõ tay 5 lần trên cùng một trái. Nếu chưa chắc, gõ thêm 2 lần.",
+      "output_tokens": 18,
+      "input_tokens": 6,
+      "ms": 1080,
+      "first_ms": 239
+    },
+    {
+      "prompt": "V:tôi muốn chạy LLM",
+      "answer": "Mô hình chat nhỏ đang chạy trực tiếp trên ESP32-S3.",
+      "output_tokens": 11,
+      "input_tokens": 6,
+      "ms": 747,
+      "first_ms": 238
+    },
+    {
+      "prompt": "V:viết code python xử lý âm thanh",
+      "answer": "Mình chưa biết câu này. Bạn thử hỏi về cách gõ dừa nhé.",
+      "output_tokens": 15,
+      "input_tokens": 3,
+      "ms": 815,
+      "first_ms": 122
+    },
+    {
+      "prompt": "A little cat",
+      "answer": " named Amy went to the park with her mom. Amy was very excited to see what was inside.",
+      "output_tokens": 38,
+      "input_tokens": 6,
+      "ms": 2010,
+      "first_ms": 240
+    },
+    {
+      "prompt": "V:Bạn đang chạy ở đâu?",
+      "answer": "Mình chạy ngay trên chip ESP32-S3. Máy tính chỉ chuyển tin nhắn.",
+      "output_tokens": 14,
+      "input_tokens": 7,
+      "ms": 932,
+      "first_ms": 278
+    }
+  ]
+}

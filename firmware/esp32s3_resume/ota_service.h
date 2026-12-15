@@ -69,12 +69,17 @@ static void restart(bool updater) {
   Serial.flush();
   ESP.restart();
 }
-static bool button() {
+static bool button(bool allowStory=false) {
   if(digitalRead(0)==LOW) {
     if(!held) held=millis();
     return false;
   }
-  bool requested=held && millis()-held>=3000;
+  uint32_t duration=held?millis()-held:0;
+  bool requested=duration>=3000;
+  if(allowStory && duration>=1000 && duration<2500) {
+    nextMode=0x53544f52;
+    Serial.flush();ESP.restart();
+  }
   held=0;
   return requested;
 }
@@ -236,7 +241,7 @@ static void bridge(unsigned bytes) {
 #endif
 static bool tick(bool idle) {
   if(!active) {
-    if(button() && idle) restart(true);
+    if(button(idle) && idle) restart(true);
     return false;
   }
   uint32_t due=rebootAt.load();

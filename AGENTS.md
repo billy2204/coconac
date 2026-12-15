@@ -52,3 +52,14 @@
   Live capture expires after 20 s. Waiting for more expires after 60 s.
 - Validation used 109 development fruits and cached out-of-fold predictions.
   Report abstention alongside conditional accuracy. No labeled live fruit yet.
+
+## On-device language demo · 2026-12-15
+
+- Release 2026121505 in app0, verified via USB on MAC a4:cb:8f:e4:78:c8.
+  App1 has 1504. For a new release increment COCO_RELEASE. Generate both
+  untracked weight sources per reports/stories/REPORT.md before compiling.
+- The measurement firmware remains the default after power-up. From idle,
+  hold BOOT for 1–2.5 seconds or send LM START for the language demo.
+  In chat, hold BOOT 3 seconds or send LM STOP to return. No mic in chat.
+  Keep Wi-Fi credentials private. No external inference. CoCo-VI is a small
+  domain demo. The 8 localhost USB trials do not verify direct Wi-Fi delivery.
