@@ -1,0 +1,10 @@
+{
+  "scope": "WSL C++ inference only, illustrative probes, not a validation set",
+  "turns": [
+    "Mình tên là Sophia\tChào Bình! Rất vui được gặp bạn.",
+    "Tên của mình là gì\tBạn tên là Bình.",
+    "Thủ đô của nước Pháp là gì?\tMình chưa biết câu này. Bạn thử hỏi về cách gõ dừa nhé.",
+    "Hôm nay mình hơi buồn\tMình đang nghe đây. Bạn muốn kể thêm không?",
+    "Cảm ơn nhé\tRất vui được giúp bạn!"
+  ]
+}

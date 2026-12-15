@@ -1,5 +1,5 @@
 """Loopback UI for an ESP32-S3. Use --wifi when connected to the board AP.
-USB mode only sends prompts to a board already in story mode. No model on host.
+USB mode only sends prompts to a board already in chat mode. No model on host.
 """
 
 import argparse
@@ -72,20 +72,20 @@ def via_usb(prompt):
     with serial.Serial(ports[0], 115200, timeout=12, write_timeout=2) as dev:
         dev.reset_input_buffer()
         dev.write(b"LM INFO\n")
-        if not dev.readline().startswith(b"LM READY Stories260K"):
+        if not dev.readline().startswith(b"LM READY CoCo-Chat"):
             raise OSError("Start LM mode")
         dev.write(b"LM GEN " + prompt + b"\n")
         yield from frames(dev)
 
 
 def frames(stream):
-    deadline = time.monotonic() + 32
+    deadline = time.monotonic() + 62
     for _ in range(61):
         line = stream.readline(128)
         if (
             time.monotonic() > deadline
             or not line.endswith(b"\n")
-            or line[:1] not in (b"T", b"D")
+            or line[:1] not in (b"T", b"D", b"P")
         ):
             raise OSError("Bad frame")
         yield line
@@ -124,7 +124,7 @@ class Handler(BaseHTTPRequestHandler):
         ):
             return self.send_error(403)
         size = self.headers.get("Content-Length", "")
-        if not size.isdigit() or len(size) > 3 or not 1 <= int(size) <= 160:
+        if not size.isdigit() or len(size) > 3 or not 1 <= int(size) <= 180:
             return self.send_error(400)
         self.connection.settimeout(5)
         data = self.rfile.read(int(size))
@@ -133,6 +133,8 @@ class Handler(BaseHTTPRequestHandler):
             or not data.strip()
             or any(c < 32 or c == 127 for c in data)
         ):
+            return self.send_error(400)
+        if len(data) > 160 and not (data.startswith(b"C") and data[17:18] == b":"):
             return self.send_error(400)
         try:
             data.decode("utf-8")

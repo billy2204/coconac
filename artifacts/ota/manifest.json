@@ -1,18 +1,18 @@
 {
-  "release": 2026121505,
-  "app_bytes": 3530160,
-  "app_sha256": "21f9d114f6b7d5ea4993250706da36fc8b061ebb12d526cd18e9348f3b3c8dca",
-  "package": "CoCo-S3-2026121505.ota.bin",
-  "package_bytes": 3530288,
-  "package_sha256": "0445f6a6d6fc1b58e8c2611db8cbdee12f8ce65fa3c5926a46033d2311906f5e",
-  "slot_at_verification": "app0",
-  "offset_at_verification": "0x10000",
+  "release": 2026121506,
+  "app_bytes": 3994784,
+  "app_sha256": "4853ba4cdbea1325d866c1e73c6ead60a393f9291d5cd32d451fae2a4b5b18c1",
+  "package": "CoCo-S3-2026121506.ota.bin",
+  "package_bytes": 3994912,
+  "package_sha256": "4a189e26a5704b76865e72f05ee257eee7a82f1515e04f9e05f4e7a61efdf463",
+  "slot_at_verification": "app1",
+  "offset_at_verification": "0x410000",
   "legacy_sha256": "44f73065c1051204211f5b8ceb00a27323da18be18eb585436cf9175f273f432",
   "spatial_sha256": "24655c7e088bb3d4a420255a1b98ae7324bacd4315918c9a95ba896fdaf1ae31",
   "precision": "float32",
   "language_models": [
-    "CoCo-VI",
-    "Stories260K"
+    "CoCo-Chat"
   ],
-  "parameters_each": 260032
+  "parameters_each": 1271424,
+  "language_storage": "float16"
 }

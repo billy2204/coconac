@@ -29,3 +29,4 @@ artifacts/improved/
 artifacts/cross_validated/
 /firmware/esp32s3_resume/stories_weights.cpp
 /firmware/esp32s3_resume/vi_weights.cpp
+/firmware/esp32s3_resume/chat_weights.cpp

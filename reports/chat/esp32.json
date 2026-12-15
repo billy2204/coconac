@@ -1,0 +1,96 @@
+{
+  "release": 2026121506,
+  "scope": "Functional demo only. Includes training topics. No held-out quality score.",
+  "transport": "localhost USB to ESP32-S3 HTTP loopback",
+  "cpu_mhz": 240,
+  "psram_bytes": 8388608,
+  "cache_bytes": 294912,
+  "free_psram_after": 2978384,
+  "cpp_reference_matches": 9,
+  "timing": "Device only, including generation and progress writes",
+  "median_ms": 1538,
+  "median_first_ms": 611,
+  "turns": [
+    {
+      "question": "bạn biết gì về đại học quốc gia HCM",
+      "answer": "ĐHQG-HCM là hệ thống đại học đa ngành, thành lập năm 1995, đào tạo và nghiên cứu khoa học.",
+      "tokens": 22,
+      "device_ms": 3443,
+      "first_token_ms": 1093,
+      "context_tokens": 11,
+      "session": 1
+    },
+    {
+      "question": "thành lập khi nào?",
+      "answer": "ĐHQG-HCM được thành lập ngày 27 tháng 1 năm 1995.",
+      "tokens": 11,
+      "device_ms": 1958,
+      "first_token_ms": 735,
+      "context_tokens": 40,
+      "session": 1
+    },
+    {
+      "question": "Tôi tên là An",
+      "answer": "Chào An! Rất vui được gặp bạn.",
+      "tokens": 9,
+      "device_ms": 1532,
+      "first_token_ms": 595,
+      "context_tokens": 6,
+      "session": 2
+    },
+    {
+      "question": "Tôi tên gì?",
+      "answer": "Bạn tên là An.",
+      "tokens": 5,
+      "device_ms": 1145,
+      "first_token_ms": 611,
+      "context_tokens": 21,
+      "session": 2
+    },
+    {
+      "question": "Tôi tên gì?",
+      "answer": "Mình chưa biết tên bạn. Bạn tên gì?",
+      "tokens": 10,
+      "device_ms": 1538,
+      "first_token_ms": 499,
+      "context_tokens": 5,
+      "session": 3
+    },
+    {
+      "question": "Mình thích màu đỏ",
+      "answer": "Màu đỏ đẹp đấy!",
+      "tokens": 5,
+      "device_ms": 1120,
+      "first_token_ms": 599,
+      "context_tokens": 6,
+      "session": 4
+    },
+    {
+      "question": "mình thích màu nào",
+      "answer": "Bạn thích màu đỏ.",
+      "tokens": 5,
+      "device_ms": 1238,
+      "first_token_ms": 707,
+      "context_tokens": 18,
+      "session": 4
+    },
+    {
+      "question": "Gõ dừa mấy lần?",
+      "answer": "Gõ tay 5 lần trên cùng một trái. Nếu chưa chắc, gõ thêm 2 lần.",
+      "tokens": 18,
+      "device_ms": 2493,
+      "first_token_ms": 596,
+      "context_tokens": 6,
+      "session": 5
+    },
+    {
+      "question": "cách nhau bao lâu",
+      "answer": "Mỗi lần gõ nên cách nhau khoảng 0,7 giây.",
+      "tokens": 10,
+      "device_ms": 1823,
+      "first_token_ms": 727,
+      "context_tokens": 31,
+      "session": 5
+    }
+  ]
+}

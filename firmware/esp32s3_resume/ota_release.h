@@ -1,2 +1,2 @@
 #pragma once
-#define COCO_RELEASE 2026121505
+#define COCO_RELEASE 2026121506

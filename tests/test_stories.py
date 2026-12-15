@@ -1,93 +1,24 @@
 from io import BytesIO
-from pathlib import Path
 import subprocess
-
 import pytest
-
-from scripts.prepare_stories import export
 from scripts.stories_local import frames
+from scripts.restore_chat import restore
 
 
 def test_lm_frames():
-    assert list(frames(BytesIO(b"T cat\nD1 70 68 3\n"))) == [
-        b"T cat\n",
-        b"D1 70 68 3\n",
-    ]
+    expected = [b"P1\n", b"T chao\n", b"D1 70 68 3\n"]
+    assert list(frames(BytesIO(b"".join(expected)))) == expected
     for wire in (b"", b"T half", b"ERR generate\n", b"T partial\n"):
         with pytest.raises(OSError):
             list(frames(BytesIO(wire)))
 
 
-def test_lm_weights_tamper(tmp_path):
-    (tmp_path / "stories260K.bin").write_bytes(b"bad")
-    with pytest.raises(ValueError):
-        export(tmp_path, tmp_path / "bad.cpp")
-
-
-def test_stories_reference(tmp_path):
-    cache = Path("../CoCo-training-cache/s3-lm")
-    if not all((cache / name).exists() for name in ("stories260K.bin", "tok512.bin")):
-        pytest.skip("Use scripts/prepare_stories.py to cache Stories260K first")
-    cpp = tmp_path / "stories_weights.cpp"
-    export(cache, cpp)
-    exe = tmp_path / "stories"
-    subprocess.run(
-        [
-            "g++",
-            "-std=c++17",
-            "-O2",
-            "-ffp-contract=off",
-            "-Ifirmware/esp32s3_resume",
-            "tests/firmware/stories_test.cpp",
-            str(cpp),
-            "-o",
-            str(exe),
-        ],
-        check=True,
-    )
-    prompts = [
-        "Once upon a time",
-        "A little cat",
-        "One day, Tom",
-        "There was a small robot",
-        "A blue bird",
-    ]
-    results = subprocess.check_output(
-        [str(exe), *prompts, prompts[0]], text=True
-    ).splitlines()
-    assert len(results) == 6 and results[-1] == results[0]
-    for output, prefix in zip(results, prompts):
-        assert output.startswith(prefix) and len(output) > len(prefix)
-    assert (
-        results[0]
-        == "Once upon a time, there was a little girl named Lily. She loved to play outside in the park."
-    )
-    if (cache / "reference").exists():
-        for output, prefix in zip(results, prompts):
-            ref = subprocess.check_output(
-                [
-                    str(cache / "reference"),
-                    str(cache / "stories260K.bin"),
-                    "-z",
-                    str(cache / "tok512.bin"),
-                    "-t",
-                    "0",
-                    "-i",
-                    prefix,
-                    "-n",
-                    "78",
-                ],
-                text=True,
-            )
-            assert ref.startswith(output)
-
-
-def test_coco_vi_inference(tmp_path):
-    from scripts.restore_stories_vi import restore
-
-    cpp = tmp_path / "vi_weights.cpp"
+@pytest.fixture(scope="module")
+def ask(tmp_path_factory):
+    tmp = tmp_path_factory.mktemp("chat")
+    cpp = tmp / "chat_weights.cpp"
     restore(cpp)
-    exe = tmp_path / "vi"
+    exe = tmp / "test-chat"
     subprocess.run(
         [
             "g++",
@@ -102,17 +33,49 @@ def test_coco_vi_inference(tmp_path):
         ],
         check=True,
     )
-    prompts = [
-        "Bạn đang chạy ở đâu?",
-        "Xin chào!",
+
+    def run(*args):
+        lines = subprocess.check_output([str(exe), *args], text=True).splitlines()
+        return [s.split("\t", 1)[1] for s in lines]
+
+    return run
+
+
+def test_conversation_context(ask):
+    r = ask(
+        "Tôi tên là An",
+        "Tôi tên gì?",
+        "--",
+        "Tôi tên là Minh",
+        "Tôi tên gì?",
+        "--",
+        "Tôi tên gì?",
+    )
+    assert r[1] == "Bạn tên là An." and r[3] == "Bạn tên là Minh."
+    assert "chưa biết" in r[4]
+
+
+def test_follow_up(ask):
+    r = ask(
+        "bạn biết gì về đại học quốc gia HCM",
+        "thành lập khi nào?",
+        "--",
         "Gõ dừa mấy lần?",
-        "xin chao",
-        "zzzz",
-        "Bạn đang chạy ở đâu?",
-    ]
-    rows = subprocess.check_output([str(exe), *prompts], text=True).splitlines()
-    assert len(rows) == len(prompts)
-    answers = [row.split("\t", 1)[1] for row in rows]
-    assert answers[0] == answers[-1] and "ESP32-S3" in answers[0]
-    assert answers[1] == answers[3]
-    assert "5 lần" in answers[2] and "chưa biết" in answers[4]
+        "cách nhau bao lâu",
+    )
+    assert "1995" in r[0] and "27 tháng 1 năm 1995" in r[1]
+    assert "5 lần" in r[2] and "0,7 giây" in r[3]
+
+
+def test_bad_input(ask):
+    r = ask("a" * 32, "xin " * 18 + "xin", "Xin chào")
+    assert r[:2] == ["[error -1]", "[error -1]"]
+    assert "CoCo" in r[2]
+
+
+def test_prefix_cache_and_window_shift(ask):
+    questions = ["Tôi tên là An", "Tôi tên gì?", "Mình tên là Minh", "Tôi tên gì?"]
+    warm = ask(*questions)
+    cold = ask(*[arg for question in questions for arg in ("--cold", question)])
+    assert warm == cold
+    assert warm[1] == "Bạn tên là An." and warm[3] == "Bạn tên là Minh."

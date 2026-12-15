@@ -1,10 +1,7 @@
 #pragma once
 #include "stories.h"
 namespace tiny {
-extern const float viWeights[260032];
-extern const char *const viWords[512];
-extern const int viStart,viEnd;
-constexpr size_t WireLimit=160;
+constexpr size_t WireLimit=180;
 
 // Normalize Vietnamese diacritics for the prompt vocabulary only.
 inline char fold(const unsigned char *&p) {
@@ -56,24 +53,38 @@ inline bool encodeVi(Context& ctx,const char *input) {
   return true;
 }
 
-// Causal generation, no table of responses or intent-to-answer mapping.
+// Only commit complete turns. Isolate tabs by a random client identifier.
+// Reuse the previous KV prefix when its positions remain unchanged.
 template<class Sink,class Yield>
-int chat(Context& ctx,const char *input,Sink send,Yield pause) {
-  if(!ctx.cache || !encodeVi(ctx,input)) return -1;
-  int n=0,token=1;
-  for(int pos=0;pos<40;pos++) {
+int chat(Context& ctx,uint64_t client,const char *input,Sink send,Yield pause) {
+  if(!ctx.cache || !ctx.model || !encodeVi(ctx,input)) return -1;
+  const int base=client && client==ctx.client?ctx.prior:0;
+  if(base+ctx.length+26>T) return -1;
+  memmove(ctx.tokens+base,ctx.tokens,sizeof(uint16_t)*ctx.length);
+  memcpy(ctx.tokens,ctx.previous,sizeof(uint16_t)*base);
+  ctx.length+=base;
+  int start=base?ctx.reused:0;
+  ctx.reused=0;
+  int n=0;
+  for(int pos=start;pos<ctx.length+24;pos++) {
     bool predict=pos+1>=ctx.length;
-    int next=ctx.step(token,pos,predict,viWeights);
+    int next=ctx.step(ctx.tokens[pos],pos,predict);
     pause();
-    if(!predict){token=ctx.tokens[pos+1];continue;}
-    if(next==2) break;
+    if(!predict) continue;
+    if(next==2 || n==24) break;
     if(next<viStart || next>=viEnd) return -1;
     const char *word=viWords[next];
     char piece[48];
     int len=snprintf(piece,sizeof piece,"%s%s",n && !strchr(".,?!",word[0])?" ":"",word);
     if(len<=0 || size_t(len)>=sizeof piece || !send(piece)) return -2;
-    token=next;++n;
+    ctx.tokens[ctx.length+n++]=next;
   }
+  if(n==0) return -1;
+  ctx.tokens[ctx.length+n]=2;
+  ctx.prior=ctx.length+n+1-base;
+  ctx.client=client;
+  memcpy(ctx.previous,ctx.tokens+base,sizeof(uint16_t)*ctx.prior);
+  ctx.reused=base?0:ctx.prior-1;
   return n;
 }
 }

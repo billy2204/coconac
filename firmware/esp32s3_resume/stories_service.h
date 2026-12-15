@@ -25,12 +25,21 @@ static esp_err_t generate(httpd_req_t* r) {
   char prompt[tiny::WireLimit+1]={};
   if(!ota::readExact(r,(uint8_t*)prompt,r->content_len,millis()))
     return ota::reply(r,"408 Request Timeout","Timeout");
-  const bool vi=strncmp(prompt,"V:",2)==0;
-  if(vi ? r->content_len<=2 : r->content_len>tiny::MaxInput)
-    return ota::reply(r,"400 Bad Request","Invalid length");
+  uint64_t id=0;
+  const char *input=prompt;
+  if(prompt[0]=='C' && r->content_len>18 && prompt[17]==':') {
+    for(int i=1;i<17;i++) {
+      char digit=prompt[i];
+      int v=(digit>='0' && digit<='9')?digit-'0':(digit>='a' && digit<='f')?digit-'a'+10:-1;
+      if(v<0) return ota::reply(r,"400 Bad Request","Invalid conversation");
+      id=id*16+v;
+    }
+    input+=18;
+  } else if(!strncmp(prompt,"V:",2)) input+=2;
+  if(!*input || strlen(input)>160) return ota::reply(r,"400 Bad Request","Invalid length");
   for(size_t i=0;i<r->content_len;i++) {
     unsigned char c=prompt[i];
-    if(c<32 || c==127 || (!vi && c>126))
+    if(c<32 || c==127)
       return ota::reply(r,"400 Bad Request","Invalid character");
   }
   if(busy.exchange(true)) return ota::reply(r,"409 Conflict","Busy");
@@ -43,8 +52,16 @@ static esp_err_t generate(httpd_req_t* r) {
     char line[64]; int size=snprintf(line,sizeof line,"T%s\n",piece);
     return httpd_resp_send_chunk(r,line,size)==ESP_OK;
   };
-  auto pause=[](){delay(1);};
-  int n=vi?tiny::chat(*context,prompt+2,emit,pause):context->generate(prompt,emit,pause);
+  int steps=0;
+  auto pause=[&](){
+    if(!first && ++steps%4==1) {
+      char progress[32];
+      int len=snprintf(progress,sizeof progress,"P%d\n",steps);
+      httpd_resp_send_chunk(r,progress,len);
+    }
+    delay(1);
+  };
+  int n=tiny::chat(*context,id,input,emit,pause);
   int64_t end=esp_timer_get_time();
   if(n>=0) {
     char line[100];
@@ -57,14 +74,15 @@ static esp_err_t generate(httpd_req_t* r) {
   return ESP_FAIL;
 }
 static void identity() {
-  Serial.printf("LM READY Stories260K CoCo-VI release=%u ssid=%s ip=192.168.4.1 cache=%u heap=%u psram=%u\n",
+  Serial.printf("LM READY CoCo-Chat release=%u ssid=%s ip=192.168.4.1 cache=%u heap=%u psram=%u\n",
     COCO_RELEASE,ota::ssid,unsigned(sizeof(tiny::Cache)),ESP.getFreeHeap(),ESP.getFreePsram());
 }
 static bool start() {
   context=new(std::nothrow) tiny::Context{};
   if(!context) return false;
   context->cache=(tiny::Cache*)heap_caps_malloc(sizeof(tiny::Cache),MALLOC_CAP_SPIRAM|MALLOC_CAP_8BIT);
-  if(!context->cache) return false;
+  context->model=(float*)heap_caps_aligned_alloc(16,sizeof(float)*tiny::N,MALLOC_CAP_SPIRAM|MALLOC_CAP_8BIT);
+  if(!context->load()) return false;
   WiFi.persistent(false);
   if(!WiFi.mode(WIFI_AP)) return false;
   String pass=ota::passphrase();
@@ -107,7 +125,7 @@ static bool local(const char *prompt) {
     if(!header.length()) return false;
   }
   bool done=false;
-  while(millis()-t<30000) {
+  while(millis()-t<60000) {
     String sizeLine=client.readStringUntil('\n');
     unsigned len=strtoul(sizeLine.c_str(),nullptr,16);
     if(!len) return done;

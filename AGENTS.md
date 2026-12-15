@@ -63,3 +63,8 @@
   In chat, hold BOOT 3 seconds or send LM STOP to return. No mic in chat.
   Keep Wi-Fi credentials private. No external inference. CoCo-VI is a small
   domain demo. The 8 localhost USB trials do not verify direct Wi-Fi delivery.
+
+## CoCo-Chat · 2026-12-15
+- Release 2026121506 verified on the Mac-connected S3 in app1. Previous 2026121505 remains in app0. Current instructions and device measurements are in reports/chat/REPORT.md. Use a higher release number for future updates.
+- Chat and fruit measurement use separate boot modes. Hold BOOT for about 1.5 seconds from idle measurement for chat. Hold for 3 seconds in chat to return to measurement. From idle measurement a 3 second hold enters OTA.
+- Restore chat_weights.cpp using scripts/restore_chat.py with the deployed package. Keep the older vi_weights.cpp and stories_weights.cpp outside the build directory. The device uses FP32 computation and FP16 chat weight storage. The chat model only sees the previous turn and has a small fixed vocabulary. Never report in-training dialogue examples as held-out accuracy.

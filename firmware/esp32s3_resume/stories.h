@@ -1,56 +1,50 @@
 #pragma once
-// Fixed-shape FP32 transformer for karpathy/tinyllamas Stories260K.
-// Architecture and file layout follow llama2.c (MIT, docs/tinyllamas-LICENSE.txt).
+// CoCo conversational decoder. Grouped query attention and RoPE as in
+// llama2.c (MIT, docs/tinyllamas-LICENSE.txt). No story model in this build.
 #include <cmath>
 #include <cstdint>
+#include <cstdio>
 #include <cstring>
 namespace tiny {
-constexpr int D=64, F=172, H=8, K=32, L=5, V=512, T=128, MaxInput=64, MaxOutput=60;
-extern const float weights[260032];
-extern const char pieces[253][8];
-struct Cache { float key[L][T][K], value[L][T][K]; };
+constexpr int D=128,F=352,H=16,K=64,L=6,V=1280,T=96;
+constexpr int N=V*D+L*(2*D+2*D*D+2*K*D+3*D*F)+D;
+static_assert(N==1271424,"check tensor layout");
+extern const uint16_t packed[N];
+extern const char* const viWords[V];
+extern const int viStart,viEnd;
+inline float unpack(uint16_t h) {
+  unsigned e=(h>>10)&31, mant=h&1023;
+  if(!e) return (h&0x8000?-1.f:1.f)*mant*0x1p-24f;
+  uint32_t raw=(uint32_t(h&0x8000)<<16)|((e+112)<<23)|(mant<<13);
+  float f; memcpy(&f,&raw,4);return f;
+}
+struct Cache {float key[L][T][K],value[L][T][K];};
 struct Context {
-  float x[D], z[D], a[D], q[D], gate[F], up[F], att[T];
-  uint16_t tokens[MaxInput+2];
-  int length;
-  Cache *cache;
-
-  static int lookup(const char *word) {
-    for(int i=0;i<253;i++) if(!strcmp(word,pieces[i])) return i+259;
-    return -1;
+  float x[D],z[D],a[D],q[D],gate[F],up[F],att[T];
+  uint16_t tokens[T],previous[T];
+  int length=0, prior=0, reused=0;
+  uint64_t client=0;
+  Cache* cache=nullptr;
+  float* model=nullptr;
+  void clear() {
+    client=0; prior=reused=0;
+    memset(previous,0,sizeof previous);
+    memset(tokens,0,sizeof tokens);
   }
-  bool encode(const char *prompt) {
-    size_t n=strlen(prompt);
-    if(!n || n>MaxInput) return false;
-    tokens[0]=1;
-    length=1;
-    for(size_t i=0;i<=n;i++) {
-      char c=i?prompt[i-1]:' ';
-      if(c<32 || c>126) return false;
-      char one[]={c,0};
-      int token=lookup(one);
-      tokens[length++]=token<0?int(c)+3:token;
+  bool load() {
+    if(!model || !cache) return false;
+    for(int i=0;i<N;i++) {
+      if((packed[i]&0x7c00)==0x7c00) return false;
+      model[i]=unpack(packed[i]);
     }
-    // Merge the highest scoring pair first (rank encoded by token index).
-    while(true) {
-      int best=V,index=-1;
-      for(int i=1;i+1<length;i++) {
-        int left=tokens[i]-259, right=tokens[i+1]-259;
-        if(left<0 || right<0) continue;
-        char pair[16];
-        strcpy(pair,pieces[left]); strcat(pair,pieces[right]);
-        int id=lookup(pair);
-        if(id>=0 && id<best) {best=id;index=i;}
-      }
-      if(index<0) return true;
-      tokens[index]=best;
-      memmove(tokens+index+1,tokens+index+2,sizeof(tokens[0])*(length-index-2));
-      --length;
-    }
+    return true;
   }
   static float dot(const float* a,const float* b,int n) {
     float result=0;
-    for(int i=0;i<n;++i) result+=a[i]*b[i];
+    for(int i=0;i<n;i+=4) {
+      result+=a[i]*b[i];result+=a[i+1]*b[i+1];
+      result+=a[i+2]*b[i+2];result+=a[i+3]*b[i+3];
+    }
     return result;
   }
   static void linear(float *out,const float *matrix,const float *input,int rows,int cols) {
@@ -86,16 +80,16 @@ struct Context {
       }
     }
   }
-  int step(int token,int pos,bool predict,const float* model=weights) {
+  int step(int token,int pos,bool predict) {
     if(token<0 || token>=V || pos<0 || pos>=T) return -1;
     const float *rn=model+D*V, *wq=rn+L*D, *wk=wq+L*D*D, *wv=wk+L*K*D;
     const float *wo=wv+L*K*D, *fn=wo+L*D*D, *w1=fn+L*D;
     const float *w2=w1+L*F*D, *w3=w2+L*D*F, *last=w3+L*F*D;
-    static_assert(V*D+L*(2*D+2*D*D+2*K*D+3*D*F)+D==260032,"weight layout");
+
     memcpy(x,model+token*D,sizeof x);
-    float s[4],c[4];
-    for(int j=0;j<4;j++) {
-      const float freq[]={1.f,.1f,.01f,.001f};
+    float s[8],c[8];
+    for(int j=0;j<8;j++) {
+      const float freq[]={1.f,.316227766f,.1f,.0316227766f,.01f,.00316227766f,.001f,.000316227766f};
       s[j]=sinf(pos*freq[j]); c[j]=cosf(pos*freq[j]);
     }
     for(int l=0;l<L;l++) {
@@ -117,33 +111,13 @@ struct Context {
     if(!predict) return 0;
     norm(last);
     int top=-1;float best=-INFINITY;
-    for(int i=0;i<V;i++) {
+    for(int i=0;i<viEnd;i++) {
+      if(i!=2 && i<viStart) continue;
       float score=dot(model+i*D,z,D);
       if(!std::isfinite(score)) return -1;
       if(score>best){best=score;top=i;}
     }
     return top;
-  }
-  // Emit only new text. Cache slots are written before use in every request.
-  template<class Sink,class Yield>
-  int generate(const char *prompt,Sink send,Yield pause) {
-    if(!cache || !encode(prompt)) return -1;
-    int n=0, token=1;
-    for(int pos=0;pos<T && n<MaxOutput;pos++) {
-      bool predict=pos+1>=length;
-      int next=step(token,pos,predict);
-      pause();
-      if(next<0) return -1;
-      if(!predict){token=tokens[pos+1];continue;}
-      if(next<3) break;
-      char fallback[]={char(next-3),0};
-      if(next<259 && (next<35 || next>129)) break;
-      const char *piece=next<259?fallback:pieces[next-259];
-      if(!send(piece)) return -2;
-      ++n; token=next;
-      if(n>=16 && strpbrk(piece,".!?")) break;
-    }
-    return n;
   }
 };
 }
