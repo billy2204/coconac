@@ -19,6 +19,7 @@ struct FruitResult {
   unsigned taps;
   float scores[3];  // mean model scores, not calibrated correctness probability
   float agreement;
+  bool conflict=false;
 };
 // Single-owner feature/session API. I2S task owns only the raw PCM ring; it
 // never writes the feature cache or interpreter. Feature/session calls stay
@@ -32,6 +33,8 @@ class TypedFruitSession {
   explicit TypedFruitSession(FruitPolicy policy = {}) : policy_(policy) {}
   void begin(uint32_t fruit_id) {
     id_ = fruit_id; count_ = processed_ = last_seq_ = rejected_ = 0;
+    paired_=false;
+    for(float& value:legacySum_) value=0;
     has_seq_ = false; state_ = FruitState::Collecting;
     std::memset(features_, 0, sizeof(features_));
     std::memset(scores_, 0, sizeof(scores_));
@@ -58,8 +61,17 @@ class TypedFruitSession {
   const FeatureType* next() const {
     return state_ == FruitState::Processing && processed_ < count_ ? features_[processed_] : nullptr;
   }
-  bool submit(const float* probabilities) {
+  bool submit(const float* probabilities, const float* legacy=nullptr) {
     if (!next() || !probabilities) return false;
+    if (processed_ && paired_!=(legacy!=nullptr)) return false;
+    float secondSum=0;
+    if(legacy) {
+      for(int c=0;c<3;++c) {
+        if (!std::isfinite(legacy[c]) || legacy[c]<0 || legacy[c]>1.01f) return false;
+        secondSum+=legacy[c];
+      }
+      if (std::abs(secondSum-1.f)>0.001f) return false;
+    }
     float sum=0;
     for (int c=0;c<3;++c) {
       if (!std::isfinite(probabilities[c]) || probabilities[c]<0 || probabilities[c]>1.01f) return false;
@@ -67,6 +79,8 @@ class TypedFruitSession {
     }
     if (!(sum>0)) return false;
     for(int c=0;c<3;++c) scores_[processed_][c]=probabilities[c]/sum;
+    paired_=legacy!=nullptr;
+    if(paired_) for(int c=0;c<3;++c) legacySum_[c]+=legacy[c]/secondSum;
     ++processed_; return true;
   }
   void fail() { if(state_==FruitState::Processing) state_=FruitState::Uncertain; }
@@ -82,7 +96,11 @@ class TypedFruitSession {
       if(winner==top) ++agree;
     }
     r.agreement=processed_?float(agree)/processed_:0;
-    bool accepted=processed_>=policy_.min_taps && r.scores[top]>=policy_.min_score &&
+    // Spatial8k remains primary. Require the full ensemble to confirm its
+    // mean winner. An exact tie in the second model never confirms a class.
+    if(paired_) for(int c=0;c<3;++c)
+      if(c!=top && legacySum_[c]>=legacySum_[top]) r.conflict=true;
+    bool accepted=!r.conflict && processed_>=policy_.min_taps && r.scores[top]>=policy_.min_score &&
       r.scores[top]-second>=policy_.min_margin && r.agreement>=policy_.min_agreement;
     r.state=accepted?FruitState::Accepted:FruitState::Uncertain;
     r.class_id=accepted?top:-1;
@@ -93,6 +111,8 @@ class TypedFruitSession {
   unsigned count() const { return count_; }
   unsigned rejected() const { return rejected_; }
  private:
+  bool paired_=false;
+  float legacySum_[3]={};
   FruitPolicy policy_;
   uint32_t id_=0,last_seq_=0;
   unsigned count_=0,processed_=0,rejected_=0;

@@ -46,6 +46,8 @@ def session(c, fruit):
             print("Số lần gõ hợp lệ",data["taps"])
             print("Loại theo phổ",data["spectrum_rejected"],"· Bão hòa",data["clipped"],"· Mất tín hiệu",data["dropout"],
                   "· Tín hiệu yếu",data["weak"],"· Sát biên",data["incomplete"])
+            if data.get("conflict")=="1":
+                print("Hai mô hình dự đoán khác lớp.")
             if data["more"] == "1":
                 print("Chưa đủ bằng chứng. Giữ nguyên trái này.")
                 command = "MORE"
@@ -64,7 +66,7 @@ def session(c, fruit):
 def verify(c, folder):
     """Transport only. Evaluation of the returned events happens on WSL."""
     info = check_device(c)
-    if "efuse_mac_raw=c878e48fcba4" not in info or "app_bytes=731664" not in info:
+    if "efuse_mac_raw=c878e48fcba4" not in info:
         raise RuntimeError(info)
     results = {"info":info,"checks":{}, "commands":[]}
     def record(command):

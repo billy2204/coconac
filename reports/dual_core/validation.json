@@ -1,0 +1,657 @@
+{
+  "scope": "Development only, frequency architecture refit per fold on hybrid preprocessing, evaluated on shared causal windows with Spatial8k. No live gate or 5-7 policy. Noise added after cutting. No historical test.",
+  "folds": [
+    {
+      "fold": 0,
+      "scenario": "clean",
+      "fruits": 36,
+      "agree": 32,
+      "both_wrong": 8,
+      "spatial_only_correct": 2,
+      "legacy_only_correct": 2,
+      "spatial": {
+        "fruits": 36,
+        "accuracy": 0.7222222222222222,
+        "balanced_accuracy": 0.6642512077294686,
+        "macro_f1": 0.6386243386243385,
+        "confusion_matrix": [
+          [
+            2,
+            1,
+            0
+          ],
+          [
+            2,
+            5,
+            3
+          ],
+          [
+            0,
+            4,
+            19
+          ]
+        ],
+        "cross_entropy": 0.6244762539863586
+      },
+      "legacy": {
+        "fruits": 36,
+        "accuracy": 0.7222222222222222,
+        "balanced_accuracy": 0.5864734299516908,
+        "macro_f1": 0.5966329966329966,
+        "confusion_matrix": [
+          [
+            1,
+            2,
+            0
+          ],
+          [
+            1,
+            6,
+            3
+          ],
+          [
+            0,
+            4,
+            19
+          ]
+        ],
+        "cross_entropy": 0.666341245174408
+      },
+      "equal": {
+        "fruits": 36,
+        "accuracy": 0.7222222222222222,
+        "balanced_accuracy": 0.5864734299516908,
+        "macro_f1": 0.5966329966329966,
+        "confusion_matrix": [
+          [
+            1,
+            2,
+            0
+          ],
+          [
+            1,
+            6,
+            3
+          ],
+          [
+            0,
+            4,
+            19
+          ]
+        ],
+        "cross_entropy": 0.621654748916626
+      },
+      "spatial75": {
+        "fruits": 36,
+        "accuracy": 0.7777777777777778,
+        "balanced_accuracy": 0.7120772946859902,
+        "macro_f1": 0.7120772946859902,
+        "confusion_matrix": [
+          [
+            2,
+            1,
+            0
+          ],
+          [
+            1,
+            6,
+            3
+          ],
+          [
+            0,
+            3,
+            20
+          ]
+        ],
+        "cross_entropy": 0.6186018586158752
+      }
+    },
+    {
+      "fold": 0,
+      "scenario": "noise15",
+      "fruits": 36,
+      "agree": 30,
+      "both_wrong": 8,
+      "spatial_only_correct": 2,
+      "legacy_only_correct": 3,
+      "spatial": {
+        "fruits": 36,
+        "accuracy": 0.6666666666666666,
+        "balanced_accuracy": 0.6352657004830917,
+        "macro_f1": 0.6055572334642102,
+        "confusion_matrix": [
+          [
+            2,
+            1,
+            0
+          ],
+          [
+            2,
+            5,
+            3
+          ],
+          [
+            0,
+            6,
+            17
+          ]
+        ],
+        "cross_entropy": 0.6867502331733704
+      },
+      "legacy": {
+        "fruits": 36,
+        "accuracy": 0.6944444444444444,
+        "balanced_accuracy": 0.5531400966183574,
+        "macro_f1": 0.5674258109040718,
+        "confusion_matrix": [
+          [
+            1,
+            2,
+            0
+          ],
+          [
+            1,
+            5,
+            4
+          ],
+          [
+            0,
+            4,
+            19
+          ]
+        ],
+        "cross_entropy": 0.6546854972839355
+      },
+      "equal": {
+        "fruits": 36,
+        "accuracy": 0.6666666666666666,
+        "balanced_accuracy": 0.6352657004830917,
+        "macro_f1": 0.6313131313131313,
+        "confusion_matrix": [
+          [
+            2,
+            1,
+            0
+          ],
+          [
+            1,
+            5,
+            4
+          ],
+          [
+            0,
+            6,
+            17
+          ]
+        ],
+        "cross_entropy": 0.6532721519470215
+      },
+      "spatial75": {
+        "fruits": 36,
+        "accuracy": 0.6388888888888888,
+        "balanced_accuracy": 0.6207729468599034,
+        "macro_f1": 0.5893719806763285,
+        "confusion_matrix": [
+          [
+            2,
+            1,
+            0
+          ],
+          [
+            2,
+            5,
+            3
+          ],
+          [
+            0,
+            7,
+            16
+          ]
+        ],
+        "cross_entropy": 0.6645073294639587
+      }
+    },
+    {
+      "fold": 1,
+      "scenario": "clean",
+      "fruits": 36,
+      "agree": 32,
+      "both_wrong": 4,
+      "spatial_only_correct": 2,
+      "legacy_only_correct": 1,
+      "spatial": {
+        "fruits": 36,
+        "accuracy": 0.8333333333333334,
+        "balanced_accuracy": 0.8583333333333334,
+        "macro_f1": 0.7599033816425121,
+        "confusion_matrix": [
+          [
+            2,
+            0,
+            0
+          ],
+          [
+            2,
+            7,
+            1
+          ],
+          [
+            0,
+            3,
+            21
+          ]
+        ],
+        "cross_entropy": 0.5292928814888
+      },
+      "legacy": {
+        "fruits": 36,
+        "accuracy": 0.8055555555555556,
+        "balanced_accuracy": 0.5583333333333333,
+        "macro_f1": 0.5297563983965464,
+        "confusion_matrix": [
+          [
+            0,
+            2,
+            0
+          ],
+          [
+            0,
+            8,
+            2
+          ],
+          [
+            0,
+            3,
+            21
+          ]
+        ],
+        "cross_entropy": 0.47451794147491455
+      },
+      "equal": {
+        "fruits": 36,
+        "accuracy": 0.7777777777777778,
+        "balanced_accuracy": 0.525,
+        "macro_f1": 0.5099935525467441,
+        "confusion_matrix": [
+          [
+            0,
+            2,
+            0
+          ],
+          [
+            1,
+            7,
+            2
+          ],
+          [
+            0,
+            3,
+            21
+          ]
+        ],
+        "cross_entropy": 0.48066139221191406
+      },
+      "spatial75": {
+        "fruits": 36,
+        "accuracy": 0.8055555555555556,
+        "balanced_accuracy": 0.6916666666666668,
+        "macro_f1": 0.6867612293144209,
+        "confusion_matrix": [
+          [
+            1,
+            1,
+            0
+          ],
+          [
+            1,
+            7,
+            2
+          ],
+          [
+            0,
+            3,
+            21
+          ]
+        ],
+        "cross_entropy": 0.4990392327308655
+      }
+    },
+    {
+      "fold": 1,
+      "scenario": "noise15",
+      "fruits": 36,
+      "agree": 28,
+      "both_wrong": 3,
+      "spatial_only_correct": 2,
+      "legacy_only_correct": 5,
+      "spatial": {
+        "fruits": 36,
+        "accuracy": 0.75,
+        "balanced_accuracy": 0.8166666666666668,
+        "macro_f1": 0.6816671700392631,
+        "confusion_matrix": [
+          [
+            2,
+            0,
+            0
+          ],
+          [
+            2,
+            7,
+            1
+          ],
+          [
+            1,
+            5,
+            18
+          ]
+        ],
+        "cross_entropy": 0.6169741749763489
+      },
+      "legacy": {
+        "fruits": 36,
+        "accuracy": 0.8333333333333334,
+        "balanced_accuracy": 0.5722222222222223,
+        "macro_f1": 0.547979797979798,
+        "confusion_matrix": [
+          [
+            0,
+            2,
+            0
+          ],
+          [
+            0,
+            8,
+            2
+          ],
+          [
+            0,
+            2,
+            22
+          ]
+        ],
+        "cross_entropy": 0.522358238697052
+      },
+      "equal": {
+        "fruits": 36,
+        "accuracy": 0.8333333333333334,
+        "balanced_accuracy": 0.725,
+        "macro_f1": 0.7625188050719967,
+        "confusion_matrix": [
+          [
+            1,
+            1,
+            0
+          ],
+          [
+            0,
+            8,
+            2
+          ],
+          [
+            0,
+            3,
+            21
+          ]
+        ],
+        "cross_entropy": 0.5560469627380371
+      },
+      "spatial75": {
+        "fruits": 36,
+        "accuracy": 0.8611111111111112,
+        "balanced_accuracy": 0.8916666666666666,
+        "macro_f1": 0.8851739277271191,
+        "confusion_matrix": [
+          [
+            2,
+            0,
+            0
+          ],
+          [
+            0,
+            8,
+            2
+          ],
+          [
+            0,
+            3,
+            21
+          ]
+        ],
+        "cross_entropy": 0.5832626223564148
+      }
+    },
+    {
+      "fold": 2,
+      "scenario": "clean",
+      "fruits": 37,
+      "agree": 26,
+      "both_wrong": 1,
+      "spatial_only_correct": 8,
+      "legacy_only_correct": 3,
+      "spatial": {
+        "fruits": 37,
+        "accuracy": 0.8918918918918919,
+        "balanced_accuracy": 0.8952020202020202,
+        "macro_f1": 0.9066666666666667,
+        "confusion_matrix": [
+          [
+            2,
+            0,
+            0
+          ],
+          [
+            0,
+            8,
+            3
+          ],
+          [
+            0,
+            1,
+            23
+          ]
+        ],
+        "cross_entropy": 0.30197399854660034
+      },
+      "legacy": {
+        "fruits": 37,
+        "accuracy": 0.7567567567567568,
+        "balanced_accuracy": 0.7058080808080809,
+        "macro_f1": 0.6746031746031745,
+        "confusion_matrix": [
+          [
+            1,
+            0,
+            1
+          ],
+          [
+            1,
+            10,
+            0
+          ],
+          [
+            0,
+            7,
+            17
+          ]
+        ],
+        "cross_entropy": 0.5480098724365234
+      },
+      "equal": {
+        "fruits": 37,
+        "accuracy": 0.8378378378378378,
+        "balanced_accuracy": 0.7310606060606061,
+        "macro_f1": 0.7747584541062803,
+        "confusion_matrix": [
+          [
+            1,
+            0,
+            1
+          ],
+          [
+            0,
+            9,
+            2
+          ],
+          [
+            0,
+            3,
+            21
+          ]
+        ],
+        "cross_entropy": 0.40444761514663696
+      },
+      "spatial75": {
+        "fruits": 37,
+        "accuracy": 0.8378378378378378,
+        "balanced_accuracy": 0.7310606060606061,
+        "macro_f1": 0.7747584541062803,
+        "confusion_matrix": [
+          [
+            1,
+            0,
+            1
+          ],
+          [
+            0,
+            9,
+            2
+          ],
+          [
+            0,
+            3,
+            21
+          ]
+        ],
+        "cross_entropy": 0.34936290979385376
+      }
+    },
+    {
+      "fold": 2,
+      "scenario": "noise15",
+      "fruits": 37,
+      "agree": 32,
+      "both_wrong": 5,
+      "spatial_only_correct": 4,
+      "legacy_only_correct": 1,
+      "spatial": {
+        "fruits": 37,
+        "accuracy": 0.8378378378378378,
+        "balanced_accuracy": 0.9002525252525252,
+        "macro_f1": 0.8776223776223776,
+        "confusion_matrix": [
+          [
+            2,
+            0,
+            0
+          ],
+          [
+            0,
+            10,
+            1
+          ],
+          [
+            0,
+            5,
+            19
+          ]
+        ],
+        "cross_entropy": 0.4522959291934967
+      },
+      "legacy": {
+        "fruits": 37,
+        "accuracy": 0.7567567567567568,
+        "balanced_accuracy": 0.8585858585858586,
+        "macro_f1": 0.7632183908045977,
+        "confusion_matrix": [
+          [
+            2,
+            0,
+            0
+          ],
+          [
+            1,
+            10,
+            0
+          ],
+          [
+            0,
+            8,
+            16
+          ]
+        ],
+        "cross_entropy": 0.6904863715171814
+      },
+      "equal": {
+        "fruits": 37,
+        "accuracy": 0.8378378378378378,
+        "balanced_accuracy": 0.9002525252525252,
+        "macro_f1": 0.8776223776223776,
+        "confusion_matrix": [
+          [
+            2,
+            0,
+            0
+          ],
+          [
+            0,
+            10,
+            1
+          ],
+          [
+            0,
+            5,
+            19
+          ]
+        ],
+        "cross_entropy": 0.5584809184074402
+      },
+      "spatial75": {
+        "fruits": 37,
+        "accuracy": 0.8378378378378378,
+        "balanced_accuracy": 0.9002525252525252,
+        "macro_f1": 0.8776223776223776,
+        "confusion_matrix": [
+          [
+            2,
+            0,
+            0
+          ],
+          [
+            0,
+            10,
+            1
+          ],
+          [
+            0,
+            5,
+            19
+          ]
+        ],
+        "cross_entropy": 0.5027551054954529
+      }
+    }
+  ],
+  "mean_macro_f1": {
+    "spatial": {
+      "clean": 0.7683981289778391,
+      "noise": 0.7216155937086169,
+      "weighted": 0.7543633683970724
+    },
+    "legacy": {
+      "clean": 0.6003308565442391,
+      "noise": 0.6262079998961559,
+      "weighted": 0.6080939995498141
+    },
+    "equal": {
+      "clean": 0.6271283344286737,
+      "noise": 0.7571514380025018,
+      "weighted": 0.6661352655008221
+    },
+    "spatial75": {
+      "clean": 0.7245323260355638,
+      "noise": 0.7840560953419417,
+      "weighted": 0.7423894568274771
+    }
+  }
+}

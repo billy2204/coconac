@@ -26,8 +26,8 @@ its flash occupancy is only the packed model size. A production build can omit
 the raw copy after the flash/PSRAM/internal measurements are complete.
 
 Raw/filter buffers and the immutable seven-window feature cache use PSRAM.
-Aligned FFT buffers use internal memory. Tensor arena reserves128KiB and reports
-actual use. `MEM 0/1/2 0/1` selects weights flash/PSRAM/internal and arena
+Aligned FFT buffers use internal memory. Spatial8k reserves 96 KiB of internal RAM by default. The original frequency
+ensemble has a separate 64 KiB internal arena. Both report actual use. `MEM 0/1/2 0/1` selects weights flash/PSRAM/internal and arena
 internal/PSRAM. Allocation failures emit an error; no class is emitted.
 
 ## Commands
@@ -102,7 +102,7 @@ queued session before hardware reset and checks that it cannot be finished after
 ## Live fruit session
 
 Use `scripts/live_fruit.py --port PORT --fruit ID` with pyserial, or send the
-following LF-terminated commands. See `reports/live_taps/REPORT.md` for evidence.
+following LF-terminated commands. See `reports/dual_core/REPORT.md` for current measurements.
 
 - `LIVE BEGIN id` marks the start cursor after microphone warm-up. Use a positive
   32-bit ID. Keep 500 ms quiet at both ends of each 0.4–20 second segment.
@@ -121,3 +121,31 @@ following LF-terminated commands. See `reports/live_taps/REPORT.md` for evidence
 - `TAPCHECK id bytes crc` takes 0.4–3 seconds of PCM16 using the usual ACK
   framing and returns peak positions and count passing the spectral veto. It
   cannot enqueue data or invoke the maturity model. RAW keeps legacy behavior.
+
+## Dual-core inference
+
+The default LIVE path uses Spatial8k on CPU 1 and the full three-member frequency
+ensemble on CPU 0. Both use the same causal 40 × 20 float32 features. The original
+model was trained on hybrid preprocessing, so its old accuracy does not transfer
+automatically. Each model verifies its own SHA-256 and runs in a separate arena.
+The application task owns the spatial interpreter and session, dispatches one
+immutable input copy to the worker and waits for completion. The worker only
+touches its own interpreter during inference. I2S RX priority 4 preempts the
+priority 2 inference worker. Missing worker, timeout, bad scores or failure of
+either network prevent a live label. A timed-out worker requires a board reset.
+
+Spatial8k must satisfy the existing minimum tap, score, margin and within-fruit
+agreement limits. Its mean winner must also be the unique mean winner of the
+original ensemble. Disagreement requests more taps up to capacity, then abstains.
+Legacy diagnostic FEAT, CUT, RAW, END and MIC BENCH still use Spatial8k alone.
+
+- PAIRSTAT reports worker readiness, per-model arena usage, heap, worker stack
+  and actual CPU IDs. CPU ID 99 means no jobs since reset.
+- PAIR id parallel 3200 crc accepts a single feature using the normal ACK scheme.
+  Use 0 for sequential and 1 for parallel. Each returns both probabilities and
+  separate invocation and wall times.
+- PAIR_END id finishes a diagnostic BEGIN/ADD session using the same dual scorer
+  as LIVE. A conflict can be continued with RESUME. Never mix END and PAIR_END
+  within one session.
+- MEM 1 0 is the default Spatial8k weight and arena placement. MEM changes reset
+  the session. Legacy weights always use PSRAM.

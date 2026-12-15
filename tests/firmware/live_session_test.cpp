@@ -56,6 +56,10 @@ static bool invoke(const float* f,float* scores,uint32_t& elapsed) {
   scores[0]=confidence; scores[1]=1-confidence; scores[2]=0;
   return !fail;
 }
+static bool inferTap(const float* f,uint32_t& elapsed) {
+  float p[3];
+  return invoke(f,p,elapsed) && session->submit(p,p);
+}
 static int capabilities(int i) { return i; }
 static void* heap_caps_malloc(unsigned n,int) { return malloc(n); }
 static void heap_caps_free(void* p) { free(p); }
@@ -116,5 +120,23 @@ int main() {
   Serial.expect("expired");
   live::begin(7,false); append(5); fail=true; live::end<acceptFixture>(7);
   Serial.expect("ERR live_inference"); assert(live::state==live::State::Idle);
+  // A disagreement must keep a confident Spatial result open for two new taps.
+  live::cancel(); session->begin(8);
+  float primary[3]={.9f,.05f,.05f}, other[3]={.45f,.55f,0};
+  for(unsigned i=0;i<5;++i) assert(session->enqueue(8,i,features,true));
+  assert(session->finish(8));
+  float bad[3]={NAN,0,0};
+  assert(!session->submit(primary,bad));
+  assert(session->submit(primary,other));
+  assert(!session->submit(primary));
+  for(unsigned i=1;i<5;++i) assert(session->submit(primary,other));
+  auto first=session->result();
+  assert(first.class_id==-1 && first.conflict && first.taps==5);
+  assert(session->resume(8));
+  for(unsigned i=5;i<7;++i) assert(session->enqueue(8,i,features,true));
+  assert(session->finish(8));
+  for(unsigned i=5;i<7;++i) assert(session->submit(primary,primary));
+  assert(!session->next() && session->result().class_id==0);
+  assert(!session->result().conflict && !session->resume(8));
   puts("PASS");
 }

@@ -1,0 +1,18 @@
+{
+  "app_sha256": "246ec3eed86bc5c7644306de22d24646b737823b01a0625cb50f2b45c4e96716",
+  "app_bytes": 809648,
+  "app_offset": "0x10000",
+  "previous_app": "artifacts/live_taps/esp32s3_resume.ino.bin",
+  "layout": "artifacts/antigravity_resume/esp32/esp32s3_resume.ino.partitions.bin",
+  "legacy_sha256": "44f73065c1051204211f5b8ceb00a27323da18be18eb585436cf9175f273f432",
+  "spatial_sha256": "24655c7e088bb3d4a420255a1b98ae7324bacd4315918c9a95ba896fdaf1ae31",
+  "precision": "float32",
+  "both_arenas": "internal",
+  "weights": "PSRAM",
+  "cores": {
+    "legacy": 0,
+    "spatial": 1,
+    "i2s": 0
+  },
+  "flashed": true
+}

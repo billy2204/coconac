@@ -111,12 +111,13 @@ static void end(unsigned id) {
   unsigned dsp=unsigned(esp_timer_get_time()-t);
   unsigned total=session->count(), infer=0;
   int label=-1;
+  bool conflict=false;
   float agreement=0;
   if(total>=5) {
     if(!session->finish(id)) { abortWith("finish"); return; }
     while(session->next()) {
-      float scores[3]; uint32_t elapsed;
-      if(!invoke(session->next(),scores,elapsed) || !session->submit(scores)) {
+      uint32_t elapsed;
+      if(!inferTap(session->next(),elapsed)) {
         abortWith("inference");
         return;
       }
@@ -124,13 +125,14 @@ static void end(unsigned id) {
       delay(1);
     }
     auto r=session->result();
+    conflict=r.conflict;
     label=r.class_id;
     agreement=r.agreement;
   }
   bool more=label<0 && total<7;
   const char* status=total<5 ? "insufficient" : label<0 ? "uncertain" : "accepted";
-  Serial.printf("LIVE id=%u state=%s class=%d taps=%u new=%u spectrum_rejected=%u more=%u agreement=%.4f noise=%.8g clipped=%u dropout=%u weak=%u incomplete=%u dsp_us=%u invoke_us=%u total_us=%u\n",
-                id,status,label,total,accepted,d.count-accepted,more,agreement,d.noise,d.clipped,d.dropout,
+  Serial.printf("LIVE id=%u state=%s class=%d taps=%u new=%u spectrum_rejected=%u more=%u conflict=%u agreement=%.4f noise=%.8g clipped=%u dropout=%u weak=%u incomplete=%u dsp_us=%u invoke_us=%u total_us=%u\n",
+                id,status,label,total,accepted,d.count-accepted,more,conflict,agreement,d.noise,d.clipped,d.dropout,
                 d.weak,d.incomplete,dsp,infer,unsigned(esp_timer_get_time()-t));
   if(more) state=State::Waiting;
   else cancel();

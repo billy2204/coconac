@@ -13,7 +13,7 @@
 #include "fruit_session.h"
 #include "audio_input.h"
 using namespace coco_resume;
-constexpr unsigned kArena=128*1024;
+constexpr unsigned kArena=96*1024;
 static tflite::MicroMutableOpResolver<14> resolver;
 static tflite::MicroInterpreter* interpreter=nullptr;
 static uint8_t *weights=nullptr,*arena=nullptr;
@@ -60,18 +60,24 @@ static void micRead(unsigned ms){
  Serial.printf("AUDIO format=s32le rate=16000 payload_bits=24 shift=8 frames=%u first=%llu bytes=%u crc=%08x\n",n,(unsigned long long)first,bytes,crc32((const uint8_t*)buffer,bytes));unsigned sent=0;uint32_t begin=millis();
  while(sent<bytes&&millis()-begin<15000){unsigned chunk=std::min(1024u,bytes-sent);size_t wrote=Serial.write(((const uint8_t*)buffer)+sent,chunk);sent+=wrote;if(!wrote)delay(1);}heap_caps_free(buffer);Serial.write(uint8_t(10));Serial.printf("AUDIO_DONE sent=%u expected=%u\n",sent,bytes);
 }
+#include "dual_engine.h"
 #include "live_session.h"
 void setup(){
  size_t rx=Serial.setRxBufferSize(8192),tx=Serial.setTxBufferSize(8192);Serial.begin(115200);Serial.setTimeout(1000);delay(1800);setCpuFrequencyMhz(240);if(!rx||!tx){Serial.println("ERR usb_buffer_alloc");return;}
  raw=(RawWork*)heap_caps_malloc(sizeof(RawWork),capabilities(1));mel=(MelWork*)heap_caps_aligned_alloc(16,sizeof(MelWork),capabilities(0));window=(float*)heap_caps_malloc(12800,capabilities(1));features=(float*)heap_caps_malloc(3200,capabilities(1));transport=(uint8_t*)heap_caps_malloc(96000,capabilities(1));void* cache=heap_caps_malloc(sizeof(coco::FloatFruitSession),capabilities(1));if(!raw||!mel||!window||!features||!transport||!cache||!initDsp()){Serial.println("ERR startup_alloc_dsp");return;}session=new(cache)coco::FloatFruitSession();
- resolver.AddMul();resolver.AddAdd();resolver.AddConv2D();resolver.AddDepthwiseConv2D();resolver.AddMaxPool2D();resolver.AddAveragePool2D();resolver.AddReshape();resolver.AddFullyConnected();resolver.AddSoftmax();resolver.AddMean();resolver.AddShape();resolver.AddStridedSlice();resolver.AddPack();resolver.AddRelu();initialize(1,1);if(!microphone.start())Serial.println("MIC_UNAVAILABLE");info();Serial.println("READY");
+ resolver.AddMul();resolver.AddAdd();resolver.AddConv2D();resolver.AddDepthwiseConv2D();resolver.AddMaxPool2D();resolver.AddAveragePool2D();resolver.AddReshape();resolver.AddFullyConnected();resolver.AddSoftmax();resolver.AddMean();resolver.AddShape();resolver.AddStridedSlice();resolver.AddPack();resolver.AddRelu();
+ if(!initialize(1,0))Serial.println("SPATIAL_UNAVAILABLE");
+ if(!dual::setupWorker())Serial.println("LEGACY_UNAVAILABLE");
+ if(!microphone.start())Serial.println("MIC_UNAVAILABLE");info();Serial.println("READY");
 }
 void loop(){
  if(!Serial.available()){delay(1);return;}String line=Serial.readStringUntil('\n');line.trim();unsigned id=0,n=0,crc=0,seq=0;
+ if(line=="PAIRSTAT"){dual::stats();return;}
  if(line=="INFO"){info();return;}
  if(line=="MICSTAT"){micStats();return;}
  if(line=="CANCEL"){live::cancel();Serial.println("OK CANCEL");return;}
  if(line.startsWith("LIVE ")){
+  if(!dual::enabled){Serial.println("ERR dual_unavailable");return;}
   if(!ready){Serial.println("ERR not_ready");return;}
   char extra;
   if(sscanf(line.c_str(),"LIVE BEGIN %u %c",&id,&extra)==1)live::begin(id,false);
@@ -93,6 +99,28 @@ void loop(){
   unsigned wall=esp_timer_get_time()-begin;auto after=microphone.stats();Serial.printf("MICBENCH n=%u invoke_us=%u wall_us=%u samples_before=%llu samples_after=%llu dma_overflows_before=%u dma_overflows_after=%u read_errors_before=%u read_errors_after=%u p=%.9g,%.9g,%.9g\n",n,sum,wall,(unsigned long long)before.samples,(unsigned long long)after.samples,before.dma_overflows,after.dma_overflows,before.read_errors,after.read_errors,scores[0],scores[1],scores[2]);return;
  }
 
+ if(sscanf(line.c_str(),"PAIR %u %u %u %x",&id,&seq,&n,&crc)==4 && n==3200 && seq<=1) {
+  if(!receive(n,crc))return;
+  float a[3],b[3];dual::Timing cost;
+  if(!dual::infer((const float*)transport,a,b,cost,seq==1)){Serial.println("ERR dual_inference");return;}
+  Serial.printf("PAIRRESULT id=%u parallel=%u spatial_us=%u legacy_us=%u wall_us=%u a=%.9g,%.9g,%.9g b=%.9g,%.9g,%.9g\n",
+                id,seq,cost.spatial,cost.legacy,cost.wall,a[0],a[1],a[2],b[0],b[1],b[2]);
+  return;
+ }
+ if(sscanf(line.c_str(),"PAIR_END %u",&id)==1) {
+  if(!session->finish(id)){Serial.println("ERR finish");return;}
+  int64_t start=esp_timer_get_time();
+  unsigned processed=0;
+  while(session->next()){
+   uint32_t wall;
+   if(!inferTap(session->next(),wall)){session->fail();Serial.println("ERR dual_inference");return;}
+   ++processed; delay(1);
+  }
+  auto r=session->result();
+  Serial.printf("PAIRED id=%u taps=%u new=%u class=%d conflict=%u total_us=%u p=%.9g,%.9g,%.9g\n",
+                id,r.taps,processed,r.class_id,r.conflict,unsigned(esp_timer_get_time()-start),r.scores[0],r.scores[1],r.scores[2]);
+  return;
+ }
  if(sscanf(line.c_str(),"TAPCHECK %u %u %x",&id,&n,&crc)==3&&n>=12800&&n<=96000&&n%2==0){
   if(receive(n,crc))live::check(n/2);
   return;

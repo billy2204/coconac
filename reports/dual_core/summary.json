@@ -1,0 +1,112 @@
+{
+  "resets": 3,
+  "sequential": {
+    "wall": {
+      "n": 30,
+      "median_us": 314709.5,
+      "p95_us": 314811
+    },
+    "max_error": {
+      "spatial": 4.16974151651317e-07,
+      "legacy": 1.195248413576877e-07
+    }
+  },
+  "parallel": {
+    "wall": {
+      "n": 30,
+      "median_us": 218645.5,
+      "p95_us": 218760
+    },
+    "max_error": {
+      "spatial": 4.16974151651317e-07,
+      "legacy": 1.195248413576877e-07
+    }
+  },
+  "wall_reduction": 0.30524658454860754,
+  "session_times": {
+    "five": {
+      "n": 3,
+      "median_us": 1098941,
+      "p95_us": 1099955
+    },
+    "seven": {
+      "n": 3,
+      "median_us": 1539938,
+      "p95_us": 1539940
+    },
+    "conflict": {
+      "n": 3,
+      "median_us": 1099927,
+      "p95_us": 1099950
+    },
+    "resume": {
+      "n": 3,
+      "median_us": 439944,
+      "p95_us": 439945
+    }
+  },
+  "memory": {
+    "internal": {
+      "wall": {
+        "n": 30,
+        "median_us": 212228.5,
+        "p95_us": 212285
+      },
+      "max_error": {
+        "spatial": 4.16974151651317e-07,
+        "legacy": 1.195248413576877e-07
+      },
+      "internal_free": 50340,
+      "largest_internal_block": 31732,
+      "psram_free": 5984776
+    },
+    "flash": {
+      "wall": {
+        "n": 30,
+        "median_us": 223185.0,
+        "p95_us": 223405
+      },
+      "max_error": {
+        "spatial": 4.16974151651317e-07,
+        "legacy": 1.195248413576877e-07
+      },
+      "internal_free": 140456,
+      "largest_internal_block": 100340,
+      "psram_free": 5984776
+    },
+    "PSRAM": {
+      "wall": {
+        "n": 30,
+        "median_us": 218667.0,
+        "p95_us": 218761
+      },
+      "max_error": {
+        "spatial": 4.16974151651317e-07,
+        "legacy": 1.195248413576877e-07
+      },
+      "internal_free": 140456,
+      "largest_internal_block": 100340,
+      "psram_free": 5894660
+    }
+  },
+  "scope": "Cached feature timings only. Repeated inputs for conflict/resume exercise state only.",
+  "total_timed_pairs": 150,
+  "matched_detector_replays": 12,
+  "ambient_no_label": 2,
+  "read_errors": 0,
+  "dma_overflows": 0,
+  "accuracy_on_physical_taps": null,
+  "pytest": "34 passed, 18 warnings in 19.47s",
+  "hashes": {
+    "assets.log": "c2822f2c1fbae1b251c99fa6a2e7353f7dc2860b88050ea21c0f94aa325d7b7e",
+    "compile.log": "09260808208923e7338d6ef8241b29c21913c4c7a195e35c295b55dc54bd6945",
+    "dual.log": "9f6114045882a71fb6816a31807765395e0208ff3b9c89ee7a75ecec5b9caced",
+    "flash.log": "106b8a7221bde2c8ae8416b281823169ba8e6d2715689bf0e44a272c27891834",
+    "long.log": "906e548a442f73da794560f06b84aca78636205c223fdc0b4c89e20c4ad45c49",
+    "memory.log": "36269aa331f55f7fde1edf85acac31ba80eaa8d1941618523c0b1f65390ba461",
+    "pytest.log": "815a4cebb3bbe053712d8a7c28ab35cfc81059bcfe57b61c7ed98d9cec413dea",
+    "usb.log": "3380f8260903bfc79dce08226a80c4ea59570b596c5b4f7c16a22353f95324d3",
+    "validation.log": "32d351058640380d73944026bccceaf8f4770c4dc260c800a1ce9159cd7a2fd2",
+    "verify-before.log": "03f8a3583da423971cdf27bcf36f5914cd675c138c77c4133c74faf13b0847bf"
+  }
+}

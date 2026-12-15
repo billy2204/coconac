@@ -22,3 +22,11 @@
   do not turn model predictions into ground truth or claim fruit accuracy from them.
   Raw samples stay outsideGit, currently `C:\Users\Billy\CoCo-mic-recordings`.
   Evidence/spec: `reports/antigravity_resume/` and `firmware/esp32s3_resume/I2S_INPUT.md`.
+
+## CoCo dual-core deployment (15 Dec 2026)
+
+- Current firmware and evidence are under `artifacts/dual_core` and
+  `reports/dual_core`. Original single-model Live firmware is kept for rollback.
+- During inference core 1 owns Spatial8k, USB and the session. Core 0 runs I2S RX
+  at priority 4 and a separate full-float legacy interpreter at priority 2.
+  Keep the feature copy and semaphore boundary. Never share a tensor arena.
