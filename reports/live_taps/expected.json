@@ -1,0 +1,166 @@
+{
+  "data/raw/CAL-002/2_condenser.wav": {
+    "frames": 48000,
+    "old": 3,
+    "passed": 0,
+    "onsets": [],
+    "clipped": 0,
+    "dropout": 0,
+    "weak": 2,
+    "incomplete": 1,
+    "overflow": 0
+  },
+  "data/raw/CAL-002/1_condenser.wav": {
+    "frames": 48000,
+    "old": 3,
+    "passed": 1,
+    "onsets": [
+      11728
+    ],
+    "clipped": 0,
+    "dropout": 0,
+    "weak": 1,
+    "incomplete": 1,
+    "overflow": 0
+  },
+  "data/raw/CAL-005/2_condenser.wav": {
+    "frames": 48000,
+    "old": 3,
+    "passed": 2,
+    "onsets": [
+      4896,
+      35440
+    ],
+    "clipped": 1,
+    "dropout": 0,
+    "weak": 0,
+    "incomplete": 0,
+    "overflow": 0
+  },
+  "data/raw/CAL-002/3_condenser.wav": {
+    "frames": 48000,
+    "old": 3,
+    "passed": 3,
+    "onsets": [
+      8384,
+      25840,
+      43248
+    ],
+    "clipped": 0,
+    "dropout": 0,
+    "weak": 0,
+    "incomplete": 0,
+    "overflow": 0
+  },
+  "data/raw/CAL-049/1_condenser.wav": {
+    "frames": 48000,
+    "old": 4,
+    "passed": 4,
+    "onsets": [
+      7168,
+      23504,
+      34416,
+      39872
+    ],
+    "clipped": 0,
+    "dropout": 0,
+    "weak": 0,
+    "incomplete": 0,
+    "overflow": 0
+  },
+  "data/raw/CAL-017/2_condenser.wav": {
+    "frames": 48000,
+    "old": 3,
+    "passed": 3,
+    "onsets": [
+      9232,
+      20384,
+      26272,
+      37408,
+      43264
+    ],
+    "clipped": 0,
+    "dropout": 0,
+    "weak": 0,
+    "incomplete": 0,
+    "overflow": 0
+  },
+  "data/external/robust_noise/5-242490-A-14.wav": {
+    "frames": 48000,
+    "old": 4,
+    "passed": 0,
+    "onsets": [
+      21584,
+      31824
+    ],
+    "clipped": 0,
+    "dropout": 0,
+    "weak": 1,
+    "incomplete": 0,
+    "overflow": 0
+  },
+  "data/external/robust_noise/5-195517-A-7.wav": {
+    "frames": 48000,
+    "old": 2,
+    "passed": 0,
+    "onsets": [
+      14640
+    ],
+    "clipped": 0,
+    "dropout": 0,
+    "weak": 0,
+    "incomplete": 0,
+    "overflow": 0
+  },
+  "data/external/robust_noise/5-223810-A-35.wav": {
+    "frames": 48000,
+    "old": 4,
+    "passed": 0,
+    "onsets": [
+      19328,
+      31360
+    ],
+    "clipped": 0,
+    "dropout": 0,
+    "weak": 1,
+    "incomplete": 0,
+    "overflow": 0
+  },
+  "data/external/robust_noise/5-241846-A-15.wav": {
+    "frames": 48000,
+    "old": 4,
+    "passed": 0,
+    "onsets": [
+      5648,
+      24864,
+      30800
+    ],
+    "clipped": 0,
+    "dropout": 0,
+    "weak": 0,
+    "incomplete": 1,
+    "overflow": 0
+  },
+  "20261214-background-pcm16": {
+    "frames": 48000,
+    "old": 4,
+    "passed": 0,
+    "onsets": [],
+    "clipped": 0,
+    "dropout": 0,
+    "weak": 0,
+    "incomplete": 0,
+    "overflow": 0
+  },
+  "mic-20261215-pcm16": {
+    "frames": 48000,
+    "old": 4,
+    "passed": 0,
+    "onsets": [],
+    "clipped": 0,
+    "dropout": 0,
+    "weak": 0,
+    "incomplete": 0,
+    "overflow": 0
+  }
+}

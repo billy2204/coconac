@@ -1,0 +1,36 @@
+{
+  "checks_matched": 12,
+  "live_background_events": [
+    0,
+    0
+  ],
+  "timing_scope": "One run per size on distinct cached development windows. Excludes microphone detection, USB and user waits.",
+  "timings": {
+    "5": {
+      "waveadd_dsp_us": 24209,
+      "invoke_us": 646694,
+      "end_us": 647546,
+      "compute_us": 671755,
+      "max_score_error": 4.886759338296187e-07
+    },
+    "7": {
+      "waveadd_dsp_us": 33945,
+      "invoke_us": 905026,
+      "end_us": 906170,
+      "compute_us": 940115,
+      "max_score_error": 6.128543308392409e-07
+    }
+  },
+  "negative_paths_passed": true,
+  "pytest": "34 passed, 18 warnings in 28.37s",
+  "raw_log_sha256": {
+    "compile.log": "087be58c981f6383f6c321ff386121f80b3590071ce0cbf7ba23609f9b198f76",
+    "development.log": "036cff8f3226a6be87bcd8f30f20914f80047be9b942ffd25426ed7ff61b76df",
+    "fixture.log": "2d1ac6a884d4baf1b3c1944472191b2dc938a73b18820f995bc4435e59608b89",
+    "flash.log": "c9074671ce11fbeeb373dbdfc08996ee3c15872ccaaef21bfc4a551c33819d6c",
+    "identity.log": "63330daca6263c14151a89adc4a22552123f2ef7be4dc490800031142428cb4b",
+    "pytest.log": "0a448dbbd3a5ef85fbd5372077c96174890e13ea16ec28fa5ae0f45598ed7bfb",
+    "usb.log": "2d468690ea5353fde3fd40effe2c6aa8adaf71953cb60958d1332735c0da36d7",
+    "verify-before.log": "835d8fa06e7f7b2a7e131163dca28e521ab4e21d2c04bcd7b256e0732d5bea2b"
+  }
+}

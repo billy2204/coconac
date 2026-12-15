@@ -98,3 +98,26 @@ failure in a memory-matrix cell is explicitly recorded as unsupported, with no
 fabricated timing. Do not treat the six-cell matrix as fully measured if any
 cell cannot allocate. RESUME correctness is covered by C++ state tests; reset2 additionally arms a
 queued session before hardware reset and checks that it cannot be finished afterward.
+
+## Live fruit session
+
+Use `scripts/live_fruit.py --port PORT --fruit ID` with pyserial, or send the
+following LF-terminated commands. See `reports/live_taps/REPORT.md` for evidence.
+
+- `LIVE BEGIN id` marks the start cursor after microphone warm-up. Use a positive
+  32-bit ID. Keep 500 ms quiet at both ends of each 0.4–20 second segment.
+- `LIVE END id` snapshots just that range from the 30-second ring. The model
+  owner filters full 24-bit audio, checks RMS peaks, applies the learned
+  spectral veto and enqueues valid log-mel features. Fewer than five produce
+  class -1 without invoking the maturity network. The result reports accepted
+  tap count, rejection reasons, agreement, and timings.
+- `LIVE MORE id` resumes only an incomplete or uncertain session with more=1.
+  Keep the same fruit. Only newly added features need inference. Seven valid
+  windows end the session even if the result remains uncertain.
+- `CANCEL` clears state. While recording or awaiting more taps, replay, memory
+  changes and mic control are blocked. Capture gaps, overwritten ranges, over
+  seven temporal candidates per segment or over seven accepted taps in total
+  abort without a class. A too-short segment stays open for a later END.
+- `TAPCHECK id bytes crc` takes 0.4–3 seconds of PCM16 using the usual ACK
+  framing and returns peak positions and count passing the spectral veto. It
+  cannot enqueue data or invoke the maturity model. RAW keeps legacy behavior.

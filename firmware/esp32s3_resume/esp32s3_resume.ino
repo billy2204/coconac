@@ -60,6 +60,7 @@ static void micRead(unsigned ms){
  Serial.printf("AUDIO format=s32le rate=16000 payload_bits=24 shift=8 frames=%u first=%llu bytes=%u crc=%08x\n",n,(unsigned long long)first,bytes,crc32((const uint8_t*)buffer,bytes));unsigned sent=0;uint32_t begin=millis();
  while(sent<bytes&&millis()-begin<15000){unsigned chunk=std::min(1024u,bytes-sent);size_t wrote=Serial.write(((const uint8_t*)buffer)+sent,chunk);sent+=wrote;if(!wrote)delay(1);}heap_caps_free(buffer);Serial.write(uint8_t(10));Serial.printf("AUDIO_DONE sent=%u expected=%u\n",sent,bytes);
 }
+#include "live_session.h"
 void setup(){
  size_t rx=Serial.setRxBufferSize(8192),tx=Serial.setTxBufferSize(8192);Serial.begin(115200);Serial.setTimeout(1000);delay(1800);setCpuFrequencyMhz(240);if(!rx||!tx){Serial.println("ERR usb_buffer_alloc");return;}
  raw=(RawWork*)heap_caps_malloc(sizeof(RawWork),capabilities(1));mel=(MelWork*)heap_caps_aligned_alloc(16,sizeof(MelWork),capabilities(0));window=(float*)heap_caps_malloc(12800,capabilities(1));features=(float*)heap_caps_malloc(3200,capabilities(1));transport=(uint8_t*)heap_caps_malloc(96000,capabilities(1));void* cache=heap_caps_malloc(sizeof(coco::FloatFruitSession),capabilities(1));if(!raw||!mel||!window||!features||!transport||!cache||!initDsp()){Serial.println("ERR startup_alloc_dsp");return;}session=new(cache)coco::FloatFruitSession();
@@ -68,9 +69,20 @@ void setup(){
 void loop(){
  if(!Serial.available()){delay(1);return;}String line=Serial.readStringUntil('\n');line.trim();unsigned id=0,n=0,crc=0,seq=0;
  if(line=="INFO"){info();return;}
+ if(line=="MICSTAT"){micStats();return;}
+ if(line=="CANCEL"){live::cancel();Serial.println("OK CANCEL");return;}
+ if(line.startsWith("LIVE ")){
+  if(!ready){Serial.println("ERR not_ready");return;}
+  char extra;
+  if(sscanf(line.c_str(),"LIVE BEGIN %u %c",&id,&extra)==1)live::begin(id,false);
+  else if(sscanf(line.c_str(),"LIVE MORE %u %c",&id,&extra)==1)live::begin(id,true);
+  else if(sscanf(line.c_str(),"LIVE END %u %c",&id,&extra)==1)live::end(id);
+  else Serial.println("ERR live_command");
+  return;
+ }
+ if(live::state!=live::State::Idle){Serial.println("ERR live_busy");return;}
  if(line=="MIC START"){Serial.println(microphone.start()?"OK MIC_START":"ERR mic_start");return;}
  if(line=="MIC STOP"){Serial.println(microphone.stop()?"OK MIC_STOP":"ERR mic_stop");return;}
- if(line=="MICSTAT"){micStats();return;}
  if(sscanf(line.c_str(),"MIC READ %u",&n)==1){micRead(n);return;}
  if(line=="FAULT HASH"||line=="FAULT ZLIB"||line=="FAULT ALLOC"){if(!session){Serial.println("ERR startup_failed");return;}initialize(1,1,line=="FAULT HASH"?1:line=="FAULT ZLIB"?2:3);return;}
  if(line.startsWith("MEM ")){if(!session){Serial.println("ERR startup_failed");return;}unsigned w=0,a=0;if(sscanf(line.c_str(),"MEM %u %u",&w,&a)==2&&w<=2&&a<=1)initialize(w,a);else Serial.println("ERR memory_mode");return;}
@@ -81,6 +93,10 @@ void loop(){
   unsigned wall=esp_timer_get_time()-begin;auto after=microphone.stats();Serial.printf("MICBENCH n=%u invoke_us=%u wall_us=%u samples_before=%llu samples_after=%llu dma_overflows_before=%u dma_overflows_after=%u read_errors_before=%u read_errors_after=%u p=%.9g,%.9g,%.9g\n",n,sum,wall,(unsigned long long)before.samples,(unsigned long long)after.samples,before.dma_overflows,after.dma_overflows,before.read_errors,after.read_errors,scores[0],scores[1],scores[2]);return;
  }
 
+ if(sscanf(line.c_str(),"TAPCHECK %u %u %x",&id,&n,&crc)==3&&n>=12800&&n<=96000&&n%2==0){
+  if(receive(n,crc))live::check(n/2);
+  return;
+ }
  if(sscanf(line.c_str(),"FEAT %u %u %x",&id,&n,&crc)==3&&n==3200){if(receive(n,crc)){if(!finite((float*)transport,800)){Serial.println("ERR inference");return;}memcpy(features,transport,3200);lastFeatureReady=true;result(id,0,0,features,0);}return;}
  if(sscanf(line.c_str(),"CUT %u %u %x",&id,&n,&crc)==3&&n==12800){if(!receive(n,crc))return;int64_t start=esp_timer_get_time();if(!logMel((float*)transport,features,*mel)){Serial.println("ERR cut_signal");return;}unsigned ds=esp_timer_get_time()-start;featureOutput(id,0,features);result(id,0,0,features,ds);return;}
  if(sscanf(line.c_str(),"RAW %u %u %x",&id,&n,&crc)==3&&n>=160&&n<=96000&&n%2==0){if(!receive(n,crc))return;unsigned onsets[4];int64_t start=esp_timer_get_time();unsigned count=detect((int16_t*)transport,n/2,onsets,*raw);unsigned detection=esp_timer_get_time()-start;if(!count){Serial.println("ERR no_signal");return;}for(unsigned i=0;i<count;++i){start=esp_timer_get_time();if(!cut(*raw,n/2,onsets[i],window)||!logMel(window,features,*mel)){Serial.println("ERR raw_dsp");return;}unsigned ds=esp_timer_get_time()-start;featureOutput(id,i,features);if(!result(id,i,onsets[i],features,ds+detection))return;}Serial.printf("DONE id=%u events=%u detect_us=%u\n",id,count,detection);return;}
@@ -90,6 +106,5 @@ void loop(){
  if(sscanf(line.c_str(),"ADD %u %u %u %x",&id,&seq,&n,&crc)==4&&n==3200){if(receive(n,crc)){bool valid=finite((float*)transport,800);Serial.println(session->enqueue(id,seq,(float*)transport,valid)?"OK ADD":"ERR enqueue");}return;}
  if(sscanf(line.c_str(),"END %u",&id)==1){if(!session->finish(id)){Serial.println("ERR finish");return;}unsigned infer=0;int64_t start=esp_timer_get_time();while(session->next()){float p[3];uint32_t us;if(!invoke(session->next(),p,us)||!session->submit(p)){session->fail();Serial.println("ERR session_inference");return;}infer+=us;}auto r=session->result();Serial.printf("FRUIT id=%u state=%s class=%d taps=%u agreement=%.9g p=%.9g,%.9g,%.9g invoke_us=%u total_us=%u\n",id,r.state==coco::FruitState::Accepted?"accepted":"uncertain",r.class_id,r.taps,r.agreement,r.scores[0],r.scores[1],r.scores[2],infer,unsigned(esp_timer_get_time()-start));return;}
  if(sscanf(line.c_str(),"RESUME %u",&id)==1){Serial.println(session->resume(id)?"OK RESUME":"ERR resume");return;}
- if(line=="CANCEL"){session->begin(0);Serial.println("OK CANCEL");return;}
  Serial.println("ERR command");
 }

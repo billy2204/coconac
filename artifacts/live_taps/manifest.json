@@ -1,0 +1,12 @@
+{
+  "app_sha256": "d553a04a4d775d854bff83d9029724fb39184ed781d97441add8be1973a48f18",
+  "app_bytes": 731664,
+  "app_offset": "0x10000",
+  "previous_layout": "artifacts/antigravity_resume/esp32",
+  "flash_verified": true,
+  "gate_sha256": "9d1c4cc0a6a27d3b4e4bff888b9e4b1349070f458b014f9cc2304a97d63b47c0",
+  "precision": "float32",
+  "model_sha256": "24655c7e088bb3d4a420255a1b98ae7324bacd4315918c9a95ba896fdaf1ae31",
+  "hardware": "ESP32-S3 rev 0.2 (Mac /dev/cu.usbmodem101)",
+  "ground_truth_live_accuracy": null
+}

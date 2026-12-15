@@ -1,0 +1,120 @@
+// Exercise the firmware command handlers with an in-memory mic and deterministic
+// scores. These are state-machine fixtures only, never classified fruit data.
+#include <cassert>
+#include <cstdarg>
+#include <cstdio>
+#include <cstdlib>
+#include <string>
+#include <vector>
+#include "live_taps.h"
+#include "fruit_session.h"
+namespace coco_audio {
+struct I2SInput {
+  struct Stats {
+    bool active=true;
+    unsigned warmup_left=0;
+    uint64_t samples=0;
+    unsigned read_errors=0, dma_overflows=0;
+  } s;
+  std::vector<int32_t> slots;
+  Stats stats() { return s; }
+  bool copyRange(uint64_t first, unsigned n, int32_t* dst) {
+    if(first+n>slots.size()) return false;
+    std::copy_n(slots.data()+first,n,dst);
+    return true;
+  }
+};
+}
+struct Output {
+  std::string line;
+  void println(const char* x) { line=x; }
+  void println() {}
+  void printf(const char* fmt, ...) {
+    char b[512]; va_list args;
+    va_start(args,fmt); vsnprintf(b,sizeof b,fmt,args); va_end(args);
+    line=b;
+  }
+  void expect(const char* part) {
+    if(line.find(part)==std::string::npos) {
+      fprintf(stderr,"Expected %s in %s\n",part,line.c_str());
+      abort();
+    }
+  }
+} Serial;
+static coco_audio::I2SInput microphone;
+static coco::FloatFruitSession cache;
+static auto* session=&cache;
+static bool lastFeatureReady=true, fail=false;
+static float window[3200], features[800], confidence=0.9f;
+static coco_resume::MelWork storage;
+static auto* mel=&storage;
+static uint8_t transport[96000];
+static unsigned invokes=0;
+static bool invoke(const float* f,float* scores,uint32_t& elapsed) {
+  for(unsigned i=0;i<800;++i) assert(std::isfinite(f[i]));
+  ++invokes; elapsed=1;
+  scores[0]=confidence; scores[1]=1-confidence; scores[2]=0;
+  return !fail;
+}
+static int capabilities(int i) { return i; }
+static void* heap_caps_malloc(unsigned n,int) { return malloc(n); }
+static void heap_caps_free(void* p) { free(p); }
+static int64_t esp_timer_get_time() { return 0; }
+static void delay(int) {}
+#include "live_session.h"
+
+static void append(unsigned taps, bool echo=false, bool clip=false, bool gap=false) {
+  auto& x=microphone.slots;
+  unsigned start=x.size(), n=8000*(taps+1);
+  x.resize(start+n);
+  for(unsigned i=0;i<n;++i) x[start+i]=(i%2?1:-1)*65536;
+  for(unsigned k=0;k<taps;++k) {
+    unsigned p=start+4000+k*8000;
+    for(int j=0;j<1600;++j) {
+      int32_t y=int32_t(5e8*std::sin(j*0.18)*std::exp(-j/240.));
+      x[p+j]+=y;
+      if(echo) x[p+2400+j]+=y/2;
+    }
+    if(clip) x[p+8]=INT32_MIN;
+    if(gap) std::fill_n(x.data()+p+800,64,0);
+  }
+  microphone.s.samples=x.size();
+}
+// A damped single sine is an intentional negative control for the learned veto.
+// Isolate enqueue, resume, and scoring with a stub only in state-machine tests.
+static bool acceptFixture(const float*) { return true; }
+int main() {
+  live::begin(42,false); append(2); live::end(42);
+  Serial.expect("taps=0 new=0 spectrum_rejected=2");
+  live::cancel();
+  live::begin(1,false);
+  live::end<acceptFixture>(1); Serial.expect("too_short");
+  live::end<acceptFixture>(2); Serial.expect("live_state");
+  append(0); live::end<acceptFixture>(1); Serial.expect("class=-1 taps=0");
+  live::begin(2,true); Serial.expect("live_state");
+  live::begin(1,true); append(2,true); live::end<acceptFixture>(1);
+  Serial.expect("insufficient class=-1 taps=2");
+  assert(!invokes);
+  live::begin(1,true); append(3); live::end<acceptFixture>(1);
+  Serial.expect("accepted class=0 taps=5"); assert(invokes==5);
+  confidence=0.55f;
+  live::begin(2,false); append(5); live::end<acceptFixture>(2);
+  Serial.expect("uncertain class=-1 taps=5"); assert(invokes==10);
+  live::begin(2,true); append(2); live::end<acceptFixture>(2);
+  Serial.expect("uncertain class=-1 taps=7"); assert(invokes==12);
+  live::begin(2,true); Serial.expect("live_state");
+  live::begin(3,false); append(8); live::end<acceptFixture>(3);
+  Serial.expect("too_many_taps"); assert(invokes==12);
+  live::begin(4,false); append(1,false,true); live::end<acceptFixture>(4);
+  Serial.expect("clipped=1"); Serial.expect("taps=0");
+  live::begin(4,true); append(1,false,false,true); live::end<acceptFixture>(4);
+  Serial.expect("dropout=1"); Serial.expect("taps=0");
+  live::cancel(); live::end<acceptFixture>(4); Serial.expect("live_state");
+  live::begin(5,false); ++microphone.s.dma_overflows; live::end<acceptFixture>(5);
+  Serial.expect("capture_gap");
+  live::begin(6,false); append(40); live::end<acceptFixture>(6);
+  Serial.expect("expired");
+  live::begin(7,false); append(5); fail=true; live::end<acceptFixture>(7);
+  Serial.expect("ERR live_inference"); assert(live::state==live::State::Idle);
+  puts("PASS");
+}

@@ -31,6 +31,10 @@ class I2SInput {
   bool latest(unsigned count,int32_t* out,uint64_t& start){
    if(!out||!count||count>kCapacity)return false;
    portENTER_CRITICAL(&mux_);uint64_t end=ring_.total();bool enough=count<=ring_.retained();start=enough?end-count:0;portEXIT_CRITICAL(&mux_);if(!enough)return false;
+   return copyRange(start,count,out);
+  }
+  bool copyRange(uint64_t start,unsigned count,int32_t* out){
+   if(!out||!count||count>kCapacity)return false;
    // Hold the cross-core lock only for<=1KiB copies, never a whole recording.
    for(unsigned done=0;done<count;){unsigned n=std::min(256u,count-done);portENTER_CRITICAL(&mux_);bool ok=ring_.copy(start+done,n,out+done);portEXIT_CRITICAL(&mux_);if(!ok)return false;done+=n;}return true;
   }

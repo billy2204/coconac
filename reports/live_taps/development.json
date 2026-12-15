@@ -1,0 +1,5714 @@
+{
+  "scope": "Development only. Old onsets are detector outputs, not hand labels. PCM16 background conversions are paired checks of the same two captures.",
+  "summary": {
+    "recordings": 327,
+    "old_events": 948,
+    "live_events": 885,
+    "exact_matching_onsets": 861,
+    "retained_recordings": 314,
+    "all_onsets_unchanged": 238,
+    "clipped": 27,
+    "dropout": 0,
+    "weak": 30,
+    "incomplete": 19,
+    "overflow": 0
+  },
+  "backgrounds": {
+    "20261214-background": {
+      "frames": 48000,
+      "old": 4,
+      "passed": 0,
+      "onsets": [],
+      "clipped": 0,
+      "dropout": 0,
+      "weak": 0,
+      "incomplete": 0,
+      "overflow": 0
+    },
+    "20261214-background-pcm16": {
+      "frames": 48000,
+      "old": 4,
+      "passed": 0,
+      "onsets": [],
+      "clipped": 0,
+      "dropout": 0,
+      "weak": 0,
+      "incomplete": 0,
+      "overflow": 0
+    },
+    "mic-20261215": {
+      "frames": 48000,
+      "old": 4,
+      "passed": 0,
+      "onsets": [],
+      "clipped": 0,
+      "dropout": 0,
+      "weak": 0,
+      "incomplete": 0,
+      "overflow": 0
+    },
+    "mic-20261215-pcm16": {
+      "frames": 48000,
+      "old": 4,
+      "passed": 0,
+      "onsets": [],
+      "clipped": 0,
+      "dropout": 0,
+      "weak": 0,
+      "incomplete": 0,
+      "overflow": 0
+    }
+  },
+  "stress_summary": {
+    "after_spectrum": 0,
+    "clips": 64,
+    "seconds_per_clip": 3,
+    "old_events": 235,
+    "live_events": 40,
+    "clips_with_events": 15,
+    "clips_reaching_five": 4,
+    "events_by_category": {
+      "chirping_birds": 13,
+      "engine": 0,
+      "insects": 3,
+      "rain": 0,
+      "vacuum_cleaner": 0,
+      "washing_machine": 2,
+      "water_drops": 22,
+      "wind": 0
+    }
+  },
+  "negatives": {
+    "data/external/robust_noise/5-117773-A-16.wav": {
+      "category": "wind",
+      "frames": 48000,
+      "old": 4,
+      "passed": 0,
+      "onsets": [],
+      "clipped": 0,
+      "dropout": 0,
+      "weak": 0,
+      "incomplete": 0,
+      "overflow": 0
+    },
+    "data/external/robust_noise/5-141683-A-35.wav": {
+      "category": "washing_machine",
+      "frames": 48000,
+      "old": 4,
+      "passed": 0,
+      "onsets": [],
+      "clipped": 0,
+      "dropout": 0,
+      "weak": 0,
+      "incomplete": 0,
+      "overflow": 0
+    },
+    "data/external/robust_noise/5-157204-A-16.wav": {
+      "category": "wind",
+      "frames": 48000,
+      "old": 4,
+      "passed": 0,
+      "onsets": [],
+      "clipped": 0,
+      "dropout": 0,
+      "weak": 0,
+      "incomplete": 0,
+      "overflow": 0
+    },
+    "data/external/robust_noise/5-157204-B-16.wav": {
+      "category": "wind",
+      "frames": 48000,
+      "old": 4,
+      "passed": 0,
+      "onsets": [],
+      "clipped": 0,
+      "dropout": 0,
+      "weak": 0,
+      "incomplete": 0,
+      "overflow": 0
+    },
+    "data/external/robust_noise/5-179496-A-16.wav": {
+      "category": "wind",
+      "frames": 48000,
+      "old": 4,
+      "passed": 0,
+      "onsets": [],
+      "clipped": 0,
+      "dropout": 0,
+      "weak": 0,
+      "incomplete": 0,
+      "overflow": 0
+    },
+    "data/external/robust_noise/5-179496-B-16.wav": {
+      "category": "wind",
+      "frames": 48000,
+      "old": 4,
+      "passed": 0,
+      "onsets": [],
+      "clipped": 0,
+      "dropout": 0,
+      "weak": 0,
+      "incomplete": 0,
+      "overflow": 0
+    },
+    "data/external/robust_noise/5-181766-A-10.wav": {
+      "category": "rain",
+      "frames": 48000,
+      "old": 4,
+      "passed": 0,
+      "onsets": [],
+      "clipped": 0,
+      "dropout": 0,
+      "weak": 0,
+      "incomplete": 0,
+      "overflow": 0
+    },
+    "data/external/robust_noise/5-181977-A-35.wav": {
+      "category": "washing_machine",
+      "frames": 48000,
+      "old": 4,
+      "passed": 0,
+      "onsets": [],
+      "clipped": 0,
+      "dropout": 0,
+      "weak": 0,
+      "incomplete": 0,
+      "overflow": 0
+    },
+    "data/external/robust_noise/5-182007-A-36.wav": {
+      "category": "vacuum_cleaner",
+      "frames": 48000,
+      "old": 4,
+      "passed": 0,
+      "onsets": [],
+      "clipped": 0,
+      "dropout": 0,
+      "weak": 0,
+      "incomplete": 0,
+      "overflow": 0
+    },
+    "data/external/robust_noise/5-182010-A-36.wav": {
+      "category": "vacuum_cleaner",
+      "frames": 48000,
+      "old": 4,
+      "passed": 0,
+      "onsets": [],
+      "clipped": 0,
+      "dropout": 0,
+      "weak": 0,
+      "incomplete": 0,
+      "overflow": 0
+    },
+    "data/external/robust_noise/5-182012-A-36.wav": {
+      "category": "vacuum_cleaner",
+      "frames": 48000,
+      "old": 4,
+      "passed": 0,
+      "onsets": [],
+      "clipped": 0,
+      "dropout": 0,
+      "weak": 0,
+      "incomplete": 0,
+      "overflow": 0
+    },
+    "data/external/robust_noise/5-188365-A-36.wav": {
+      "category": "vacuum_cleaner",
+      "frames": 48000,
+      "old": 4,
+      "passed": 0,
+      "onsets": [],
+      "clipped": 0,
+      "dropout": 0,
+      "weak": 0,
+      "incomplete": 0,
+      "overflow": 0
+    },
+    "data/external/robust_noise/5-188655-A-10.wav": {
+      "category": "rain",
+      "frames": 48000,
+      "old": 4,
+      "passed": 0,
+      "onsets": [],
+      "clipped": 0,
+      "dropout": 0,
+      "weak": 0,
+      "incomplete": 0,
+      "overflow": 0
+    },
+    "data/external/robust_noise/5-193339-A-10.wav": {
+      "category": "rain",
+      "frames": 48000,
+      "old": 4,
+      "passed": 0,
+      "onsets": [],
+      "clipped": 0,
+      "dropout": 0,
+      "weak": 0,
+      "incomplete": 0,
+      "overflow": 0
+    },
+    "data/external/robust_noise/5-194892-A-10.wav": {
+      "category": "rain",
+      "frames": 48000,
+      "old": 4,
+      "passed": 0,
+      "onsets": [],
+      "clipped": 0,
+      "dropout": 0,
+      "weak": 0,
+      "incomplete": 0,
+      "overflow": 0
+    },
+    "data/external/robust_noise/5-194932-A-7.wav": {
+      "category": "insects",
+      "frames": 48000,
+      "old": 4,
+      "passed": 0,
+      "onsets": [],
+      "clipped": 0,
+      "dropout": 0,
+      "weak": 0,
+      "incomplete": 0,
+      "overflow": 0
+    },
+    "data/external/robust_noise/5-195517-A-7.wav": {
+      "category": "insects",
+      "frames": 48000,
+      "old": 2,
+      "passed": 0,
+      "onsets": [
+        14640
+      ],
+      "clipped": 0,
+      "dropout": 0,
+      "weak": 0,
+      "incomplete": 0,
+      "overflow": 0
+    },
+    "data/external/robust_noise/5-195518-A-7.wav": {
+      "category": "insects",
+      "frames": 48000,
+      "old": 3,
+      "passed": 0,
+      "onsets": [],
+      "clipped": 0,
+      "dropout": 0,
+      "weak": 0,
+      "incomplete": 0,
+      "overflow": 0
+    },
+    "data/external/robust_noise/5-195710-A-10.wav": {
+      "category": "rain",
+      "frames": 48000,
+      "old": 4,
+      "passed": 0,
+      "onsets": [],
+      "clipped": 0,
+      "dropout": 0,
+      "weak": 0,
+      "incomplete": 0,
+      "overflow": 0
+    },
+    "data/external/robust_noise/5-197446-A-7.wav": {
+      "category": "insects",
+      "frames": 48000,
+      "old": 3,
+      "passed": 0,
+      "onsets": [
+        13072,
+        35312
+      ],
+      "clipped": 1,
+      "dropout": 0,
+      "weak": 0,
+      "incomplete": 0,
+      "overflow": 0
+    },
+    "data/external/robust_noise/5-198278-A-7.wav": {
+      "category": "insects",
+      "frames": 48000,
+      "old": 4,
+      "passed": 0,
+      "onsets": [],
+      "clipped": 0,
+      "dropout": 0,
+      "weak": 0,
+      "incomplete": 0,
+      "overflow": 0
+    },
+    "data/external/robust_noise/5-198278-B-7.wav": {
+      "category": "insects",
+      "frames": 48000,
+      "old": 4,
+      "passed": 0,
+      "onsets": [],
+      "clipped": 0,
+      "dropout": 0,
+      "weak": 0,
+      "incomplete": 0,
+      "overflow": 0
+    },
+    "data/external/robust_noise/5-198278-C-7.wav": {
+      "category": "insects",
+      "frames": 48000,
+      "old": 4,
+      "passed": 0,
+      "onsets": [],
+      "clipped": 0,
+      "dropout": 0,
+      "weak": 0,
+      "incomplete": 0,
+      "overflow": 0
+    },
+    "data/external/robust_noise/5-198321-A-10.wav": {
+      "category": "rain",
+      "frames": 48000,
+      "old": 4,
+      "passed": 0,
+      "onsets": [],
+      "clipped": 0,
+      "dropout": 0,
+      "weak": 0,
+      "incomplete": 0,
+      "overflow": 0
+    },
+    "data/external/robust_noise/5-202898-A-10.wav": {
+      "category": "rain",
+      "frames": 48000,
+      "old": 4,
+      "passed": 0,
+      "onsets": [],
+      "clipped": 0,
+      "dropout": 0,
+      "weak": 0,
+      "incomplete": 0,
+      "overflow": 0
+    },
+    "data/external/robust_noise/5-203739-A-10.wav": {
+      "category": "rain",
+      "frames": 48000,
+      "old": 4,
+      "passed": 0,
+      "onsets": [],
+      "clipped": 0,
+      "dropout": 0,
+      "weak": 0,
+      "incomplete": 0,
+      "overflow": 0
+    },
+    "data/external/robust_noise/5-207811-A-35.wav": {
+      "category": "washing_machine",
+      "frames": 48000,
+      "old": 4,
+      "passed": 0,
+      "onsets": [],
+      "clipped": 0,
+      "dropout": 0,
+      "weak": 0,
+      "incomplete": 0,
+      "overflow": 0
+    },
+    "data/external/robust_noise/5-207811-B-35.wav": {
+      "category": "washing_machine",
+      "frames": 48000,
+      "old": 4,
+      "passed": 0,
+      "onsets": [],
+      "clipped": 0,
+      "dropout": 0,
+      "weak": 0,
+      "incomplete": 0,
+      "overflow": 0
+    },
+    "data/external/robust_noise/5-209992-A-44.wav": {
+      "category": "engine",
+      "frames": 48000,
+      "old": 4,
+      "passed": 0,
+      "onsets": [],
+      "clipped": 0,
+      "dropout": 0,
+      "weak": 0,
+      "incomplete": 0,
+      "overflow": 0
+    },
+    "data/external/robust_noise/5-209992-B-44.wav": {
+      "category": "engine",
+      "frames": 48000,
+      "old": 4,
+      "passed": 0,
+      "onsets": [],
+      "clipped": 0,
+      "dropout": 0,
+      "weak": 0,
+      "incomplete": 0,
+      "overflow": 0
+    },
+    "data/external/robust_noise/5-212054-A-36.wav": {
+      "category": "vacuum_cleaner",
+      "frames": 48000,
+      "old": 4,
+      "passed": 0,
+      "onsets": [],
+      "clipped": 0,
+      "dropout": 0,
+      "weak": 0,
+      "incomplete": 0,
+      "overflow": 0
+    },
+    "data/external/robust_noise/5-212059-A-36.wav": {
+      "category": "vacuum_cleaner",
+      "frames": 48000,
+      "old": 4,
+      "passed": 0,
+      "onsets": [],
+      "clipped": 0,
+      "dropout": 0,
+      "weak": 0,
+      "incomplete": 0,
+      "overflow": 0
+    },
+    "data/external/robust_noise/5-217186-A-16.wav": {
+      "category": "wind",
+      "frames": 48000,
+      "old": 4,
+      "passed": 0,
+      "onsets": [],
+      "clipped": 0,
+      "dropout": 0,
+      "weak": 0,
+      "incomplete": 0,
+      "overflow": 0
+    },
+    "data/external/robust_noise/5-217186-B-16.wav": {
+      "category": "wind",
+      "frames": 48000,
+      "old": 4,
+      "passed": 0,
+      "onsets": [],
+      "clipped": 0,
+      "dropout": 0,
+      "weak": 0,
+      "incomplete": 0,
+      "overflow": 0
+    },
+    "data/external/robust_noise/5-217186-C-16.wav": {
+      "category": "wind",
+      "frames": 48000,
+      "old": 4,
+      "passed": 0,
+      "onsets": [],
+      "clipped": 0,
+      "dropout": 0,
+      "weak": 0,
+      "incomplete": 0,
+      "overflow": 0
+    },
+    "data/external/robust_noise/5-223810-A-35.wav": {
+      "category": "washing_machine",
+      "frames": 48000,
+      "old": 4,
+      "passed": 0,
+      "onsets": [
+        19328,
+        31360
+      ],
+      "clipped": 0,
+      "dropout": 0,
+      "weak": 1,
+      "incomplete": 0,
+      "overflow": 0
+    },
+    "data/external/robust_noise/5-231551-A-36.wav": {
+      "category": "vacuum_cleaner",
+      "frames": 48000,
+      "old": 3,
+      "passed": 0,
+      "onsets": [],
+      "clipped": 0,
+      "dropout": 0,
+      "weak": 0,
+      "incomplete": 0,
+      "overflow": 0
+    },
+    "data/external/robust_noise/5-232272-A-44.wav": {
+      "category": "engine",
+      "frames": 48000,
+      "old": 4,
+      "passed": 0,
+      "onsets": [],
+      "clipped": 0,
+      "dropout": 0,
+      "weak": 0,
+      "incomplete": 0,
+      "overflow": 0
+    },
+    "data/external/robust_noise/5-233787-A-7.wav": {
+      "category": "insects",
+      "frames": 48000,
+      "old": 2,
+      "passed": 0,
+      "onsets": [],
+      "clipped": 0,
+      "dropout": 0,
+      "weak": 1,
+      "incomplete": 0,
+      "overflow": 0
+    },
+    "data/external/robust_noise/5-235507-A-44.wav": {
+      "category": "engine",
+      "frames": 48000,
+      "old": 4,
+      "passed": 0,
+      "onsets": [],
+      "clipped": 0,
+      "dropout": 0,
+      "weak": 0,
+      "incomplete": 0,
+      "overflow": 0
+    },
+    "data/external/robust_noise/5-238021-A-35.wav": {
+      "category": "washing_machine",
+      "frames": 48000,
+      "old": 4,
+      "passed": 0,
+      "onsets": [],
+      "clipped": 0,
+      "dropout": 0,
+      "weak": 0,
+      "incomplete": 0,
+      "overflow": 0
+    },
+    "data/external/robust_noise/5-240671-A-44.wav": {
+      "category": "engine",
+      "frames": 48000,
+      "old": 4,
+      "passed": 0,
+      "onsets": [],
+      "clipped": 0,
+      "dropout": 0,
+      "weak": 0,
+      "incomplete": 0,
+      "overflow": 0
+    },
+    "data/external/robust_noise/5-241846-A-15.wav": {
+      "category": "water_drops",
+      "frames": 48000,
+      "old": 4,
+      "passed": 0,
+      "onsets": [
+        5648,
+        24864,
+        30800
+      ],
+      "clipped": 0,
+      "dropout": 0,
+      "weak": 0,
+      "incomplete": 1,
+      "overflow": 0
+    },
+    "data/external/robust_noise/5-242490-A-14.wav": {
+      "category": "chirping_birds",
+      "frames": 48000,
+      "old": 4,
+      "passed": 0,
+      "onsets": [
+        21584,
+        31824
+      ],
+      "clipped": 0,
+      "dropout": 0,
+      "weak": 1,
+      "incomplete": 0,
+      "overflow": 0
+    },
+    "data/external/robust_noise/5-242491-A-14.wav": {
+      "category": "chirping_birds",
+      "frames": 48000,
+      "old": 3,
+      "passed": 0,
+      "onsets": [
+        36784
+      ],
+      "clipped": 0,
+      "dropout": 0,
+      "weak": 0,
+      "incomplete": 1,
+      "overflow": 0
+    },
+    "data/external/robust_noise/5-243448-A-14.wav": {
+      "category": "chirping_birds",
+      "frames": 48000,
+      "old": 4,
+      "passed": 0,
+      "onsets": [
+        38592
+      ],
+      "clipped": 0,
+      "dropout": 0,
+      "weak": 0,
+      "incomplete": 0,
+      "overflow": 0
+    },
+    "data/external/robust_noise/5-243449-A-14.wav": {
+      "category": "chirping_birds",
+      "frames": 48000,
+      "old": 4,
+      "passed": 0,
+      "onsets": [
+        8224,
+        14688,
+        21520,
+        28192,
+        35632,
+        42688
+      ],
+      "clipped": 0,
+      "dropout": 0,
+      "weak": 0,
+      "incomplete": 1,
+      "overflow": 0
+    },
+    "data/external/robust_noise/5-243450-A-14.wav": {
+      "category": "chirping_birds",
+      "frames": 48000,
+      "old": 4,
+      "passed": 0,
+      "onsets": [
+        9728,
+        29744
+      ],
+      "clipped": 0,
+      "dropout": 0,
+      "weak": 1,
+      "incomplete": 2,
+      "overflow": 0
+    },
+    "data/external/robust_noise/5-243459-A-14.wav": {
+      "category": "chirping_birds",
+      "frames": 48000,
+      "old": 4,
+      "passed": 0,
+      "onsets": [],
+      "clipped": 0,
+      "dropout": 0,
+      "weak": 2,
+      "incomplete": 0,
+      "overflow": 0
+    },
+    "data/external/robust_noise/5-243459-B-14.wav": {
+      "category": "chirping_birds",
+      "frames": 48000,
+      "old": 2,
+      "passed": 0,
+      "onsets": [],
+      "clipped": 0,
+      "dropout": 0,
+      "weak": 1,
+      "incomplete": 0,
+      "overflow": 0
+    },
+    "data/external/robust_noise/5-243773-A-44.wav": {
+      "category": "engine",
+      "frames": 48000,
+      "old": 4,
+      "passed": 0,
+      "onsets": [],
+      "clipped": 0,
+      "dropout": 0,
+      "weak": 0,
+      "incomplete": 0,
+      "overflow": 0
+    },
+    "data/external/robust_noise/5-243773-B-44.wav": {
+      "category": "engine",
+      "frames": 48000,
+      "old": 4,
+      "passed": 0,
+      "onsets": [],
+      "clipped": 0,
+      "dropout": 0,
+      "weak": 0,
+      "incomplete": 0,
+      "overflow": 0
+    },
+    "data/external/robust_noise/5-243783-A-44.wav": {
+      "category": "engine",
+      "frames": 48000,
+      "old": 4,
+      "passed": 0,
+      "onsets": [],
+      "clipped": 0,
+      "dropout": 0,
+      "weak": 0,
+      "incomplete": 0,
+      "overflow": 0
+    },
+    "data/external/robust_noise/5-245040-A-35.wav": {
+      "category": "washing_machine",
+      "frames": 48000,
+      "old": 4,
+      "passed": 0,
+      "onsets": [],
+      "clipped": 0,
+      "dropout": 0,
+      "weak": 0,
+      "incomplete": 0,
+      "overflow": 0
+    },
+    "data/external/robust_noise/5-254832-A-15.wav": {
+      "category": "water_drops",
+      "frames": 48000,
+      "old": 4,
+      "passed": 0,
+      "onsets": [
+        3776,
+        12672,
+        21728,
+        30720,
+        39824
+      ],
+      "clipped": 0,
+      "dropout": 0,
+      "weak": 0,
+      "incomplete": 0,
+      "overflow": 0
+    },
+    "data/external/robust_noise/5-254832-B-15.wav": {
+      "category": "water_drops",
+      "frames": 48000,
+      "old": 3,
+      "passed": 0,
+      "onsets": [
+        2304,
+        11712,
+        21120,
+        30656,
+        40160
+      ],
+      "clipped": 0,
+      "dropout": 0,
+      "weak": 0,
+      "incomplete": 0,
+      "overflow": 0
+    },
+    "data/external/robust_noise/5-257349-A-15.wav": {
+      "category": "water_drops",
+      "frames": 48000,
+      "old": 4,
+      "passed": 0,
+      "onsets": [
+        3808,
+        12384,
+        17616,
+        28368,
+        44304
+      ],
+      "clipped": 0,
+      "dropout": 0,
+      "weak": 0,
+      "incomplete": 0,
+      "overflow": 0
+    },
+    "data/external/robust_noise/5-257839-A-14.wav": {
+      "category": "chirping_birds",
+      "frames": 48000,
+      "old": 4,
+      "passed": 0,
+      "onsets": [
+        43088
+      ],
+      "clipped": 0,
+      "dropout": 0,
+      "weak": 0,
+      "incomplete": 0,
+      "overflow": 0
+    },
+    "data/external/robust_noise/5-259180-A-15.wav": {
+      "category": "water_drops",
+      "frames": 48000,
+      "old": 3,
+      "passed": 0,
+      "onsets": [
+        5136,
+        13504,
+        19584
+      ],
+      "clipped": 0,
+      "dropout": 0,
+      "weak": 0,
+      "incomplete": 0,
+      "overflow": 0
+    },
+    "data/external/robust_noise/5-260875-A-35.wav": {
+      "category": "washing_machine",
+      "frames": 48000,
+      "old": 4,
+      "passed": 0,
+      "onsets": [],
+      "clipped": 0,
+      "dropout": 0,
+      "weak": 0,
+      "incomplete": 0,
+      "overflow": 0
+    },
+    "data/external/robust_noise/5-261433-A-15.wav": {
+      "category": "water_drops",
+      "frames": 48000,
+      "old": 1,
+      "passed": 0,
+      "onsets": [],
+      "clipped": 0,
+      "dropout": 0,
+      "weak": 1,
+      "incomplete": 1,
+      "overflow": 0
+    },
+    "data/external/robust_noise/5-261439-A-15.wav": {
+      "category": "water_drops",
+      "frames": 48000,
+      "old": 1,
+      "passed": 0,
+      "onsets": [],
+      "clipped": 0,
+      "dropout": 0,
+      "weak": 0,
+      "incomplete": 1,
+      "overflow": 0
+    },
+    "data/external/robust_noise/5-262641-A-15.wav": {
+      "category": "water_drops",
+      "frames": 48000,
+      "old": 1,
+      "passed": 0,
+      "onsets": [
+        4144
+      ],
+      "clipped": 0,
+      "dropout": 0,
+      "weak": 0,
+      "incomplete": 0,
+      "overflow": 0
+    },
+    "data/external/robust_noise/5-263902-A-36.wav": {
+      "category": "vacuum_cleaner",
+      "frames": 48000,
+      "old": 4,
+      "passed": 0,
+      "onsets": [],
+      "clipped": 0,
+      "dropout": 0,
+      "weak": 0,
+      "incomplete": 0,
+      "overflow": 0
+    }
+  },
+  "hashes": {
+    "/mnt/c/Users/Billy/CoCo-mic-recordings/20261214-background/capture.s32le": "022a46d415b1eb5cc7c3ad5898ec8a5794bf9c7bedb286da1b0a3bd913f878c6",
+    "/home/billy/CoCo-training-cache/mic-20261215/capture.s32le": "feaa52b9c492657c7ca6777a52c72f9c3fe10fbc35bbe183b75fa3d6a882ca59",
+    "reports/robust_research/noise_provenance.json": "5452c51d81b3cd9540b0f00e255b781a0736856b9c468deaed9592b570c750a8",
+    "reports/antigravity_resume/development_events.json": "8b2473e6ee58be0f245991aaa1edee5730b42ece5de661f2b25fa1ee428549a2",
+    "firmware/esp32s3_resume/tap_gate.h": "71d0101585f7c7dba62d59e5dca60bc5a31296e023c34611d6b801f14993da86",
+    "firmware/esp32s3_resume/tap_gate_weights.h": "9d1c4cc0a6a27d3b4e4bff888b9e4b1349070f458b014f9cc2304a97d63b47c0",
+    "firmware/esp32s3_resume/live_taps.h": "34c893c5b4b3b058c86b71f3bf22a0c8f23e720626f868825ef5be64a0071abf",
+    "firmware/esp32s3_resume/assets.cpp": "c6bb6aeb2bd12c3d379a8a3dbd54dc94e1ce3ec3ca1519b871f3cb767262ab7f"
+  },
+  "recordings": {
+    "data/raw/CAL-002/1_condenser.wav": {
+      "frames": 48000,
+      "old": 3,
+      "passed": 1,
+      "onsets": [
+        11728
+      ],
+      "clipped": 0,
+      "dropout": 0,
+      "weak": 1,
+      "incomplete": 1,
+      "overflow": 0
+    },
+    "data/raw/CAL-003/1_condenser.wav": {
+      "frames": 48000,
+      "old": 3,
+      "passed": 3,
+      "onsets": [
+        6384,
+        23472,
+        40272
+      ],
+      "clipped": 0,
+      "dropout": 0,
+      "weak": 0,
+      "incomplete": 0,
+      "overflow": 0
+    },
+    "data/raw/CAL-004/1_condenser.wav": {
+      "frames": 48000,
+      "old": 3,
+      "passed": 3,
+      "onsets": [
+        6704,
+        21920,
+        37008
+      ],
+      "clipped": 0,
+      "dropout": 0,
+      "weak": 0,
+      "incomplete": 0,
+      "overflow": 0
+    },
+    "data/raw/CAL-005/1_condenser.wav": {
+      "frames": 48000,
+      "old": 3,
+      "passed": 3,
+      "onsets": [
+        7600,
+        22752,
+        38080
+      ],
+      "clipped": 0,
+      "dropout": 0,
+      "weak": 0,
+      "incomplete": 0,
+      "overflow": 0
+    },
+    "data/raw/CAL-007/1_condenser.wav": {
+      "frames": 48000,
+      "old": 3,
+      "passed": 3,
+      "onsets": [
+        7520,
+        22736,
+        38064
+      ],
+      "clipped": 0,
+      "dropout": 0,
+      "weak": 0,
+      "incomplete": 0,
+      "overflow": 0
+    },
+    "data/raw/CAL-008/1_condenser.wav": {
+      "frames": 48000,
+      "old": 3,
+      "passed": 3,
+      "onsets": [
+        6272,
+        21456,
+        36784
+      ],
+      "clipped": 0,
+      "dropout": 0,
+      "weak": 0,
+      "incomplete": 0,
+      "overflow": 0
+    },
+    "data/raw/CAL-010/1_condenser.wav": {
+      "frames": 48000,
+      "old": 3,
+      "passed": 3,
+      "onsets": [
+        7536,
+        24896,
+        41968
+      ],
+      "clipped": 0,
+      "dropout": 0,
+      "weak": 0,
+      "incomplete": 0,
+      "overflow": 0
+    },
+    "data/raw/CAL-011/1_condenser.wav": {
+      "frames": 48000,
+      "old": 3,
+      "passed": 3,
+      "onsets": [
+        6384,
+        23504,
+        40624
+      ],
+      "clipped": 0,
+      "dropout": 0,
+      "weak": 0,
+      "incomplete": 0,
+      "overflow": 0
+    },
+    "data/raw/CAL-012/1_condenser.wav": {
+      "frames": 48000,
+      "old": 3,
+      "passed": 3,
+      "onsets": [
+        6416,
+        23392,
+        40352
+      ],
+      "clipped": 0,
+      "dropout": 0,
+      "weak": 0,
+      "incomplete": 0,
+      "overflow": 0
+    },
+    "data/raw/CAL-013/1_condenser.wav": {
+      "frames": 48000,
+      "old": 3,
+      "passed": 3,
+      "onsets": [
+        7200,
+        24192,
+        41200
+      ],
+      "clipped": 0,
+      "dropout": 0,
+      "weak": 0,
+      "incomplete": 0,
+      "overflow": 0
+    },
+    "data/raw/CAL-014/1_condenser.wav": {
+      "frames": 48000,
+      "old": 3,
+      "passed": 3,
+      "onsets": [
+        6480,
+        23680,
+        40832
+      ],
+      "clipped": 0,
+      "dropout": 0,
+      "weak": 0,
+      "incomplete": 0,
+      "overflow": 0
+    },
+    "data/raw/CAL-015/1_condenser.wav": {
+      "frames": 48000,
+      "old": 3,
+      "passed": 3,
+      "onsets": [
+        8000,
+        24064,
+        41264
+      ],
+      "clipped": 0,
+      "dropout": 0,
+      "weak": 0,
+      "incomplete": 0,
+      "overflow": 0
+    },
+    "data/raw/CAL-016/1_condenser.wav": {
+      "frames": 48000,
+      "old": 3,
+      "passed": 3,
+      "onsets": [
+        6624,
+        23904,
+        41120
+      ],
+      "clipped": 0,
+      "dropout": 0,
+      "weak": 0,
+      "incomplete": 0,
+      "overflow": 0
+    },
+    "data/raw/CAL-017/1_condenser.wav": {
+      "frames": 48000,
+      "old": 3,
+      "passed": 2,
+      "onsets": [
+        23200,
+        40032
+      ],
+      "clipped": 0,
+      "dropout": 0,
+      "weak": 1,
+      "incomplete": 0,
+      "overflow": 0
+    },
+    "data/raw/CAL-019/1_condenser.wav": {
+      "frames": 48000,
+      "old": 3,
+      "passed": 1,
+      "onsets": [
+        40096
+      ],
+      "clipped": 0,
+      "dropout": 0,
+      "weak": 2,
+      "incomplete": 0,
+      "overflow": 0
+    },
+    "data/raw/CAL-022/1_condenser.wav": {
+      "frames": 48000,
+      "old": 2,
+      "passed": 2,
+      "onsets": [
+        17760,
+        34800
+      ],
+      "clipped": 0,
+      "dropout": 0,
+      "weak": 0,
+      "incomplete": 0,
+      "overflow": 0
+    },
+    "data/raw/CAL-025/1_condenser.wav": {
+      "frames": 48000,
+      "old": 3,
+      "passed": 2,
+      "onsets": [
+        5840,
+        21392
+      ],
+      "clipped": 1,
+      "dropout": 0,
+      "weak": 0,
+      "incomplete": 0,
+      "overflow": 0
+    },
+    "data/raw/CAL-026/1_condenser.wav": {
+      "frames": 48000,
+      "old": 3,
+      "passed": 3,
+      "onsets": [
+        4864,
+        20320,
+        35568
+      ],
+      "clipped": 0,
+      "dropout": 0,
+      "weak": 0,
+      "incomplete": 0,
+      "overflow": 0
+    },
+    "data/raw/CAL-027/1_condenser.wav": {
+      "frames": 48000,
+      "old": 3,
+      "passed": 3,
+      "onsets": [
+        8448,
+        24144,
+        39472
+      ],
+      "clipped": 0,
+      "dropout": 0,
+      "weak": 0,
+      "incomplete": 0,
+      "overflow": 0
+    },
+    "data/raw/CAL-029/1_condenser.wav": {
+      "frames": 48000,
+      "old": 3,
+      "passed": 3,
+      "onsets": [
+        7984,
+        23376,
+        38656
+      ],
+      "clipped": 0,
+      "dropout": 0,
+      "weak": 0,
+      "incomplete": 0,
+      "overflow": 0
+    },
+    "data/raw/CAL-030/1_condenser.wav": {
+      "frames": 48000,
+      "old": 3,
+      "passed": 3,
+      "onsets": [
+        8160,
+        23424,
+        38640
+      ],
+      "clipped": 0,
+      "dropout": 0,
+      "weak": 0,
+      "incomplete": 0,
+      "overflow": 0
+    },
+    "data/raw/CAL-032/1_condenser.wav": {
+      "frames": 48000,
+      "old": 3,
+      "passed": 3,
+      "onsets": [
+        7776,
+        22960,
+        38272
+      ],
+      "clipped": 0,
+      "dropout": 0,
+      "weak": 0,
+      "incomplete": 0,
+      "overflow": 0
+    },
+    "data/raw/CAL-033/1_condenser.wav": {
+      "frames": 48000,
+      "old": 3,
+      "passed": 3,
+      "onsets": [
+        7104,
+        22064,
+        37184
+      ],
+      "clipped": 0,
+      "dropout": 0,
+      "weak": 0,
+      "incomplete": 0,
+      "overflow": 0
+    },
+    "data/raw/CAL-034/1_condenser.wav": {
+      "frames": 48000,
+      "old": 3,
+      "passed": 3,
+      "onsets": [
+        6912,
+        21872,
+        37152
+      ],
+      "clipped": 0,
+      "dropout": 0,
+      "weak": 0,
+      "incomplete": 0,
+      "overflow": 0
+    },
+    "data/raw/CAL-035/1_condenser.wav": {
+      "frames": 48000,
+      "old": 3,
+      "passed": 2,
+      "onsets": [
+        22976,
+        38256
+      ],
+      "clipped": 1,
+      "dropout": 0,
+      "weak": 0,
+      "incomplete": 0,
+      "overflow": 0
+    },
+    "data/raw/CAL-036/1_condenser.wav": {
+      "frames": 48000,
+      "old": 3,
+      "passed": 3,
+      "onsets": [
+        8224,
+        23904,
+        39232
+      ],
+      "clipped": 0,
+      "dropout": 0,
+      "weak": 0,
+      "incomplete": 0,
+      "overflow": 0
+    },
+    "data/raw/CAL-037/1_condenser.wav": {
+      "frames": 48000,
+      "old": 2,
+      "passed": 3,
+      "onsets": [
+        8688,
+        24272,
+        39552
+      ],
+      "clipped": 0,
+      "dropout": 0,
+      "weak": 0,
+      "incomplete": 0,
+      "overflow": 0
+    },
+    "data/raw/CAL-039/1_condenser.wav": {
+      "frames": 48000,
+      "old": 3,
+      "passed": 3,
+      "onsets": [
+        7040,
+        22336,
+        37696
+      ],
+      "clipped": 0,
+      "dropout": 0,
+      "weak": 0,
+      "incomplete": 0,
+      "overflow": 0
+    },
+    "data/raw/CAL-040/1_condenser.wav": {
+      "frames": 48000,
+      "old": 2,
+      "passed": 3,
+      "onsets": [
+        7744,
+        23328,
+        38688
+      ],
+      "clipped": 0,
+      "dropout": 0,
+      "weak": 0,
+      "incomplete": 0,
+      "overflow": 0
+    },
+    "data/raw/CAL-041/1_condenser.wav": {
+      "frames": 48000,
+      "old": 3,
+      "passed": 3,
+      "onsets": [
+        5552,
+        20720,
+        36064
+      ],
+      "clipped": 0,
+      "dropout": 0,
+      "weak": 0,
+      "incomplete": 0,
+      "overflow": 0
+    },
+    "data/raw/CAL-042/1_condenser.wav": {
+      "frames": 48000,
+      "old": 3,
+      "passed": 3,
+      "onsets": [
+        6640,
+        21968,
+        37264
+      ],
+      "clipped": 0,
+      "dropout": 0,
+      "weak": 0,
+      "incomplete": 0,
+      "overflow": 0
+    },
+    "data/raw/CAL-043/1_condenser.wav": {
+      "frames": 48000,
+      "old": 2,
+      "passed": 1,
+      "onsets": [
+        16352
+      ],
+      "clipped": 0,
+      "dropout": 0,
+      "weak": 0,
+      "incomplete": 1,
+      "overflow": 0
+    },
+    "data/raw/CAL-045/1_condenser.wav": {
+      "frames": 48000,
+      "old": 3,
+      "passed": 2,
+      "onsets": [
+        11536,
+        28992
+      ],
+      "clipped": 0,
+      "dropout": 0,
+      "weak": 0,
+      "incomplete": 1,
+      "overflow": 0
+    },
+    "data/raw/CAL-047/1_condenser.wav": {
+      "frames": 48000,
+      "old": 3,
+      "passed": 3,
+      "onsets": [
+        7536,
+        24416,
+        41344
+      ],
+      "clipped": 0,
+      "dropout": 0,
+      "weak": 0,
+      "incomplete": 0,
+      "overflow": 0
+    },
+    "data/raw/CAL-048/1_condenser.wav": {
+      "frames": 48000,
+      "old": 3,
+      "passed": 3,
+      "onsets": [
+        6752,
+        23296,
+        39728
+      ],
+      "clipped": 0,
+      "dropout": 0,
+      "weak": 0,
+      "incomplete": 0,
+      "overflow": 0
+    },
+    "data/raw/CAL-049/1_condenser.wav": {
+      "frames": 48000,
+      "old": 4,
+      "passed": 4,
+      "onsets": [
+        7168,
+        23504,
+        34416,
+        39872
+      ],
+      "clipped": 0,
+      "dropout": 0,
+      "weak": 0,
+      "incomplete": 0,
+      "overflow": 0
+    },
+    "data/raw/CAL-050/1_condenser.wav": {
+      "frames": 48000,
+      "old": 3,
+      "passed": 2,
+      "onsets": [
+        4304,
+        37824
+      ],
+      "clipped": 0,
+      "dropout": 0,
+      "weak": 1,
+      "incomplete": 0,
+      "overflow": 0
+    },
+    "data/raw/CAL-051/1_condenser.wav": {
+      "frames": 48000,
+      "old": 3,
+      "passed": 1,
+      "onsets": [
+        4832
+      ],
+      "clipped": 0,
+      "dropout": 0,
+      "weak": 2,
+      "incomplete": 0,
+      "overflow": 0
+    },
+    "data/raw/CAL-052/1_condenser.wav": {
+      "frames": 48000,
+      "old": 3,
+      "passed": 3,
+      "onsets": [
+        5488,
+        22608,
+        38640
+      ],
+      "clipped": 0,
+      "dropout": 0,
+      "weak": 0,
+      "incomplete": 0,
+      "overflow": 0
+    },
+    "data/raw/CAL-053/1_condenser.wav": {
+      "frames": 48000,
+      "old": 3,
+      "passed": 3,
+      "onsets": [
+        4672,
+        21728,
+        38576
+      ],
+      "clipped": 0,
+      "dropout": 0,
+      "weak": 0,
+      "incomplete": 0,
+      "overflow": 0
+    },
+    "data/raw/CAL-054/1_condenser.wav": {
+      "frames": 48000,
+      "old": 3,
+      "passed": 3,
+      "onsets": [
+        9488,
+        17360,
+        26624,
+        34432,
+        43824
+      ],
+      "clipped": 0,
+      "dropout": 0,
+      "weak": 0,
+      "incomplete": 0,
+      "overflow": 0
+    },
+    "data/raw/CAL-057/1_condenser.wav": {
+      "frames": 48000,
+      "old": 3,
+      "passed": 3,
+      "onsets": [
+        5824,
+        22720,
+        39712
+      ],
+      "clipped": 0,
+      "dropout": 0,
+      "weak": 0,
+      "incomplete": 0,
+      "overflow": 0
+    },
+    "data/raw/CAL-058/1_condenser.wav": {
+      "frames": 48000,
+      "old": 3,
+      "passed": 2,
+      "onsets": [
+        5472,
+        40848
+      ],
+      "clipped": 0,
+      "dropout": 0,
+      "weak": 1,
+      "incomplete": 0,
+      "overflow": 0
+    },
+    "data/raw/CAL-060/1_condenser.wav": {
+      "frames": 8164,
+      "old": 2,
+      "passed": 0,
+      "onsets": [],
+      "clipped": 0,
+      "dropout": 0,
+      "weak": 0,
+      "incomplete": 0,
+      "overflow": 0
+    },
+    "data/raw/CAL-061/1_condenser.wav": {
+      "frames": 8164,
+      "old": 1,
+      "passed": 0,
+      "onsets": [],
+      "clipped": 0,
+      "dropout": 0,
+      "weak": 0,
+      "incomplete": 1,
+      "overflow": 0
+    },
+    "data/raw/CAL-063/1_condenser.wav": {
+      "frames": 8164,
+      "old": 1,
+      "passed": 0,
+      "onsets": [],
+      "clipped": 0,
+      "dropout": 0,
+      "weak": 0,
+      "incomplete": 1,
+      "overflow": 0
+    },
+    "data/raw/CAL-064/1_condenser.wav": {
+      "frames": 48000,
+      "old": 3,
+      "passed": 3,
+      "onsets": [
+        7216,
+        24512,
+        41808
+      ],
+      "clipped": 0,
+      "dropout": 0,
+      "weak": 0,
+      "incomplete": 0,
+      "overflow": 0
+    },
+    "data/raw/CAL-065/1_condenser.wav": {
+      "frames": 48000,
+      "old": 3,
+      "passed": 3,
+      "onsets": [
+        6096,
+        23040,
+        40048
+      ],
+      "clipped": 0,
+      "dropout": 0,
+      "weak": 0,
+      "incomplete": 0,
+      "overflow": 0
+    },
+    "data/raw/CAL-066/1_condenser.wav": {
+      "frames": 48000,
+      "old": 3,
+      "passed": 3,
+      "onsets": [
+        8272,
+        24592,
+        41312
+      ],
+      "clipped": 0,
+      "dropout": 0,
+      "weak": 0,
+      "incomplete": 0,
+      "overflow": 0
+    },
+    "data/raw/CAL-068/1_condenser.wav": {
+      "frames": 48000,
+      "old": 3,
+      "passed": 3,
+      "onsets": [
+        6032,
+        21264,
+        36480
+      ],
+      "clipped": 0,
+      "dropout": 0,
+      "weak": 0,
+      "incomplete": 0,
+      "overflow": 0
+    },
+    "data/raw/CAL-069/1_condenser.wav": {
+      "frames": 48000,
+      "old": 3,
+      "passed": 3,
+      "onsets": [
+        6208,
+        21472,
+        36736
+      ],
+      "clipped": 0,
+      "dropout": 0,
+      "weak": 0,
+      "incomplete": 0,
+      "overflow": 0
+    },
+    "data/raw/CAL-070/1_condenser.wav": {
+      "frames": 48000,
+      "old": 3,
+      "passed": 3,
+      "onsets": [
+        5344,
+        20576,
+        35792
+      ],
+      "clipped": 0,
+      "dropout": 0,
+      "weak": 0,
+      "incomplete": 0,
+      "overflow": 0
+    },
+    "data/raw/CAL-071/1_condenser.wav": {
+      "frames": 48000,
+      "old": 3,
+      "passed": 3,
+      "onsets": [
+        6608,
+        22048,
+        37360
+      ],
+      "clipped": 0,
+      "dropout": 0,
+      "weak": 0,
+      "incomplete": 0,
+      "overflow": 0
+    },
+    "data/raw/CAL-072/1_condenser.wav": {
+      "frames": 48000,
+      "old": 3,
+      "passed": 3,
+      "onsets": [
+        6592,
+        21888,
+        36976
+      ],
+      "clipped": 0,
+      "dropout": 0,
+      "weak": 0,
+      "incomplete": 0,
+      "overflow": 0
+    },
+    "data/raw/CAL-073/1_condenser.wav": {
+      "frames": 48000,
+      "old": 3,
+      "passed": 1,
+      "onsets": [
+        5552
+      ],
+      "clipped": 0,
+      "dropout": 0,
+      "weak": 2,
+      "incomplete": 0,
+      "overflow": 0
+    },
+    "data/raw/CAL-074/1_condenser.wav": {
+      "frames": 48000,
+      "old": 3,
+      "passed": 3,
+      "onsets": [
+        7408,
+        22800,
+        38272
+      ],
+      "clipped": 0,
+      "dropout": 0,
+      "weak": 0,
+      "incomplete": 0,
+      "overflow": 0
+    },
+    "data/raw/CAL-076/1_condenser.wav": {
+      "frames": 48000,
+      "old": 3,
+      "passed": 2,
+      "onsets": [
+        5616,
+        20784
+      ],
+      "clipped": 1,
+      "dropout": 0,
+      "weak": 0,
+      "incomplete": 0,
+      "overflow": 0
+    },
+    "data/raw/CAL-078/1_condenser.wav": {
+      "frames": 48000,
+      "old": 3,
+      "passed": 3,
+      "onsets": [
+        4400,
+        19600,
+        34896
+      ],
+      "clipped": 0,
+      "dropout": 0,
+      "weak": 0,
+      "incomplete": 0,
+      "overflow": 0
+    },
+    "data/raw/CAL-079/1_condenser.wav": {
+      "frames": 48000,
+      "old": 3,
+      "passed": 3,
+      "onsets": [
+        5504,
+        21136,
+        36784
+      ],
+      "clipped": 0,
+      "dropout": 0,
+      "weak": 0,
+      "incomplete": 0,
+      "overflow": 0
+    },
+    "data/raw/CAL-081/1_condenser.wav": {
+      "frames": 48000,
+      "old": 3,
+      "passed": 3,
+      "onsets": [
+        11904,
+        27056,
+        42128
+      ],
+      "clipped": 0,
+      "dropout": 0,
+      "weak": 0,
+      "incomplete": 0,
+      "overflow": 0
+    },
+    "data/raw/CAL-082/1_condenser.wav": {
+      "frames": 48000,
+      "old": 3,
+      "passed": 3,
+      "onsets": [
+        5024,
+        19856,
+        34928
+      ],
+      "clipped": 0,
+      "dropout": 0,
+      "weak": 0,
+      "incomplete": 0,
+      "overflow": 0
+    },
+    "data/raw/CAL-083/1_condenser.wav": {
+      "frames": 48000,
+      "old": 3,
+      "passed": 3,
+      "onsets": [
+        7248,
+        22464,
+        37536
+      ],
+      "clipped": 0,
+      "dropout": 0,
+      "weak": 0,
+      "incomplete": 0,
+      "overflow": 0
+    },
+    "data/raw/CAL-084/1_condenser.wav": {
+      "frames": 48000,
+      "old": 3,
+      "passed": 2,
+      "onsets": [
+        22384,
+        37392
+      ],
+      "clipped": 1,
+      "dropout": 0,
+      "weak": 0,
+      "incomplete": 0,
+      "overflow": 0
+    },
+    "data/raw/CAL-091/1_condenser.wav": {
+      "frames": 48000,
+      "old": 3,
+      "passed": 3,
+      "onsets": [
+        8992,
+        24304,
+        39552
+      ],
+      "clipped": 0,
+      "dropout": 0,
+      "weak": 0,
+      "incomplete": 0,
+      "overflow": 0
+    },
+    "data/raw/CAL-092/1_condenser.wav": {
+      "frames": 48000,
+      "old": 4,
+      "passed": 3,
+      "onsets": [
+        6512,
+        21568,
+        36816
+      ],
+      "clipped": 0,
+      "dropout": 0,
+      "weak": 0,
+      "incomplete": 0,
+      "overflow": 0
+    },
+    "data/raw/CAL-093/1_condenser.wav": {
+      "frames": 48000,
+      "old": 3,
+      "passed": 3,
+      "onsets": [
+        8016,
+        23504,
+        38656
+      ],
+      "clipped": 0,
+      "dropout": 0,
+      "weak": 0,
+      "incomplete": 0,
+      "overflow": 0
+    },
+    "data/raw/CAL-094/1_condenser.wav": {
+      "frames": 48000,
+      "old": 3,
+      "passed": 3,
+      "onsets": [
+        7104,
+        22112,
+        37248
+      ],
+      "clipped": 0,
+      "dropout": 0,
+      "weak": 0,
+      "incomplete": 0,
+      "overflow": 0
+    },
+    "data/raw/CAL-095/1_condenser.wav": {
+      "frames": 48000,
+      "old": 3,
+      "passed": 3,
+      "onsets": [
+        7472,
+        22704,
+        37952
+      ],
+      "clipped": 0,
+      "dropout": 0,
+      "weak": 0,
+      "incomplete": 0,
+      "overflow": 0
+    },
+    "data/raw/CAL-096/1_condenser.wav": {
+      "frames": 48000,
+      "old": 3,
+      "passed": 3,
+      "onsets": [
+        7904,
+        23312,
+        38464
+      ],
+      "clipped": 0,
+      "dropout": 0,
+      "weak": 0,
+      "incomplete": 0,
+      "overflow": 0
+    },
+    "data/raw/CAL-097/1_condenser.wav": {
+      "frames": 48000,
+      "old": 4,
+      "passed": 3,
+      "onsets": [
+        8464,
+        23920,
+        39104
+      ],
+      "clipped": 0,
+      "dropout": 0,
+      "weak": 0,
+      "incomplete": 0,
+      "overflow": 0
+    },
+    "data/raw/CAL-098/1_condenser.wav": {
+      "frames": 48000,
+      "old": 3,
+      "passed": 2,
+      "onsets": [
+        8128,
+        38944
+      ],
+      "clipped": 1,
+      "dropout": 0,
+      "weak": 0,
+      "incomplete": 0,
+      "overflow": 0
+    },
+    "data/raw/CAL-101/1_condenser.wav": {
+      "frames": 48000,
+      "old": 3,
+      "passed": 3,
+      "onsets": [
+        8480,
+        24080,
+        39408
+      ],
+      "clipped": 0,
+      "dropout": 0,
+      "weak": 0,
+      "incomplete": 0,
+      "overflow": 0
+    },
+    "data/raw/CAL-103/1_condenser.wav": {
+      "frames": 48000,
+      "old": 2,
+      "passed": 3,
+      "onsets": [
+        7584,
+        23168,
+        38512
+      ],
+      "clipped": 0,
+      "dropout": 0,
+      "weak": 0,
+      "incomplete": 0,
+      "overflow": 0
+    },
+    "data/raw/CAL-105/1_condenser.wav": {
+      "frames": 48000,
+      "old": 3,
+      "passed": 3,
+      "onsets": [
+        7936,
+        23120,
+        38416
+      ],
+      "clipped": 0,
+      "dropout": 0,
+      "weak": 0,
+      "incomplete": 0,
+      "overflow": 0
+    },
+    "data/raw/CAL-106/1_condenser.wav": {
+      "frames": 48000,
+      "old": 3,
+      "passed": 3,
+      "onsets": [
+        8512,
+        24032,
+        39408
+      ],
+      "clipped": 0,
+      "dropout": 0,
+      "weak": 0,
+      "incomplete": 0,
+      "overflow": 0
+    },
+    "data/raw/CAL-107/1_condenser.wav": {
+      "frames": 48000,
+      "old": 1,
+      "passed": 3,
+      "onsets": [
+        7392,
+        22736,
+        38160
+      ],
+      "clipped": 0,
+      "dropout": 0,
+      "weak": 0,
+      "incomplete": 0,
+      "overflow": 0
+    },
+    "data/raw/CAL-109/1_condenser.wav": {
+      "frames": 48000,
+      "old": 4,
+      "passed": 3,
+      "onsets": [
+        7984,
+        23680,
+        39152
+      ],
+      "clipped": 0,
+      "dropout": 0,
+      "weak": 0,
+      "incomplete": 0,
+      "overflow": 0
+    },
+    "data/raw/CAL-111/1_condenser.wav": {
+      "frames": 48000,
+      "old": 3,
+      "passed": 3,
+      "onsets": [
+        8272,
+        23872,
+        39376
+      ],
+      "clipped": 0,
+      "dropout": 0,
+      "weak": 0,
+      "incomplete": 0,
+      "overflow": 0
+    },
+    "data/raw/CAL-112/1_condenser.wav": {
+      "frames": 48000,
+      "old": 2,
+      "passed": 3,
+      "onsets": [
+        7392,
+        23008,
+        38352
+      ],
+      "clipped": 0,
+      "dropout": 0,
+      "weak": 0,
+      "incomplete": 0,
+      "overflow": 0
+    },
+    "data/raw/CAL-113/1_condenser.wav": {
+      "frames": 48000,
+      "old": 1,
+      "passed": 3,
+      "onsets": [
+        7056,
+        22560,
+        38016
+      ],
+      "clipped": 0,
+      "dropout": 0,
+      "weak": 0,
+      "incomplete": 0,
+      "overflow": 0
+    },
+    "data/raw/CAL-115/1_condenser.wav": {
+      "frames": 48000,
+      "old": 3,
+      "passed": 3,
+      "onsets": [
+        8032,
+        23664,
+        38960
+      ],
+      "clipped": 0,
+      "dropout": 0,
+      "weak": 0,
+      "incomplete": 0,
+      "overflow": 0
+    },
+    "data/raw/CAL-117/1_condenser.wav": {
+      "frames": 48000,
+      "old": 3,
+      "passed": 3,
+      "onsets": [
+        7792,
+        23248,
+        38672
+      ],
+      "clipped": 0,
+      "dropout": 0,
+      "weak": 0,
+      "incomplete": 0,
+      "overflow": 0
+    },
+    "data/raw/CAL-119/1_condenser.wav": {
+      "frames": 48000,
+      "old": 3,
+      "passed": 3,
+      "onsets": [
+        8128,
+        23376,
+        38672
+      ],
+      "clipped": 0,
+      "dropout": 0,
+      "weak": 0,
+      "incomplete": 0,
+      "overflow": 0
+    },
+    "data/raw/CAL-120/1_condenser.wav": {
+      "frames": 48000,
+      "old": 3,
+      "passed": 3,
+      "onsets": [
+        6224,
+        21408,
+        36816
+      ],
+      "clipped": 0,
+      "dropout": 0,
+      "weak": 0,
+      "incomplete": 0,
+      "overflow": 0
+    },
+    "data/raw/CAL-121/1_condenser.wav": {
+      "frames": 48000,
+      "old": 1,
+      "passed": 3,
+      "onsets": [
+        6336,
+        21744,
+        37216
+      ],
+      "clipped": 0,
+      "dropout": 0,
+      "weak": 0,
+      "incomplete": 0,
+      "overflow": 0
+    },
+    "data/raw/CAL-122/1_condenser.wav": {
+      "frames": 48000,
+      "old": 3,
+      "passed": 3,
+      "onsets": [
+        8320,
+        23696,
+        38960
+      ],
+      "clipped": 0,
+      "dropout": 0,
+      "weak": 0,
+      "incomplete": 0,
+      "overflow": 0
+    },
+    "data/raw/CAL-124/1_condenser.wav": {
+      "frames": 48000,
+      "old": 3,
+      "passed": 3,
+      "onsets": [
+        7040,
+        22112,
+        37360
+      ],
+      "clipped": 0,
+      "dropout": 0,
+      "weak": 0,
+      "incomplete": 0,
+      "overflow": 0
+    },
+    "data/raw/CAL-126/1_condenser.wav": {
+      "frames": 48000,
+      "old": 2,
+      "passed": 3,
+      "onsets": [
+        6448,
+        21632,
+        37024
+      ],
+      "clipped": 0,
+      "dropout": 0,
+      "weak": 0,
+      "incomplete": 0,
+      "overflow": 0
+    },
+    "data/raw/CAL-127/1_condenser.wav": {
+      "frames": 48000,
+      "old": 1,
+      "passed": 1,
+      "onsets": [
+        18800
+      ],
+      "clipped": 0,
+      "dropout": 0,
+      "weak": 0,
+      "incomplete": 0,
+      "overflow": 0
+    },
+    "data/raw/CAL-128/1_condenser.wav": {
+      "frames": 48000,
+      "old": 3,
+      "passed": 3,
+      "onsets": [
+        5632,
+        21200,
+        36496
+      ],
+      "clipped": 0,
+      "dropout": 0,
+      "weak": 0,
+      "incomplete": 0,
+      "overflow": 0
+    },
+    "data/raw/CAL-129/1_condenser.wav": {
+      "frames": 48000,
+      "old": 3,
+      "passed": 2,
+      "onsets": [
+        23600,
+        38912
+      ],
+      "clipped": 1,
+      "dropout": 0,
+      "weak": 0,
+      "incomplete": 0,
+      "overflow": 0
+    },
+    "data/raw/CAL-002/2_condenser.wav": {
+      "frames": 48000,
+      "old": 3,
+      "passed": 0,
+      "onsets": [],
+      "clipped": 0,
+      "dropout": 0,
+      "weak": 2,
+      "incomplete": 1,
+      "overflow": 0
+    },
+    "data/raw/CAL-003/2_condenser.wav": {
+      "frames": 48000,
+      "old": 3,
+      "passed": 3,
+      "onsets": [
+        6752,
+        23888,
+        40976
+      ],
+      "clipped": 0,
+      "dropout": 0,
+      "weak": 0,
+      "incomplete": 0,
+      "overflow": 0
+    },
+    "data/raw/CAL-004/2_condenser.wav": {
+      "frames": 48000,
+      "old": 3,
+      "passed": 3,
+      "onsets": [
+        3600,
+        19024,
+        34016
+      ],
+      "clipped": 0,
+      "dropout": 0,
+      "weak": 0,
+      "incomplete": 0,
+      "overflow": 0
+    },
+    "data/raw/CAL-005/2_condenser.wav": {
+      "frames": 48000,
+      "old": 3,
+      "passed": 2,
+      "onsets": [
+        4896,
+        35440
+      ],
+      "clipped": 1,
+      "dropout": 0,
+      "weak": 0,
+      "incomplete": 0,
+      "overflow": 0
+    },
+    "data/raw/CAL-007/2_condenser.wav": {
+      "frames": 48000,
+      "old": 3,
+      "passed": 3,
+      "onsets": [
+        6432,
+        21536,
+        36832
+      ],
+      "clipped": 0,
+      "dropout": 0,
+      "weak": 0,
+      "incomplete": 0,
+      "overflow": 0
+    },
+    "data/raw/CAL-008/2_condenser.wav": {
+      "frames": 48000,
+      "old": 3,
+      "passed": 3,
+      "onsets": [
+        6192,
+        21312,
+        36608
+      ],
+      "clipped": 0,
+      "dropout": 0,
+      "weak": 0,
+      "incomplete": 0,
+      "overflow": 0
+    },
+    "data/raw/CAL-010/2_condenser.wav": {
+      "frames": 48000,
+      "old": 3,
+      "passed": 3,
+      "onsets": [
+        7664,
+        24912,
+        42288
+      ],
+      "clipped": 0,
+      "dropout": 0,
+      "weak": 0,
+      "incomplete": 0,
+      "overflow": 0
+    },
+    "data/raw/CAL-011/2_condenser.wav": {
+      "frames": 48000,
+      "old": 3,
+      "passed": 3,
+      "onsets": [
+        7984,
+        23392,
+        40432
+      ],
+      "clipped": 0,
+      "dropout": 0,
+      "weak": 0,
+      "incomplete": 0,
+      "overflow": 0
+    },
+    "data/raw/CAL-012/2_condenser.wav": {
+      "frames": 48000,
+      "old": 3,
+      "passed": 3,
+      "onsets": [
+        6896,
+        23968,
+        41072
+      ],
+      "clipped": 0,
+      "dropout": 0,
+      "weak": 0,
+      "incomplete": 0,
+      "overflow": 0
+    },
+    "data/raw/CAL-013/2_condenser.wav": {
+      "frames": 48000,
+      "old": 3,
+      "passed": 3,
+      "onsets": [
+        7456,
+        24736,
+        41904
+      ],
+      "clipped": 0,
+      "dropout": 0,
+      "weak": 0,
+      "incomplete": 0,
+      "overflow": 0
+    },
+    "data/raw/CAL-014/2_condenser.wav": {
+      "frames": 48000,
+      "old": 3,
+      "passed": 3,
+      "onsets": [
+        7248,
+        24496,
+        41680
+      ],
+      "clipped": 0,
+      "dropout": 0,
+      "weak": 0,
+      "incomplete": 0,
+      "overflow": 0
+    },
+    "data/raw/CAL-015/2_condenser.wav": {
+      "frames": 48000,
+      "old": 3,
+      "passed": 3,
+      "onsets": [
+        5888,
+        22928,
+        39840
+      ],
+      "clipped": 0,
+      "dropout": 0,
+      "weak": 0,
+      "incomplete": 0,
+      "overflow": 0
+    },
+    "data/raw/CAL-016/2_condenser.wav": {
+      "frames": 48000,
+      "old": 3,
+      "passed": 3,
+      "onsets": [
+        6064,
+        23248,
+        40208
+      ],
+      "clipped": 0,
+      "dropout": 0,
+      "weak": 0,
+      "incomplete": 0,
+      "overflow": 0
+    },
+    "data/raw/CAL-017/2_condenser.wav": {
+      "frames": 48000,
+      "old": 3,
+      "passed": 3,
+      "onsets": [
+        9232,
+        20384,
+        26272,
+        37408,
+        43264
+      ],
+      "clipped": 0,
+      "dropout": 0,
+      "weak": 0,
+      "incomplete": 0,
+      "overflow": 0
+    },
+    "data/raw/CAL-019/2_condenser.wav": {
+      "frames": 48000,
+      "old": 3,
+      "passed": 2,
+      "onsets": [
+        23264,
+        40448
+      ],
+      "clipped": 0,
+      "dropout": 0,
+      "weak": 1,
+      "incomplete": 0,
+      "overflow": 0
+    },
+    "data/raw/CAL-022/2_condenser.wav": {
+      "frames": 48000,
+      "old": 3,
+      "passed": 2,
+      "onsets": [
+        2128,
+        19312
+      ],
+      "clipped": 1,
+      "dropout": 0,
+      "weak": 0,
+      "incomplete": 0,
+      "overflow": 0
+    },
+    "data/raw/CAL-025/2_condenser.wav": {
+      "frames": 48000,
+      "old": 3,
+      "passed": 3,
+      "onsets": [
+        6016,
+        21616,
+        37200
+      ],
+      "clipped": 0,
+      "dropout": 0,
+      "weak": 0,
+      "incomplete": 0,
+      "overflow": 0
+    },
+    "data/raw/CAL-026/2_condenser.wav": {
+      "frames": 48000,
+      "old": 3,
+      "passed": 3,
+      "onsets": [
+        7520,
+        22656,
+        37728
+      ],
+      "clipped": 0,
+      "dropout": 0,
+      "weak": 0,
+      "incomplete": 0,
+      "overflow": 0
+    },
+    "data/raw/CAL-027/2_condenser.wav": {
+      "frames": 48000,
+      "old": 3,
+      "passed": 2,
+      "onsets": [
+        6352,
+        21424
+      ],
+      "clipped": 1,
+      "dropout": 0,
+      "weak": 0,
+      "incomplete": 0,
+      "overflow": 0
+    },
+    "data/raw/CAL-029/2_condenser.wav": {
+      "frames": 48000,
+      "old": 3,
+      "passed": 3,
+      "onsets": [
+        8240,
+        23440,
+        38624
+      ],
+      "clipped": 0,
+      "dropout": 0,
+      "weak": 0,
+      "incomplete": 0,
+      "overflow": 0
+    },
+    "data/raw/CAL-030/2_condenser.wav": {
+      "frames": 48000,
+      "old": 3,
+      "passed": 3,
+      "onsets": [
+        7232,
+        22640,
+        37856
+      ],
+      "clipped": 0,
+      "dropout": 0,
+      "weak": 0,
+      "incomplete": 0,
+      "overflow": 0
+    },
+    "data/raw/CAL-032/2_condenser.wav": {
+      "frames": 48000,
+      "old": 3,
+      "passed": 3,
+      "onsets": [
+        7440,
+        22656,
+        37648
+      ],
+      "clipped": 0,
+      "dropout": 0,
+      "weak": 0,
+      "incomplete": 0,
+      "overflow": 0
+    },
+    "data/raw/CAL-033/2_condenser.wav": {
+      "frames": 48000,
+      "old": 3,
+      "passed": 3,
+      "onsets": [
+        7536,
+        22544,
+        37696
+      ],
+      "clipped": 0,
+      "dropout": 0,
+      "weak": 0,
+      "incomplete": 0,
+      "overflow": 0
+    },
+    "data/raw/CAL-034/2_condenser.wav": {
+      "frames": 48000,
+      "old": 3,
+      "passed": 3,
+      "onsets": [
+        5040,
+        20432,
+        35680
+      ],
+      "clipped": 0,
+      "dropout": 0,
+      "weak": 0,
+      "incomplete": 0,
+      "overflow": 0
+    },
+    "data/raw/CAL-035/2_condenser.wav": {
+      "frames": 48000,
+      "old": 3,
+      "passed": 3,
+      "onsets": [
+        8288,
+        23728,
+        39152
+      ],
+      "clipped": 0,
+      "dropout": 0,
+      "weak": 0,
+      "incomplete": 0,
+      "overflow": 0
+    },
+    "data/raw/CAL-036/2_condenser.wav": {
+      "frames": 48000,
+      "old": 3,
+      "passed": 3,
+      "onsets": [
+        8336,
+        23760,
+        39216
+      ],
+      "clipped": 0,
+      "dropout": 0,
+      "weak": 0,
+      "incomplete": 0,
+      "overflow": 0
+    },
+    "data/raw/CAL-037/2_condenser.wav": {
+      "frames": 48000,
+      "old": 3,
+      "passed": 3,
+      "onsets": [
+        7952,
+        23328,
+        38864
+      ],
+      "clipped": 0,
+      "dropout": 0,
+      "weak": 0,
+      "incomplete": 0,
+      "overflow": 0
+    },
+    "data/raw/CAL-039/2_condenser.wav": {
+      "frames": 48000,
+      "old": 3,
+      "passed": 3,
+      "onsets": [
+        7168,
+        22432,
+        37920
+      ],
+      "clipped": 0,
+      "dropout": 0,
+      "weak": 0,
+      "incomplete": 0,
+      "overflow": 0
+    },
+    "data/raw/CAL-040/2_condenser.wav": {
+      "frames": 48000,
+      "old": 3,
+      "passed": 3,
+      "onsets": [
+        7568,
+        22896,
+        38368
+      ],
+      "clipped": 0,
+      "dropout": 0,
+      "weak": 0,
+      "incomplete": 0,
+      "overflow": 0
+    },
+    "data/raw/CAL-041/2_condenser.wav": {
+      "frames": 48000,
+      "old": 3,
+      "passed": 3,
+      "onsets": [
+        5760,
+        21024,
+        36256
+      ],
+      "clipped": 0,
+      "dropout": 0,
+      "weak": 0,
+      "incomplete": 0,
+      "overflow": 0
+    },
+    "data/raw/CAL-042/2_condenser.wav": {
+      "frames": 48000,
+      "old": 3,
+      "passed": 3,
+      "onsets": [
+        6768,
+        22144,
+        37584
+      ],
+      "clipped": 0,
+      "dropout": 0,
+      "weak": 0,
+      "incomplete": 0,
+      "overflow": 0
+    },
+    "data/raw/CAL-043/2_condenser.wav": {
+      "frames": 48000,
+      "old": 3,
+      "passed": 2,
+      "onsets": [
+        5680,
+        36176
+      ],
+      "clipped": 1,
+      "dropout": 0,
+      "weak": 0,
+      "incomplete": 0,
+      "overflow": 0
+    },
+    "data/raw/CAL-045/2_condenser.wav": {
+      "frames": 48000,
+      "old": 3,
+      "passed": 2,
+      "onsets": [
+        11648,
+        28976
+      ],
+      "clipped": 0,
+      "dropout": 0,
+      "weak": 0,
+      "incomplete": 1,
+      "overflow": 0
+    },
+    "data/raw/CAL-047/2_condenser.wav": {
+      "frames": 48000,
+      "old": 3,
+      "passed": 3,
+      "onsets": [
+        7264,
+        24624,
+        41904
+      ],
+      "clipped": 0,
+      "dropout": 0,
+      "weak": 0,
+      "incomplete": 0,
+      "overflow": 0
+    },
+    "data/raw/CAL-048/2_condenser.wav": {
+      "frames": 48000,
+      "old": 3,
+      "passed": 3,
+      "onsets": [
+        7296,
+        22832,
+        39232
+      ],
+      "clipped": 0,
+      "dropout": 0,
+      "weak": 0,
+      "incomplete": 0,
+      "overflow": 0
+    },
+    "data/raw/CAL-049/2_condenser.wav": {
+      "frames": 48000,
+      "old": 3,
+      "passed": 2,
+      "onsets": [
+        6720,
+        23552
+      ],
+      "clipped": 0,
+      "dropout": 0,
+      "weak": 1,
+      "incomplete": 0,
+      "overflow": 0
+    },
+    "data/raw/CAL-050/2_condenser.wav": {
+      "frames": 48000,
+      "old": 3,
+      "passed": 1,
+      "onsets": [
+        40752
+      ],
+      "clipped": 0,
+      "dropout": 0,
+      "weak": 2,
+      "incomplete": 0,
+      "overflow": 0
+    },
+    "data/raw/CAL-051/2_condenser.wav": {
+      "frames": 48000,
+      "old": 3,
+      "passed": 3,
+      "onsets": [
+        5520,
+        23120,
+        40192
+      ],
+      "clipped": 0,
+      "dropout": 0,
+      "weak": 0,
+      "incomplete": 0,
+      "overflow": 0
+    },
+    "data/raw/CAL-052/2_condenser.wav": {
+      "frames": 48000,
+      "old": 3,
+      "passed": 3,
+      "onsets": [
+        4944,
+        21920,
+        38784
+      ],
+      "clipped": 0,
+      "dropout": 0,
+      "weak": 0,
+      "incomplete": 0,
+      "overflow": 0
+    },
+    "data/raw/CAL-053/2_condenser.wav": {
+      "frames": 48000,
+      "old": 3,
+      "passed": 3,
+      "onsets": [
+        9216,
+        25888,
+        42352
+      ],
+      "clipped": 0,
+      "dropout": 0,
+      "weak": 0,
+      "incomplete": 0,
+      "overflow": 0
+    },
+    "data/raw/CAL-054/2_condenser.wav": {
+      "frames": 48000,
+      "old": 3,
+      "passed": 3,
+      "onsets": [
+        5216,
+        22544,
+        39744
+      ],
+      "clipped": 0,
+      "dropout": 0,
+      "weak": 0,
+      "incomplete": 0,
+      "overflow": 0
+    },
+    "data/raw/CAL-057/2_condenser.wav": {
+      "frames": 48000,
+      "old": 3,
+      "passed": 3,
+      "onsets": [
+        5840,
+        22848,
+        39904
+      ],
+      "clipped": 0,
+      "dropout": 0,
+      "weak": 0,
+      "incomplete": 0,
+      "overflow": 0
+    },
+    "data/raw/CAL-058/2_condenser.wav": {
+      "frames": 48000,
+      "old": 3,
+      "passed": 3,
+      "onsets": [
+        5936,
+        22928,
+        39936
+      ],
+      "clipped": 0,
+      "dropout": 0,
+      "weak": 0,
+      "incomplete": 0,
+      "overflow": 0
+    },
+    "data/raw/CAL-060/2_condenser.wav": {
+      "frames": 8164,
+      "old": 1,
+      "passed": 0,
+      "onsets": [],
+      "clipped": 0,
+      "dropout": 0,
+      "weak": 0,
+      "incomplete": 1,
+      "overflow": 0
+    },
+    "data/raw/CAL-061/2_condenser.wav": {
+      "frames": 8164,
+      "old": 1,
+      "passed": 0,
+      "onsets": [],
+      "clipped": 0,
+      "dropout": 0,
+      "weak": 0,
+      "incomplete": 1,
+      "overflow": 0
+    },
+    "data/raw/CAL-063/2_condenser.wav": {
+      "frames": 8164,
+      "old": 1,
+      "passed": 0,
+      "onsets": [],
+      "clipped": 0,
+      "dropout": 0,
+      "weak": 0,
+      "incomplete": 1,
+      "overflow": 0
+    },
+    "data/raw/CAL-064/2_condenser.wav": {
+      "frames": 48000,
+      "old": 3,
+      "passed": 3,
+      "onsets": [
+        6496,
+        23872,
+        41152
+      ],
+      "clipped": 0,
+      "dropout": 0,
+      "weak": 0,
+      "incomplete": 0,
+      "overflow": 0
+    },
+    "data/raw/CAL-065/2_condenser.wav": {
+      "frames": 48000,
+      "old": 3,
+      "passed": 3,
+      "onsets": [
+        5120,
+        21984,
+        38704
+      ],
+      "clipped": 0,
+      "dropout": 0,
+      "weak": 0,
+      "incomplete": 0,
+      "overflow": 0
+    },
+    "data/raw/CAL-066/2_condenser.wav": {
+      "frames": 48000,
+      "old": 3,
+      "passed": 3,
+      "onsets": [
+        11728,
+        21648,
+        27936,
+        44720
+      ],
+      "clipped": 0,
+      "dropout": 0,
+      "weak": 0,
+      "incomplete": 0,
+      "overflow": 0
+    },
+    "data/raw/CAL-068/2_condenser.wav": {
+      "frames": 48000,
+      "old": 3,
+      "passed": 3,
+      "onsets": [
+        4960,
+        20080,
+        35136
+      ],
+      "clipped": 0,
+      "dropout": 0,
+      "weak": 0,
+      "incomplete": 0,
+      "overflow": 0
+    },
+    "data/raw/CAL-069/2_condenser.wav": {
+      "frames": 48000,
+      "old": 3,
+      "passed": 3,
+      "onsets": [
+        5136,
+        20416,
+        35600
+      ],
+      "clipped": 0,
+      "dropout": 0,
+      "weak": 0,
+      "incomplete": 0,
+      "overflow": 0
+    },
+    "data/raw/CAL-070/2_condenser.wav": {
+      "frames": 48000,
+      "old": 4,
+      "passed": 2,
+      "onsets": [
+        20656,
+        35856
+      ],
+      "clipped": 0,
+      "dropout": 0,
+      "weak": 1,
+      "incomplete": 0,
+      "overflow": 0
+    },
+    "data/raw/CAL-071/2_condenser.wav": {
+      "frames": 48000,
+      "old": 3,
+      "passed": 3,
+      "onsets": [
+        5568,
+        20816,
+        36064
+      ],
+      "clipped": 0,
+      "dropout": 0,
+      "weak": 0,
+      "incomplete": 0,
+      "overflow": 0
+    },
+    "data/raw/CAL-072/2_condenser.wav": {
+      "frames": 48000,
+      "old": 2,
+      "passed": 2,
+      "onsets": [
+        6704,
+        22240
+      ],
+      "clipped": 1,
+      "dropout": 0,
+      "weak": 0,
+      "incomplete": 0,
+      "overflow": 0
+    },
+    "data/raw/CAL-073/2_condenser.wav": {
+      "frames": 48000,
+      "old": 3,
+      "passed": 3,
+      "onsets": [
+        5184,
+        20912,
+        36176
+      ],
+      "clipped": 0,
+      "dropout": 0,
+      "weak": 0,
+      "incomplete": 0,
+      "overflow": 0
+    },
+    "data/raw/CAL-074/2_condenser.wav": {
+      "frames": 48000,
+      "old": 3,
+      "passed": 3,
+      "onsets": [
+        5664,
+        20880,
+        36160
+      ],
+      "clipped": 0,
+      "dropout": 0,
+      "weak": 0,
+      "incomplete": 0,
+      "overflow": 0
+    },
+    "data/raw/CAL-076/2_condenser.wav": {
+      "frames": 48000,
+      "old": 3,
+      "passed": 3,
+      "onsets": [
+        5888,
+        21248,
+        36624
+      ],
+      "clipped": 0,
+      "dropout": 0,
+      "weak": 0,
+      "incomplete": 0,
+      "overflow": 0
+    },
+    "data/raw/CAL-078/2_condenser.wav": {
+      "frames": 48000,
+      "old": 3,
+      "passed": 3,
+      "onsets": [
+        4720,
+        20224,
+        35520
+      ],
+      "clipped": 0,
+      "dropout": 0,
+      "weak": 0,
+      "incomplete": 0,
+      "overflow": 0
+    },
+    "data/raw/CAL-079/2_condenser.wav": {
+      "frames": 48000,
+      "old": 3,
+      "passed": 3,
+      "onsets": [
+        5616,
+        21280,
+        36784
+      ],
+      "clipped": 0,
+      "dropout": 0,
+      "weak": 0,
+      "incomplete": 0,
+      "overflow": 0
+    },
+    "data/raw/CAL-081/2_condenser.wav": {
+      "frames": 48000,
+      "old": 3,
+      "passed": 3,
+      "onsets": [
+        6448,
+        21824,
+        36864
+      ],
+      "clipped": 0,
+      "dropout": 0,
+      "weak": 0,
+      "incomplete": 0,
+      "overflow": 0
+    },
+    "data/raw/CAL-082/2_condenser.wav": {
+      "frames": 48000,
+      "old": 3,
+      "passed": 3,
+      "onsets": [
+        6032,
+        21312,
+        36320
+      ],
+      "clipped": 0,
+      "dropout": 0,
+      "weak": 0,
+      "incomplete": 0,
+      "overflow": 0
+    },
+    "data/raw/CAL-083/2_condenser.wav": {
+      "frames": 48000,
+      "old": 3,
+      "passed": 3,
+      "onsets": [
+        6592,
+        21856,
+        36912
+      ],
+      "clipped": 0,
+      "dropout": 0,
+      "weak": 0,
+      "incomplete": 0,
+      "overflow": 0
+    },
+    "data/raw/CAL-084/2_condenser.wav": {
+      "frames": 48000,
+      "old": 3,
+      "passed": 3,
+      "onsets": [
+        7712,
+        23040,
+        38368
+      ],
+      "clipped": 0,
+      "dropout": 0,
+      "weak": 0,
+      "incomplete": 0,
+      "overflow": 0
+    },
+    "data/raw/CAL-091/2_condenser.wav": {
+      "frames": 48000,
+      "old": 3,
+      "passed": 2,
+      "onsets": [
+        21824,
+        37024
+      ],
+      "clipped": 1,
+      "dropout": 0,
+      "weak": 0,
+      "incomplete": 0,
+      "overflow": 0
+    },
+    "data/raw/CAL-092/2_condenser.wav": {
+      "frames": 48000,
+      "old": 3,
+      "passed": 3,
+      "onsets": [
+        6976,
+        22016,
+        37216
+      ],
+      "clipped": 0,
+      "dropout": 0,
+      "weak": 0,
+      "incomplete": 0,
+      "overflow": 0
+    },
+    "data/raw/CAL-093/2_condenser.wav": {
+      "frames": 48000,
+      "old": 3,
+      "passed": 3,
+      "onsets": [
+        4992,
+        20368,
+        35648
+      ],
+      "clipped": 0,
+      "dropout": 0,
+      "weak": 0,
+      "incomplete": 0,
+      "overflow": 0
+    },
+    "data/raw/CAL-094/2_condenser.wav": {
+      "frames": 48000,
+      "old": 3,
+      "passed": 3,
+      "onsets": [
+        7088,
+        22224,
+        37344
+      ],
+      "clipped": 0,
+      "dropout": 0,
+      "weak": 0,
+      "incomplete": 0,
+      "overflow": 0
+    },
+    "data/raw/CAL-095/2_condenser.wav": {
+      "frames": 48000,
+      "old": 3,
+      "passed": 3,
+      "onsets": [
+        8064,
+        23200,
+        38416
+      ],
+      "clipped": 0,
+      "dropout": 0,
+      "weak": 0,
+      "incomplete": 0,
+      "overflow": 0
+    },
+    "data/raw/CAL-096/2_condenser.wav": {
+      "frames": 48000,
+      "old": 3,
+      "passed": 3,
+      "onsets": [
+        8128,
+        23312,
+        38416
+      ],
+      "clipped": 0,
+      "dropout": 0,
+      "weak": 0,
+      "incomplete": 0,
+      "overflow": 0
+    },
+    "data/raw/CAL-097/2_condenser.wav": {
+      "frames": 48000,
+      "old": 3,
+      "passed": 3,
+      "onsets": [
+        8528,
+        23968,
+        39136
+      ],
+      "clipped": 0,
+      "dropout": 0,
+      "weak": 0,
+      "incomplete": 0,
+      "overflow": 0
+    },
+    "data/raw/CAL-098/2_condenser.wav": {
+      "frames": 48000,
+      "old": 3,
+      "passed": 3,
+      "onsets": [
+        8256,
+        23872,
+        39120
+      ],
+      "clipped": 0,
+      "dropout": 0,
+      "weak": 0,
+      "incomplete": 0,
+      "overflow": 0
+    },
+    "data/raw/CAL-101/2_condenser.wav": {
+      "frames": 48000,
+      "old": 3,
+      "passed": 3,
+      "onsets": [
+        8704,
+        24592,
+        40016
+      ],
+      "clipped": 0,
+      "dropout": 0,
+      "weak": 0,
+      "incomplete": 0,
+      "overflow": 0
+    },
+    "data/raw/CAL-103/2_condenser.wav": {
+      "frames": 48000,
+      "old": 3,
+      "passed": 3,
+      "onsets": [
+        9136,
+        24576,
+        39936
+      ],
+      "clipped": 0,
+      "dropout": 0,
+      "weak": 0,
+      "incomplete": 0,
+      "overflow": 0
+    },
+    "data/raw/CAL-105/2_condenser.wav": {
+      "frames": 48000,
+      "old": 3,
+      "passed": 3,
+      "onsets": [
+        8144,
+        23312,
+        38560
+      ],
+      "clipped": 0,
+      "dropout": 0,
+      "weak": 0,
+      "incomplete": 0,
+      "overflow": 0
+    },
+    "data/raw/CAL-106/2_condenser.wav": {
+      "frames": 48000,
+      "old": 3,
+      "passed": 3,
+      "onsets": [
+        8512,
+        24032,
+        39408
+      ],
+      "clipped": 0,
+      "dropout": 0,
+      "weak": 0,
+      "incomplete": 0,
+      "overflow": 0
+    },
+    "data/raw/CAL-107/2_condenser.wav": {
+      "frames": 48000,
+      "old": 3,
+      "passed": 3,
+      "onsets": [
+        6752,
+        22032,
+        37408
+      ],
+      "clipped": 0,
+      "dropout": 0,
+      "weak": 0,
+      "incomplete": 0,
+      "overflow": 0
+    },
+    "data/raw/CAL-109/2_condenser.wav": {
+      "frames": 48000,
+      "old": 3,
+      "passed": 2,
+      "onsets": [
+        23296,
+        38704
+      ],
+      "clipped": 1,
+      "dropout": 0,
+      "weak": 0,
+      "incomplete": 0,
+      "overflow": 0
+    },
+    "data/raw/CAL-111/2_condenser.wav": {
+      "frames": 48000,
+      "old": 3,
+      "passed": 3,
+      "onsets": [
+        7552,
+        23088,
+        38512
+      ],
+      "clipped": 0,
+      "dropout": 0,
+      "weak": 0,
+      "incomplete": 0,
+      "overflow": 0
+    },
+    "data/raw/CAL-112/2_condenser.wav": {
+      "frames": 48000,
+      "old": 3,
+      "passed": 2,
+      "onsets": [
+        23120,
+        38576
+      ],
+      "clipped": 1,
+      "dropout": 0,
+      "weak": 0,
+      "incomplete": 0,
+      "overflow": 0
+    },
+    "data/raw/CAL-113/2_condenser.wav": {
+      "frames": 48000,
+      "old": 3,
+      "passed": 3,
+      "onsets": [
+        7552,
+        23008,
+        38496
+      ],
+      "clipped": 0,
+      "dropout": 0,
+      "weak": 0,
+      "incomplete": 0,
+      "overflow": 0
+    },
+    "data/raw/CAL-115/2_condenser.wav": {
+      "frames": 48000,
+      "old": 3,
+      "passed": 3,
+      "onsets": [
+        7232,
+        22560,
+        37984
+      ],
+      "clipped": 0,
+      "dropout": 0,
+      "weak": 0,
+      "incomplete": 0,
+      "overflow": 0
+    },
+    "data/raw/CAL-117/2_condenser.wav": {
+      "frames": 48000,
+      "old": 3,
+      "passed": 3,
+      "onsets": [
+        7248,
+        22528,
+        38032
+      ],
+      "clipped": 0,
+      "dropout": 0,
+      "weak": 0,
+      "incomplete": 0,
+      "overflow": 0
+    },
+    "data/raw/CAL-119/2_condenser.wav": {
+      "frames": 48000,
+      "old": 3,
+      "passed": 3,
+      "onsets": [
+        6960,
+        22192,
+        37568
+      ],
+      "clipped": 0,
+      "dropout": 0,
+      "weak": 0,
+      "incomplete": 0,
+      "overflow": 0
+    },
+    "data/raw/CAL-120/2_condenser.wav": {
+      "frames": 48000,
+      "old": 3,
+      "passed": 3,
+      "onsets": [
+        9056,
+        24336,
+        39744
+      ],
+      "clipped": 0,
+      "dropout": 0,
+      "weak": 0,
+      "incomplete": 0,
+      "overflow": 0
+    },
+    "data/raw/CAL-121/2_condenser.wav": {
+      "frames": 48000,
+      "old": 3,
+      "passed": 3,
+      "onsets": [
+        7328,
+        23024,
+        38528
+      ],
+      "clipped": 0,
+      "dropout": 0,
+      "weak": 0,
+      "incomplete": 0,
+      "overflow": 0
+    },
+    "data/raw/CAL-122/2_condenser.wav": {
+      "frames": 48000,
+      "old": 3,
+      "passed": 3,
+      "onsets": [
+        6512,
+        21696,
+        37040
+      ],
+      "clipped": 0,
+      "dropout": 0,
+      "weak": 0,
+      "incomplete": 0,
+      "overflow": 0
+    },
+    "data/raw/CAL-124/2_condenser.wav": {
+      "frames": 48000,
+      "old": 3,
+      "passed": 3,
+      "onsets": [
+        6064,
+        21248,
+        36480
+      ],
+      "clipped": 0,
+      "dropout": 0,
+      "weak": 0,
+      "incomplete": 0,
+      "overflow": 0
+    },
+    "data/raw/CAL-126/2_condenser.wav": {
+      "frames": 48000,
+      "old": 3,
+      "passed": 3,
+      "onsets": [
+        6272,
+        21424,
+        36752
+      ],
+      "clipped": 0,
+      "dropout": 0,
+      "weak": 0,
+      "incomplete": 0,
+      "overflow": 0
+    },
+    "data/raw/CAL-127/2_condenser.wav": {
+      "frames": 48000,
+      "old": 3,
+      "passed": 3,
+      "onsets": [
+        6768,
+        22288,
+        37648
+      ],
+      "clipped": 0,
+      "dropout": 0,
+      "weak": 0,
+      "incomplete": 0,
+      "overflow": 0
+    },
+    "data/raw/CAL-128/2_condenser.wav": {
+      "frames": 48000,
+      "old": 3,
+      "passed": 3,
+      "onsets": [
+        5328,
+        20720,
+        36048
+      ],
+      "clipped": 0,
+      "dropout": 0,
+      "weak": 0,
+      "incomplete": 0,
+      "overflow": 0
+    },
+    "data/raw/CAL-129/2_condenser.wav": {
+      "frames": 48000,
+      "old": 3,
+      "passed": 3,
+      "onsets": [
+        7376,
+        22976,
+        38368
+      ],
+      "clipped": 0,
+      "dropout": 0,
+      "weak": 0,
+      "incomplete": 0,
+      "overflow": 0
+    },
+    "data/raw/CAL-002/3_condenser.wav": {
+      "frames": 48000,
+      "old": 3,
+      "passed": 3,
+      "onsets": [
+        8384,
+        25840,
+        43248
+      ],
+      "clipped": 0,
+      "dropout": 0,
+      "weak": 0,
+      "incomplete": 0,
+      "overflow": 0
+    },
+    "data/raw/CAL-003/3_condenser.wav": {
+      "frames": 48000,
+      "old": 3,
+      "passed": 3,
+      "onsets": [
+        6464,
+        23392,
+        40256
+      ],
+      "clipped": 0,
+      "dropout": 0,
+      "weak": 0,
+      "incomplete": 0,
+      "overflow": 0
+    },
+    "data/raw/CAL-004/3_condenser.wav": {
+      "frames": 48000,
+      "old": 3,
+      "passed": 3,
+      "onsets": [
+        8144,
+        23280,
+        38448
+      ],
+      "clipped": 0,
+      "dropout": 0,
+      "weak": 0,
+      "incomplete": 0,
+      "overflow": 0
+    },
+    "data/raw/CAL-005/3_condenser.wav": {
+      "frames": 48000,
+      "old": 3,
+      "passed": 3,
+      "onsets": [
+        7728,
+        22944,
+        38336
+      ],
+      "clipped": 0,
+      "dropout": 0,
+      "weak": 0,
+      "incomplete": 0,
+      "overflow": 0
+    },
+    "data/raw/CAL-007/3_condenser.wav": {
+      "frames": 48000,
+      "old": 3,
+      "passed": 2,
+      "onsets": [
+        22064,
+        37296
+      ],
+      "clipped": 1,
+      "dropout": 0,
+      "weak": 0,
+      "incomplete": 0,
+      "overflow": 0
+    },
+    "data/raw/CAL-008/3_condenser.wav": {
+      "frames": 48000,
+      "old": 3,
+      "passed": 3,
+      "onsets": [
+        5616,
+        20816,
+        36128
+      ],
+      "clipped": 0,
+      "dropout": 0,
+      "weak": 0,
+      "incomplete": 0,
+      "overflow": 0
+    },
+    "data/raw/CAL-010/3_condenser.wav": {
+      "frames": 48000,
+      "old": 3,
+      "passed": 3,
+      "onsets": [
+        6768,
+        24176,
+        41536
+      ],
+      "clipped": 0,
+      "dropout": 0,
+      "weak": 0,
+      "incomplete": 0,
+      "overflow": 0
+    },
+    "data/raw/CAL-011/3_condenser.wav": {
+      "frames": 48000,
+      "old": 3,
+      "passed": 3,
+      "onsets": [
+        7248,
+        24400,
+        41264
+      ],
+      "clipped": 0,
+      "dropout": 0,
+      "weak": 0,
+      "incomplete": 0,
+      "overflow": 0
+    },
+    "data/raw/CAL-012/3_condenser.wav": {
+      "frames": 48000,
+      "old": 3,
+      "passed": 1,
+      "onsets": [
+        24512
+      ],
+      "clipped": 0,
+      "dropout": 0,
+      "weak": 2,
+      "incomplete": 0,
+      "overflow": 0
+    },
+    "data/raw/CAL-013/3_condenser.wav": {
+      "frames": 48000,
+      "old": 3,
+      "passed": 3,
+      "onsets": [
+        6608,
+        23856,
+        41024
+      ],
+      "clipped": 0,
+      "dropout": 0,
+      "weak": 0,
+      "incomplete": 0,
+      "overflow": 0
+    },
+    "data/raw/CAL-014/3_condenser.wav": {
+      "frames": 48000,
+      "old": 3,
+      "passed": 3,
+      "onsets": [
+        7696,
+        23696,
+        40896
+      ],
+      "clipped": 0,
+      "dropout": 0,
+      "weak": 0,
+      "incomplete": 0,
+      "overflow": 0
+    },
+    "data/raw/CAL-015/3_condenser.wav": {
+      "frames": 48000,
+      "old": 3,
+      "passed": 3,
+      "onsets": [
+        5840,
+        22880,
+        39792
+      ],
+      "clipped": 0,
+      "dropout": 0,
+      "weak": 0,
+      "incomplete": 0,
+      "overflow": 0
+    },
+    "data/raw/CAL-016/3_condenser.wav": {
+      "frames": 48000,
+      "old": 3,
+      "passed": 3,
+      "onsets": [
+        6256,
+        23328,
+        40080
+      ],
+      "clipped": 0,
+      "dropout": 0,
+      "weak": 0,
+      "incomplete": 0,
+      "overflow": 0
+    },
+    "data/raw/CAL-017/3_condenser.wav": {
+      "frames": 48000,
+      "old": 3,
+      "passed": 3,
+      "onsets": [
+        6144,
+        23488,
+        40096
+      ],
+      "clipped": 0,
+      "dropout": 0,
+      "weak": 0,
+      "incomplete": 0,
+      "overflow": 0
+    },
+    "data/raw/CAL-019/3_condenser.wav": {
+      "frames": 48000,
+      "old": 3,
+      "passed": 3,
+      "onsets": [
+        6576,
+        23664,
+        39744
+      ],
+      "clipped": 0,
+      "dropout": 0,
+      "weak": 0,
+      "incomplete": 0,
+      "overflow": 0
+    },
+    "data/raw/CAL-022/3_condenser.wav": {
+      "frames": 48000,
+      "old": 3,
+      "passed": 3,
+      "onsets": [
+        4976,
+        21888,
+        38656
+      ],
+      "clipped": 0,
+      "dropout": 0,
+      "weak": 0,
+      "incomplete": 0,
+      "overflow": 0
+    },
+    "data/raw/CAL-025/3_condenser.wav": {
+      "frames": 48000,
+      "old": 3,
+      "passed": 3,
+      "onsets": [
+        5712,
+        21264,
+        36784
+      ],
+      "clipped": 0,
+      "dropout": 0,
+      "weak": 0,
+      "incomplete": 0,
+      "overflow": 0
+    },
+    "data/raw/CAL-026/3_condenser.wav": {
+      "frames": 48000,
+      "old": 3,
+      "passed": 3,
+      "onsets": [
+        8112,
+        23152,
+        38368
+      ],
+      "clipped": 0,
+      "dropout": 0,
+      "weak": 0,
+      "incomplete": 0,
+      "overflow": 0
+    },
+    "data/raw/CAL-027/3_condenser.wav": {
+      "frames": 48000,
+      "old": 3,
+      "passed": 3,
+      "onsets": [
+        4496,
+        20016,
+        35200
+      ],
+      "clipped": 0,
+      "dropout": 0,
+      "weak": 0,
+      "incomplete": 0,
+      "overflow": 0
+    },
+    "data/raw/CAL-029/3_condenser.wav": {
+      "frames": 48000,
+      "old": 4,
+      "passed": 3,
+      "onsets": [
+        7376,
+        22496,
+        37728
+      ],
+      "clipped": 0,
+      "dropout": 0,
+      "weak": 0,
+      "incomplete": 0,
+      "overflow": 0
+    },
+    "data/raw/CAL-030/3_condenser.wav": {
+      "frames": 48000,
+      "old": 3,
+      "passed": 3,
+      "onsets": [
+        7440,
+        22672,
+        38032
+      ],
+      "clipped": 0,
+      "dropout": 0,
+      "weak": 0,
+      "incomplete": 0,
+      "overflow": 0
+    },
+    "data/raw/CAL-032/3_condenser.wav": {
+      "frames": 48000,
+      "old": 3,
+      "passed": 3,
+      "onsets": [
+        7936,
+        23312,
+        38544
+      ],
+      "clipped": 0,
+      "dropout": 0,
+      "weak": 0,
+      "incomplete": 0,
+      "overflow": 0
+    },
+    "data/raw/CAL-033/3_condenser.wav": {
+      "frames": 48000,
+      "old": 4,
+      "passed": 3,
+      "onsets": [
+        4960,
+        20192,
+        35296
+      ],
+      "clipped": 0,
+      "dropout": 0,
+      "weak": 0,
+      "incomplete": 0,
+      "overflow": 0
+    },
+    "data/raw/CAL-034/3_condenser.wav": {
+      "frames": 48000,
+      "old": 4,
+      "passed": 3,
+      "onsets": [
+        7872,
+        23312,
+        38560
+      ],
+      "clipped": 0,
+      "dropout": 0,
+      "weak": 0,
+      "incomplete": 0,
+      "overflow": 0
+    },
+    "data/raw/CAL-035/3_condenser.wav": {
+      "frames": 48000,
+      "old": 3,
+      "passed": 3,
+      "onsets": [
+        7728,
+        23280,
+        38560
+      ],
+      "clipped": 0,
+      "dropout": 0,
+      "weak": 0,
+      "incomplete": 0,
+      "overflow": 0
+    },
+    "data/raw/CAL-036/3_condenser.wav": {
+      "frames": 48000,
+      "old": 3,
+      "passed": 3,
+      "onsets": [
+        7504,
+        22928,
+        38336
+      ],
+      "clipped": 0,
+      "dropout": 0,
+      "weak": 0,
+      "incomplete": 0,
+      "overflow": 0
+    },
+    "data/raw/CAL-037/3_condenser.wav": {
+      "frames": 48000,
+      "old": 3,
+      "passed": 3,
+      "onsets": [
+        7120,
+        22416,
+        37872
+      ],
+      "clipped": 0,
+      "dropout": 0,
+      "weak": 0,
+      "incomplete": 0,
+      "overflow": 0
+    },
+    "data/raw/CAL-039/3_condenser.wav": {
+      "frames": 48000,
+      "old": 3,
+      "passed": 3,
+      "onsets": [
+        7104,
+        22624,
+        38096
+      ],
+      "clipped": 0,
+      "dropout": 0,
+      "weak": 0,
+      "incomplete": 0,
+      "overflow": 0
+    },
+    "data/raw/CAL-040/3_condenser.wav": {
+      "frames": 48000,
+      "old": 3,
+      "passed": 3,
+      "onsets": [
+        7376,
+        22768,
+        38192
+      ],
+      "clipped": 0,
+      "dropout": 0,
+      "weak": 0,
+      "incomplete": 0,
+      "overflow": 0
+    },
+    "data/raw/CAL-041/3_condenser.wav": {
+      "frames": 48000,
+      "old": 3,
+      "passed": 3,
+      "onsets": [
+        7376,
+        22768,
+        38192
+      ],
+      "clipped": 0,
+      "dropout": 0,
+      "weak": 0,
+      "incomplete": 0,
+      "overflow": 0
+    },
+    "data/raw/CAL-042/3_condenser.wav": {
+      "frames": 48000,
+      "old": 3,
+      "passed": 3,
+      "onsets": [
+        6064,
+        21184,
+        36528
+      ],
+      "clipped": 0,
+      "dropout": 0,
+      "weak": 0,
+      "incomplete": 0,
+      "overflow": 0
+    },
+    "data/raw/CAL-043/3_condenser.wav": {
+      "frames": 48000,
+      "old": 3,
+      "passed": 3,
+      "onsets": [
+        5728,
+        20960,
+        36336
+      ],
+      "clipped": 0,
+      "dropout": 0,
+      "weak": 0,
+      "incomplete": 0,
+      "overflow": 0
+    },
+    "data/raw/CAL-045/3_condenser.wav": {
+      "frames": 48000,
+      "old": 3,
+      "passed": 1,
+      "onsets": [
+        29968
+      ],
+      "clipped": 1,
+      "dropout": 0,
+      "weak": 0,
+      "incomplete": 1,
+      "overflow": 0
+    },
+    "data/raw/CAL-047/3_condenser.wav": {
+      "frames": 48000,
+      "old": 3,
+      "passed": 2,
+      "onsets": [
+        7072,
+        24224
+      ],
+      "clipped": 1,
+      "dropout": 0,
+      "weak": 0,
+      "incomplete": 0,
+      "overflow": 0
+    },
+    "data/raw/CAL-048/3_condenser.wav": {
+      "frames": 48000,
+      "old": 3,
+      "passed": 3,
+      "onsets": [
+        6640,
+        23104,
+        39584
+      ],
+      "clipped": 0,
+      "dropout": 0,
+      "weak": 0,
+      "incomplete": 0,
+      "overflow": 0
+    },
+    "data/raw/CAL-049/3_condenser.wav": {
+      "frames": 48000,
+      "old": 3,
+      "passed": 3,
+      "onsets": [
+        7472,
+        24800,
+        42528
+      ],
+      "clipped": 0,
+      "dropout": 0,
+      "weak": 0,
+      "incomplete": 0,
+      "overflow": 0
+    },
+    "data/raw/CAL-050/3_condenser.wav": {
+      "frames": 48000,
+      "old": 2,
+      "passed": 2,
+      "onsets": [
+        14464,
+        31712,
+        43504
+      ],
+      "clipped": 0,
+      "dropout": 0,
+      "weak": 0,
+      "incomplete": 0,
+      "overflow": 0
+    },
+    "data/raw/CAL-051/3_condenser.wav": {
+      "frames": 48000,
+      "old": 3,
+      "passed": 3,
+      "onsets": [
+        5648,
+        23328,
+        39872
+      ],
+      "clipped": 0,
+      "dropout": 0,
+      "weak": 0,
+      "incomplete": 0,
+      "overflow": 0
+    },
+    "data/raw/CAL-052/3_condenser.wav": {
+      "frames": 48000,
+      "old": 3,
+      "passed": 3,
+      "onsets": [
+        4704,
+        21696,
+        38416
+      ],
+      "clipped": 0,
+      "dropout": 0,
+      "weak": 0,
+      "incomplete": 0,
+      "overflow": 0
+    },
+    "data/raw/CAL-053/3_condenser.wav": {
+      "frames": 48000,
+      "old": 3,
+      "passed": 3,
+      "onsets": [
+        6080,
+        23040,
+        39856
+      ],
+      "clipped": 0,
+      "dropout": 0,
+      "weak": 0,
+      "incomplete": 0,
+      "overflow": 0
+    },
+    "data/raw/CAL-054/3_condenser.wav": {
+      "frames": 48000,
+      "old": 3,
+      "passed": 2,
+      "onsets": [
+        22736,
+        39968
+      ],
+      "clipped": 0,
+      "dropout": 0,
+      "weak": 1,
+      "incomplete": 0,
+      "overflow": 0
+    },
+    "data/raw/CAL-057/3_condenser.wav": {
+      "frames": 48000,
+      "old": 3,
+      "passed": 3,
+      "onsets": [
+        10176,
+        27168,
+        44320
+      ],
+      "clipped": 0,
+      "dropout": 0,
+      "weak": 0,
+      "incomplete": 0,
+      "overflow": 0
+    },
+    "data/raw/CAL-058/3_condenser.wav": {
+      "frames": 48000,
+      "old": 3,
+      "passed": 2,
+      "onsets": [
+        10544,
+        27520
+      ],
+      "clipped": 0,
+      "dropout": 0,
+      "weak": 0,
+      "incomplete": 1,
+      "overflow": 0
+    },
+    "data/raw/CAL-060/3_condenser.wav": {
+      "frames": 8164,
+      "old": 1,
+      "passed": 0,
+      "onsets": [],
+      "clipped": 0,
+      "dropout": 0,
+      "weak": 0,
+      "incomplete": 1,
+      "overflow": 0
+    },
+    "data/raw/CAL-061/3_condenser.wav": {
+      "frames": 8164,
+      "old": 1,
+      "passed": 0,
+      "onsets": [],
+      "clipped": 0,
+      "dropout": 0,
+      "weak": 0,
+      "incomplete": 1,
+      "overflow": 0
+    },
+    "data/raw/CAL-063/3_condenser.wav": {
+      "frames": 8164,
+      "old": 1,
+      "passed": 0,
+      "onsets": [],
+      "clipped": 0,
+      "dropout": 0,
+      "weak": 0,
+      "incomplete": 1,
+      "overflow": 0
+    },
+    "data/raw/CAL-064/3_condenser.wav": {
+      "frames": 48000,
+      "old": 3,
+      "passed": 2,
+      "onsets": [
+        7056,
+        24256
+      ],
+      "clipped": 0,
+      "dropout": 0,
+      "weak": 1,
+      "incomplete": 0,
+      "overflow": 0
+    },
+    "data/raw/CAL-065/3_condenser.wav": {
+      "frames": 48000,
+      "old": 3,
+      "passed": 3,
+      "onsets": [
+        5248,
+        21344,
+        38096
+      ],
+      "clipped": 0,
+      "dropout": 0,
+      "weak": 0,
+      "incomplete": 0,
+      "overflow": 0
+    },
+    "data/raw/CAL-066/3_condenser.wav": {
+      "frames": 48000,
+      "old": 4,
+      "passed": 4,
+      "onsets": [
+        5712,
+        17072,
+        22896,
+        39648
+      ],
+      "clipped": 0,
+      "dropout": 0,
+      "weak": 0,
+      "incomplete": 0,
+      "overflow": 0
+    },
+    "data/raw/CAL-068/3_condenser.wav": {
+      "frames": 48000,
+      "old": 3,
+      "passed": 3,
+      "onsets": [
+        6608,
+        21680,
+        36848
+      ],
+      "clipped": 0,
+      "dropout": 0,
+      "weak": 0,
+      "incomplete": 0,
+      "overflow": 0
+    },
+    "data/raw/CAL-069/3_condenser.wav": {
+      "frames": 48000,
+      "old": 3,
+      "passed": 3,
+      "onsets": [
+        4496,
+        15296,
+        30448
+      ],
+      "clipped": 0,
+      "dropout": 0,
+      "weak": 0,
+      "incomplete": 1,
+      "overflow": 0
+    },
+    "data/raw/CAL-070/3_condenser.wav": {
+      "frames": 48000,
+      "old": 3,
+      "passed": 2,
+      "onsets": [
+        21072,
+        36432
+      ],
+      "clipped": 0,
+      "dropout": 0,
+      "weak": 1,
+      "incomplete": 0,
+      "overflow": 0
+    },
+    "data/raw/CAL-071/3_condenser.wav": {
+      "frames": 48000,
+      "old": 3,
+      "passed": 3,
+      "onsets": [
+        5840,
+        21136,
+        36512
+      ],
+      "clipped": 0,
+      "dropout": 0,
+      "weak": 0,
+      "incomplete": 0,
+      "overflow": 0
+    },
+    "data/raw/CAL-072/3_condenser.wav": {
+      "frames": 48000,
+      "old": 3,
+      "passed": 3,
+      "onsets": [
+        5200,
+        20384,
+        35504
+      ],
+      "clipped": 0,
+      "dropout": 0,
+      "weak": 0,
+      "incomplete": 0,
+      "overflow": 0
+    },
+    "data/raw/CAL-073/3_condenser.wav": {
+      "frames": 48000,
+      "old": 4,
+      "passed": 3,
+      "onsets": [
+        6336,
+        21808,
+        37184
+      ],
+      "clipped": 0,
+      "dropout": 0,
+      "weak": 0,
+      "incomplete": 0,
+      "overflow": 0
+    },
+    "data/raw/CAL-074/3_condenser.wav": {
+      "frames": 48000,
+      "old": 3,
+      "passed": 1,
+      "onsets": [
+        5776,
+        21072,
+        36448
+      ],
+      "clipped": 0,
+      "dropout": 0,
+      "weak": 0,
+      "incomplete": 0,
+      "overflow": 0
+    },
+    "data/raw/CAL-076/3_condenser.wav": {
+      "frames": 48000,
+      "old": 3,
+      "passed": 2,
+      "onsets": [
+        4944,
+        36032
+      ],
+      "clipped": 1,
+      "dropout": 0,
+      "weak": 0,
+      "incomplete": 0,
+      "overflow": 0
+    },
+    "data/raw/CAL-078/3_condenser.wav": {
+      "frames": 48000,
+      "old": 3,
+      "passed": 3,
+      "onsets": [
+        5360,
+        20848,
+        36320
+      ],
+      "clipped": 0,
+      "dropout": 0,
+      "weak": 0,
+      "incomplete": 0,
+      "overflow": 0
+    },
+    "data/raw/CAL-079/3_condenser.wav": {
+      "frames": 48000,
+      "old": 3,
+      "passed": 3,
+      "onsets": [
+        5152,
+        20608,
+        35984
+      ],
+      "clipped": 0,
+      "dropout": 0,
+      "weak": 0,
+      "incomplete": 0,
+      "overflow": 0
+    },
+    "data/raw/CAL-081/3_condenser.wav": {
+      "frames": 48000,
+      "old": 3,
+      "passed": 3,
+      "onsets": [
+        6176,
+        21376,
+        36544
+      ],
+      "clipped": 0,
+      "dropout": 0,
+      "weak": 0,
+      "incomplete": 0,
+      "overflow": 0
+    },
+    "data/raw/CAL-082/3_condenser.wav": {
+      "frames": 48000,
+      "old": 3,
+      "passed": 2,
+      "onsets": [
+        6240,
+        21504
+      ],
+      "clipped": 1,
+      "dropout": 0,
+      "weak": 0,
+      "incomplete": 0,
+      "overflow": 0
+    },
+    "data/raw/CAL-083/3_condenser.wav": {
+      "frames": 48000,
+      "old": 3,
+      "passed": 2,
+      "onsets": [
+        6848,
+        37200
+      ],
+      "clipped": 1,
+      "dropout": 0,
+      "weak": 0,
+      "incomplete": 0,
+      "overflow": 0
+    },
+    "data/raw/CAL-084/3_condenser.wav": {
+      "frames": 48000,
+      "old": 3,
+      "passed": 3,
+      "onsets": [
+        7424,
+        22544,
+        37808
+      ],
+      "clipped": 0,
+      "dropout": 0,
+      "weak": 0,
+      "incomplete": 0,
+      "overflow": 0
+    },
+    "data/raw/CAL-091/3_condenser.wav": {
+      "frames": 48000,
+      "old": 3,
+      "passed": 3,
+      "onsets": [
+        7104,
+        22624,
+        37856
+      ],
+      "clipped": 0,
+      "dropout": 0,
+      "weak": 0,
+      "incomplete": 0,
+      "overflow": 0
+    },
+    "data/raw/CAL-092/3_condenser.wav": {
+      "frames": 48000,
+      "old": 3,
+      "passed": 3,
+      "onsets": [
+        6768,
+        21824,
+        37024
+      ],
+      "clipped": 0,
+      "dropout": 0,
+      "weak": 0,
+      "incomplete": 0,
+      "overflow": 0
+    },
+    "data/raw/CAL-093/3_condenser.wav": {
+      "frames": 48000,
+      "old": 3,
+      "passed": 3,
+      "onsets": [
+        3840,
+        19504,
+        34672
+      ],
+      "clipped": 0,
+      "dropout": 0,
+      "weak": 0,
+      "incomplete": 0,
+      "overflow": 0
+    },
+    "data/raw/CAL-094/3_condenser.wav": {
+      "frames": 48000,
+      "old": 3,
+      "passed": 3,
+      "onsets": [
+        4528,
+        19728,
+        34784
+      ],
+      "clipped": 0,
+      "dropout": 0,
+      "weak": 0,
+      "incomplete": 0,
+      "overflow": 0
+    },
+    "data/raw/CAL-095/3_condenser.wav": {
+      "frames": 48000,
+      "old": 2,
+      "passed": 3,
+      "onsets": [
+        5600,
+        20832,
+        36144
+      ],
+      "clipped": 0,
+      "dropout": 0,
+      "weak": 0,
+      "incomplete": 0,
+      "overflow": 0
+    },
+    "data/raw/CAL-096/3_condenser.wav": {
+      "frames": 48000,
+      "old": 4,
+      "passed": 3,
+      "onsets": [
+        8496,
+        23744,
+        38848
+      ],
+      "clipped": 0,
+      "dropout": 0,
+      "weak": 0,
+      "incomplete": 0,
+      "overflow": 0
+    },
+    "data/raw/CAL-097/3_condenser.wav": {
+      "frames": 48000,
+      "old": 3,
+      "passed": 3,
+      "onsets": [
+        8800,
+        24256,
+        39472
+      ],
+      "clipped": 0,
+      "dropout": 0,
+      "weak": 0,
+      "incomplete": 0,
+      "overflow": 0
+    },
+    "data/raw/CAL-098/3_condenser.wav": {
+      "frames": 48000,
+      "old": 3,
+      "passed": 3,
+      "onsets": [
+        8832,
+        24320,
+        39616
+      ],
+      "clipped": 0,
+      "dropout": 0,
+      "weak": 0,
+      "incomplete": 0,
+      "overflow": 0
+    },
+    "data/raw/CAL-101/3_condenser.wav": {
+      "frames": 48000,
+      "old": 3,
+      "passed": 3,
+      "onsets": [
+        8784,
+        24320,
+        39664
+      ],
+      "clipped": 0,
+      "dropout": 0,
+      "weak": 0,
+      "incomplete": 0,
+      "overflow": 0
+    },
+    "data/raw/CAL-103/3_condenser.wav": {
+      "frames": 48000,
+      "old": 3,
+      "passed": 3,
+      "onsets": [
+        8400,
+        23936,
+        39280
+      ],
+      "clipped": 0,
+      "dropout": 0,
+      "weak": 0,
+      "incomplete": 0,
+      "overflow": 0
+    },
+    "data/raw/CAL-105/3_condenser.wav": {
+      "frames": 48000,
+      "old": 3,
+      "passed": 3,
+      "onsets": [
+        7984,
+        23520,
+        38784
+      ],
+      "clipped": 0,
+      "dropout": 0,
+      "weak": 0,
+      "incomplete": 0,
+      "overflow": 0
+    },
+    "data/raw/CAL-106/3_condenser.wav": {
+      "frames": 48000,
+      "old": 3,
+      "passed": 3,
+      "onsets": [
+        7360,
+        22960,
+        38352
+      ],
+      "clipped": 0,
+      "dropout": 0,
+      "weak": 0,
+      "incomplete": 0,
+      "overflow": 0
+    },
+    "data/raw/CAL-107/3_condenser.wav": {
+      "frames": 48000,
+      "old": 2,
+      "passed": 3,
+      "onsets": [
+        6992,
+        22512,
+        37984
+      ],
+      "clipped": 0,
+      "dropout": 0,
+      "weak": 0,
+      "incomplete": 0,
+      "overflow": 0
+    },
+    "data/raw/CAL-109/3_condenser.wav": {
+      "frames": 48000,
+      "old": 3,
+      "passed": 3,
+      "onsets": [
+        7536,
+        23104,
+        38576
+      ],
+      "clipped": 0,
+      "dropout": 0,
+      "weak": 0,
+      "incomplete": 0,
+      "overflow": 0
+    },
+    "data/raw/CAL-111/3_condenser.wav": {
+      "frames": 48000,
+      "old": 3,
+      "passed": 3,
+      "onsets": [
+        7600,
+        22992,
+        38496
+      ],
+      "clipped": 0,
+      "dropout": 0,
+      "weak": 0,
+      "incomplete": 0,
+      "overflow": 0
+    },
+    "data/raw/CAL-112/3_condenser.wav": {
+      "frames": 48000,
+      "old": 1,
+      "passed": 2,
+      "onsets": [
+        23728,
+        39200
+      ],
+      "clipped": 1,
+      "dropout": 0,
+      "weak": 0,
+      "incomplete": 0,
+      "overflow": 0
+    },
+    "data/raw/CAL-113/3_condenser.wav": {
+      "frames": 48000,
+      "old": 3,
+      "passed": 2,
+      "onsets": [
+        7936,
+        38800
+      ],
+      "clipped": 1,
+      "dropout": 0,
+      "weak": 0,
+      "incomplete": 0,
+      "overflow": 0
+    },
+    "data/raw/CAL-115/3_condenser.wav": {
+      "frames": 48000,
+      "old": 3,
+      "passed": 3,
+      "onsets": [
+        8016,
+        23696,
+        39120
+      ],
+      "clipped": 0,
+      "dropout": 0,
+      "weak": 0,
+      "incomplete": 0,
+      "overflow": 0
+    },
+    "data/raw/CAL-117/3_condenser.wav": {
+      "frames": 48000,
+      "old": 3,
+      "passed": 3,
+      "onsets": [
+        7792,
+        23456,
+        38784
+      ],
+      "clipped": 0,
+      "dropout": 0,
+      "weak": 0,
+      "incomplete": 0,
+      "overflow": 0
+    },
+    "data/raw/CAL-119/3_condenser.wav": {
+      "frames": 48000,
+      "old": 3,
+      "passed": 3,
+      "onsets": [
+        7104,
+        22384,
+        37728
+      ],
+      "clipped": 0,
+      "dropout": 0,
+      "weak": 0,
+      "incomplete": 0,
+      "overflow": 0
+    },
+    "data/raw/CAL-120/3_condenser.wav": {
+      "frames": 48000,
+      "old": 3,
+      "passed": 3,
+      "onsets": [
+        7280,
+        22704,
+        38128
+      ],
+      "clipped": 0,
+      "dropout": 0,
+      "weak": 0,
+      "incomplete": 0,
+      "overflow": 0
+    },
+    "data/raw/CAL-121/3_condenser.wav": {
+      "frames": 48000,
+      "old": 3,
+      "passed": 3,
+      "onsets": [
+        5552,
+        21152,
+        36576
+      ],
+      "clipped": 0,
+      "dropout": 0,
+      "weak": 0,
+      "incomplete": 0,
+      "overflow": 0
+    },
+    "data/raw/CAL-122/3_condenser.wav": {
+      "frames": 48000,
+      "old": 3,
+      "passed": 3,
+      "onsets": [
+        6704,
+        21760,
+        37120
+      ],
+      "clipped": 0,
+      "dropout": 0,
+      "weak": 0,
+      "incomplete": 0,
+      "overflow": 0
+    },
+    "data/raw/CAL-124/3_condenser.wav": {
+      "frames": 48000,
+      "old": 3,
+      "passed": 3,
+      "onsets": [
+        6256,
+        21584,
+        36768
+      ],
+      "clipped": 0,
+      "dropout": 0,
+      "weak": 0,
+      "incomplete": 0,
+      "overflow": 0
+    },
+    "data/raw/CAL-126/3_condenser.wav": {
+      "frames": 48000,
+      "old": 3,
+      "passed": 3,
+      "onsets": [
+        7632,
+        22912,
+        38288
+      ],
+      "clipped": 0,
+      "dropout": 0,
+      "weak": 0,
+      "incomplete": 0,
+      "overflow": 0
+    },
+    "data/raw/CAL-127/3_condenser.wav": {
+      "frames": 48000,
+      "old": 3,
+      "passed": 3,
+      "onsets": [
+        7568,
+        22928,
+        38240
+      ],
+      "clipped": 0,
+      "dropout": 0,
+      "weak": 0,
+      "incomplete": 0,
+      "overflow": 0
+    },
+    "data/raw/CAL-128/3_condenser.wav": {
+      "frames": 48000,
+      "old": 3,
+      "passed": 3,
+      "onsets": [
+        7232,
+        22848,
+        38256
+      ],
+      "clipped": 0,
+      "dropout": 0,
+      "weak": 0,
+      "incomplete": 0,
+      "overflow": 0
+    },
+    "data/raw/CAL-129/3_condenser.wav": {
+      "frames": 48000,
+      "old": 3,
+      "passed": 3,
+      "onsets": [
+        8096,
+        23728,
+        39136
+      ],
+      "clipped": 0,
+      "dropout": 0,
+      "weak": 0,
+      "incomplete": 0,
+      "overflow": 0
+    },
+    "data/raw/CAL-006/1_condenser.wav": {
+      "frames": 48000,
+      "old": 3,
+      "passed": 3,
+      "onsets": [
+        7856,
+        23408,
+        38688
+      ],
+      "clipped": 0,
+      "dropout": 0,
+      "weak": 0,
+      "incomplete": 0,
+      "overflow": 0
+    },
+    "data/raw/CAL-018/1_condenser.wav": {
+      "frames": 48000,
+      "old": 3,
+      "passed": 1,
+      "onsets": [
+        40112
+      ],
+      "clipped": 0,
+      "dropout": 0,
+      "weak": 2,
+      "incomplete": 0,
+      "overflow": 0
+    },
+    "data/raw/CAL-020/1_condenser.wav": {
+      "frames": 48000,
+      "old": 3,
+      "passed": 2,
+      "onsets": [
+        6256,
+        39248
+      ],
+      "clipped": 0,
+      "dropout": 0,
+      "weak": 1,
+      "incomplete": 0,
+      "overflow": 0
+    },
+    "data/raw/CAL-024/1_condenser.wav": {
+      "frames": 48000,
+      "old": 2,
+      "passed": 3,
+      "onsets": [
+        7440,
+        22736,
+        37952
+      ],
+      "clipped": 0,
+      "dropout": 0,
+      "weak": 0,
+      "incomplete": 0,
+      "overflow": 0
+    },
+    "data/raw/CAL-038/1_condenser.wav": {
+      "frames": 48000,
+      "old": 3,
+      "passed": 3,
+      "onsets": [
+        7488,
+        22864,
+        38032
+      ],
+      "clipped": 0,
+      "dropout": 0,
+      "weak": 0,
+      "incomplete": 0,
+      "overflow": 0
+    },
+    "data/raw/CAL-044/1_condenser.wav": {
+      "frames": 48000,
+      "old": 3,
+      "passed": 2,
+      "onsets": [
+        21552,
+        36880
+      ],
+      "clipped": 1,
+      "dropout": 0,
+      "weak": 0,
+      "incomplete": 0,
+      "overflow": 0
+    },
+    "data/raw/CAL-055/1_condenser.wav": {
+      "frames": 48000,
+      "old": 3,
+      "passed": 2,
+      "onsets": [
+        23488,
+        40672
+      ],
+      "clipped": 1,
+      "dropout": 0,
+      "weak": 0,
+      "incomplete": 0,
+      "overflow": 0
+    },
+    "data/raw/CAL-062/1_condenser.wav": {
+      "frames": 8164,
+      "old": 1,
+      "passed": 0,
+      "onsets": [],
+      "clipped": 0,
+      "dropout": 0,
+      "weak": 0,
+      "incomplete": 1,
+      "overflow": 0
+    },
+    "data/raw/CAL-075/1_condenser.wav": {
+      "frames": 48000,
+      "old": 3,
+      "passed": 3,
+      "onsets": [
+        5376,
+        20752,
+        35968
+      ],
+      "clipped": 0,
+      "dropout": 0,
+      "weak": 0,
+      "incomplete": 0,
+      "overflow": 0
+    },
+    "data/raw/CAL-085/1_condenser.wav": {
+      "frames": 48000,
+      "old": 3,
+      "passed": 2,
+      "onsets": [
+        23600,
+        38784
+      ],
+      "clipped": 1,
+      "dropout": 0,
+      "weak": 0,
+      "incomplete": 0,
+      "overflow": 0
+    },
+    "data/raw/CAL-088/1_condenser.wav": {
+      "frames": 48000,
+      "old": 3,
+      "passed": 2,
+      "onsets": [
+        20064,
+        35216
+      ],
+      "clipped": 1,
+      "dropout": 0,
+      "weak": 0,
+      "incomplete": 0,
+      "overflow": 0
+    },
+    "data/raw/CAL-089/1_condenser.wav": {
+      "frames": 48000,
+      "old": 3,
+      "passed": 3,
+      "onsets": [
+        9136,
+        24224,
+        39344
+      ],
+      "clipped": 0,
+      "dropout": 0,
+      "weak": 0,
+      "incomplete": 0,
+      "overflow": 0
+    },
+    "data/raw/CAL-099/1_condenser.wav": {
+      "frames": 48000,
+      "old": 3,
+      "passed": 3,
+      "onsets": [
+        7568,
+        22880,
+        38016
+      ],
+      "clipped": 0,
+      "dropout": 0,
+      "weak": 0,
+      "incomplete": 0,
+      "overflow": 0
+    },
+    "data/raw/CAL-102/1_condenser.wav": {
+      "frames": 48000,
+      "old": 3,
+      "passed": 3,
+      "onsets": [
+        8480,
+        24080,
+        39408
+      ],
+      "clipped": 0,
+      "dropout": 0,
+      "weak": 0,
+      "incomplete": 0,
+      "overflow": 0
+    },
+    "data/raw/CAL-108/1_condenser.wav": {
+      "frames": 48000,
+      "old": 3,
+      "passed": 3,
+      "onsets": [
+        6064,
+        21744,
+        37152
+      ],
+      "clipped": 0,
+      "dropout": 0,
+      "weak": 0,
+      "incomplete": 0,
+      "overflow": 0
+    },
+    "data/raw/CAL-110/1_condenser.wav": {
+      "frames": 48000,
+      "old": 3,
+      "passed": 3,
+      "onsets": [
+        5616,
+        21056,
+        36384
+      ],
+      "clipped": 0,
+      "dropout": 0,
+      "weak": 0,
+      "incomplete": 0,
+      "overflow": 0
+    },
+    "data/raw/CAL-118/1_condenser.wav": {
+      "frames": 48000,
+      "old": 3,
+      "passed": 3,
+      "onsets": [
+        6208,
+        21472,
+        36816
+      ],
+      "clipped": 0,
+      "dropout": 0,
+      "weak": 0,
+      "incomplete": 0,
+      "overflow": 0
+    },
+    "data/raw/CAL-123/1_condenser.wav": {
+      "frames": 48000,
+      "old": 3,
+      "passed": 3,
+      "onsets": [
+        6416,
+        21680,
+        37008
+      ],
+      "clipped": 0,
+      "dropout": 0,
+      "weak": 0,
+      "incomplete": 0,
+      "overflow": 0
+    },
+    "data/raw/CAL-006/2_condenser.wav": {
+      "frames": 48000,
+      "old": 3,
+      "passed": 3,
+      "onsets": [
+        7408,
+        22528,
+        37792
+      ],
+      "clipped": 0,
+      "dropout": 0,
+      "weak": 0,
+      "incomplete": 0,
+      "overflow": 0
+    },
+    "data/raw/CAL-018/2_condenser.wav": {
+      "frames": 48000,
+      "old": 3,
+      "passed": 2,
+      "onsets": [
+        23264,
+        40448
+      ],
+      "clipped": 0,
+      "dropout": 0,
+      "weak": 1,
+      "incomplete": 0,
+      "overflow": 0
+    },
+    "data/raw/CAL-020/2_condenser.wav": {
+      "frames": 48000,
+      "old": 3,
+      "passed": 3,
+      "onsets": [
+        6144,
+        22688,
+        39232
+      ],
+      "clipped": 0,
+      "dropout": 0,
+      "weak": 0,
+      "incomplete": 0,
+      "overflow": 0
+    },
+    "data/raw/CAL-024/2_condenser.wav": {
+      "frames": 48000,
+      "old": 3,
+      "passed": 3,
+      "onsets": [
+        7808,
+        23344,
+        38576
+      ],
+      "clipped": 0,
+      "dropout": 0,
+      "weak": 0,
+      "incomplete": 0,
+      "overflow": 0
+    },
+    "data/raw/CAL-038/2_condenser.wav": {
+      "frames": 48000,
+      "old": 3,
+      "passed": 3,
+      "onsets": [
+        6864,
+        22096,
+        37520
+      ],
+      "clipped": 0,
+      "dropout": 0,
+      "weak": 0,
+      "incomplete": 0,
+      "overflow": 0
+    },
+    "data/raw/CAL-044/2_condenser.wav": {
+      "frames": 48000,
+      "old": 3,
+      "passed": 3,
+      "onsets": [
+        6400,
+        21488,
+        36752
+      ],
+      "clipped": 0,
+      "dropout": 0,
+      "weak": 0,
+      "incomplete": 0,
+      "overflow": 0
+    },
+    "data/raw/CAL-055/2_condenser.wav": {
+      "frames": 48000,
+      "old": 3,
+      "passed": 2,
+      "onsets": [
+        23760,
+        40880
+      ],
+      "clipped": 0,
+      "dropout": 0,
+      "weak": 1,
+      "incomplete": 0,
+      "overflow": 0
+    },
+    "data/raw/CAL-062/2_condenser.wav": {
+      "frames": 8164,
+      "old": 1,
+      "passed": 0,
+      "onsets": [],
+      "clipped": 0,
+      "dropout": 0,
+      "weak": 0,
+      "incomplete": 1,
+      "overflow": 0
+    },
+    "data/raw/CAL-075/2_condenser.wav": {
+      "frames": 48000,
+      "old": 3,
+      "passed": 1,
+      "onsets": [
+        5696
+      ],
+      "clipped": 0,
+      "dropout": 0,
+      "weak": 2,
+      "incomplete": 0,
+      "overflow": 0
+    },
+    "data/raw/CAL-085/2_condenser.wav": {
+      "frames": 48000,
+      "old": 3,
+      "passed": 3,
+      "onsets": [
+        5840,
+        21120,
+        36336
+      ],
+      "clipped": 0,
+      "dropout": 0,
+      "weak": 0,
+      "incomplete": 0,
+      "overflow": 0
+    },
+    "data/raw/CAL-088/2_condenser.wav": {
+      "frames": 48000,
+      "old": 3,
+      "passed": 3,
+      "onsets": [
+        7632,
+        22816,
+        38032
+      ],
+      "clipped": 0,
+      "dropout": 0,
+      "weak": 0,
+      "incomplete": 0,
+      "overflow": 0
+    },
+    "data/raw/CAL-089/2_condenser.wav": {
+      "frames": 48000,
+      "old": 3,
+      "passed": 3,
+      "onsets": [
+        9280,
+        24464,
+        39584
+      ],
+      "clipped": 0,
+      "dropout": 0,
+      "weak": 0,
+      "incomplete": 0,
+      "overflow": 0
+    },
+    "data/raw/CAL-099/2_condenser.wav": {
+      "frames": 48000,
+      "old": 3,
+      "passed": 3,
+      "onsets": [
+        8624,
+        24096,
+        39312
+      ],
+      "clipped": 0,
+      "dropout": 0,
+      "weak": 0,
+      "incomplete": 0,
+      "overflow": 0
+    },
+    "data/raw/CAL-102/2_condenser.wav": {
+      "frames": 48000,
+      "old": 3,
+      "passed": 3,
+      "onsets": [
+        8704,
+        24592,
+        40016
+      ],
+      "clipped": 0,
+      "dropout": 0,
+      "weak": 0,
+      "incomplete": 0,
+      "overflow": 0
+    },
+    "data/raw/CAL-108/2_condenser.wav": {
+      "frames": 48000,
+      "old": 3,
+      "passed": 3,
+      "onsets": [
+        4528,
+        20304,
+        36208
+      ],
+      "clipped": 0,
+      "dropout": 0,
+      "weak": 0,
+      "incomplete": 0,
+      "overflow": 0
+    },
+    "data/raw/CAL-110/2_condenser.wav": {
+      "frames": 48000,
+      "old": 3,
+      "passed": 3,
+      "onsets": [
+        3872,
+        19520,
+        34896
+      ],
+      "clipped": 0,
+      "dropout": 0,
+      "weak": 0,
+      "incomplete": 0,
+      "overflow": 0
+    },
+    "data/raw/CAL-118/2_condenser.wav": {
+      "frames": 48000,
+      "old": 3,
+      "passed": 3,
+      "onsets": [
+        7488,
+        22848,
+        38208
+      ],
+      "clipped": 0,
+      "dropout": 0,
+      "weak": 0,
+      "incomplete": 0,
+      "overflow": 0
+    },
+    "data/raw/CAL-123/2_condenser.wav": {
+      "frames": 48000,
+      "old": 3,
+      "passed": 3,
+      "onsets": [
+        6720,
+        21968,
+        37360
+      ],
+      "clipped": 0,
+      "dropout": 0,
+      "weak": 0,
+      "incomplete": 0,
+      "overflow": 0
+    },
+    "data/raw/CAL-006/3_condenser.wav": {
+      "frames": 48000,
+      "old": 3,
+      "passed": 3,
+      "onsets": [
+        9392,
+        24704,
+        39952
+      ],
+      "clipped": 0,
+      "dropout": 0,
+      "weak": 0,
+      "incomplete": 0,
+      "overflow": 0
+    },
+    "data/raw/CAL-018/3_condenser.wav": {
+      "frames": 48000,
+      "old": 3,
+      "passed": 3,
+      "onsets": [
+        6608,
+        23664,
+        39760
+      ],
+      "clipped": 0,
+      "dropout": 0,
+      "weak": 1,
+      "incomplete": 0,
+      "overflow": 0
+    },
+    "data/raw/CAL-020/3_condenser.wav": {
+      "frames": 48000,
+      "old": 3,
+      "passed": 3,
+      "onsets": [
+        10160,
+        26672,
+        43168
+      ],
+      "clipped": 0,
+      "dropout": 0,
+      "weak": 0,
+      "incomplete": 0,
+      "overflow": 0
+    },
+    "data/raw/CAL-024/3_condenser.wav": {
+      "frames": 48000,
+      "old": 3,
+      "passed": 3,
+      "onsets": [
+        7920,
+        23440,
+        38752
+      ],
+      "clipped": 0,
+      "dropout": 0,
+      "weak": 0,
+      "incomplete": 0,
+      "overflow": 0
+    },
+    "data/raw/CAL-038/3_condenser.wav": {
+      "frames": 48000,
+      "old": 3,
+      "passed": 3,
+      "onsets": [
+        7376,
+        22704,
+        38176
+      ],
+      "clipped": 0,
+      "dropout": 0,
+      "weak": 0,
+      "incomplete": 0,
+      "overflow": 0
+    },
+    "data/raw/CAL-044/3_condenser.wav": {
+      "frames": 48000,
+      "old": 3,
+      "passed": 3,
+      "onsets": [
+        5568,
+        20848,
+        36208
+      ],
+      "clipped": 0,
+      "dropout": 0,
+      "weak": 0,
+      "incomplete": 0,
+      "overflow": 0
+    },
+    "data/raw/CAL-055/3_condenser.wav": {
+      "frames": 48000,
+      "old": 3,
+      "passed": 3,
+      "onsets": [
+        7264,
+        24656,
+        41888
+      ],
+      "clipped": 0,
+      "dropout": 0,
+      "weak": 0,
+      "incomplete": 0,
+      "overflow": 0
+    },
+    "data/raw/CAL-062/3_condenser.wav": {
+      "frames": 8164,
+      "old": 1,
+      "passed": 0,
+      "onsets": [],
+      "clipped": 0,
+      "dropout": 0,
+      "weak": 0,
+      "incomplete": 1,
+      "overflow": 0
+    },
+    "data/raw/CAL-075/3_condenser.wav": {
+      "frames": 48000,
+      "old": 3,
+      "passed": 3,
+      "onsets": [
+        4576,
+        19632,
+        34832
+      ],
+      "clipped": 0,
+      "dropout": 0,
+      "weak": 0,
+      "incomplete": 0,
+      "overflow": 0
+    },
+    "data/raw/CAL-085/3_condenser.wav": {
+      "frames": 48000,
+      "old": 3,
+      "passed": 3,
+      "onsets": [
+        7216,
+        22288,
+        37536
+      ],
+      "clipped": 0,
+      "dropout": 0,
+      "weak": 0,
+      "incomplete": 0,
+      "overflow": 0
+    },
+    "data/raw/CAL-088/3_condenser.wav": {
+      "frames": 48000,
+      "old": 4,
+      "passed": 3,
+      "onsets": [
+        7584,
+        22640,
+        37840
+      ],
+      "clipped": 0,
+      "dropout": 0,
+      "weak": 0,
+      "incomplete": 0,
+      "overflow": 0
+    },
+    "data/raw/CAL-089/3_condenser.wav": {
+      "frames": 48000,
+      "old": 3,
+      "passed": 3,
+      "onsets": [
+        10304,
+        25280,
+        40464
+      ],
+      "clipped": 0,
+      "dropout": 0,
+      "weak": 0,
+      "incomplete": 0,
+      "overflow": 0
+    },
+    "data/raw/CAL-099/3_condenser.wav": {
+      "frames": 48000,
+      "old": 3,
+      "passed": 2,
+      "onsets": [
+        8912,
+        24368
+      ],
+      "clipped": 1,
+      "dropout": 0,
+      "weak": 0,
+      "incomplete": 0,
+      "overflow": 0
+    },
+    "data/raw/CAL-102/3_condenser.wav": {
+      "frames": 48000,
+      "old": 3,
+      "passed": 3,
+      "onsets": [
+        8784,
+        24320,
+        39664
+      ],
+      "clipped": 0,
+      "dropout": 0,
+      "weak": 0,
+      "incomplete": 0,
+      "overflow": 0
+    },
+    "data/raw/CAL-108/3_condenser.wav": {
+      "frames": 48000,
+      "old": 3,
+      "passed": 3,
+      "onsets": [
+        8304,
+        23984,
+        39472
+      ],
+      "clipped": 0,
+      "dropout": 0,
+      "weak": 0,
+      "incomplete": 0,
+      "overflow": 0
+    },
+    "data/raw/CAL-110/3_condenser.wav": {
+      "frames": 48000,
+      "old": 3,
+      "passed": 3,
+      "onsets": [
+        8464,
+        24064,
+        39520
+      ],
+      "clipped": 0,
+      "dropout": 0,
+      "weak": 0,
+      "incomplete": 0,
+      "overflow": 0
+    },
+    "data/raw/CAL-118/3_condenser.wav": {
+      "frames": 48000,
+      "old": 3,
+      "passed": 3,
+      "onsets": [
+        7888,
+        23248,
+        38640
+      ],
+      "clipped": 0,
+      "dropout": 0,
+      "weak": 0,
+      "incomplete": 0,
+      "overflow": 0
+    },
+    "data/raw/CAL-123/3_condenser.wav": {
+      "frames": 48000,
+      "old": 3,
+      "passed": 3,
+      "onsets": [
+        6304,
+        21440,
+        36704
+      ],
+      "clipped": 0,
+      "dropout": 0,
+      "weak": 0,
+      "incomplete": 0,
+      "overflow": 0
+    }
+  }
+}

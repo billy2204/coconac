@@ -1,0 +1,93 @@
+{
+  "info": "INFO protocol=COCO_F32_3 chip=ESP32-S3 rev=2 efuse_mac_raw=c878e48fcba4 flash=16777216 psram=8388608 cpu=240 flash_mode_enum=0 app_partition=4194304 app_bytes=731664 headroom=3462640 internal_free=319048 psram_free=5849932 stack_free=6156 battery=unknown mic=i2s_running ready=1",
+  "checks": {
+    "data/raw/CAL-002/2_condenser.wav": "CHECK count=0 passed=0 overflow=0 clipped=0 dropout=0 weak=2 incomplete=1 onsets=",
+    "data/raw/CAL-002/1_condenser.wav": "CHECK count=1 passed=1 overflow=0 clipped=0 dropout=0 weak=1 incomplete=1 onsets=11728",
+    "data/raw/CAL-005/2_condenser.wav": "CHECK count=2 passed=2 overflow=0 clipped=1 dropout=0 weak=0 incomplete=0 onsets=4896,35440",
+    "data/raw/CAL-002/3_condenser.wav": "CHECK count=3 passed=3 overflow=0 clipped=0 dropout=0 weak=0 incomplete=0 onsets=8384,25840,43248",
+    "data/raw/CAL-049/1_condenser.wav": "CHECK count=4 passed=4 overflow=0 clipped=0 dropout=0 weak=0 incomplete=0 onsets=7168,23504,34416,39872",
+    "data/raw/CAL-017/2_condenser.wav": "CHECK count=5 passed=3 overflow=0 clipped=0 dropout=0 weak=0 incomplete=0 onsets=9232,20384,26272,37408,43264",
+    "data/external/robust_noise/5-242490-A-14.wav": "CHECK count=2 passed=0 overflow=0 clipped=0 dropout=0 weak=1 incomplete=0 onsets=21584,31824",
+    "data/external/robust_noise/5-195517-A-7.wav": "CHECK count=1 passed=0 overflow=0 clipped=0 dropout=0 weak=0 incomplete=0 onsets=14640",
+    "data/external/robust_noise/5-223810-A-35.wav": "CHECK count=2 passed=0 overflow=0 clipped=0 dropout=0 weak=1 incomplete=0 onsets=19328,31360",
+    "data/external/robust_noise/5-241846-A-15.wav": "CHECK count=3 passed=0 overflow=0 clipped=0 dropout=0 weak=0 incomplete=1 onsets=5648,24864,30800",
+    "20261214-background-pcm16": "CHECK count=0 passed=0 overflow=0 clipped=0 dropout=0 weak=0 incomplete=0 onsets=",
+    "mic-20261215-pcm16": "CHECK count=0 passed=0 overflow=0 clipped=0 dropout=0 weak=0 incomplete=0 onsets="
+  },
+  "commands": [
+    [
+      "MICSTAT",
+      "MICSTAT active=1 rate=16000 slot_bits=32 payload_bits=24 channel=left philips=1 bclk=42 ws=40 din=41 rx_core=0 dma_desc=6 dma_frames=240 samples=102080 retained=102080 capacity=480000 blocks=399 read_errors=0 dma_events=459 dma_bytes=440640 dma_overflows=0 warmup_left=0 zeros=0 clips=0 rms=0.0168586653 dc=-0.016853027 peak=0.0176107883 task_stack_free=2088"
+    ],
+    [
+      "LIVE BEGIN 901",
+      "LISTEN id=901 retained_taps=0 max_ms=20000"
+    ],
+    [
+      "LIVE END 902",
+      "ERR live_state"
+    ],
+    [
+      "BEGIN 902",
+      "ERR live_busy"
+    ],
+    [
+      "MIC STOP",
+      "ERR live_busy"
+    ],
+    [
+      "LIVE END 901",
+      "LIVE id=901 state=insufficient class=-1 taps=0 new=0 spectrum_rejected=0 more=1 agreement=0.0000 noise=0.00019340392 clipped=0 dropout=0 weak=0 incomplete=0 dsp_us=14549 invoke_us=0 total_us=14555"
+    ],
+    [
+      "LIVE MORE 902",
+      "ERR live_state"
+    ],
+    [
+      "LIVE MORE 901",
+      "LISTEN id=901 retained_taps=0 max_ms=20000"
+    ],
+    [
+      "LIVE END 901",
+      "LIVE id=901 state=insufficient class=-1 taps=0 new=0 spectrum_rejected=0 more=1 agreement=0.0000 noise=0.000175776 clipped=0 dropout=0 weak=0 incomplete=0 dsp_us=14606 invoke_us=0 total_us=14610"
+    ],
+    [
+      "CANCEL",
+      "OK CANCEL"
+    ],
+    [
+      "LIVE END 901",
+      "ERR live_state"
+    ],
+    [
+      "MICSTAT",
+      "MICSTAT active=1 rate=16000 slot_bits=32 payload_bits=24 channel=left philips=1 bclk=42 ws=40 din=41 rx_core=0 dma_desc=6 dma_frames=240 samples=292544 retained=292544 capacity=480000 blocks=1143 read_errors=0 dma_events=1253 dma_bytes=1202880 dma_overflows=0 warmup_left=0 zeros=0 clips=0 rms=0.00573162641 dc=0.00572475884 peak=0.00623106956 task_stack_free=2088"
+    ],
+    [
+      "INFO",
+      "INFO protocol=COCO_F32_3 chip=ESP32-S3 rev=2 efuse_mac_raw=c878e48fcba4 flash=16777216 psram=8388608 cpu=240 flash_mode_enum=0 app_partition=4194304 app_bytes=731664 headroom=3462640 internal_free=318784 psram_free=5849932 stack_free=5608 battery=unknown mic=i2s_running ready=1"
+    ]
+  ],
+  "cache_checks": [
+    [
+      "OK BEGIN",
+      "QUEUED id=910 seq=0 dsp_us=4939",
+      "QUEUED id=910 seq=1 dsp_us=4781",
+      "QUEUED id=910 seq=2 dsp_us=4856",
+      "QUEUED id=910 seq=3 dsp_us=4827",
+      "QUEUED id=910 seq=4 dsp_us=4806",
+      "FRUIT id=910 state=accepted class=0 taps=5 agreement=1 p=0.846035719,0.0665054023,0.0874588192 invoke_us=646694 total_us=647546"
+    ],
+    [
+      "OK BEGIN",
+      "QUEUED id=910 seq=0 dsp_us=4971",
+      "QUEUED id=910 seq=1 dsp_us=4779",
+      "QUEUED id=910 seq=2 dsp_us=4899",
+      "QUEUED id=910 seq=3 dsp_us=4818",
+      "QUEUED id=910 seq=4 dsp_us=4840",
+      "QUEUED id=910 seq=5 dsp_us=4833",
+      "QUEUED id=910 seq=6 dsp_us=4805",
+      "FRUIT id=910 state=accepted class=0 taps=7 agreement=1 p=0.8699103,0.0556566864,0.0744329467 invoke_us=905026 total_us=906170"
+    ]
+  ]
+}
