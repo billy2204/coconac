@@ -30,3 +30,14 @@
 - During inference core 1 owns Spatial8k, USB and the session. Core 0 runs I2S RX
   at priority 4 and a separate full-float legacy interpreter at priority 2.
   Keep the feature copy and semaphore boundary. Never share a tensor arena.
+
+## Signed Safari OTA · 2026-12-15
+
+- Current ESP32-S3 app is release 2026121502 in app1, confirmed after a signed
+  HTTP update and USB digest check. See reports/ota/REPORT.md and artifacts/ota.
+  The earlier dual_core raw image predates OTA. Keep the two 4 MiB app slots.
+- Increase COCO_RELEASE for each new build. Use scripts/ota_sign.py on WSL.
+  Keep the signing key and the individual Wi-Fi credentials out of source,
+  reports and packages. Never ship test bridge or failure injection builds.
+- Mac Safari uploaded through a USB HTTP relay. Direct iPhone Wi-Fi testing
+  remains open. The web app lives outside Git, with a patch under docs/.

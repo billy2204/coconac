@@ -1,5 +1,8 @@
 # Float32 takeover firmware
 
+Current release and Safari update guide in [OTA](../../reports/ota/REPORT.md). The signed .ota.bin includes a 128-byte wrapper and must never be flashed directly with esptool.
+
+
 Experimental serial replay firmware for ESP32-S3 QFN56 rev0.2, 16MiB flash,
 8MiB OPI PSRAM and 240MHz. INMP441 input is implemented in `audio_input.h`;
 see `I2S_INPUT.md` for GPIO42/40/41, DMA ownership and actual signal measurements.

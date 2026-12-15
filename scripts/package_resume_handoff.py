@@ -2,8 +2,8 @@
 from pathlib import Path
 import hashlib,json,subprocess,zipfile
 D=Path('/mnt/c/Users/Billy/Downloads');R=Path('reports/antigravity_resume');C=Path('/home/billy/CoCo-training-cache/antigravity-resume-20261213')
-head=subprocess.check_output(['git','rev-parse','HEAD'],text=True).strip();files=subprocess.check_output(['git','ls-files'],text=True).splitlines();parts=[f'# CoCo — codebase, plan và trạng thái tiếp quản\n\nCommit `{head}`\nBranch `resume/antigravity-float32-20261213`\n\n', Path('reports/dual_core/REPORT.md').read_text(), '\n## Lịch sử bản một model trước khi chạy hai lõi\n\n', Path('reports/live_taps/REPORT.md').read_text().replace('**Firmware hiện tại**', '**Firmware Live cũ**'), '\n## Lịch sử bản trước khi có chế độ gõ trực tiếp\n\n', (R/'RESUME_STATUS.md').read_text(),'\n## Phạm vi tài liệu\n\nTài liệu dùng mã nguồn đã commit trên WSL. Thư mục web chưa được Git theo dõi trên Mac\nkhông nằm trong bản source này. ZIP chứa mã nguồn, firmware, nhật ký và bản Keras. Dữ liệu thô, môi trường và bản sao flash được lưu riêng.\nCác golden fixture C++ đã track từ trước vẫn giữ trong ZIP source. Các mảng weights/tables sinh tự động có trong\nZIP cùng hash; MD chứa generator và logic thay vì chép mảng số rất lớn.\n\n## Quy trình gốc trước khi có micro (tài liệu lịch sử)\n\n',(R/'PROTOCOL.md').read_text()]
-code_ext={'.py','.h','.hpp','.cpp','.cc','.c','.ino','.ps1','.sh','.yaml','.yml','.toml','.ts','.tsx','.js','.jsx','.css','.html'};included=[];generated=[]
+head=subprocess.check_output(['git','rev-parse','HEAD'],text=True).strip();files=subprocess.check_output(['git','ls-files'],text=True).splitlines();parts=[f'# CoCo — codebase, plan và trạng thái tiếp quản\n\nCommit `{head}`\nBranch `resume/antigravity-float32-20261213`\n\n', Path('reports/ota/REPORT.md').read_text(), '\n## Lịch sử firmware hai lõi trước OTA\n\n', Path('reports/dual_core/REPORT.md').read_text(), '\n## Lịch sử bản một model trước khi chạy hai lõi\n\n', Path('reports/live_taps/REPORT.md').read_text().replace('**Firmware hiện tại**', '**Firmware Live cũ**'), '\n## Lịch sử bản trước khi có chế độ gõ trực tiếp\n\n', (R/'RESUME_STATUS.md').read_text(),'\n## Phạm vi tài liệu\n\nTài liệu dùng mã nguồn đã commit trên WSL. Phần web trong ZIP lấy từ bản sao trên WSL đã sửa App.tsx và bản build Windows. Git chỉ chứa bản vá web. ZIP chứa mã nguồn, firmware, nhật ký và bản Keras. Dữ liệu thô, môi trường và bản sao flash được lưu riêng.\nCác golden fixture C++ đã track từ trước vẫn giữ trong ZIP source. Các mảng weights/tables sinh tự động có trong\nZIP cùng hash; MD chứa generator và logic thay vì chép mảng số rất lớn.\n\n## Quy trình gốc trước khi có micro (tài liệu lịch sử)\n\n',(R/'PROTOCOL.md').read_text()]
+code_ext={'.py','.h','.hpp','.cpp','.cc','.c','.ino','.ps1','.sh','.yaml','.yml','.toml','.ts','.tsx','.js','.jsx','.patch','.css','.html'};included=[];generated=[]
 for name in files:
  p=Path(name)
  if not p.is_file() or p.suffix not in code_ext or name.startswith(('data/','reports/')):continue
@@ -17,16 +17,26 @@ for name in files:
 for name in ['firmware/esp32s3_resume/README.md','firmware/esp32s3_resume/I2S_INPUT.md','reports/esp32s3_fullconfig/REPORT.md']:
  parts.extend(['\n## Tài liệu: '+name+'\n\n',Path(name).read_text(),'\n'])
 parts.append('\n## Generated file manifest\n\n```json\n'+json.dumps(generated,indent=2)+'\n```\n')
-md=D/'CoCo-DualCore-20261215.md';md.write_text(''.join(parts));archive=D/'CoCo-DualCore-20261215.zip'
+md=D/'CoCo-OTA-20261215.md';md.write_text(''.join(parts));archive=D/'CoCo-OTA-20261215.zip'
 with zipfile.ZipFile(archive,'w',zipfile.ZIP_DEFLATED) as z:
  for name in files:
   p=Path(name)
   if p.is_file() and not name.startswith(('data/','.venv/')) and p.suffix!='.keras':z.write(p,'CoCo/'+name)
+ for name in ('ap-visible.log','flash.log','verify-before.log','verify-final.log','rollback-boot.log','final-boot.log','restart.log','usb.log','dual.log','web-build.log','final-compile.log','pytest.log'):
+  z.write(C.parent/'ota'/name,'ota-logs/'+name)
+ web=C.parent/'ota'/'react'
+ dist=Path('/mnt/c/Users/Billy/CoCo-resume/web-ota/dist')
+ for root,prefix in [(web,'CoCo/web/'),(dist,'CoCo/web/dist/')]:
+  for p in sorted(root.rglob('*')):
+   rel=p.relative_to(root)
+   if p.is_symlink() or not p.is_file() or set(rel.parts)&{'certs','node_modules','.git','.env'}:continue
+   if p.suffix in {'.svg','.png','.ico','.webmanifest','.tsx','.ts','.js','.mjs','.css','.json','.html'}:
+    z.write(p,prefix+rel.as_posix())
  for p in C.glob('*.log'):z.write(p,'raw-logs/'+p.name)
  for p in (C.parent/'live-taps').glob('*.log'):z.write(p,'live-logs/'+p.name)
  for p in (C.parent/'dual-core').glob('*.log'):z.write(p,'dual-logs/'+p.name)
  if (C/'final_model.keras').exists():z.write(C/'final_model.keras','external-checkpoint/final_model.keras')
  z.write(md,md.name)
 with zipfile.ZipFile(archive) as z:assert z.testzip() is None
-bundle=D/'CoCo-DualCore-20261215.bundle';subprocess.run(['git','bundle','create',str(bundle),'c1f6cb815aa72c8de5e7fb2e2fe0105880702c82..HEAD'],check=True)
-manifest={'commit':head,'source_files_in_md':len(included),'generated_files_hashed':len(generated),'files':[{'name':p.name,'bytes':p.stat().st_size,'sha256':hashlib.sha256(p.read_bytes()).hexdigest()} for p in [md,archive,bundle]]};(D/'CoCo-DualCore-20261215-files.json').write_text(json.dumps(manifest,indent=2)+'\n');print(json.dumps(manifest,indent=2))
+bundle=D/'CoCo-OTA-20261215.bundle';subprocess.run(['git','bundle','create',str(bundle),'c1f6cb815aa72c8de5e7fb2e2fe0105880702c82..HEAD'],check=True)
+manifest={'commit':head,'source_files_in_md':len(included),'generated_files_hashed':len(generated),'files':[{'name':p.name,'bytes':p.stat().st_size,'sha256':hashlib.sha256(p.read_bytes()).hexdigest()} for p in [md,archive,bundle]]};(D/'CoCo-OTA-20261215-files.json').write_text(json.dumps(manifest,indent=2)+'\n');print(json.dumps(manifest,indent=2))

@@ -1,0 +1,56 @@
+{
+  "resets": 3,
+  "sequential": {
+    "wall": {
+      "n": 30,
+      "median_us": 314971.5,
+      "p95_us": 315065
+    },
+    "max_error": {
+      "spatial": 4.16974151651317e-07,
+      "legacy": 1.195248413576877e-07
+    }
+  },
+  "parallel": {
+    "wall": {
+      "n": 30,
+      "median_us": 218771.0,
+      "p95_us": 218929
+    },
+    "max_error": {
+      "spatial": 4.16974151651317e-07,
+      "legacy": 1.195248413576877e-07
+    }
+  },
+  "session_times": {
+    "five": {
+      "n": 3,
+      "median_us": 1099912,
+      "p95_us": 1099916
+    },
+    "seven": {
+      "n": 3,
+      "median_us": 1539920,
+      "p95_us": 1539935
+    },
+    "conflict": {
+      "n": 3,
+      "median_us": 1099910,
+      "p95_us": 1099918
+    },
+    "resume": {
+      "n": 3,
+      "median_us": 439921,
+      "p95_us": 439922
+    }
+  },
+  "read_errors": 0,
+  "dma_overflows": 0,
+  "matched_detector_replays": 12,
+  "ambient_no_label": 2,
+  "transfer": "Safari macOS through serial HTTP relay to ESP32-S3, UI completion captured separately in replay",
+  "direct_wifi_tested": false,
+  "iphone_tested": false,
+  "forced_rollback": true,
+  "accuracy_on_physical_taps": null
+}

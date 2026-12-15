@@ -1,0 +1,22 @@
+[
+  [
+    "session",
+    403,
+    "Phi\u00ean \u0111\u00e3 h\u1ebft h\u1ea1n. T\u1ea3i l\u1ea1i trang."
+  ],
+  [
+    "size",
+    413,
+    "K\u00edch th\u01b0\u1edbc kh\u00f4ng h\u1ee3p l\u1ec7."
+  ],
+  [
+    "bad_signature",
+    400,
+    "Sai ch\u1eef k\u00fd ho\u1eb7c k\u00edch th\u01b0\u1edbc g\u00f3i."
+  ],
+  [
+    "bad_payload",
+    400,
+    "T\u1ec7p b\u1ecb l\u1ed7i. H\u00e3y t\u1ea3i l\u1ea1i g\u00f3i."
+  ]
+]

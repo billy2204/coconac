@@ -1,4 +1,5 @@
 """Validate dual-core hardware logs against the two unquantized TFLite models."""
+import sys
 import hashlib,json,math,shutil,statistics
 from pathlib import Path
 import numpy as np
@@ -8,6 +9,11 @@ C=Path('../CoCo-training-cache/dual-core')
 R=Path('reports/dual_core')
 A=Path('artifacts/dual_core')
 app=A/'esp32s3_resume.ino.bin'
+ota = '--ota' in sys.argv
+if ota:
+    C, R, A = C.parent/'ota', R.parent/'ota', A.parent/'ota'
+    app = C/'final.app.bin'
+
 def sha(p):
     return hashlib.sha256(p.read_bytes()).hexdigest()
 def read(name):
@@ -34,7 +40,7 @@ def pairs(lines,mode):
     for key,name in [('a','spatial'),('b','legacy')]:
         errors[name]=max(match(r[key],ref[name][int(r['id'])]) for r in rows)
     return dict(wall=stats([int(r['wall_us']) for r in rows]),max_error=errors)
-ref=read('reference.json')
+ref=json.loads(Path('reports/dual_core/reference.json').read_text()) if ota else read('reference.json')
 legacy=sha(Path('artifacts/ensemble/model_float32.tflite'))
 spatial=sha(Path('artifacts/antigravity_resume/model_float32.tflite'))
 runs=read('dual.json')
@@ -61,14 +67,6 @@ for run in runs:
         times.setdefault(label,[]).append(int(row['total_us']))
 allpairs=[line for r in runs for line in r['pairs']]
 sequential,parallel=[pairs(allpairs,i) for i in (0,1)]
-matrix={}
-for row in read('memory.json'):
-    mic(row)
-    assert spatial in row['model']
-    stats_row=parse(row['stats'])
-    matrix[['flash','PSRAM','internal'][row['weights']]]=dict(
-        **pairs(row['pairs'],1),internal_free=int(stats_row['internal_free']),
-        largest_internal_block=int(stats_row['internal_largest']),psram_free=int(stats_row['psram_free']))
 usb=read('usb.json')
 expected=json.loads((C.parent/'live-taps/expected.json').read_text())
 assert set(expected)==set(usb['checks'])
@@ -78,6 +76,44 @@ for k,line in usb['checks'].items():
     assert int(result['passed'])==expected[k]['passed']
 ambient=[parse(line) for _,line in usb['commands'] if line.startswith('LIVE ')]
 assert len(ambient)==2 and all(s['class']=='-1' and s['taps']=='0' for s in ambient)
+if ota:
+    pkg = A/'CoCo-S3-2026121502.ota.bin'
+    assert pkg.read_bytes()[128:]==app.read_bytes()
+    def log(name):
+        return (C/name).read_text()
+    assert 'OTA HEALTH_FAILED' in log('rollback-boot.log')
+    assert 'slot=app0 pending=0 active=0' in log('rollback-boot.log')
+    assert 'COCO-S3-OTA:2026121502' in log('final-boot.log')
+    assert 'slot=app1 pending=0 active=0' in log('final-boot.log')
+    assert 'PAIR ready=1 jobs=1 spatial_core=1 legacy_core=0' in log('final-boot.log')
+    assert '0x00410000' in log('verify-final.log') and 'digest matched' in log('verify-final.log')
+    assert [x[1] for x in read('negative.json')]==[403,413,400,400]
+    stage=read('safari.json')[0]
+    assert stage['response']=='STAGED' and stage['bytes']==pkg.stat().st_size
+    assert read('safari-ui-replay.json')[-1]['detail']['percent']==100
+    save(A/'manifest.json',dict(release=2026121502,app_bytes=app.stat().st_size,
+        app_sha256=sha(app),package=pkg.name,package_bytes=pkg.stat().st_size,
+        package_sha256=sha(pkg),slot_at_verification='app1',offset_at_verification='0x410000',
+        legacy_sha256=legacy,spatial_sha256=spatial,precision='float32'))
+    summary=dict(resets=len(runs),sequential=sequential,parallel=parallel,
+        session_times={k:stats(v) for k,v in times.items()},read_errors=0,dma_overflows=0,
+        matched_detector_replays=len(expected),ambient_no_label=len(ambient),
+        transfer='Safari macOS through serial HTTP relay to ESP32-S3, UI completion captured separately in replay',
+        direct_wifi_tested=False,iphone_tested=False,forced_rollback=True,accuracy_on_physical_taps=None)
+    save(R/'summary.json',summary)
+    for name in ['dual.json','usb.json','negative.json','safari.json','safari-ui-replay.json']:
+        shutil.copyfile(C/name,R/name)
+    print(json.dumps(summary,indent=2))
+    sys.exit(0)
+
+matrix={}
+for row in read('memory.json'):
+    mic(row)
+    assert spatial in row['model']
+    stats_row=parse(row['stats'])
+    matrix[['flash','PSRAM','internal'][row['weights']]]=dict(
+        **pairs(row['pairs'],1),internal_free=int(stats_row['internal_free']),
+        largest_internal_block=int(stats_row['internal_largest']),psram_free=int(stats_row['psram_free']))
 flash=(C/'flash.log').read_text()
 assert 'Hash of data verified.' in flash and 'a4:cb:8f:e4:78:c8' in flash.lower()
 assert sha(app)==sha(Path('/mnt/c/Users/Billy/CoCo-resume/build')/app.name)

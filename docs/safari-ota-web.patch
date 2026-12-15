@@ -1,0 +1,430 @@
+--- a/web/src/App.tsx
++++ b/web/src/App.tsx
+@@ -11,7 +11,6 @@
+   ConnectionStatus,
+   FruitRecord,
+   MaturityClass,
+-  OtaState,
+   QualityFlag,
+   TapReading,
+ } from "./types";
+@@ -42,26 +41,10 @@
+   bufferedCount: 0,
+ };
+
+-const INITIAL_OTA: OtaState = {
+-  available: true,
+-  latestVersion: "1.1",
+-  releaseNotes: [
+-    "Đo dừa vừa và dừa già chính xác hơn",
+-    "Giảm hao pin khi đo ngoài vườn",
+-  ],
+-  phase: "idle",
+-  progress: 0,
+-  etaSec: 45,
+-  preCached: false,
+-};
+-
+ export function App() {
+   const [tab, setTab] = useState<ActiveTab>("measure");
+   const [connStatus, setConnStatus] = useState<ConnectionStatus>("demo");
+   const [telemetry, setTelemetry] = useState<ChipTelemetry>(DEFAULT_TELEMETRY);
+-  const [ota, setOta] = useState<OtaState>(INITIAL_OTA);
+-  const [otaBannerDismissed, setOtaBannerDismissed] = useState(false);
+-
+   const [fruitNumber, setFruitNumber] = useState(4);
+   const [currentTaps, setCurrentTaps] = useState<TapReading[]>([
+     {
+@@ -145,7 +128,6 @@
+   const [showClearConfirm, setShowClearConfirm] = useState(false);
+   const [selectedFruit, setSelectedFruit] = useState<FruitRecord | null>(null);
+   const [showTechMode, setShowTechMode] = useState(false);
+-  const [showCancelOtaConfirm, setShowCancelOtaConfirm] = useState(false);
+   const [bleErrorMsg, setBleErrorMsg] = useState<string | null>(null);
+
+   // Tech metadata form
+@@ -154,10 +136,6 @@
+   const [techGroundTruth, setTechGroundTruth] = useState<string>("");
+
+   const bleHandleRef = useRef<BleConnectionHandle | null>(null);
+-  const otaTimerRef = useRef<number | null>(null);
+-  // eslint-disable-next-line @typescript-eslint/no-explicit-any
+-  const wakeLockRef = useRef<any>(null);
+-
+   useEffect(() => {
+     localStorage.setItem(STORAGE_KEY_HISTORY, JSON.stringify(history));
+   }, [history]);
+@@ -234,7 +212,7 @@
+     if (!isWebBluetoothSupported()) {
+       setBleErrorMsg(
+         isIosDevice()
+-          ? "Trình duyệt Safari trên iPhone chưa hỗ trợ kết nối máy đo trực tiếp. Hãy mở trang này bằng ứng dụng Bluefy hoặc WebBLE trên App Store."
++          ? "Safari không kết nối BLE cho chế độ đo. Để cập nhật firmware, xem hướng dẫn Wi-Fi ở mục Máy & Hỗ trợ. Hãy mở trang này bằng ứng dụng Bluefy hoặc WebBLE trên App Store."
+           : "Trình duyệt hiện tại chưa hỗ trợ Web Bluetooth. Hãy dùng Chrome hoặc Edge qua HTTPS."
+       );
+       return;
+@@ -273,89 +251,6 @@
+     setConnStatus("disconnected");
+   };
+
+-  // OTA Flow with Wake Lock & <30% battery guard
+-  const releaseWakeLock = async () => {
+-    try {
+-      await wakeLockRef.current?.release?.();
+-    } catch {
+-      // ignore
+-    }
+-    wakeLockRef.current = null;
+-  };
+-
+-  const openOtaModal = () => {
+-    if (telemetry.batteryPct < 30) {
+-      setOta((prev) => ({ ...prev, phase: "blocked_battery" }));
+-    } else {
+-      setOta((prev) => ({ ...prev, phase: "ready", progress: 0 }));
+-    }
+-  };
+-
+-  const startOtaUpdate = async () => {
+-    if (telemetry.batteryPct < 30) {
+-      setOta((prev) => ({ ...prev, phase: "blocked_battery" }));
+-      return;
+-    }
+-    try {
+-      // eslint-disable-next-line @typescript-eslint/no-explicit-any
+-      const nav = navigator as any;
+-      if (nav.wakeLock?.request) {
+-        wakeLockRef.current = await nav.wakeLock.request("screen");
+-      }
+-    } catch {
+-      // ignore
+-    }
+-
+-    setOta((prev) => ({ ...prev, phase: "downloading", progress: 10, etaSec: 40 }));
+-    let pct = 10;
+-    if (otaTimerRef.current) window.clearInterval(otaTimerRef.current);
+-
+-    otaTimerRef.current = window.setInterval(() => {
+-      pct += 12;
+-      if (pct < 30) {
+-        setOta((prev) => ({
+-          ...prev,
+-          phase: "downloading",
+-          progress: pct,
+-          etaSec: Math.max(5, Math.round((100 - pct) * 0.4)),
+-        }));
+-      } else if (pct < 96) {
+-        setOta((prev) => ({
+-          ...prev,
+-          phase: "transferring",
+-          progress: pct,
+-          etaSec: Math.max(3, Math.round((100 - pct) * 0.45)),
+-        }));
+-      } else {
+-        if (otaTimerRef.current) window.clearInterval(otaTimerRef.current);
+-        setOta((prev) => ({ ...prev, phase: "rebooting", progress: 100, etaSec: 3 }));
+-        window.setTimeout(() => {
+-          releaseWakeLock();
+-          setTelemetry((t) => ({
+-            ...t,
+-            fwVersion: "1.1",
+-            modelVersion: "cnn_int8_v2",
+-          }));
+-          setOta((prev) => ({
+-            ...prev,
+-            available: false,
+-            phase: "success",
+-            progress: 100,
+-            etaSec: 0,
+-          }));
+-        }, 1600);
+-      }
+-    }, 550);
+-  };
+-
+-  const confirmCancelOta = () => {
+-    if (otaTimerRef.current) window.clearInterval(otaTimerRef.current);
+-    otaTimerRef.current = null;
+-    releaseWakeLock();
+-    setShowCancelOtaConfirm(false);
+-    setOta((prev) => ({ ...prev, phase: "cancelled", progress: 0 }));
+-  };
+-
+   const simulateTap = (cls: MaturityClass, quality: QualityFlag = "OK") => {
+     const conf =
+       cls === "uncertain" ? 52 : Math.floor(86 + Math.random() * 11);
+@@ -450,31 +345,6 @@
+         <main className="app-main">
+           {tab === "measure" && (
+             <>
+-              {/* Compact OTA notification banner (never covers result) */}
+-              {ota.available && !otaBannerDismissed && connStatus !== "disconnected" && (
+-                <div className="ota-banner" role="region" aria-label="Thông báo cập nhật">
+-                  <p className="ota-banner-title">
+-                    Máy đo có bản mới {ota.latestVersion} (đo chính xác hơn)
+-                  </p>
+-                  <div className="ota-banner-actions">
+-                    <button
+-                      type="button"
+-                      className="btn-ota-primary"
+-                      onClick={openOtaModal}
+-                    >
+-                      Xem &amp; Cập nhật
+-                    </button>
+-                    <button
+-                      type="button"
+-                      className="btn-ota-ghost"
+-                      onClick={() => setOtaBannerDismissed(true)}
+-                    >
+-                      Để sau
+-                    </button>
+-                  </div>
+-                </div>
+-              )}
+-
+               {/* Low Battery Warning */}
+               {isLowBattery && connStatus !== "disconnected" && (
+                 <div className="card" style={{ background: "#fdeaea", borderColor: "#e6b8b8" }}>
+@@ -811,41 +681,21 @@
+                 </div>
+               </div>
+
+-              {/* Firmware OTA Update Card */}
+-              <div
+-                className="card"
+-                style={{
+-                  background: ota.available ? "#e2eef9" : "#ffffff",
+-                  borderColor: ota.available ? "#b6d2ec" : "#d8e0d5",
+-                }}
+-              >
+-                <div className="row-between">
+-                  <strong style={{ fontSize: 17, color: ota.available ? "#123d65" : "#123528" }}>
+-                    Cập nhật máy đo (OTA)
+-                  </strong>
+-                  <span style={{ fontSize: 14, fontWeight: 600, color: "#40574a" }}>
+-                    Bản {telemetry.fwVersion}
+-                  </span>
+-                </div>
+-                {ota.available ? (
+-                  <>
+-                    <p style={{ margin: 0, fontSize: 15, color: "#123d65" }}>
+-                      Đã có phiên bản mới <strong>{ota.latestVersion}</strong> giúp đo chính xác hơn và tiết kiệm pin.
+-                    </p>
+-                    <button
+-                      type="button"
+-                      className="btn-ota-primary"
+-                      onClick={openOtaModal}
+-                    >
+-                      Xem &amp; Cập nhật ngay
+-                    </button>
+-                  </>
+-                ) : (
+-                  <p style={{ margin: 0, fontSize: 15, color: "#165632", fontWeight: 600 }}>
+-                    ✓ Máy đo đang dùng phiên bản mới nhất ({telemetry.fwVersion})
+-                  </p>
+-                )}
+-              </div>
++              <section className="card" aria-labelledby="wifi-update-title">
++                <strong id="wifi-update-title" style={{ fontSize: 17 }}>Cập nhật máy đo qua Wi-Fi</strong>
++                <p style={{ margin: 0 }}>Dùng được trên Safari. Không cần kết nối Bluetooth.</p>
++                <ol style={{ margin: 0, paddingLeft: 22, lineHeight: 1.6 }}>
++                  <li>Lưu gói CoCo đã ký (.bin) vào Tệp trên máy trước khi chuyển Wi-Fi.</li>
++                  <li>Giữ nguồn điện ổn định. Khi máy đo đang nghỉ, giữ BOOT 3 giây rồi thả.</li>
++                  <li>Trong Cài đặt, kết nối Wi-Fi CoCo-XXXX của máy đo. Chọn giữ kết nối khi có cảnh báo không có Internet.</li>
++                  <li>Mở trang trên máy đo, chọn tệp và nhấn Cập nhật. Chờ 15 giây sau khi ghi rồi mở lại chế độ này để kiểm tra phiên bản.</li>
++                </ol>
++                <a className="btn-ota-primary" href="http://192.168.4.1/" target="_blank" rel="noopener noreferrer"
++                   style={{ textAlign: "center", textDecoration: "none", display: "block" }}>
++                  Mở máy đo · 192.168.4.1
++                </a>
++                <small>Nếu không mở được, nhập http://192.168.4.1/ trực tiếp trong Safari khi đã kết nối Wi-Fi CoCo.</small>
++              </section>
+
+               {/* Auto-next setting */}
+               <div className="card">
+@@ -1040,7 +890,6 @@
+             className={`nav-btn ${tab === "device" ? "active" : ""}`}
+             onClick={() => setTab("device")}
+           >
+-            {ota.available && <span className="nav-badge" aria-label="Có bản mới" />}
+             <img src="/assets/machine.svg" alt="" />
+             <span>Máy &amp; Hỗ trợ</span>
+           </button>
+@@ -1124,177 +973,6 @@
+           </div>
+         )}
+
+-        {/* Modal: OTA Flow */}
+-        {ota.phase !== "idle" && (
+-          <div className="modal-backdrop">
+-            <div className="modal-sheet">
+-              {ota.phase === "blocked_battery" && (
+-                <>
+-                  <h2 style={{ margin: 0, fontSize: 20, color: "#8c2525" }}>
+-                    Chưa thể cập nhật do pin yếu
+-                  </h2>
+-                  <p style={{ margin: 0, fontSize: 16 }}>
+-                    Pin máy đo hiện tại là <strong>{telemetry.batteryPct}%</strong>. Hãy cắm sạc cho máy đo đạt trên <strong>30%</strong> rồi mới cập nhật để tránh tắt máy giữa chừng.
+-                  </p>
+-                  <button
+-                    type="button"
+-                    className="btn-primary"
+-                    onClick={() => setOta((p) => ({ ...p, phase: "idle" }))}
+-                  >
+-                    Đã hiểu
+-                  </button>
+-                </>
+-              )}
+-
+-              {ota.phase === "ready" && (
+-                <>
+-                  <h2 style={{ margin: 0, fontSize: 20, color: "#123d65" }}>
+-                    Cập nhật máy đo lên bản {ota.latestVersion}
+-                  </h2>
+-                  <p style={{ margin: 0, fontSize: 15, color: "#40574a" }}>
+-                    Phiên bản hiện tại: {telemetry.fwVersion} → Bản mới: {ota.latestVersion}
+-                  </p>
+-                  <div className="card-muted" style={{ background: "#e2eef9", color: "#123d65" }}>
+-                    {ota.releaseNotes.map((note) => (
+-                      <span key={note}>✓ {note}</span>
+-                    ))}
+-                  </div>
+-                  <div style={{ fontSize: 15, color: "#40574a", display: "flex", flexDirection: "column", gap: 4 }}>
+-                    <span>✓ Pin máy đo: {telemetry.batteryPct}% (Đạt — cần trên 30%)</span>
+-                    <span>• Đặt điện thoại gần máy đo (1–2 mét)</span>
+-                    <span>• Thời gian khoảng 1–2 phút, không tắt máy</span>
+-                  </div>
+-                  <button
+-                    type="button"
+-                    className="btn-ota-primary"
+-                    onClick={startOtaUpdate}
+-                  >
+-                    Bắt đầu cập nhật ngay
+-                  </button>
+-                  <button
+-                    type="button"
+-                    className="btn-secondary"
+-                    onClick={() => setOta((p) => ({ ...p, phase: "idle" }))}
+-                  >
+-                    Để lúc khác
+-                  </button>
+-                </>
+-              )}
+-
+-              {(ota.phase === "downloading" ||
+-                ota.phase === "transferring" ||
+-                ota.phase === "rebooting") && (
+-                <>
+-                  <h2 style={{ margin: 0, fontSize: 20, color: "#123d65" }}>
+-                    {ota.phase === "rebooting"
+-                      ? "Máy đo đang khởi động lại..."
+-                      : "Đang cập nhật máy đo..."}
+-                  </h2>
+-                  <p style={{ margin: 0, fontSize: 15, color: "#40574a" }}>
+-                    Vui lòng giữ điện thoại gần máy đo (1–2 mét) và không tắt màn hình.
+-                  </p>
+-                  <div className="progress-bar-lg">
+-                    <div
+-                      className="progress-bar-lg-fill"
+-                      style={{ width: `${ota.progress}%` }}
+-                    />
+-                  </div>
+-                  <strong style={{ textAlign: "center", fontSize: 22, color: "#123d65" }}>
+-                    {ota.progress}% {ota.etaSec > 0 ? `· Còn khoảng ${ota.etaSec} giây` : ""}
+-                  </strong>
+-                  <div style={{ fontSize: 15, display: "flex", flexDirection: "column", gap: 6 }}>
+-                    <span>
+-                      {ota.phase === "downloading" ? "●" : "✓"} Bước 1: Chuẩn bị bản mới trên điện thoại
+-                    </span>
+-                    <span>
+-                      {ota.phase === "transferring"
+-                        ? "●"
+-                        : ota.phase === "rebooting"
+-                          ? "✓"
+-                          : "○"}{" "}
+-                      Bước 2: Chuyển sang máy đo
+-                    </span>
+-                    <span>
+-                      {ota.phase === "rebooting" ? "●" : "○"} Bước 3: Khởi động lại &amp; hoàn tất
+-                    </span>
+-                  </div>
+-                  {ota.phase !== "rebooting" && (
+-                    <button
+-                      type="button"
+-                      className="btn-secondary"
+-                      onClick={() => setShowCancelOtaConfirm(true)}
+-                    >
+-                      Hủy bỏ cập nhật
+-                    </button>
+-                  )}
+-                </>
+-              )}
+-
+-              {ota.phase === "success" && (
+-                <>
+-                  <h2 style={{ margin: 0, fontSize: 22, color: "#165632" }}>
+-                    Cập nhật thành công!
+-                  </h2>
+-                  <p style={{ margin: 0, fontSize: 16 }}>
+-                    Máy đo đang chạy phiên bản <strong>{telemetry.fwVersion}</strong> và đã sẵn sàng sử dụng.
+-                  </p>
+-                  <button
+-                    type="button"
+-                    className="btn-primary"
+-                    onClick={() => {
+-                      setOta((p) => ({ ...p, phase: "idle" }));
+-                      setTab("measure");
+-                    }}
+-                  >
+-                    Về màn hình Đo dừa
+-                  </button>
+-                </>
+-              )}
+-
+-              {ota.phase === "cancelled" && (
+-                <>
+-                  <h2 style={{ margin: 0, fontSize: 20 }}>Đã dừng cập nhật an toàn</h2>
+-                  <p style={{ margin: 0, fontSize: 16, color: "#40574a" }}>
+-                    Máy đo vẫn hoạt động bình thường ở phiên bản cũ ({telemetry.fwVersion}).
+-                  </p>
+-                  <button
+-                    type="button"
+-                    className="btn-primary"
+-                    onClick={() => setOta((p) => ({ ...p, phase: "idle" }))}
+-                  >
+-                    Đóng
+-                  </button>
+-                </>
+-              )}
+-            </div>
+-          </div>
+-        )}
+-
+-        {/* Modal: Confirm Cancel OTA */}
+-        {showCancelOtaConfirm && (
+-          <div className="modal-backdrop" style={{ zIndex: 60 }}>
+-            <div className="modal-sheet">
+-              <h2 style={{ margin: 0, fontSize: 20 }}>Dừng cập nhật?</h2>
+-              <p style={{ margin: 0, color: "#40574a" }}>
+-                Nếu dừng lúc này, máy đo vẫn giữ nguyên bản cũ và không bị hỏng.
+-              </p>
+-              <button
+-                type="button"
+-                className="btn-danger"
+-                onClick={confirmCancelOta}
+-              >
+-                Dừng cập nhật
+-              </button>
+-              <button
+-                type="button"
+-                className="btn-secondary"
+-                onClick={() => setShowCancelOtaConfirm(false)}
+-              >
+-                Tiếp tục cập nhật
+-              </button>
+-            </div>
+-          </div>
+-        )}
+       </div>
+     </div>
+   );

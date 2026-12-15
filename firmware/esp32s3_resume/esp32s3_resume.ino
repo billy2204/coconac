@@ -12,6 +12,7 @@
 #include "frontend.h"
 #include "fruit_session.h"
 #include "audio_input.h"
+#include "ota_service.h"
 using namespace coco_resume;
 constexpr unsigned kArena=96*1024;
 static tflite::MicroMutableOpResolver<14> resolver;
@@ -64,14 +65,32 @@ static void micRead(unsigned ms){
 #include "live_session.h"
 void setup(){
  size_t rx=Serial.setRxBufferSize(8192),tx=Serial.setTxBufferSize(8192);Serial.begin(115200);Serial.setTimeout(1000);delay(1800);setCpuFrequencyMhz(240);if(!rx||!tx){Serial.println("ERR usb_buffer_alloc");return;}
- raw=(RawWork*)heap_caps_malloc(sizeof(RawWork),capabilities(1));mel=(MelWork*)heap_caps_aligned_alloc(16,sizeof(MelWork),capabilities(0));window=(float*)heap_caps_malloc(12800,capabilities(1));features=(float*)heap_caps_malloc(3200,capabilities(1));transport=(uint8_t*)heap_caps_malloc(96000,capabilities(1));void* cache=heap_caps_malloc(sizeof(coco::FloatFruitSession),capabilities(1));if(!raw||!mel||!window||!features||!transport||!cache||!initDsp()){Serial.println("ERR startup_alloc_dsp");return;}session=new(cache)coco::FloatFruitSession();
+ if(ota::boot())return;
+ raw=(RawWork*)heap_caps_malloc(sizeof(RawWork),capabilities(1));mel=(MelWork*)heap_caps_aligned_alloc(16,sizeof(MelWork),capabilities(0));window=(float*)heap_caps_malloc(12800,capabilities(1));features=(float*)heap_caps_malloc(3200,capabilities(1));transport=(uint8_t*)heap_caps_malloc(96000,capabilities(1));void* cache=heap_caps_malloc(sizeof(coco::FloatFruitSession),capabilities(1));if(!raw||!mel||!window||!features||!transport||!cache||!initDsp()){Serial.println("ERR startup_alloc_dsp");ota::confirm(false);return;}session=new(cache)coco::FloatFruitSession();
  resolver.AddMul();resolver.AddAdd();resolver.AddConv2D();resolver.AddDepthwiseConv2D();resolver.AddMaxPool2D();resolver.AddAveragePool2D();resolver.AddReshape();resolver.AddFullyConnected();resolver.AddSoftmax();resolver.AddMean();resolver.AddShape();resolver.AddStridedSlice();resolver.AddPack();resolver.AddRelu();
  if(!initialize(1,0))Serial.println("SPATIAL_UNAVAILABLE");
  if(!dual::setupWorker())Serial.println("LEGACY_UNAVAILABLE");
- if(!microphone.start())Serial.println("MIC_UNAVAILABLE");info();Serial.println("READY");
+ if(!microphone.start())Serial.println("MIC_UNAVAILABLE");
+ if(ota::pending()){
+  delay(900);
+  auto stat=microphone.stats();
+  bool ok=ready && dual::enabled && stat.active && stat.samples>0 &&
+          !stat.read_errors && !stat.dma_overflows;
+  memset(features,0,3200);
+  dual::Timing cost;
+  float a[3],b[3];
+  ota::confirm(ok && dual::infer(features,a,b,cost));
+ }
+ info();Serial.println("READY");
 }
 void loop(){
+ if(ota::tick(live::state==live::State::Idle))return;
  if(!Serial.available()){delay(1);return;}String line=Serial.readStringUntil('\n');line.trim();unsigned id=0,n=0,crc=0,seq=0;
+ if(line=="OTA INFO"){ota::identity();return;}
+ if(line=="OTA START"){
+  if(live::state!=live::State::Idle){Serial.println("ERR live_busy");return;}
+  Serial.println("OK OTA_RESTART");ota::restart(true);return;
+ }
  if(line=="PAIRSTAT"){dual::stats();return;}
  if(line=="INFO"){info();return;}
  if(line=="MICSTAT"){micStats();return;}

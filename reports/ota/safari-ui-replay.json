@@ -1,0 +1,16 @@
+[
+  {
+    "source": "replay",
+    "status": 200,
+    "bytes": 1419808,
+    "response": "STAGED"
+  },
+  {
+    "agent": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/27.0.1 Safari/605.1.15",
+    "detail": {
+      "button": "\u0110\u00e3 ghi g\u00f3i",
+      "message": "M\u00e1y \u0111ang kh\u1edfi \u0111\u1ed9ng l\u1ea1i v\u00e0 t\u1ef1 ki\u1ec3m tra. Ch\u1edd 15 gi\u00e2y r\u1ed3i gi\u1eef BOOT 3 gi\u00e2y, th\u1ea3 n\u00fat, k\u1ebft n\u1ed1i l\u1ea1i Wi\u2011Fi v\u00e0 m\u1edf l\u1ea1i trang \u0111\u1ec3 x\u00e1c nh\u1eadn phi\u00ean b\u1ea3n.",
+      "percent": 100
+    }
+  }
+]
