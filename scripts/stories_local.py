@@ -85,7 +85,7 @@ def frames(stream):
         if (
             time.monotonic() > deadline
             or not line.endswith(b"\n")
-            or line[:1] not in (b"T", b"D", b"P")
+            or line[:1] not in (b"T", b"D", b"P", b"R")
         ):
             raise OSError("Bad frame")
         yield line
@@ -134,7 +134,7 @@ class Handler(BaseHTTPRequestHandler):
             or any(c < 32 or c == 127 for c in data)
         ):
             return self.send_error(400)
-        if len(data) > 160 and not (data.startswith(b"C") and data[17:18] == b":"):
+        if len(data) > 160 and not (data.startswith((b"C", b"K")) and data[17:18] == b":"):
             return self.send_error(400)
         try:
             data.decode("utf-8")

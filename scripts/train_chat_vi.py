@@ -3,11 +3,14 @@ No fruit data or chat logs. Synthetic phrase drills are for a limited demo only.
 """
 
 from pathlib import Path
-import json, random, re, unicodedata
+import json, random, re, unicodedata, argparse
 import numpy as np
 import tensorflow as tf
 
-C = Path("../CoCo-training-cache/s3-lm15")
+parser = argparse.ArgumentParser()
+parser.add_argument("--reader", action="store_true", help="Learn the evidence-copy and no-match turns")
+reader = parser.parse_args().reader
+C = Path("../CoCo-training-cache") / ("kb-20261215" if reader else "s3-lm15")
 C.mkdir(parents=True, exist_ok=True)
 D, F, L, V = 128, 352, 6, 1280
 S = 64
@@ -205,6 +208,21 @@ for _ in range(3400):
         "tôi thích màu gì",
     ):
         turns.append([prev, new])
+if reader:
+    # Teach a copy action on synthetic contexts. No device documents or PII
+    # are needed to train this mode. Only the device can expand the action.
+    vocab = sorted({w for t in turns for q, _ in t for w in fold(q)})
+    vocab += "uit vih trien lam ngay lap truong thanh giam doc tru so doi moi sang tao cong nghe tin robot".split()
+    for i in range(5000):
+        question = rng.choices(vocab, k=rng.randint(1, 10))
+        if i % 4:
+            passage = rng.choices(vocab + question, k=rng.randint(2, 10))
+            task = ["kbask", *question, "kbpass", *passage, "kbhit"]
+            answer = "Theo tài liệu mình tìm được, <cite>"
+        else:
+            task = ["kbask", *question, "kbmiss"]
+            answer = "Mình chưa tìm thấy thông tin này trong tài liệu."
+        turns.append([(" ".join(task), answer)])
 source = sorted({w for t in turns for q, _ in t for w in fold(q)})
 target = sorted({w for t in turns for _, a in t for w in words(a)})
 ins = {w: 5 + i for i, w in enumerate(source)}
@@ -326,8 +344,8 @@ def export():
     )
 
 
-for i in range(2100):
-    if i == 1450:
+for i in range(2500 if reader else 2100):
+    if i == (1800 if reader else 1450):
         opt.learning_rate.assign(0.00028)
     loss = train(tf.constant(np.random.randint(0, len(cases), 32, dtype=np.int32)))
     if i % 100 == 0:

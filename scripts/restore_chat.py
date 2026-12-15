@@ -11,7 +11,7 @@ except ImportError:
 
 def restore(output):
     root = Path("artifacts/ota")
-    meta = json.loads((root / "chat-1506.json").read_text())
+    meta = json.loads((root / "chat-1507.json").read_text())
     package = (root / meta["file"]).read_bytes()
     if hashlib.sha256(package).hexdigest() != meta["sha256"]:
         raise ValueError("Incorrect signed firmware")

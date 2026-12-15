@@ -68,3 +68,8 @@
 - Release 2026121506 verified on the Mac-connected S3 in app1. Previous 2026121505 remains in app0. Current instructions and device measurements are in reports/chat/REPORT.md. Use a higher release number for future updates.
 - Chat and fruit measurement use separate boot modes. Hold BOOT for about 1.5 seconds from idle measurement for chat. Hold for 3 seconds in chat to return to measurement. From idle measurement a 3 second hold enters OTA.
 - Restore chat_weights.cpp using scripts/restore_chat.py with the deployed package. Keep the older vi_weights.cpp and stories_weights.cpp outside the build directory. The device uses FP32 computation and FP16 chat weight storage. The chat model only sees the previous turn and has a small fixed vocabulary. Never report in-training dialogue examples as held-out accuracy.
+
+## Offline knowledge · 2026-12-15
+- Board verified on USB with release 2026121507 in app0, app1 retains 1506. See reports/knowledge/REPORT.md and artifacts/ota/manifest.json.
+- The first 54 audio fixtures in pcmdata end at 0xd9af4c. Private knowledge index starts at 0xda0000 and occupies 682224 bytes. Preserve both. Never erase the whole partition to update the app. Keep the index and user snapshot outside Git. A signed app contains only the expected digest, not the index.
+- The USB bridge streams R source frames for retrieval in addition to P/T/D. Use the latest scripts/stories_local.py with the matching firmware page. No inference or knowledge search on the Mac. Do not use the older handoff packager for a new release without updating its hard-coded version and target.

@@ -1,0 +1,89 @@
+{
+  "release": 2026121507,
+  "scope": "Selected integration examples, not held-out QA",
+  "transport": "Mac USB to ESP32-S3 HTTP loopback",
+  "copy": 9,
+  "miss": 2,
+  "chat": 2,
+  "median_copy_ms": 2644,
+  "turns": [
+    {
+      "question": "Hội trường VIH có bao nhiêu chỗ?",
+      "source": "vnu-verified #151 copy",
+      "device_ms": 2942,
+      "sha256": "66a65a5931db9a5eba5c1de389e5161697c93c184b2a09d7e6c00072e1ced91b"
+    },
+    {
+      "question": "thành lập khi nào",
+      "source": "vnu-verified #151 copy",
+      "device_ms": 2636,
+      "sha256": "bd9cb9848297163019759932a2635a7fcd4c70ef04887fee7627923732d46567"
+    },
+    {
+      "question": "UIT thành lập năm nào?",
+      "source": "uit-lich-su-thanh-lap #0 copy",
+      "device_ms": 2740,
+      "sha256": "b255ad8fad4034919e7b3147e3577eebb4bd00c3dbba7285216b5a4c5705d94a"
+    },
+    {
+      "question": "tiền thân là gì?",
+      "source": "uit-lich-su-thanh-lap #0 copy",
+      "device_ms": 2644,
+      "sha256": "b255ad8fad4034919e7b3147e3577eebb4bd00c3dbba7285216b5a4c5705d94a"
+    },
+    {
+      "question": "bạn biết gì về đại học quốc gia HCM",
+      "source": "vnu-overview #133 copy",
+      "device_ms": 3163,
+      "sha256": "09ad16cbfa2f4acd63162345fc44a6f86f3b43a41dded2cd94e5ea0904b1bbf9"
+    },
+    {
+      "question": "Thành lập khi nào?",
+      "source": "vnu-overview #133 copy",
+      "device_ms": 2649,
+      "sha256": "3a20f6839e809bdb6f571c75649046a4e8f543a8ce28a408de502f1c34876280"
+    },
+    {
+      "question": "khẩu hiệu là gì?",
+      "source": "vnu-overview #133 copy",
+      "device_ms": 2030,
+      "sha256": "43e2103176125cc201fd43f07f1f0379edb75cef70ceafc5d256e8b7cc942d7d"
+    },
+    {
+      "question": "VIH-01",
+      "source": "vih-exhibition #7 copy",
+      "device_ms": 2330,
+      "sha256": "4a0563d609030af7d50575630c4ef9c280b13bbfa5c8c193f66b8e8a54b3246e"
+    },
+    {
+      "question": "UIT có quán pizza không",
+      "source": "-",
+      "device_ms": 1943,
+      "sha256": "3a774c143cd66e476a2932a1af97388503f5a2bd1320363e1b55a0ecd564e17a"
+    },
+    {
+      "question": "Thủ đô của Pháp là gì?",
+      "source": "-",
+      "device_ms": 2059,
+      "sha256": "3a774c143cd66e476a2932a1af97388503f5a2bd1320363e1b55a0ecd564e17a"
+    },
+    {
+      "question": "Tôi tên là An",
+      "source": null,
+      "device_ms": 1545,
+      "sha256": "21caddb8938484ab0a0414345842f674215a5d9b6a92eb2a7ab53a7defdcc6b5"
+    },
+    {
+      "question": "Tôi tên gì?",
+      "source": null,
+      "device_ms": 1148,
+      "sha256": "26eadb49555f8b75efaebcb2bbcc714514de9d9be2da8523168ebc27a60b1e76"
+    },
+    {
+      "question": "VIH-24",
+      "source": "vih-exhibition #37 copy",
+      "device_ms": 2331,
+      "sha256": "0971bbaf10f166f9e5e3309d7ec2e6f88c4c46a72dbc8c1c54cbc7b3a06097fe"
+    }
+  ]
+}

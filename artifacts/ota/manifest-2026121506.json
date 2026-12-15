@@ -1,0 +1,18 @@
+{
+  "release": 2026121506,
+  "app_bytes": 3994784,
+  "app_sha256": "4853ba4cdbea1325d866c1e73c6ead60a393f9291d5cd32d451fae2a4b5b18c1",
+  "package": "CoCo-S3-2026121506.ota.bin",
+  "package_bytes": 3994912,
+  "package_sha256": "4a189e26a5704b76865e72f05ee257eee7a82f1515e04f9e05f4e7a61efdf463",
+  "slot_at_verification": "app1",
+  "offset_at_verification": "0x410000",
+  "legacy_sha256": "44f73065c1051204211f5b8ceb00a27323da18be18eb585436cf9175f273f432",
+  "spatial_sha256": "24655c7e088bb3d4a420255a1b98ae7324bacd4315918c9a95ba896fdaf1ae31",
+  "precision": "float32",
+  "language_models": [
+    "CoCo-Chat"
+  ],
+  "parameters_each": 1271424,
+  "language_storage": "float16"
+}

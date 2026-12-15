@@ -4,6 +4,7 @@
 #include "stories.h"
 #include "stories_vi.h"
 #include "stories_page.h"
+#include "knowledge.h"
 
 namespace story {
 static tiny::Context* context=nullptr;
@@ -27,7 +28,8 @@ static esp_err_t generate(httpd_req_t* r) {
     return ota::reply(r,"408 Request Timeout","Timeout");
   uint64_t id=0;
   const char *input=prompt;
-  if(prompt[0]=='C' && r->content_len>18 && prompt[17]==':') {
+  bool force=prompt[0]=='K';
+  if((force || prompt[0]=='C') && r->content_len>18 && prompt[17]==':') {
     for(int i=1;i<17;i++) {
       char digit=prompt[i];
       int v=(digit>='0' && digit<='9')?digit-'0':(digit>='a' && digit<='f')?digit-'a'+10:-1;
@@ -61,7 +63,46 @@ static esp_err_t generate(httpd_req_t* r) {
     }
     delay(1);
   };
-  int n=tiny::chat(*context,id,input,emit,pause);
+  kb::Hit hit;
+  kb::Mode mode=kb::search(input,id,force,hit);
+  kb::lastClient=0;
+  int n=0;
+  if(mode==kb::Chat) {
+    n=tiny::chat(*context,id,input,emit,pause);
+  } else {
+    // USB and HTTP share the same short UTF-8 frames.
+    auto parts=[&](const char* text){
+      while(*text) {
+        size_t take=strnlen(text,56);
+        while(take && (uint8_t(text[take])&0xc0)==0x80) --take;
+        if(!take)return false;
+        char part[57];memcpy(part,text,take);part[take]=0;
+        if(!emit(part))return false;
+        text+=take;
+      }
+      return true;
+    };
+    char lead[192]={};
+    bool copy=mode!=kb::Unavailable &&
+        kb::read(*context,input,hit,lead,sizeof lead,n,pause);
+    bool sent=true;
+    if(mode==kb::Found) {
+      if(copy) sent=parts(lead) && parts(" ");
+      if(sent)sent=parts(hit.text);
+      char cite[92];
+      int len=snprintf(cite,sizeof cite,"R%s #%u %s\n",kb::sources[hit.doc],
+                       unsigned(hit.segment),copy?"copy":"extract");
+      if(sent && httpd_resp_send_chunk(r,cite,len)==ESP_OK) {
+        kb::lastClient=id;kb::lastScope=hit.scope;
+      } else sent=false;
+    } else {
+      context->clear();
+      sent=parts(mode==kb::Unavailable?"Kho tài liệu chưa sẵn sàng.":
+          (copy && strstr(lead,"chưa tìm thấy"))?lead:"Chưa tìm thấy đoạn phù hợp trong kho.");
+      if(sent)sent=httpd_resp_send_chunk(r,"R-\n",3)==ESP_OK;
+    }
+    if(!sent)n=-1;
+  }
   int64_t end=esp_timer_get_time();
   if(n>=0) {
     char line[100];
@@ -74,8 +115,8 @@ static esp_err_t generate(httpd_req_t* r) {
   return ESP_FAIL;
 }
 static void identity() {
-  Serial.printf("LM READY CoCo-Chat release=%u ssid=%s ip=192.168.4.1 cache=%u heap=%u psram=%u\n",
-    COCO_RELEASE,ota::ssid,unsigned(sizeof(tiny::Cache)),ESP.getFreeHeap(),ESP.getFreePsram());
+  Serial.printf("LM READY CoCo-Chat release=%u ssid=%s ip=192.168.4.1 cache=%u heap=%u psram=%u kb=%u\n",
+    COCO_RELEASE,ota::ssid,unsigned(sizeof(tiny::Cache)),ESP.getFreeHeap(),ESP.getFreePsram(),kb::indexData?kbSize:0);
 }
 static bool start() {
   context=new(std::nothrow) tiny::Context{};
@@ -83,6 +124,7 @@ static bool start() {
   context->cache=(tiny::Cache*)heap_caps_malloc(sizeof(tiny::Cache),MALLOC_CAP_SPIRAM|MALLOC_CAP_8BIT);
   context->model=(float*)heap_caps_aligned_alloc(16,sizeof(float)*tiny::N,MALLOC_CAP_SPIRAM|MALLOC_CAP_8BIT);
   if(!context->load()) return false;
+  kb::mount();
   WiFi.persistent(false);
   if(!WiFi.mode(WIFI_AP)) return false;
   String pass=ota::passphrase();

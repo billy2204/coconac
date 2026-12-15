@@ -1,6 +1,6 @@
 # Float32 takeover firmware
 
-See [current firmware](../../reports/chat/REPORT.md) and [OTA instructions](../../reports/ota/REPORT.md). The signed .ota.bin includes a 128-byte wrapper and must never be flashed directly with esptool.
+See [current firmware](../../reports/knowledge/REPORT.md) and [OTA instructions](../../reports/ota/REPORT.md). The signed .ota.bin includes a 128-byte wrapper and must never be flashed directly with esptool.
 
 
 Experimental serial replay firmware for ESP32-S3 QFN56 rev0.2, 16MiB flash,
