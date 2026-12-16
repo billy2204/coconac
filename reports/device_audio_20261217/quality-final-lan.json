@@ -1,0 +1,350 @@
+{
+  "sessions": [
+    {
+      "id": 600,
+      "decision": {
+        "ok": 0,
+        "id": 600,
+        "state": 0,
+        "class": -1,
+        "taps": 0,
+        "conflict": 0,
+        "error": "mic_low_band"
+      },
+      "stats": {
+        "samples": 6460864,
+        "sample_rate": 16000,
+        "errors": 0,
+        "overflows": 0,
+        "rms": 0.00772611471,
+        "dc": -0.00772143435,
+        "peak": 0.00820112228,
+        "live_error": "mic_low_band",
+        "low_frequency": 3
+      },
+      "resume_rejected": {
+        "ok": 0,
+        "id": 600,
+        "state": 0,
+        "class": -1,
+        "taps": 0,
+        "conflict": 0,
+        "error": "mic_low_band"
+      }
+    },
+    {
+      "id": 601,
+      "decision": {
+        "ok": 0,
+        "id": 601,
+        "state": 0,
+        "class": -1,
+        "taps": 0,
+        "conflict": 0,
+        "error": "mic_low_band"
+      },
+      "stats": {
+        "samples": 6517952,
+        "sample_rate": 16000,
+        "errors": 0,
+        "overflows": 0,
+        "rms": 0.00715951668,
+        "dc": 0.00715515297,
+        "peak": 0.00768685341,
+        "live_error": "mic_low_band",
+        "low_frequency": 4
+      },
+      "resume_rejected": {
+        "ok": 0,
+        "id": 601,
+        "state": 0,
+        "class": -1,
+        "taps": 0,
+        "conflict": 0,
+        "error": "mic_low_band"
+      }
+    },
+    {
+      "id": 602,
+      "decision": {
+        "ok": 0,
+        "id": 602,
+        "state": 0,
+        "class": -1,
+        "taps": 0,
+        "conflict": 0,
+        "error": "mic_low_band"
+      },
+      "stats": {
+        "samples": 6573760,
+        "sample_rate": 16000,
+        "errors": 0,
+        "overflows": 0,
+        "rms": 0.00424540695,
+        "dc": 0.00424224976,
+        "peak": 0.00457000732,
+        "live_error": "mic_low_band",
+        "low_frequency": 6
+      },
+      "resume_rejected": {
+        "ok": 0,
+        "id": 602,
+        "state": 0,
+        "class": -1,
+        "taps": 0,
+        "conflict": 0,
+        "error": "mic_low_band"
+      }
+    },
+    {
+      "id": 603,
+      "decision": {
+        "ok": 0,
+        "id": 603,
+        "state": 0,
+        "class": -1,
+        "taps": 0,
+        "conflict": 0,
+        "error": "mic_low_band"
+      },
+      "stats": {
+        "samples": 6629568,
+        "sample_rate": 16000,
+        "errors": 0,
+        "overflows": 0,
+        "rms": 0.0107056219,
+        "dc": 0.010702868,
+        "peak": 0.0111012459,
+        "live_error": "mic_low_band",
+        "low_frequency": 4
+      },
+      "resume_rejected": {
+        "ok": 0,
+        "id": 603,
+        "state": 0,
+        "class": -1,
+        "taps": 0,
+        "conflict": 0,
+        "error": "mic_low_band"
+      }
+    },
+    {
+      "id": 604,
+      "decision": {
+        "ok": 0,
+        "id": 604,
+        "state": 0,
+        "class": -1,
+        "taps": 0,
+        "conflict": 0,
+        "error": "mic_low_band"
+      },
+      "stats": {
+        "samples": 6685120,
+        "sample_rate": 16000,
+        "errors": 0,
+        "overflows": 0,
+        "rms": 0.00314935902,
+        "dc": -0.00311625097,
+        "peak": 0.00428342819,
+        "live_error": "mic_low_band",
+        "low_frequency": 2
+      },
+      "resume_rejected": {
+        "ok": 0,
+        "id": 604,
+        "state": 0,
+        "class": -1,
+        "taps": 0,
+        "conflict": 0,
+        "error": "mic_low_band"
+      }
+    },
+    {
+      "id": 605,
+      "decision": {
+        "ok": 0,
+        "id": 605,
+        "state": 0,
+        "class": -1,
+        "taps": 0,
+        "conflict": 0,
+        "error": "mic_low_band"
+      },
+      "stats": {
+        "samples": 6740928,
+        "sample_rate": 16000,
+        "errors": 0,
+        "overflows": 0,
+        "rms": 0.00179139781,
+        "dc": 0.00178709906,
+        "peak": 0.0021071434,
+        "live_error": "mic_low_band",
+        "low_frequency": 6
+      },
+      "resume_rejected": {
+        "ok": 0,
+        "id": 605,
+        "state": 0,
+        "class": -1,
+        "taps": 0,
+        "conflict": 0,
+        "error": "mic_low_band"
+      }
+    },
+    {
+      "id": 606,
+      "decision": {
+        "ok": 0,
+        "id": 606,
+        "state": 0,
+        "class": -1,
+        "taps": 0,
+        "conflict": 0,
+        "error": "mic_low_band"
+      },
+      "stats": {
+        "samples": 6796480,
+        "sample_rate": 16000,
+        "errors": 0,
+        "overflows": 0,
+        "rms": 0.0117147965,
+        "dc": 0.0117138196,
+        "peak": 0.0120532513,
+        "live_error": "mic_low_band",
+        "low_frequency": 2
+      },
+      "resume_rejected": {
+        "ok": 0,
+        "id": 606,
+        "state": 0,
+        "class": -1,
+        "taps": 0,
+        "conflict": 0,
+        "error": "mic_low_band"
+      }
+    },
+    {
+      "id": 607,
+      "decision": {
+        "ok": 0,
+        "id": 607,
+        "state": 0,
+        "class": -1,
+        "taps": 0,
+        "conflict": 0,
+        "error": "mic_low_band"
+      },
+      "stats": {
+        "samples": 6855616,
+        "sample_rate": 16000,
+        "errors": 0,
+        "overflows": 0,
+        "rms": 0.0217560604,
+        "dc": 0.0217380133,
+        "peak": 0.0231413841,
+        "live_error": "mic_low_band",
+        "low_frequency": 3
+      },
+      "resume_rejected": {
+        "ok": 0,
+        "id": 607,
+        "state": 0,
+        "class": -1,
+        "taps": 0,
+        "conflict": 0,
+        "error": "mic_low_band"
+      }
+    },
+    {
+      "id": 608,
+      "decision": {
+        "ok": 0,
+        "id": 608,
+        "state": 0,
+        "class": -1,
+        "taps": 0,
+        "conflict": 0,
+        "error": "mic_low_band"
+      },
+      "stats": {
+        "samples": 6909632,
+        "sample_rate": 16000,
+        "errors": 0,
+        "overflows": 0,
+        "rms": 0.0180907212,
+        "dc": -0.0180625245,
+        "peak": 0.0198559761,
+        "live_error": "mic_low_band",
+        "low_frequency": 4
+      },
+      "resume_rejected": {
+        "ok": 0,
+        "id": 608,
+        "state": 0,
+        "class": -1,
+        "taps": 0,
+        "conflict": 0,
+        "error": "mic_low_band"
+      }
+    },
+    {
+      "id": 609,
+      "decision": {
+        "ok": 0,
+        "id": 609,
+        "state": 0,
+        "class": -1,
+        "taps": 0,
+        "conflict": 0,
+        "error": "mic_low_band"
+      },
+      "stats": {
+        "samples": 6965440,
+        "sample_rate": 16000,
+        "errors": 0,
+        "overflows": 0,
+        "rms": 0.00279967953,
+        "dc": -0.00276177842,
+        "peak": 0.00355362892,
+        "live_error": "mic_low_band",
+        "low_frequency": 4
+      },
+      "resume_rejected": {
+        "ok": 0,
+        "id": 609,
+        "state": 0,
+        "class": -1,
+        "taps": 0,
+        "conflict": 0,
+        "error": "mic_low_band"
+      }
+    }
+  ],
+  "before": {
+    "version": "0.1.1",
+    "name": "CoCoNac",
+    "release": 2026121702,
+    "device": "c878e48fcba4",
+    "model": "Spatial8k + Legacy FP32",
+    "pair": 1,
+    "pair_us": 228560,
+    "oled": 1,
+    "mic": 1,
+    "slot": "app0",
+    "ip": "[LAN IP]",
+    "heap": 57684,
+    "psram": 5716540
+  },
+  "after": {
+    "samples": 6965696,
+    "sample_rate": 16000,
+    "errors": 0,
+    "overflows": 0,
+    "rms": 0.00438044127,
+    "dc": -0.00405945722,
+    "peak": 0.00645470619,
+    "live_error": "",
+    "low_frequency": 4
+  }
+}

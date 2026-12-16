@@ -27,3 +27,11 @@ artifacts/caladcad_2class/
 # Research candidate binaries; selected deployment is artifacts/ensemble/
 artifacts/improved/
 artifacts/cross_validated/
+
+# Private device configuration and local builds
+monitor_keys.h
+monitor.json
+*.ota.bin
+firmware/**/build/
+
+monitor-address.json

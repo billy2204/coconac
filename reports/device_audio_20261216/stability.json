@@ -1,0 +1,169 @@
+{
+  "sessions": [
+    {
+      "info": {
+        "version": "0.1.1",
+        "name": "CoCoNac",
+        "release": 2026121608,
+        "device": "c878e48fcba4",
+        "model": "Spatial8k + Legacy FP32",
+        "pair": 1,
+        "pair_us": 228668,
+        "oled": 1,
+        "mic": 1,
+        "slot": "app1",
+        "ip": "192.168.4.1",
+        "heap": 66540,
+        "psram": 5713724
+      },
+      "gaps": 2,
+      "errors": 0,
+      "overflows": 0,
+      "frames": 960000,
+      "wall_s": 60.986549166998884
+    },
+    {
+      "info": {
+        "version": "0.1.1",
+        "name": "CoCoNac",
+        "release": 2026121608,
+        "device": "c878e48fcba4",
+        "model": "Spatial8k + Legacy FP32",
+        "pair": 1,
+        "pair_us": 228668,
+        "oled": 1,
+        "mic": 1,
+        "slot": "app1",
+        "ip": "192.168.4.1",
+        "heap": 66048,
+        "psram": 5713724
+      },
+      "gaps": 0,
+      "errors": 0,
+      "overflows": 0,
+      "frames": 960000,
+      "wall_s": 59.905703333999554
+    },
+    {
+      "info": {
+        "version": "0.1.1",
+        "name": "CoCoNac",
+        "release": 2026121608,
+        "device": "c878e48fcba4",
+        "model": "Spatial8k + Legacy FP32",
+        "pair": 1,
+        "pair_us": 228668,
+        "oled": 1,
+        "mic": 1,
+        "slot": "app1",
+        "ip": "192.168.4.1",
+        "heap": 66048,
+        "psram": 5713724
+      },
+      "gaps": 0,
+      "errors": 0,
+      "overflows": 0,
+      "frames": 960000,
+      "wall_s": 59.909444791999704
+    },
+    {
+      "info": {
+        "version": "0.1.1",
+        "name": "CoCoNac",
+        "release": 2026121608,
+        "device": "c878e48fcba4",
+        "model": "Spatial8k + Legacy FP32",
+        "pair": 1,
+        "pair_us": 228668,
+        "oled": 1,
+        "mic": 1,
+        "slot": "app1",
+        "ip": "192.168.4.1",
+        "heap": 66048,
+        "psram": 5713724
+      },
+      "gaps": 0,
+      "errors": 0,
+      "overflows": 0,
+      "frames": 960000,
+      "wall_s": 59.90216016699924
+    },
+    {
+      "info": {
+        "version": "0.1.1",
+        "name": "CoCoNac",
+        "release": 2026121608,
+        "device": "c878e48fcba4",
+        "model": "Spatial8k + Legacy FP32",
+        "pair": 1,
+        "pair_us": 228668,
+        "oled": 1,
+        "mic": 1,
+        "slot": "app1",
+        "ip": "192.168.4.1",
+        "heap": 66048,
+        "psram": 5713724
+      },
+      "gaps": 0,
+      "errors": 0,
+      "overflows": 0,
+      "frames": 960000,
+      "wall_s": 59.89741779199903
+    }
+  ],
+  "parity": [
+    {
+      "index": 0,
+      "wall_us": 234802,
+      "spatial_error": 3.571707458682738e-07,
+      "legacy_error": 5.9150939923924284e-08
+    },
+    {
+      "index": 1,
+      "wall_us": 235014,
+      "spatial_error": 1.1204615402160556e-08,
+      "legacy_error": 1.1895562745944943e-07
+    },
+    {
+      "index": 2,
+      "wall_us": 238357,
+      "spatial_error": 7.442087554543342e-08,
+      "legacy_error": 5.953988646556496e-08
+    },
+    {
+      "index": 3,
+      "wall_us": 235194,
+      "spatial_error": 2.386159058120896e-07,
+      "legacy_error": 1.7833270260503298e-07
+    },
+    {
+      "index": 4,
+      "wall_us": 235919,
+      "spatial_error": 2.231348876502448e-08,
+      "legacy_error": 7.914638376106675e-09
+    },
+    {
+      "index": 5,
+      "wall_us": 234513,
+      "spatial_error": 1.192151793949492e-07,
+      "legacy_error": 1.1967358393150107e-07
+    },
+    {
+      "index": 6,
+      "wall_us": 236504,
+      "spatial_error": 3.581962643162129e-10,
+      "legacy_error": 1.4857387160838176e-08
+    }
+  ],
+  "after": {
+    "version": "0.1.1",
+    "name": "CoCoNac",
+    "release": 2026121608,
+    "pair": 1,
+    "oled": 1,
+    "mic": 1,
+    "s3": "c878e48fcba4",
+    "ip": "192.168.4.1",
+    "slot": "app1"
+  }
+}

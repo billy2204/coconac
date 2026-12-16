@@ -1,0 +1,31 @@
+{
+  "time_utc": "2026-12-16T19:45:09.407914+00:00",
+  "device": {
+    "version": "0.1.1",
+    "name": "CoCoNac",
+    "release": 2026121702,
+    "pair": 1,
+    "oled": 1,
+    "mic": 1,
+    "s3": "c878e48fcba4",
+    "ip": "[LAN IP]",
+    "slot": "app0"
+  },
+  "objective_checks": {
+    "audio_received_with_mac_reference": true,
+    "pipeline_model_parity_7_of_7": true,
+    "signed_ota_reboot_verified": true,
+    "stream_3x60s_no_gaps_or_dma_errors": true,
+    "browser_live_and_replay": true,
+    "browser_audio_during_both_models": true,
+    "background_capture_cache_clear": true,
+    "robustness_improvement_deployed": true,
+    "proposal_with_model_comparison": true
+  },
+  "limits": [
+    "Large DC/low-frequency background remains",
+    "No fresh fruit maturity accuracy claim or new model weights",
+    "Safari page loaded, production OTA upload exercised in Chromium",
+    "Mac bridge running detached for current login, no reboot autostart"
+  ]
+}

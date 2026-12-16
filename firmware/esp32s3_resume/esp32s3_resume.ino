@@ -61,37 +61,77 @@ static void micRead(unsigned ms){
  Serial.printf("AUDIO format=s32le rate=16000 payload_bits=24 shift=8 frames=%u first=%llu bytes=%u crc=%08x\n",n,(unsigned long long)first,bytes,crc32((const uint8_t*)buffer,bytes));unsigned sent=0;uint32_t begin=millis();
  while(sent<bytes&&millis()-begin<15000){unsigned chunk=std::min(1024u,bytes-sent);size_t wrote=Serial.write(((const uint8_t*)buffer)+sent,chunk);sent+=wrote;if(!wrote)delay(1);}heap_caps_free(buffer);Serial.write(uint8_t(10));Serial.printf("AUDIO_DONE sent=%u expected=%u\n",sent,bytes);
 }
+#include "panel.h"
 #include "dual_engine.h"
 #include "live_session.h"
+#include "monitor.h"
+#if COCO_MIC_ONLY
+#include "local_recorder.h"
+#else
+#include "stream_audio.h"
+#include "device_info.h"
+#endif
 void setup(){
  size_t rx=Serial.setRxBufferSize(8192),tx=Serial.setTxBufferSize(8192);Serial.begin(115200);Serial.setTimeout(1000);delay(1800);setCpuFrequencyMhz(240);if(!rx||!tx){Serial.println("ERR usb_buffer_alloc");return;}
  if(ota::boot())return;
+ init_battery_adc(); read_battery_status(); init_buzzer(); init_oled();
+#if COCO_MIC_ONLY
+ local_recorder::start();
+#else
  raw=(RawWork*)heap_caps_malloc(sizeof(RawWork),capabilities(1));mel=(MelWork*)heap_caps_aligned_alloc(16,sizeof(MelWork),capabilities(0));window=(float*)heap_caps_malloc(12800,capabilities(1));features=(float*)heap_caps_malloc(3200,capabilities(1));transport=(uint8_t*)heap_caps_malloc(96000,capabilities(1));void* cache=heap_caps_malloc(sizeof(coco::FloatFruitSession),capabilities(1));if(!raw||!mel||!window||!features||!transport||!cache||!initDsp()){Serial.println("ERR startup_alloc_dsp");ota::confirm(false);return;}session=new(cache)coco::FloatFruitSession();
  resolver.AddMul();resolver.AddAdd();resolver.AddConv2D();resolver.AddDepthwiseConv2D();resolver.AddMaxPool2D();resolver.AddAveragePool2D();resolver.AddReshape();resolver.AddFullyConnected();resolver.AddSoftmax();resolver.AddMean();resolver.AddShape();resolver.AddStridedSlice();resolver.AddPack();resolver.AddRelu();
- if(!initialize(1,0))Serial.println("SPATIAL_UNAVAILABLE");
+ // Leave 96 KiB of internal RAM available for Wi-Fi, BLE and DMA.
+ if(!initialize(1,1))Serial.println("SPATIAL_UNAVAILABLE");
  if(!dual::setupWorker())Serial.println("LEGACY_UNAVAILABLE");
  if(!microphone.start())Serial.println("MIC_UNAVAILABLE");
- if(ota::pending()){
+ {
   delay(900);
   auto stat=microphone.stats();
   bool ok=ready && dual::enabled && stat.active && stat.samples>0 &&
           !stat.read_errors && !stat.dma_overflows;
   memset(features,0,3200);
-  dual::Timing cost;
+  dual::Timing cost{};
   float a[3],b[3];
-  ota::confirm(ok && dual::infer(features,a,b,cost));
+  stream_audio::selfTest=ok && dual::infer(features,a,b,cost);
+  stream_audio::pairUs=cost.wall;
+  bool wifi=stream_audio::start();
+  if(!wifi)Serial.println("ERR monitor_wifi");
+  bool ble=wifi && coco_info::start();
+  if(!ble)Serial.println("ERR nrf_info");
+  ota::confirm(stream_audio::selfTest && wifi && ble);
  }
+ oled_show_boot_status(); buzzer_beep_boot();
  info();Serial.println("READY");
+#endif
 }
 void loop(){
+#if COCO_MIC_ONLY
+ if(!ota::tick(true))local_recorder::tick();
+#else
  live::expire();
  if(ota::tick(live::state==live::State::Idle))return;
+ stream_audio::tick();
+ if(millis()-g_last_batt_ms>=5000) {
+  g_last_batt_ms=millis(); read_battery_status(); coco_info::refresh();
+ }
  if(!Serial.available()){delay(1);return;}String line=Serial.readStringUntil('\n');line.trim();unsigned id=0,n=0,crc=0,seq=0;
  live::expire();
  if(line=="OTA INFO"){ota::identity();return;}
  if(line=="OTA START"){
   if(live::state!=live::State::Idle){Serial.println("ERR live_busy");return;}
   Serial.println("OK OTA_RESTART");ota::restart(true);return;
+ }
+ if(line=="MONITOR INFO"){
+  Serial.printf("COCO_MONITOR release=%u fp32=%d oled=%d rate=16000 bits=24 radio=wifi\n",
+                COCO_RELEASE,int(ready && dual::enabled),int(g_oled_ready));
+  return;
+ }
+ if(line.startsWith("MONITOR ")){monitor::pull(line.substring(8));return;}
+ if(line=="LANG:BI" || line=="LANG:VI" || line=="LANG:EN"){
+  g_lang_mode=line=="LANG:VI"?COCO_LANG_VI:line=="LANG:EN"?COCO_LANG_EN:COCO_LANG_BI;
+  if(g_has_last_result)oled_show_result(g_last_src,g_last_pred,g_last_probs,0,g_last_total_ms);
+  else oled_show_boot_status();
+  Serial.printf("OK LANG %u\n",g_lang_mode);return;
  }
  if(line=="PAIRSTAT"){dual::stats();return;}
  if(line=="INFO"){info();return;}
@@ -108,7 +148,7 @@ void loop(){
  }
  if(live::state!=live::State::Idle){Serial.println("ERR live_busy");return;}
  if(line=="MIC START"){Serial.println(microphone.start()?"OK MIC_START":"ERR mic_start");return;}
- if(line=="MIC STOP"){Serial.println(microphone.stop()?"OK MIC_STOP":"ERR mic_stop");return;}
+ if(line=="MIC STOP"){Serial.println("ERR monitor_active");return;}
  if(sscanf(line.c_str(),"MIC READ %u",&n)==1){micRead(n);return;}
  if(line=="FAULT HASH"||line=="FAULT ZLIB"||line=="FAULT ALLOC"){if(!session){Serial.println("ERR startup_failed");return;}initialize(1,1,line=="FAULT HASH"?1:line=="FAULT ZLIB"?2:3);return;}
  if(line.startsWith("MEM ")){if(!session){Serial.println("ERR startup_failed");return;}unsigned w=0,a=0;if(sscanf(line.c_str(),"MEM %u %u",&w,&a)==2&&w<=2&&a<=1)initialize(w,a);else Serial.println("ERR memory_mode");return;}
@@ -121,7 +161,7 @@ void loop(){
 
  if(sscanf(line.c_str(),"PAIR %u %u %u %x",&id,&seq,&n,&crc)==4 && n==3200 && seq<=1) {
   if(!receive(n,crc))return;
-  float a[3],b[3];dual::Timing cost;
+  float a[3],b[3];dual::Timing cost{};
   if(!dual::infer((const float*)transport,a,b,cost,seq==1)){Serial.println("ERR dual_inference");return;}
   Serial.printf("PAIRRESULT id=%u parallel=%u spatial_us=%u legacy_us=%u wall_us=%u a=%.9g,%.9g,%.9g b=%.9g,%.9g,%.9g\n",
                 id,seq,cost.spatial,cost.legacy,cost.wall,a[0],a[1],a[2],b[0],b[1],b[2]);
@@ -155,4 +195,5 @@ void loop(){
  if(sscanf(line.c_str(),"END %u",&id)==1){if(!session->finish(id)){Serial.println("ERR finish");return;}unsigned infer=0;int64_t start=esp_timer_get_time();while(session->next()){float p[3];uint32_t us;if(!invoke(session->next(),p,us)||!session->submit(p)){session->fail();Serial.println("ERR session_inference");return;}infer+=us;}auto r=session->result();Serial.printf("FRUIT id=%u state=%s class=%d taps=%u agreement=%.9g p=%.9g,%.9g,%.9g invoke_us=%u total_us=%u\n",id,r.state==coco::FruitState::Accepted?"accepted":"uncertain",r.class_id,r.taps,r.agreement,r.scores[0],r.scores[1],r.scores[2],infer,unsigned(esp_timer_get_time()-start));return;}
  if(sscanf(line.c_str(),"RESUME %u",&id)==1){Serial.println(session->resume(id)?"OK RESUME":"ERR resume");return;}
  Serial.println("ERR command");
+#endif
 }

@@ -1,0 +1,32 @@
+{
+  "before": {
+    "version": "0.1.1",
+    "name": "CoCoNac",
+    "release": 2026121701,
+    "pair": 1,
+    "oled": 1,
+    "mic": 1,
+    "s3": "c878e48fcba4",
+    "ip": "[LAN IP]",
+    "slot": "app1"
+  },
+  "ota_sha256": "1029cf9fb9774f3b77855da9ddb79d369294673bbbd7760c1ca4fb0d6b91b1ec",
+  "ota_bytes": 1720880,
+  "selection": "Tệp 1681 KB. Máy đo sẽ kiểm tra chữ ký.",
+  "staged": "Máy đang khởi động lại và tự kiểm tra. Chờ 15 giây rồi giữ BOOT 3 giây, thả nút, kết nối lại Wi‑Fi và mở lại trang để xác nhận phiên bản.",
+  "browser": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/160.0.8195.19 Safari/537.36",
+  "after": {
+    "version": "0.1.1",
+    "name": "CoCoNac",
+    "release": 2026121702,
+    "pair": 1,
+    "oled": 1,
+    "mic": 1,
+    "s3": "c878e48fcba4",
+    "ip": "[LAN IP]",
+    "slot": "app0"
+  },
+  "reloaded": "Bản đang chạy · 0.1.1 · app0",
+  "post_message_updated": true,
+  "same_version_rejected": true
+}

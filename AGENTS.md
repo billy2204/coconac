@@ -1,5 +1,23 @@
 # CoCo working environment
 
+## Current verified state · 17 Dec 2026
+
+User explicitly requested Mac processing and OTA only. For this task that overrides the older Windows/USB workflow below. Windows was used only to copy the authorized OTA key and saved Wi-Fi configuration. No new model training was performed on Mac.
+
+User requires Bluetooth only for microphone transfer. Never send audio over Wi-Fi. Wi-Fi is reserved for explicitly requested signed firmware OTA. Keep the Mac IP audio bridge off. The superseded Wi-Fi prototype 2026121705 was never sent. Do not deploy it.
+
+The user saw MIC REC. After holding BOOT and releasing, the counter restarted at 00 and advanced. Mac scans did not detect the OTA AP. The scan was stopped and no BLE clip was received. See reports/ble_audio_20261217/STATUS.md.
+
+BLE capture candidate 2026121706 has been built and signed on Mac, with deployment pending visibility of the board's manual CoCo-78C8 OTA AP. Run the private helper CoCoNac-BLE.command in the parent of this worktree for the update from app0 release 2026121704. The helper checks the signature, binary profile and board status before upload. CoCoNac-Receive.command is the BLE receiver only. See firmware/esp32s3_resume/I2S_INPUT.md. Confirm deployment from an authenticated 2026121706 BLE clip. Build success and simulated tests do not prove hardware operation.
+
+The authenticated board c878e48fcba4 running CoCoNac 0.1.1 release 2026121703 in app1 acknowledged signed OTA with `OTA STAGED 2026121704`. After the upload, port 8788 timed out and Mac scans found neither board SSID nor BLE advertising. This does not verify the active partition or microphone after reboot. The Mac monitor on port 8792 was stopped. Earlier LAN and BLE observations apply to older builds.
+
+Release 2026121704 boots directly into local microphone capture with Wi-Fi, BLE and inference off. Check OLED for `MIC REC` and a blinking star. The ring holds only the latest 30 seconds in RAM. Reboot clears it. For manual signed OTA hold BOOT for 3 seconds and release while powered. See firmware/esp32s3_resume/I2S_INPUT.md. For any later network test authenticate the device before trusting a cached address. Runtime keys/audio/cache stay under private ~/.local/share/coco/monitor-20261216.
+
+Actual app slots are 3 MiB each. Preserve the existing partition table. Older four-MiB and USB notes are historical. Build used Arduino-ESP32 3.3.11, 240 MHz, 16 MiB flash, 8 MiB OPI PSRAM. The previous network profile and its 15-second radio pauses are documented in reports/voice_20261217/REPORT.md. Speech was weak despite reduced periodic noise.
+
+Microphone responds acoustically, but low-frequency/DC background is large. New raw-variation gate rejects contaminated windows before normalization; majority-invalid captures clear the fruit cache. Never call this clean audio or improved maturity accuracy. Current report and proposal are reports/device_audio_20261217/REPORT.md and reports/device_audio_20261216/PROPOSAL.md. User still has no fruit; signal and negative-control tests are not labeled fruit validation. Raw PCM and signed binaries remain outside Git.
+
 - Run implementation, training, evaluation and quantization on the Windows workstation through SSH (`win`, alias `Windows-Workstation`). Use Ubuntu WSL and repo `/home/billy/CoCo`; its RTX 3070 supports CUDA.
 - Mac workspace is used to review and synchronize changes. Do not run training on the Mac.
 - Commit source changes and compact deployment artifacts on a dedicated branch so they can be pulled back to the Mac. Keep raw data, environments and training checkpoints out of Git.

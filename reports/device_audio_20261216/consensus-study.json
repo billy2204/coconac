@@ -1,0 +1,68 @@
+[
+  {
+    "noisy": false,
+    "rule": "Spatial8k",
+    "accepted": 73,
+    "errors": 4,
+    "true_class_counts": [
+      1,
+      16,
+      56
+    ]
+  },
+  {
+    "noisy": false,
+    "rule": "Spatial8k with 5k5 agreement",
+    "accepted": 72,
+    "errors": 4,
+    "true_class_counts": [
+      1,
+      16,
+      55
+    ]
+  },
+  {
+    "noisy": false,
+    "rule": "Both confident and agreeing",
+    "accepted": 70,
+    "errors": 3,
+    "true_class_counts": [
+      1,
+      15,
+      54
+    ]
+  },
+  {
+    "noisy": true,
+    "rule": "Spatial8k",
+    "accepted": 58,
+    "errors": 7,
+    "true_class_counts": [
+      3,
+      13,
+      42
+    ]
+  },
+  {
+    "noisy": true,
+    "rule": "Spatial8k with 5k5 agreement",
+    "accepted": 58,
+    "errors": 7,
+    "true_class_counts": [
+      3,
+      13,
+      42
+    ]
+  },
+  {
+    "noisy": true,
+    "rule": "Both confident and agreeing",
+    "accepted": 53,
+    "errors": 4,
+    "true_class_counts": [
+      2,
+      12,
+      39
+    ]
+  }
+]

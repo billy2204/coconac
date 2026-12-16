@@ -1,0 +1,15 @@
+{
+  "source_power": "Battery, confirmed by user; VDD not measured",
+  "device": "c878e48fcba4",
+  "release": 2026121702,
+  "frames": 80000,
+  "sample_rate": 16000,
+  "gaps": 0,
+  "errors": 0,
+  "overflows": 0,
+  "rms": 0.009614677164467334,
+  "mean": -0.0001343271765444014,
+  "below80_fraction": 0.9711408187455268,
+  "filtered_rms": 0.0016101095472632271,
+  "maturity_accuracy_claimed": false
+}

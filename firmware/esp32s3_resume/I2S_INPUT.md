@@ -1,3 +1,77 @@
+# CoCoNac 0.1.1 · Bluetooth LE audio · 2026121706
+
+Wi-Fi is reserved for explicitly requested signed updates. No microphone
+samples, credentials or audio services are carried over IP in this profile.
+Each window captures 160,000 left-channel samples at 16 kHz while both
+radios are off. The ESP32 copies the 24-bit PCM into a separate PSRAM
+snapshot, then starts BLE. After the transfer, the BLE stack shuts down.
+The next window skips the transfer and an additional 500 ms for settling.
+The clips have gaps. Any new DMA overflow or read error rejects the clip.
+
+Start the Mac receiver before powering on or retrying. The default is three
+clips. The Mac uses Bleak, NumPy, SciPy, cryptography and the existing
+private monitor.json. The firmware build uses the matching monitor_keys.h
+generated outside Git. It needs no Mac IP address or Wi-Fi credentials.
+
+```sh
+R="$HOME/.local/share/coco/monitor-20261216"
+"$R/venv/bin/python" scripts/mic_batch.py --count 3
+"$R/venv/bin/python" tests/check_mic_batch.py
+"$R/venv/bin/python" tests/check_offline_image.py --batch "$APP"
+```
+
+On boot, REC counts the window and BLE TX indicates transfer. The receiver
+finds the CoCoNac GATT service acf01800-c074-4dcc-99f9-47ad98ad1852.
+Characteristic 1801 in this vendor namespace carries a challenge, proof,
+replay offsets and acknowledgement. Characteristic 1802 sends notifications
+with a four-byte little-endian offset followed by encrypted data. Standard
+Device Information and Battery services are readable during the BLE phase.
+The Mac proves possession of the key, verifies AES-GCM, device ID, sample
+format and counters, saves the raw WAV, then requests another clip or stops.
+
+SAVED means the requested series ended. RETRY means a snapshot is still in
+RAM. After starting the receiver, tap BOOT briefly to retry it or begin
+another series. Tap during REC to stop uploads. The local ring keeps running.
+Hold BOOT at least 3 seconds and release during capture or idle for manual
+OTA. Reboot discards pending data. A lost acknowledgement can cause a repeat.
+Compare sequence and first_sample within a boot.
+
+Recordings stay under ~/Documents/CoCo-mic-recordings by default. Compare
+the JSON metrics from raw PCM. The listen WAV is independently amplified
+and band-limited to 150–3,500 Hz. It cannot be used to compare loudness.
+The repeat_102ms value measures normalized correlation at lag 1,639 samples
+in that band after discarding the first half-second. This is a diagnostic,
+not a measurement of speech intelligibility.
+
+To build with local capture only, disable COCO_BATCH_UPLOAD and use the
+offline image check without --batch. For a network/model build disable
+COCO_MIC_ONLY too. Use a fresh release counter for any signed update.
+
+# CoCoNac 0.1.1 · Local microphone recorder · 2026121704
+
+Normal boot initializes only local capture, the battery indicator, OLED and USB
+commands. GPIO 10 stays low. The Wi-Fi monitor, BLE services, classifiers and
+startup tone are inactive. No timer resumes Wi-Fi. The only radio entry point is
+the signed updater, requested explicitly by holding BOOT for 3 seconds and
+releasing it while powered, or with the USB command `OTA START`.
+
+The OLED shows `MIC REC` and the number of seconds currently retained. The
+counter saturates at 30 seconds. The star blinks as samples advance. `MIC STOP`
+means the mic is stopped or sample progress has stalled. `MIC DMA ERR` indicates
+a read error or overflow. Recording is volatile. The oldest PCM is overwritten
+and reset or OTA clears the buffer. The Mac web player is unavailable in this
+profile. For wired inspection use `MICSTAT`, `MIC READ 5000` or `MONITOR` with a
+sample cursor. To read an entire full buffer, stop with `MIC STOP` first and
+resume with `MIC START` afterwards.
+
+To update, enter maintenance as above and use the existing CoCo-78C8 network
+and Safari at http://192.168.4.1/. Exit with BOOT again when idle or wait for
+the ten-minute timeout. Returning to the network/model profile requires a new
+signed build with COCO_MIC_ONLY set to 0 and a higher release counter.
+
+The earlier notes below describe the shared audio format and the full profile.
+This recorder uses Arduino-ESP32 3.3.11.
+
 # INMP441 input — board configuration and measured signal test
 
 Arduino-ESP32 **3.3.10**, `ESP_I2S.h` backed by ESP-IDF's new standard driver.

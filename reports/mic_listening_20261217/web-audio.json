@@ -1,0 +1,20 @@
+{
+  "test": "tests/check_monitor_filter.py",
+  "engine": "Playwright Chromium, real OfflineAudioContext production graph",
+  "rows": [
+    {
+      "cutoff": 80,
+      "rumble_db": -42.98217524903953,
+      "tone_db": 5.185369668708707
+    },
+    {
+      "cutoff": 0,
+      "rumble_db": 5.185369562598071,
+      "tone_db": 5.185369559230086
+    }
+  ],
+  "rumble_vs_bypass_db": -48.1675448116376,
+  "passband_vs_bypass_db": 1.0947862083554583e-07,
+  "test_result": "PASS",
+  "reference_old_rumble_vs_bypass_db": -24.099384634986393
+}

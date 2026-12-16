@@ -17,6 +17,8 @@ struct I2SInput {
     unsigned read_errors=0, dma_overflows=0;
   } s;
   std::vector<int32_t> slots;
+  unsigned rate=16000;
+  unsigned sampleRate()const{return rate;}
   Stats stats() { return s; }
   bool copyRange(uint64_t first, unsigned n, int32_t* dst) {
     if(first+n>slots.size()) return false;
@@ -66,6 +68,18 @@ static void heap_caps_free(void* p) { free(p); }
 static int64_t clockUs=0;
 static int64_t esp_timer_get_time() { return clockUs; }
 static void delay(int) {}
+static unsigned displays=0,beeps=0,clears=0;
+static void clearLiveDisplay(){++clears;}
+static int displayed=-1;
+static void oled_show_result(const char* source,uint8_t cls,const float* probs,float,float) {
+  assert(std::string(source)=="LIVE" && cls<3);
+  displayed=int(lrintf(probs[cls]*100));
+  ++displays;
+}
+static void buzzer_beep_result(uint8_t cls,int pct) {
+  assert(cls<3 && pct==displayed);
+  ++beeps;
+}
 #include "live_session.h"
 
 static void append(unsigned taps, bool echo=false, bool clip=false, bool gap=false) {
@@ -89,6 +103,22 @@ static void append(unsigned taps, bool echo=false, bool clip=false, bool gap=fal
 // Isolate enqueue, resume, and scoring with a stub only in state-machine tests.
 static bool acceptFixture(const float*) { return true; }
 int main() {
+  int32_t quality[3200]={};
+  assert(!coco_live::supportedBand(quality,3200));
+  for(unsigned i=0;i<3200;++i)quality[i]=int32_t(2e8*std::sin(i*2*3.141592653589793*1000/16000));
+  assert(coco_live::supportedBand(quality,3200));
+  for(unsigned i=0;i<3200;++i)quality[i]=int32_t(2e8*std::sin(i*2*3.141592653589793*20/16000));
+  assert(!coco_live::supportedBand(quality,3200));
+  const auto noiseStart=microphone.slots.size();
+  live::begin(901,false);append(5);
+  for(unsigned i=noiseStart;i<microphone.slots.size();++i)microphone.slots[i]+=1000000000;
+  live::end<acceptFixture>(901);Serial.expect("ERR live_mic_low_band");
+  assert(live::state==live::State::Idle && session->count()==0 && !invokes);
+  assert(live::lastLowFrequency>0);
+  microphone.rate=48000;
+  live::begin(100,false);Serial.expect("ERR live_mic_rate");
+  assert(live::state==live::State::Idle && session->count()==0);
+  microphone.rate=16000;
   live::begin(42,false); append(2); live::end(42);
   Serial.expect("taps=0 new=0 spectrum_rejected=2");
   live::cancel();
@@ -99,14 +129,30 @@ int main() {
   live::begin(2,true); Serial.expect("live_state");
   live::begin(1,true); append(2,true); live::end<acceptFixture>(1);
   Serial.expect("insufficient class=-1 taps=2");
-  assert(!invokes);
+  assert(!invokes && displays==0 && beeps==0);
   live::begin(1,true); append(3); live::end<acceptFixture>(1);
   Serial.expect("accepted class=0 taps=5"); assert(invokes==5);
+  assert(displays==1 && beeps==1 && displayed==90);
+  assert(live::outcome.class_id==0 && live::outcome.taps==5 && !live::outcome.more);
+  auto beforeClear=clears;
+  // A new fruit and an END crossing expiry must never expose the prior label.
+  live::begin(555,false);
+  clockUs=live::kRecordUs+1;
+  live::end(555);
+  Serial.expect("ERR live_expired");
+  assert(live::outcome.class_id==-1 && live::outcome.taps==0);
+  assert(live::state==live::State::Idle && session->count()==0);
+  clockUs=0;
+
   confidence=0.55f;
   live::begin(2,false); append(5); live::end<acceptFixture>(2);
   Serial.expect("uncertain class=-1 taps=5"); assert(invokes==10);
+  assert(clears>beforeClear);
+  assert(displays==1 && beeps==1);
   live::begin(2,true); append(2); live::end<acceptFixture>(2);
   Serial.expect("uncertain class=-1 taps=7"); assert(invokes==12);
+  assert(displays==2 && beeps==2 && displayed==0);
+  assert(live::outcome.class_id==-1 && live::outcome.taps==7 && !live::outcome.more);
   live::begin(2,true); Serial.expect("live_state");
   live::begin(3,false); append(8); live::end<acceptFixture>(3);
   Serial.expect("too_many_taps"); assert(invokes==12);
@@ -117,8 +163,10 @@ int main() {
   live::cancel(); live::end<acceptFixture>(4); Serial.expect("live_state");
   live::begin(5,false); ++microphone.s.dma_overflows; live::end<acceptFixture>(5);
   Serial.expect("capture_gap");
+  beforeClear=clears;
   live::begin(6,false); append(40); live::end<acceptFixture>(6);
   Serial.expect("expired");
+  assert(clears>beforeClear);
   live::begin(7,false); append(5); fail=true; live::end<acceptFixture>(7);
   Serial.expect("ERR live_inference"); assert(live::state==live::State::Idle);
   // A disagreement must keep a confident Spatial result open for two new taps.

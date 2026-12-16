@@ -7,6 +7,10 @@
 namespace live {
 enum class State { Idle, Recording, Waiting };
 static State state=State::Idle;
+static const char* lastError="";
+struct Outcome { int class_id=-1; unsigned taps=0; bool more=false; };
+static Outcome outcome;
+static unsigned lastLowFrequency=0;
 static unsigned fruit=0, expiredFruit=0;
 static int64_t deadline=0;
 static constexpr int64_t kRecordUs=int64_t(coco_live::kMaxSamples)*1000000/16000;
@@ -15,6 +19,7 @@ static coco_audio::I2SInput::Stats start={};
 
 static void cancel() {
   state=State::Idle;
+  lastError="";
   fruit=expiredFruit=0;
   deadline=0;
   if(session) session=new(session)coco::FloatFruitSession();
@@ -25,12 +30,17 @@ static void expire() {
   unsigned old=fruit;
   cancel();
   expiredFruit=old;
+  lastError="expired";
+  clearLiveDisplay();
 }
 static void invalid(unsigned id) {
+  lastError=id && id==expiredFruit?"expired":"state";
   Serial.println(id && id==expiredFruit ? "ERR live_expired" : "ERR live_state");
 }
 static void abortWith(const char* reason) {
   cancel();
+  lastError=reason;
+  clearLiveDisplay();
   Serial.printf("ERR live_%s\n",reason);
 }
 
@@ -51,16 +61,22 @@ static void begin(unsigned id, bool more) {
     invalid(id);
     return;
   }
+  if(microphone.sampleRate()!=16000) {
+    lastError="mic_rate";Serial.println("ERR live_mic_rate");return;
+  }
   auto s=microphone.stats();
-  if(!s.active || s.warmup_left) { Serial.println("ERR live_mic_not_ready"); return; }
+  if(!s.active || s.warmup_left) { lastError="mic_not_ready"; Serial.println("ERR live_mic_not_ready"); return; }
   if(!more) {
     cancel();
     fruit=id;
     session->begin(id);
+    lastLowFrequency=0;
+    clearLiveDisplay();
   } else if(session->count()>=5 && !session->resume(id)) {
     abortWith("resume");
     return;
   }
+  outcome={};lastError="";lastLowFrequency=0;
   start=s;
   deadline=esp_timer_get_time()+kRecordUs;
   state=State::Recording;
@@ -103,13 +119,15 @@ static void check(unsigned n) {
 
 template<bool (*gate)(const float*) = coco_live::passSpectrum>
 static void end(unsigned id) {
+  outcome={};lastLowFrequency=0;
   expire();
   if(state!=State::Recording || id!=fruit) { invalid(id); return; }
+  lastError="";
   auto stop=microphone.stats();
   if(!stop.active || stop.samples<start.samples || stop.read_errors!=start.read_errors ||
      stop.dma_overflows!=start.dma_overflows) { abortWith("capture_gap"); return; }
   uint64_t span=stop.samples-start.samples;
-  if(span<6400) { Serial.println("ERR live_too_short"); return; }
+  if(span<6400) { lastError="too_short"; Serial.println("ERR live_too_short"); return; }
   if(span>coco_live::kMaxSamples) { abortWith("expired"); return; }
   unsigned n=unsigned(span);
   unsigned previous=session->count(), accepted=0;
@@ -121,6 +139,10 @@ static void end(unsigned id) {
     if(!b.slots || !b.work) { abortWith("alloc"); return; }
     if(!microphone.copyRange(start.samples,n,b.slots)) { abortWith("overwritten"); return; }
     d=b.analyze(n);
+    lastLowFrequency=d.low_frequency;
+    // Do not accumulate isolated accepted windows from a predominantly invalid
+    // capture. A rejected capture clears all cached taps for this fruit.
+    if(d.low_frequency>d.count) {abortWith("mic_low_band");return;}
     if(d.overflow) { abortWith("too_many_taps"); return; }
     for(unsigned i=0;i<d.count;++i) {
       if(!coco_live::feature(b.work,n,d.onset[i],window,features,*mel)) {
@@ -158,10 +180,19 @@ static void end(unsigned id) {
     agreement=r.agreement;
   }
   bool more=label<0 && total<7;
+  outcome={label,total,more};
   const char* status=total<5 ? "insufficient" : label<0 ? "uncertain" : "accepted";
-  Serial.printf("LIVE id=%u state=%s class=%d taps=%u new=%u spectrum_rejected=%u more=%u conflict=%u agreement=%.4f noise=%.8g clipped=%u dropout=%u weak=%u incomplete=%u dsp_us=%u invoke_us=%u total_us=%u\n",
+  Serial.printf("LIVE id=%u state=%s class=%d taps=%u new=%u spectrum_rejected=%u more=%u conflict=%u agreement=%.4f noise=%.8g clipped=%u dropout=%u weak=%u incomplete=%u low_frequency=%u dsp_us=%u invoke_us=%u total_us=%u\n",
                 id,status,label,total,accepted,d.count-accepted,more,conflict,agreement,d.noise,d.clipped,d.dropout,
-                d.weak,d.incomplete,dsp,infer,unsigned(esp_timer_get_time()-t));
+                d.weak,d.incomplete,d.low_frequency,dsp,infer,unsigned(esp_timer_get_time()-t));
+  if(label>=0 || !more) {
+    auto r=session->result();
+    float uncertain[3]={0,0,0};
+    unsigned cls=label<0?0:unsigned(label);
+    const float* probs=label<0?uncertain:r.scores;
+    oled_show_result("LIVE",cls,probs,dsp/1000.f,infer/1000.f);
+    buzzer_beep_result(cls,int(lrintf(probs[cls]*100)));
+  }
   if(more) {
     deadline=esp_timer_get_time()+kWaitUs;
     state=State::Waiting;

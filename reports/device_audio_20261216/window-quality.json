@@ -1,0 +1,13 @@
+{
+  "threshold": 0.0002,
+  "events": 948,
+  "below": [
+    {
+      "fruit": "CAL-076",
+      "source": "data/raw/CAL-076/1_condenser.wav",
+      "onset": 5616,
+      "ratio": 0.00014443412626938536
+    }
+  ],
+  "min": 0.00014443412626938536
+}

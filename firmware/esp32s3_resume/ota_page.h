@@ -33,7 +33,7 @@ function read(){
    if(x.status!==200)throw Error();
    board=JSON.parse(x.responseText);
    el('device').textContent=board.name;
-   el('current').textContent='Bản đang chạy · '+board.release+' · '+board.slot;
+   el('current').textContent='Bản đang chạy · '+(board.version||board.release)+' · '+board.slot;
    if(f.files.length)inspect();
  }catch(e){lost()}};
  function lost(){note('Không đọc được máy đo. Kiểm tra Wi‑Fi rồi tải lại trang.',true)}
@@ -69,7 +69,7 @@ btn.onclick=function(){
  x.onload=function(){
   if(x.status!==200||x.responseText!=='STAGED'){fail(x.responseText||'Máy đo từ chối gói cập nhật.');return}
   bar.value=100;btn.textContent='Đã ghi gói';
-  note('Máy đang khởi động lại và tự kiểm tra. Chờ 15 giây rồi giữ BOOT 3 giây, thả nút, kết nối lại Wi‑Fi và mở lại trang để xác nhận phiên bản.');
+  note('Máy đang khởi động lại và tự kiểm tra. Chờ khoảng 15 giây, kết nối lại Wi-Fi của máy đo nếu cần, rồi tải lại trang để xác nhận phiên bản.');
  };
  note('Đang gửi gói…');x.send(chosen);
 };read();

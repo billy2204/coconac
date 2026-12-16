@@ -1,0 +1,33 @@
+{
+  "info": {
+    "version": "0.1.1",
+    "name": "CoCoNac",
+    "release": 2026121702,
+    "device": "c878e48fcba4",
+    "model": "Spatial8k + Legacy FP32",
+    "pair": 1,
+    "pair_us": 228560,
+    "oled": 1,
+    "mic": 1,
+    "slot": "app0",
+    "ip": "[LAN IP]",
+    "heap": 56616,
+    "psram": 5710252
+  },
+  "inference_us": [
+    236445,
+    236848,
+    236747,
+    236344,
+    235784,
+    237390,
+    236004
+  ],
+  "audio": {
+    "state": "Đang nghe trực tiếp",
+    "late": 0,
+    "skipped": 0,
+    "lead": 2.0809070294784355,
+    "stats": "75 gói · 0 lần ngắt · 0 tràn DMA · 0 lỗi đọc"
+  }
+}

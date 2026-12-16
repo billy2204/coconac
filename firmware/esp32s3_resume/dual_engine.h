@@ -48,7 +48,7 @@ static bool setupWorker() {
   }
   auto* model=tflite::GetModel(bytes);
   if(model->version()!=TFLITE_SCHEMA_VERSION) return false;
-  auto* memory=(uint8_t*)heap_caps_aligned_alloc(16,kLegacyArena,capabilities(0));
+  auto* memory=(uint8_t*)heap_caps_aligned_alloc(16,kLegacyArena,capabilities(1));
   if(!memory) return false;
   engine=new(std::nothrow) tflite::MicroInterpreter(model,resolver,memory,kLegacyArena);
   if(!engine || engine->AllocateTensors()!=kTfLiteOk) return false;

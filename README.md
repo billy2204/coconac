@@ -1,5 +1,8 @@
 # CoCo — Coconut Maturity Classification On-Device
 
+> **ESP32-S3 · 17/12/2026** — Board đang hiện `MIC REC`. Firmware BLE 2026121706 đã build và ký, chưa nạp được vì Mac chưa thấy mạng OTA. [Xem tình trạng, kết quả kiểm thử và việc còn lại](reports/ble_audio_20261217/STATUS.md).
+> Bản thu này chỉ gửi âm thanh qua Bluetooth LE và tạm tắt phân loại. Các kết quả mô hình dưới đây là số liệu nghiên cứu trước đó.
+
 Pipeline ML & TinyML phân loại độ chín trái dừa (`premature`, `mature`, `overmature`) từ âm thanh gõ vỏ, hướng tới triển khai trực tiếp trên **ESP32-S3** với **TFLite Micro (int8)**.
 
 ## Model mới đã retrain trên Windows RTX 3070

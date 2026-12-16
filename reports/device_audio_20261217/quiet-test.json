@@ -1,0 +1,65 @@
+{
+  "before": {
+    "version": "0.1.1",
+    "name": "CoCoNac",
+    "release": 2026121619,
+    "device": "c878e48fcba4",
+    "model": "Spatial8k + Legacy FP32",
+    "pair": 1,
+    "pair_us": 228727,
+    "oled": 1,
+    "mic": 1,
+    "slot": "app0",
+    "ip": "192.168.4.1",
+    "heap": 59856,
+    "psram": 5713724
+  },
+  "armed": {
+    "ok": 1,
+    "starts_in_ms": 2000,
+    "frames": 240000
+  },
+  "after": {
+    "version": "0.1.1",
+    "name": "CoCoNac",
+    "release": 2026121619,
+    "device": "c878e48fcba4",
+    "model": "Spatial8k + Legacy FP32",
+    "pair": 1,
+    "pair_us": 228727,
+    "oled": 1,
+    "mic": 1,
+    "slot": "app0",
+    "ip": "192.168.4.1",
+    "heap": 59744,
+    "psram": 4747064
+  },
+  "recording": {
+    "phase": 3,
+    "valid": 1,
+    "first": 5140416,
+    "frames": 240000,
+    "errors": 0,
+    "overflows": 0
+  },
+  "esp": {
+    "frames": 240000,
+    "rms": 0.01610712267217031,
+    "below80": 0.9998509030786353,
+    "tone_fraction_max": [
+      0.023362435466303764,
+      0.013447864894724876,
+      0.021183050556590376
+    ]
+  },
+  "mac": {
+    "frames": 254805,
+    "rms": 0.04351640076216252,
+    "below80": 0.0006757682190224308,
+    "tone_fraction_max": [
+      0.8477467213324901,
+      0.8582430379906957,
+      0.7684917662806323
+    ]
+  }
+}

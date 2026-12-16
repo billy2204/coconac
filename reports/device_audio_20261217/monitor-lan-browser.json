@@ -1,0 +1,9 @@
+{
+  "live": {
+    "state": "Đang nghe trực tiếp",
+    "rms": "-35.5",
+    "board": "Spatial8k + Legacy FP32 · FW 0.1.1",
+    "stats": "25 gói · 0 lần ngắt · 0 tràn DMA · 0 lỗi đọc"
+  },
+  "replay_done": true
+}

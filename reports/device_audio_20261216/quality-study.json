@@ -1,0 +1,72 @@
+{
+  "scope": "Development recordings only, no held-out or maturity labels changed",
+  "files": 327,
+  "candidate_rule": "Refuse capture when >95% Welch power is below 80Hz. Diagnostic candidate, not deployed.",
+  "development_rejected": [
+    {
+      "source": "data/raw/CAL-003/3_condenser.wav",
+      "below80": 0.954199680527078,
+      "first_difference_ratio": 0.004062599264936357
+    },
+    {
+      "source": "data/raw/CAL-022/2_condenser.wav",
+      "below80": 0.9554509777968996,
+      "first_difference_ratio": 0.0003915583693599588
+    },
+    {
+      "source": "data/raw/CAL-068/3_condenser.wav",
+      "below80": 0.9887062366458892,
+      "first_difference_ratio": 0.0004893295820721434
+    },
+    {
+      "source": "data/raw/CAL-069/3_condenser.wav",
+      "below80": 0.9972512422901226,
+      "first_difference_ratio": 0.00034479987046615593
+    },
+    {
+      "source": "data/raw/CAL-073/2_condenser.wav",
+      "below80": 0.9860058955615842,
+      "first_difference_ratio": 0.009292593809509095
+    },
+    {
+      "source": "data/raw/CAL-075/2_condenser.wav",
+      "below80": 0.992161894267602,
+      "first_difference_ratio": 0.0018738286834794286
+    },
+    {
+      "source": "data/raw/CAL-075/3_condenser.wav",
+      "below80": 0.9645478060740936,
+      "first_difference_ratio": 0.0010110428971354152
+    },
+    {
+      "source": "data/raw/CAL-076/1_condenser.wav",
+      "below80": 0.9670828379638395,
+      "first_difference_ratio": 0.0002385108418167151
+    },
+    {
+      "source": "data/raw/CAL-076/3_condenser.wav",
+      "below80": 0.9665400206955937,
+      "first_difference_ratio": 0.00037903406945208887
+    }
+  ],
+  "first_difference_quantiles": [
+    0.0002385108418167151,
+    0.00041697888466512683,
+    0.0024006512602072197,
+    0.012275987742137411,
+    0.8341301810241551
+  ],
+  "below80_quantiles": [
+    0.04105983857902514,
+    0.3465766255722957,
+    0.8399205413364206,
+    0.9810859005861708,
+    0.9972512422901226
+  ],
+  "left": {
+    "first_difference_ratio": 0.0001299324679986692
+  },
+  "stimulus": {
+    "first_difference_ratio": 0.00014346263610731427
+  }
+}

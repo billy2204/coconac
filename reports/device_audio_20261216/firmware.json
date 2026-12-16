@@ -1,0 +1,14 @@
+{
+  "product": "CoCoNac",
+  "version": "0.1.1",
+  "build": 2026121613,
+  "chip": "ESP32-S3",
+  "app_bytes": 1711280,
+  "app_sha256": "ec217d883f14d47009fd7b10879b5d6696f165a5a9562fe0f20d5e65272a21f2",
+  "ota_bytes": 1711408,
+  "ota_sha256": "741711a13b4c07cbb051894914b9cd890a4acab5e966a5bfdcb0d709707ce6a9",
+  "deployment": "Mac -> Wi-Fi OTA -> verified board c878e48fcba4",
+  "maturity_weights_changed": false,
+  "audio_acoustic_test_passed": false,
+  "goal_complete": false
+}

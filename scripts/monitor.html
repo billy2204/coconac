@@ -1,0 +1,170 @@
+<!doctype html>
+<html lang="vi">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>CoCoNac · Nghe micro</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f5f5ed;color:#143d32;font:16px/1.45 system-ui,sans-serif}
+main{width:min(760px,92%);margin:5vh auto}header,.row,footer{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:12px}
+header{margin-bottom:34px;font-weight:750;letter-spacing:-.7px;font-size:23px}
+header span{font-size:12px;letter-spacing:1px;color:#47685c}
+h1{font-size:clamp(29px,5.5vw,44px);line-height:1.15;letter-spacing:-1.4px;margin:0 0 20px}
+button,input,select{font:inherit}button,select{border:1px solid #c5d1c9;border-radius:12px;padding:12px;background:white;color:inherit;max-width:100%}
+button{cursor:pointer;font-weight:700;background:#c9f185;color:#133d32;border:0;min-width:168px}button.on{background:#ffdfba}
+section{border-radius:24px;background:#103e33;padding:clamp(16px,4vw,32px);color:#f5f5ed;margin-bottom:16px}
+#state{color:#dbebdf;font-size:15px}#state.on{color:#c9f185}
+#rms{font-size:clamp(46px,10vw,76px);letter-spacing:-3px;font-weight:500;line-height:1.2}
+section small{color:#bbcec6}canvas{display:block;width:100%;height:148px;margin:12px 0}
+#peak,#rms,#gainLabel{font-variant-numeric:tabular-nums}
+aside{background:#fff;border:1px solid #dde0d8;border-radius:20px;padding:20px}
+label{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+input{accent-color:#216748;flex:1;min-width:100px}
+p,footer{font-size:14px;color:#47685c}footer{margin:18px 4px}
+#notice{color:#943c14}#notice:empty{display:none}
+@media(max-width:560px){main{margin:24px auto}header{margin-bottom:24px}button,#source{width:100%}label{width:100%}canvas{height:110px}}
+</style>
+<main>
+<header>CoCoNac<span>ESP32-S3 &nbsp; / &nbsp; 16 kHz MONO</span></header>
+<h1>Nghe micro</h1>
+<section>
+<div class="row"><span id="state" role="status">Chưa kết nối</span><small id="peak">Đỉnh &nbsp; — dBFS</small></div>
+<div><span id="rms">—</span> dBFS <small> · RMS gốc</small></div>
+<canvas aria-label="Dạng sóng đầu vào"></canvas>
+<div class="row">
+<select id="source" aria-label="Nguồn âm thanh"><option value="live">Trực tiếp · Wi-Fi</option></select>
+<button id="play">Nghe trực tiếp</button>
+</div>
+<label style="margin:12px 0"><input id="quiet" type="checkbox" style="flex:none;min-width:0">Giảm nhiễu khi thu · tạm tắt Wi-Fi trên ESP32</label>
+<button id="record" style="width:100%;margin-top:12px;background:#f5f5ed">Thu ESP32 15 giây rồi phát lại</button>
+<small>Loa im khi thu. Khi giảm nhiễu, board thu đủ 15 giây rồi tự nối lại Wi-Fi. Dừng trên Mac chỉ hủy nghe lại.</small>
+</section>
+<aside>
+<div class="row">
+<label>Âm nghe <input id="gain" type="range" min="0" max="60" step="3" value="0"><b id="gainLabel">0 dB</b></label>
+<label>Lọc trầm <select id="cut"><option value="80">80 Hz</option><option value="0">Tắt</option><option value="350">350 Hz</option></select></label>
+</div>
+<p>Âm thanh được đệm khoảng 2 giây. Lọc trầm bậc 4 giúp giảm tiếng ù. Nên đeo tai nghe và tăng âm từ từ để tránh hú. Bộ lọc và âm lượng chỉ tác động đến phần bạn nghe. Biểu đồ và số đo dùng tín hiệu gốc.</p>
+<div id="stats">Chưa nhận mẫu</div>
+<p id="notice" role="alert"></p>
+</aside>
+<footer><span id="board">WebSocket · localhost</span><span>Không lưu luồng trực tiếp</span></footer>
+</main>
+<script>
+const $=id=>document.getElementById(id), play=$('play'),source=$('source'),gain=$('gain'),cut=$('cut');
+const canvas=document.querySelector('canvas'), pen=canvas.getContext('2d');
+const db=x=>x>0?(20*Math.log10(x)).toFixed(1):'−∞';
+let active=null, energy=0, peak=0;
+function draw(samples){
+ const scale=window.devicePixelRatio||1,w=canvas.width=canvas.clientWidth*scale,h=canvas.height=canvas.clientHeight*scale;
+ pen.strokeStyle='#2c594e';pen.lineWidth=scale;pen.beginPath();
+ for(let y=0;y<=4;y++){pen.moveTo(0,y*h/4);pen.lineTo(w,y*h/4)}
+ for(let x=0;x<=12;x++){pen.moveTo(w*x/12,0);pen.lineTo(w*x/12,h)}
+ pen.stroke();pen.beginPath();pen.lineWidth=1.7*scale;pen.strokeStyle='#c9f185';
+ for(let i=0;i<samples.length;i++)pen.lineTo(i*w/(samples.length-1),h*(.5-.49*samples[i]));
+ pen.stroke();
+}
+draw([0,0]);
+fetch('/clips').then(r=>r.json()).then(clips=>clips.reverse().forEach(id=>{
+ const t=id.split('-')[1]||'';const label=id.endsWith('-QUIET')?'Âm thử · 440 / 1000 / 2200 Hz · +35 dB':'Bản thu · '+t.slice(0,2)+':'+t.slice(2,4)+':'+t.slice(4);source.add(new Option(label,id));
+})).catch(()=>{});
+function controls(){
+ $('gainLabel').textContent=(+gain.value?'+'+gain.value:'0')+' dB';
+ if(!active)return;
+ const {ctx,vol,filters}=active;
+ vol.gain.setTargetAtTime(10**(+gain.value/20),ctx.currentTime,.02);
+ filters.forEach(filter=>filter.frequency.setTargetAtTime(+cut.value,ctx.currentTime,.01));
+}
+gain.oninput=cut.onchange=controls;
+function idle(){play.textContent=source.value==='live'?'Nghe trực tiếp':'Phát bản thu'}
+source.onchange=()=>{idle();$('notice').textContent='';$('state').textContent='Chưa phát';$('stats').textContent='Chưa nhận mẫu';$('peak').textContent='Đỉnh — dBFS';$('rms').textContent='—';$('board').textContent='WebSocket · localhost';draw([0,0])};
+function stop(state='Đã dừng'){
+ const s=active;if(!s)return;
+ active=null;s.ws?.close();s.ctx.close().catch(()=>{});
+ source.disabled=false;$('quiet').disabled=false;$('record').disabled=false;idle();play.className='';$('state').className='';$('state').textContent=state;
+}
+async function start(recording=false){
+ if(active){stop();return}
+ if(recording)source.value='live';
+ source.onchange();energy=peak=0;
+ const quiet=recording && $('quiet').checked;
+ const ctx=new (window.AudioContext||window.webkitAudioContext)();
+ const s=active={ctx,filter:ctx.createBiquadFilter(),vol:ctx.createGain(),next:0,late:0,skipped:0};
+ if(recording){
+  s.recorded=ctx.createBuffer(1,15*16000,16000);
+  s.frames=0;
+ }
+ // Fourth-order Butterworth. Web Audio highpass Q is in dB, not linear Q.
+ s.filters=[s.filter,ctx.createBiquadFilter()];
+ s.filters.forEach((filter,i)=>{
+  filter.type='highpass';filter.frequency.value=+cut.value;
+  filter.Q.value=20*Math.log10(i?1.3065629649:.5411961001);
+ });
+ const limiter=ctx.createDynamicsCompressor();
+ limiter.threshold.value=-10;limiter.knee.value=3;limiter.ratio.value=20;limiter.attack.value=.002;
+ s.filter.connect(s.filters[1]).connect(s.vol).connect(limiter).connect(ctx.destination);controls();
+ source.disabled=true;$('quiet').disabled=true;$('record').disabled=true;play.textContent=recording?'Hủy thu':'Dừng nghe';play.className='on';$('state').textContent='Đang kết nối…';
+ await ctx.resume();if(active!==s)return;
+ const ws=s.ws=new WebSocket('ws://'+location.host+'/ws?source='+encodeURIComponent(quiet?'quiet':source.value));
+ ws.binaryType='arraybuffer';
+ ws.onmessage=e=>{
+  if(active!==s || s.done)return;
+  if(typeof e.data==='string'){
+   const d=JSON.parse(e.data);
+   if(d.phase){
+    $('state').textContent=d.phase==='armed'?'Chuẩn bị nói sau 2 giây':d.phase==='recording'?'Đang thu ESP32 · còn '+d.seconds+' giây':'Đang nhận bản thu từ ESP32…';
+    return;
+   }
+   if(d.error){$('notice').textContent=d.error;stop('Chưa kết nối');return}
+   if(d.done){s.done=true;setTimeout(()=>{if(active===s)stop('Đã phát xong')},Math.max(0,s.next-ctx.currentTime)*1000+100);return}
+   if(recording && d.blocks){
+    if(!s.initial)s.initial=d;
+    if(d.gaps || d.errors!==s.initial.errors || d.overflows!==s.initial.overflows){
+     $('notice').textContent='Bản thu bị ngắt. Hãy thu lại khi Wi-Fi ổn định.';
+     stop('Đã hủy thu');return;
+    }
+   }
+   if(d.blocks){$('stats').textContent=d.blocks+' gói · '+d.gaps+' lần ngắt · '+d.overflows+' tràn DMA · '+d.errors+' lỗi đọc'+(s.late||s.skipped?' · '+s.late+' lần nạp lại đệm · '+s.skipped+' gói bỏ phát':'');return}
+   $('state').textContent=recording?'Chuẩn bị thu…':d.replay?'Đang phát bản thu':'Đang nghe trực tiếp';$('state').className='on';
+   $('board').textContent=d.replay?'Bản thu cục bộ · 16 bit':d.model+' · FW '+(d.version||d.release);
+   if(d.replay)$('stats').textContent='Bản đã lưu trên Mac';
+   return;
+  }
+  const input=new Int32Array(e.data),buf=ctx.createBuffer(1,input.length,16000),out=buf.getChannelData(0);
+  let sum=0,max=0;
+  for(let i=0;i<input.length;i++){const v=out[i]=input[i]/8388608;sum+=v*v;max=Math.max(max,Math.abs(v))}
+  energy=.8*energy+.2*sum/input.length;peak=Math.max(.97*peak,max);
+  $('rms').textContent=db(Math.sqrt(energy));$('peak').textContent='Đỉnh '+db(peak)+' dBFS'+(peak>=.999?' · Quá mức':'');
+  draw(out);
+  const node=ctx.createBufferSource();
+  if(recording){
+   s.recorded.getChannelData(0).set(out,s.frames);
+   s.frames+=out.length;
+   if(!quiet)$('state').textContent='Đang thu ESP32 · còn '+Math.ceil(15-s.frames/16000)+' giây';
+   if(s.frames<s.recorded.length)return;
+   s.done=true;ws.close();
+   $('state').textContent='Đang phát lại · mic ESP32';
+   if(quiet){
+    $('stats').textContent='Đã nhận đủ 15 giây · Wi-Fi đã nối lại. Nếu âm nhỏ, tăng dần Âm nghe.';
+    // Attenuate the filter transient at the start of a buffered recording.
+    s.vol.gain.cancelScheduledValues(ctx.currentTime);
+    s.vol.gain.setValueAtTime(0,ctx.currentTime);
+    s.vol.gain.linearRampToValueAtTime(10**(+gain.value/20),ctx.currentTime+.15);
+   }
+   play.textContent='Dừng phát';
+   node.buffer=s.recorded;node.connect(s.filter);
+   node.onended=()=>{if(active===s)stop('Đã phát xong')};
+   node.start();return;
+  }
+  node.buffer=buf;node.connect(s.filter);
+  if(s.next && s.next<ctx.currentTime+.01)s.late++;
+  if(s.next<ctx.currentTime+.01)s.next=ctx.currentTime+2;
+  if(s.next>ctx.currentTime+3){s.skipped++;return;}
+  node.start(s.next);s.next+=buf.duration;
+ };
+ ws.onclose=()=>{if(active===s&&!s.done)stop('Mất kết nối')};
+}
+const run=recording=>start(recording).catch(()=>{stop();$('notice').textContent='Không mở được âm thanh trên trình duyệt.'});
+play.onclick=()=>run(false);
+$('record').onclick=()=>run(true);
+window.addEventListener('pagehide',()=>stop());
+</script></html>

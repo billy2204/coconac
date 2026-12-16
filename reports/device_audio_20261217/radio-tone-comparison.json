@@ -1,0 +1,132 @@
+[
+  {
+    "mode": "radio_standard",
+    "tones": [
+      {
+        "hz": 440,
+        "center": 4.0,
+        "peak_hz": 439.0,
+        "over_neighbors_db": -3.9590491298285615,
+        "over_pre_stimulus_db": 0.45526497412357764
+      },
+      {
+        "hz": 1000,
+        "center": 7.0,
+        "peak_hz": 999.0,
+        "over_neighbors_db": -0.43027013789180457,
+        "over_pre_stimulus_db": -1.0185345048867598
+      },
+      {
+        "hz": 2200,
+        "center": 10.0,
+        "peak_hz": 2200.0,
+        "over_neighbors_db": 9.882277548024149,
+        "over_pre_stimulus_db": 10.33335344906087
+      }
+    ]
+  },
+  {
+    "mode": "wifi_2dBm",
+    "tones": [
+      {
+        "hz": 440,
+        "center": 4.0,
+        "peak_hz": 439.0,
+        "over_neighbors_db": -0.9038185894841537,
+        "over_pre_stimulus_db": -22.3882460728378
+      },
+      {
+        "hz": 1000,
+        "center": 7.0,
+        "peak_hz": 1005.0,
+        "over_neighbors_db": 0.7709036833257288,
+        "over_pre_stimulus_db": -11.869559221070492
+      },
+      {
+        "hz": 2200,
+        "center": 10.0,
+        "peak_hz": 2203.0,
+        "over_neighbors_db": 0.8556958042491019,
+        "over_pre_stimulus_db": -1.3764491639324032
+      }
+    ]
+  },
+  {
+    "mode": "radio_restored",
+    "tones": [
+      {
+        "hz": 440,
+        "center": 4.0,
+        "peak_hz": 439.0,
+        "over_neighbors_db": -2.1827517217420302,
+        "over_pre_stimulus_db": 0.48502558070201063
+      },
+      {
+        "hz": 1000,
+        "center": 7.0,
+        "peak_hz": 998.0,
+        "over_neighbors_db": -1.4998721449600834,
+        "over_pre_stimulus_db": 0.9799552429742722
+      },
+      {
+        "hz": 2200,
+        "center": 10.0,
+        "peak_hz": 2200.0,
+        "over_neighbors_db": 10.79574032871584,
+        "over_pre_stimulus_db": 9.548835332369377
+      }
+    ]
+  },
+  {
+    "mode": "wifi_2dBm_ble_paused",
+    "tones": [
+      {
+        "hz": 440,
+        "center": 4.0,
+        "peak_hz": 433.0,
+        "over_neighbors_db": -3.0176866812223273,
+        "over_pre_stimulus_db": -25.600990676246134
+      },
+      {
+        "hz": 1000,
+        "center": 7.0,
+        "peak_hz": 1005.0,
+        "over_neighbors_db": -2.2878973636696007,
+        "over_pre_stimulus_db": -11.605620705207842
+      },
+      {
+        "hz": 2200,
+        "center": 10.0,
+        "peak_hz": 2207.0,
+        "over_neighbors_db": 2.731531181862808,
+        "over_pre_stimulus_db": 1.9780379760212696
+      }
+    ]
+  },
+  {
+    "mode": "radios_paused",
+    "tones": [
+      {
+        "hz": 440,
+        "center": 5.0,
+        "peak_hz": 440.0,
+        "over_neighbors_db": 3.944151912901633,
+        "over_pre_stimulus_db": 4.647943764280257
+      },
+      {
+        "hz": 1000,
+        "center": 8.0,
+        "peak_hz": 1000.0,
+        "over_neighbors_db": 7.351108088353979,
+        "over_pre_stimulus_db": 8.511447999351628
+      },
+      {
+        "hz": 2200,
+        "center": 11.0,
+        "peak_hz": 2200.0,
+        "over_neighbors_db": 12.621161895721713,
+        "over_pre_stimulus_db": 13.365435522366075
+      }
+    ]
+  }
+]

@@ -1,0 +1,125 @@
+{
+  "sessions": [
+    {
+      "info": {
+        "version": "0.1.1",
+        "name": "CoCoNac",
+        "release": 2026121702,
+        "device": "c878e48fcba4",
+        "model": "Spatial8k + Legacy FP32",
+        "pair": 1,
+        "pair_us": 228560,
+        "oled": 1,
+        "mic": 1,
+        "slot": "app0",
+        "ip": "[LAN IP]",
+        "heap": 57428,
+        "psram": 5716540
+      },
+      "gaps": 0,
+      "errors": 0,
+      "overflows": 0,
+      "frames": 960000,
+      "wall_s": 59.97945779099973
+    },
+    {
+      "info": {
+        "version": "0.1.1",
+        "name": "CoCoNac",
+        "release": 2026121702,
+        "device": "c878e48fcba4",
+        "model": "Spatial8k + Legacy FP32",
+        "pair": 1,
+        "pair_us": 228560,
+        "oled": 1,
+        "mic": 1,
+        "slot": "app0",
+        "ip": "[LAN IP]",
+        "heap": 57192,
+        "psram": 5716540
+      },
+      "gaps": 0,
+      "errors": 0,
+      "overflows": 0,
+      "frames": 960000,
+      "wall_s": 59.99232258399934
+    },
+    {
+      "info": {
+        "version": "0.1.1",
+        "name": "CoCoNac",
+        "release": 2026121702,
+        "device": "c878e48fcba4",
+        "model": "Spatial8k + Legacy FP32",
+        "pair": 1,
+        "pair_us": 228560,
+        "oled": 1,
+        "mic": 1,
+        "slot": "app0",
+        "ip": "[LAN IP]",
+        "heap": 56680,
+        "psram": 5716540
+      },
+      "gaps": 0,
+      "errors": 0,
+      "overflows": 0,
+      "frames": 960000,
+      "wall_s": 59.91886620799778
+    }
+  ],
+  "parity": [
+    {
+      "index": 0,
+      "wall_us": 236032,
+      "spatial_error": 3.571707458682738e-07,
+      "legacy_error": 5.9150939923924284e-08
+    },
+    {
+      "index": 1,
+      "wall_us": 235178,
+      "spatial_error": 1.1204615402160556e-08,
+      "legacy_error": 1.1895562745944943e-07
+    },
+    {
+      "index": 2,
+      "wall_us": 235643,
+      "spatial_error": 7.442087554543342e-08,
+      "legacy_error": 5.953988646556496e-08
+    },
+    {
+      "index": 3,
+      "wall_us": 236545,
+      "spatial_error": 2.386159058120896e-07,
+      "legacy_error": 1.7833270260503298e-07
+    },
+    {
+      "index": 4,
+      "wall_us": 235586,
+      "spatial_error": 2.231348876502448e-08,
+      "legacy_error": 7.914638376106675e-09
+    },
+    {
+      "index": 5,
+      "wall_us": 235528,
+      "spatial_error": 1.192151793949492e-07,
+      "legacy_error": 1.1967358393150107e-07
+    },
+    {
+      "index": 6,
+      "wall_us": 235511,
+      "spatial_error": 3.581962643162129e-10,
+      "legacy_error": 1.4857387160838176e-08
+    }
+  ],
+  "after": {
+    "version": "0.1.1",
+    "name": "CoCoNac",
+    "release": 2026121702,
+    "pair": 1,
+    "oled": 1,
+    "mic": 1,
+    "s3": "c878e48fcba4",
+    "ip": "[LAN IP]",
+    "slot": "app0"
+  }
+}

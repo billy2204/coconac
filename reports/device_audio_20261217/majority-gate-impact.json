@@ -1,0 +1,80 @@
+{
+  "captures": 327,
+  "rejected_captures": [
+    {
+      "kind": "development",
+      "name": "data/raw/CAL-022/2_condenser.wav",
+      "candidates": 0,
+      "passed_spectrum": 0,
+      "overflow": false,
+      "low_frequency_rejected": 2,
+      "bad_samples": 1
+    },
+    {
+      "kind": "development",
+      "name": "data/raw/CAL-036/3_condenser.wav",
+      "candidates": 0,
+      "passed_spectrum": 0,
+      "overflow": false,
+      "low_frequency_rejected": 3,
+      "bad_samples": 0
+    },
+    {
+      "kind": "development",
+      "name": "data/raw/CAL-068/3_condenser.wav",
+      "candidates": 0,
+      "passed_spectrum": 0,
+      "overflow": false,
+      "low_frequency_rejected": 3,
+      "bad_samples": 0
+    },
+    {
+      "kind": "development",
+      "name": "data/raw/CAL-069/3_condenser.wav",
+      "candidates": 0,
+      "passed_spectrum": 0,
+      "overflow": false,
+      "low_frequency_rejected": 3,
+      "bad_samples": 0
+    },
+    {
+      "kind": "development",
+      "name": "data/raw/CAL-075/2_condenser.wav",
+      "candidates": 0,
+      "passed_spectrum": 0,
+      "overflow": false,
+      "low_frequency_rejected": 1,
+      "bad_samples": 0
+    },
+    {
+      "kind": "development",
+      "name": "data/raw/CAL-075/3_condenser.wav",
+      "candidates": 1,
+      "passed_spectrum": 1,
+      "overflow": false,
+      "low_frequency_rejected": 2,
+      "bad_samples": 0
+    },
+    {
+      "kind": "development",
+      "name": "data/raw/CAL-076/1_condenser.wav",
+      "candidates": 0,
+      "passed_spectrum": 0,
+      "overflow": false,
+      "low_frequency_rejected": 2,
+      "bad_samples": 1
+    },
+    {
+      "kind": "development",
+      "name": "data/raw/CAL-076/3_condenser.wav",
+      "candidates": 0,
+      "passed_spectrum": 0,
+      "overflow": false,
+      "low_frequency_rejected": 2,
+      "bad_samples": 1
+    }
+  ],
+  "event_retention_before_majority": 856,
+  "event_retention_after_majority": 855,
+  "baseline_events": 877
+}

@@ -1,0 +1,10 @@
+{
+  "created_utc": "2026-12-16T18:01:02.730224+00:00",
+  "fixed_threshold": 0.0009868792685368858,
+  "basis": "First-difference energy ratio at 80 Hz, matching the existing highpass lower bound. Frozen before prospective capture.",
+  "selection_data": "Prior 10 background slices and 327 development recordings already inspected.",
+  "prospective_file": "soak.npy",
+  "prospective_scope": "Same device, later unattended recording with no requested taps. No independent fruit/maturity ground truth.",
+  "maturity_weights_changed": false,
+  "deployed": false
+}

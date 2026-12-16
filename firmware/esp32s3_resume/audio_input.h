@@ -8,16 +8,16 @@ class I2SInput {
  public:
   static constexpr unsigned kRate=16000,kCapacity=30*kRate,kWarmup=8000;
   struct Stats {bool active;uint64_t samples;unsigned retained;uint32_t blocks,read_errors,dma_events,dma_bytes,dma_overflows,warmup_left,zero_samples,clipped;float rms,dc,peak;unsigned task_stack_free;};
-  bool start(){
+  bool start(bool right=false,bool swapped=false,bool inverted=false,unsigned rate=kRate){
    if(active_)return true;
    if(!ringData_)ringData_=(int32_t*)heap_caps_malloc(kCapacity*sizeof(int32_t),MALLOC_CAP_SPIRAM|MALLOC_CAP_8BIT);
    if(!ringData_)return false;
    ring_.reset(ringData_,kCapacity);blocks_=errors_=zero_=clipped_=0;dmaEvents_=dmaBytes_=dmaOverflows_=0;warmup_=kWarmup;rms_=dc_=peak_=0;
-   i2s_.setPins(42,40,-1,41,-1);i2s_.setTimeout(50);
-   if(!i2s_.begin(I2S_MODE_STD,kRate,I2S_DATA_BIT_WIDTH_32BIT,I2S_SLOT_MODE_MONO,I2S_STD_SLOT_LEFT,I2S_ROLE_MASTER))return false;
+   i2s_.setPins(swapped?40:42,swapped?42:40,-1,41,-1);i2s_.setTimeout(50);i2s_.setInverted(inverted,false,false);
+   if(!i2s_.begin(I2S_MODE_STD,rate,I2S_DATA_BIT_WIDTH_32BIT,I2S_SLOT_MODE_MONO,right?I2S_STD_SLOT_RIGHT:I2S_STD_SLOT_LEFT,I2S_ROLE_MASTER))return false;
    auto handle=i2s_.rxChan();i2s_event_callbacks_t cb{};cb.on_recv=onDma;cb.on_recv_q_ovf=onOverflow;
    if(i2s_channel_disable(handle)!=ESP_OK||i2s_channel_register_event_callback(handle,&cb,this)!=ESP_OK||i2s_channel_enable(handle)!=ESP_OK){i2s_.end();return false;}
-   active_=true;
+   rate_=rate;active_=true;
    TaskHandle_t created=nullptr;if(xTaskCreatePinnedToCore(task,"coco-i2s-rx",4096,this,4,&created,0)!=pdPASS){active_=false;i2s_.end();return false;}task_=created;return true;
   }
   bool stop(){
@@ -25,6 +25,7 @@ class I2SInput {
    if(task_)return false;return i2s_.end();
   }
   bool active()const{return active_;}
+  unsigned sampleRate()const{return rate_;}
   Stats stats(){
    portENTER_CRITICAL(&mux_);Stats s{active_,ring_.total(),ring_.retained(),blocks_,errors_,dmaEvents_,dmaBytes_,dmaOverflows_,warmup_,zero_,clipped_,rms_,dc_,peak_,task_?unsigned(uxTaskGetStackHighWaterMark(task_)):0};portEXIT_CRITICAL(&mux_);return s;
   }
@@ -52,6 +53,7 @@ class I2SInput {
    }
    task_=nullptr;vTaskDelete(nullptr);
   }
+  unsigned rate_=kRate;
   I2SClass i2s_;PcmRing ring_;int32_t* ringData_=nullptr;TaskHandle_t volatile task_=nullptr;portMUX_TYPE mux_=portMUX_INITIALIZER_UNLOCKED;
   volatile bool active_=false;volatile uint32_t dmaEvents_=0,dmaBytes_=0,dmaOverflows_=0;
   uint32_t blocks_=0,errors_=0,warmup_=kWarmup,zero_=0,clipped_=0;float rms_=0,dc_=0,peak_=0;

@@ -8,6 +8,7 @@ constexpr unsigned kSpacingMs = 320;
 constexpr unsigned kCapacity = 7;
 
 struct Detection {
+  unsigned low_frequency = 0;
   unsigned count = 0, clipped = 0, dropout = 0, weak = 0, incomplete = 0;
   unsigned onset[kCapacity] = {};
   float noise = 0;
@@ -19,6 +20,22 @@ inline float median(const float* x, unsigned n, float* tmp) {
   std::copy(x, x+n, tmp);
   std::nth_element(tmp, tmp+n/2, tmp+n);
   return tmp[n/2];
+}
+
+// Raw first-difference energy must exceed this fraction of raw window power.
+// 4*sin(pi*80/16000)^2, fixed before the prospective background recording.
+// This rejects slowly changing/DC-dominated windows before peak normalization.
+constexpr float kMinRawVariation=0.0009868792685368858f;
+inline bool supportedBand(const int32_t* pcm,unsigned n) {
+  if(!pcm || n<2)return false;
+  float power=0,changes=0,previous=0;
+  for(unsigned i=0;i<n;++i){
+    const float value=coco_audio::normalized(pcm[i]);
+    power+=value*value;
+    if(i){const float difference=value-previous;changes+=difference*difference;}
+    previous=value;
+  }
+  return power>1e-12f && changes>=kMinRawVariation*power;
 }
 
 // Caller supplies PSRAM storage for n filtered samples and two n/16 work arrays.
@@ -78,6 +95,7 @@ inline Detection detect(const int32_t* pcm, unsigned n, float* y, float* rms, fl
     }
     if (clipped) { ++out.clipped; continue; }
     if (longest>=32) { ++out.dropout; continue; }
+    if (!supportedBand(pcm+q*16-160,3200)) { ++out.low_frequency; continue; }
     if (out.count==kCapacity) { out.overflow=true; break; }
     out.onset[out.count++]=q*16;
   }

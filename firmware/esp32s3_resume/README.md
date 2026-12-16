@@ -6,8 +6,7 @@ See [current firmware](../../reports/robust_s3/REPORT.md) and Safari update inst
 Experimental serial replay firmware for ESP32-S3 QFN56 rev0.2, 16MiB flash,
 8MiB OPI PSRAM and 240MHz. INMP441 input is implemented in `audio_input.h`;
 see `I2S_INPUT.md` for GPIO42/40/41, DMA ownership and actual signal measurements.
-BLE delivery is not tested here.
-Existing firmware, web and UUIDs remain in their original directories.
+See [nRF Connect and Wi-Fi microphone](NRF_MONITOR.md) for the 0.1.1 build, private key setup and checks. BLE exposes device information, battery notifications and Nordic UART status queries.
 
 The detector is **causal-multi-event-v3**, rather than the former approximate
 zero-phase filter: PCM16 /32768 -> two causal float32 SOS -> sequential RMS80,
@@ -29,8 +28,8 @@ its flash occupancy is only the packed model size. A production build can omit
 the raw copy after the flash/PSRAM/internal measurements are complete.
 
 Raw/filter buffers and the immutable seven-window feature cache use PSRAM.
-Aligned FFT buffers use internal memory. Spatial8k reserves 96 KiB of internal RAM by default. The original frequency
-ensemble has a separate 64 KiB internal arena. Both report actual use. `MEM 0/1/2 0/1` selects weights flash/PSRAM/internal and arena
+Aligned FFT buffers use internal memory. Spatial8k reserves 96 KiB in PSRAM so the radio stacks can use internal RAM. The original frequency
+ensemble has a separate 64 KiB PSRAM arena. Both report actual use. `MEM 0/1/2 0/1` selects weights flash/PSRAM/internal and arena
 internal/PSRAM. Allocation failures emit an error; no class is emitted.
 
 ## Commands

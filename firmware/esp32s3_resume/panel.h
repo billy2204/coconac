@@ -1,0 +1,259 @@
+#pragma once
+#include <Wire.h>
+#include <Adafruit_GFX.h>
+#include <Adafruit_SSD1306.h>
+#include "coco_vn_font.h"
+
+constexpr int g_num_classes=3;
+// 0.91" 128x32 I2C OLED (SSD1306) on conflict-free ESP32-S3 pins SDA=GPIO8, SCL=GPIO9
+#define COCO_OLED_SDA 8
+#define COCO_OLED_SCL 9
+#define COCO_OLED_W 128
+#define COCO_OLED_H 32
+
+// 3V Buzzer on conflict-free GPIO 10 (set COCO_BUZZER_PASSIVE to 0 if using an Active 3V buzzer)
+#define COCO_BUZZER_PIN 10
+#define COCO_BUZZER_PASSIVE 1
+
+// 2S 18650 Battery Voltage Monitor on ADC1_CH2 (GPIO 3, Wi-Fi/BLE conflict-free)
+// Voltage divider: BAT(+) --[R1=220kΩ]--+--[R2=100kΩ]-- GND, tap to GPIO 3 (8.4V -> 2.625V)
+#define COCO_BATT_PIN 3
+#include "battery_reading.h"
+
+static uint16_t g_batt_mv = 0;
+static uint8_t g_batt_pct = 0;
+static bool g_batt_present = false;
+static uint32_t g_last_batt_ms = 0;
+
+static void init_battery_adc() {
+  analogReadResolution(12);
+  analogSetPinAttenuation(COCO_BATT_PIN, ADC_11db);
+}
+
+static coco_battery::Batch g_batch{};
+static void read_battery_status() {
+  uint16_t samples[coco_battery::kCount];
+  (void)analogReadMilliVolts(COCO_BATT_PIN);
+  for(auto& sample:samples) {
+    delayMicroseconds(120);
+    sample=analogReadMilliVolts(COCO_BATT_PIN);
+  }
+  g_batch=coco_battery::measure(samples);
+  const auto r=coco_battery::estimate(g_batch,{g_batt_mv,g_batt_pct,g_batt_present},ESP.getEfuseMac());
+  g_batt_present=r.present;
+  g_batt_mv=r.mv;
+  g_batt_pct=r.percent;
+}
+
+static void buzzer_tone(uint16_t freq_hz, uint16_t duration_ms) {
+#if COCO_BUZZER_PASSIVE
+  tone(COCO_BUZZER_PIN, freq_hz, duration_ms);
+  delay(duration_ms + 15);
+  noTone(COCO_BUZZER_PIN);
+#else
+  (void)freq_hz;
+  digitalWrite(COCO_BUZZER_PIN, HIGH);
+  delay(duration_ms);
+  digitalWrite(COCO_BUZZER_PIN, LOW);
+  delay(15);
+#endif
+}
+
+static void init_buzzer() {
+  pinMode(COCO_BUZZER_PIN, OUTPUT);
+  digitalWrite(COCO_BUZZER_PIN, LOW);
+}
+
+static void buzzer_beep_boot() {
+  buzzer_tone(2400, 60);
+}
+
+static void buzzer_beep_result(uint8_t cls, int conf_pct) {
+  if (conf_pct < 60) {
+    buzzer_tone(800, 60);
+    delay(40);
+    buzzer_tone(800, 60);
+    return;
+  }
+  if (g_num_classes == 2) {
+    if (cls == 1) {
+      buzzer_tone(1200, 180);
+    } else {
+      buzzer_tone(2400, 80);
+    }
+    return;
+  }
+  switch (cls) {
+    case 0:  // Dừa non: 1 tiếng bíp cao
+      buzzer_tone(2600, 90);
+      break;
+    case 1:  // Dừa vừa: 2 tiếng bíp vui
+      buzzer_tone(2000, 70);
+      delay(35);
+      buzzer_tone(2800, 110);
+      break;
+    case 2:  // Dừa già: 1 tiếng bíp trầm dài
+      buzzer_tone(1200, 200);
+      break;
+    default:
+      buzzer_tone(1000, 80);
+      break;
+  }
+}
+static Adafruit_SSD1306 g_oled(COCO_OLED_W, COCO_OLED_H, &Wire, -1);
+static bool g_oled_ready = false;
+static uint8_t g_oled_addr = 0x3C;
+
+// Display language mode: 0 = Bilingual (VI/EN), 1 = Vietnamese, 2 = English
+enum CocoLangMode : uint8_t {
+  COCO_LANG_BI = 0,
+  COCO_LANG_VI = 1,
+  COCO_LANG_EN = 2,
+};
+static uint8_t g_lang_mode = COCO_LANG_BI;
+
+// Remember last inference result so language switches redraw immediately on OLED
+static bool g_has_last_result = false;
+static char g_last_src[8] = "BNC";
+static uint8_t g_last_pred = 0;
+static float g_last_probs[3] = {};
+static float g_last_total_ms = 0.0f;
+
+
+static const char* coco_hero_text(uint8_t cls) {
+  if (g_num_classes == 2) {
+    if (g_lang_mode == COCO_LANG_EN) return (cls == 1) ? "OLD" : "YOUNG";
+    return (cls == 1) ? "DỪA GIÀ" : "CHƯA GIÀ";
+  }
+  if (g_lang_mode == COCO_LANG_EN) {
+    switch (cls) {
+      case 0: return "YOUNG";
+      case 1: return "MATURE";
+      case 2: return "OLD";
+      default: return "RETRY";
+    }
+  }
+  switch (cls) {
+    case 0: return "DỪA NON";
+    case 1: return "DỪA VỪA";
+    case 2: return "DỪA GIÀ";
+    default: return "GÕ LẠI";
+  }
+}
+
+static const char* coco_sub_text(uint8_t cls) {
+  if (g_num_classes == 2) {
+    if (g_lang_mode == COCO_LANG_VI) return (cls == 1) ? "Cơm cứng" : "Non / Vừa";
+    return (cls == 1) ? "Overmature" : "Immature";
+  }
+  if (g_lang_mode == COCO_LANG_VI) {
+    switch (cls) {
+      case 0: return "Nhiều nước";
+      case 1: return "Cơm dày";
+      case 2: return "Cơm cứng";
+      default: return "Gõ lại";
+    }
+  }
+  switch (cls) {
+    case 0: return "Premature";
+    case 1: return "Mature";
+    case 2: return "Overmature";
+    default: return "Tap again";
+  }
+}
+
+static void init_oled() {
+  Wire.begin(COCO_OLED_SDA, COCO_OLED_SCL, 400000);
+  delay(80);
+  uint8_t addrs[2] = {0x3C, 0x3D};
+  for (uint8_t a : addrs) {
+    Wire.beginTransmission(a);
+    if (Wire.endTransmission() == 0) {
+      g_oled_addr = a;
+      if (g_oled.begin(SSD1306_SWITCHCAPVCC, a, true, false)) {
+        g_oled_ready = true;
+        break;
+      }
+    }
+  }
+  if (!g_oled_ready) return;
+  g_oled.clearDisplay();
+  coco_vn::draw_text(g_oled, 22, 3, "CoCoNắc", 2, SSD1306_WHITE);
+  coco_vn::draw_text(g_oled, 14, 23, "Khởi động / Boot", 1, SSD1306_WHITE);
+  g_oled.display();
+}
+
+static void oled_draw_battery_icon(int x, int y) {
+  if (!g_batt_present) return;
+  // Minimalist 14x7 battery icon + 2x3 positive cap
+  g_oled.drawRect(x, y, 13, 7, SSD1306_WHITE);
+  g_oled.fillRect(x + 13, y + 2, 2, 3, SSD1306_WHITE);
+  int fill_w = (static_cast<int>(g_batt_pct) * 9 + 50) / 100;
+  if (fill_w > 0) {
+    g_oled.fillRect(x + 2, y + 2, constrain(fill_w, 1, 9), 3, SSD1306_WHITE);
+  }
+}
+
+static void oled_show_boot_status() {
+  if (!g_oled_ready) return;
+  g_oled.clearDisplay();
+  coco_vn::draw_text(g_oled, 16, 3, "CoCoNắc", 2, SSD1306_WHITE);
+  oled_draw_battery_icon(112, 2);
+  if (g_batt_present && g_batt_pct <= 15) {
+    coco_vn::draw_text(g_oled, 18, 23, g_lang_mode == COCO_LANG_EN ? "Low battery!" : "Pin yếu / Low", 1, SSD1306_WHITE);
+  } else if (g_lang_mode == COCO_LANG_VI) {
+    coco_vn::draw_text(g_oled, 16, 23, "Sẵn sàng đo dừa", 1, SSD1306_WHITE);
+  } else if (g_lang_mode == COCO_LANG_EN) {
+    coco_vn::draw_text(g_oled, 28, 23, "Ready to tap", 1, SSD1306_WHITE);
+  } else {
+    coco_vn::draw_text(g_oled, 16, 23, "Sẵn sàng / Ready", 1, SSD1306_WHITE);
+  }
+  g_oled.display();
+}
+
+static void oled_show_result(
+    const char* src_tag,
+    uint8_t pred_class,
+    const float* probs,
+    float dsp_ms,
+    float inf_ms) {
+  g_has_last_result = true;
+  if (src_tag != g_last_src) strncpy(g_last_src, src_tag, sizeof(g_last_src) - 1);
+  g_last_src[sizeof(g_last_src) - 1] = '\0';
+  g_last_pred = pred_class;
+  for (int i = 0; i < 3; ++i) g_last_probs[i] = probs[i];
+  g_last_total_ms = dsp_ms + inf_ms;
+
+  if (!g_oled_ready) return;
+  int conf_pct = static_cast<int>(lrintf(probs[pred_class] * 100.0f));
+
+  g_oled.clearDisplay();
+  g_oled.setTextWrap(false);
+
+  if (conf_pct < 60) {
+    coco_vn::draw_text(g_oled, 0, 3, g_lang_mode == COCO_LANG_EN ? "TAP AGAIN" : "GÕ LẠI", 2, SSD1306_WHITE);
+    coco_vn::draw_text(g_oled, 0, 23, g_lang_mode == COCO_LANG_VI ? "Chưa rõ tiếng gõ" : "Tap again", 1, SSD1306_WHITE);
+  } else {
+    // Main result: big & clear with Vietnamese diacritics (top margin 3px for accents)
+    coco_vn::draw_text(g_oled, 0, 3, coco_hero_text(pred_class), 2, SSD1306_WHITE);
+
+    // Confidence % on top right
+    g_oled.setTextSize(1);
+    g_oled.setTextColor(SSD1306_WHITE);
+    g_oled.setCursor(98, 7);
+    g_oled.printf("%3d%%", conf_pct);
+
+    // Subtle divider
+    g_oled.drawFastHLine(0, 20, 128, SSD1306_WHITE);
+
+    // Bottom line: bilingual subtitle
+    coco_vn::draw_text(g_oled, 0, 23, coco_sub_text(pred_class), 1, SSD1306_WHITE);
+  }
+  g_oled.display();
+}
+
+// Clear a previous fruit decision without changing the existing screen layout.
+static void clearLiveDisplay() {
+  const float uncertain[3]={0,0,0};
+  oled_show_result("LIVE",0,uncertain,0,0);
+}

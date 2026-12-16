@@ -12,7 +12,7 @@
 #ifndef CONFIG_BOOTLOADER_APP_ROLLBACK_ENABLE
 #error "CoCo needs bootloader rollback support"
 #endif
-// Delay Arduino's default confirmation until both networks and DMA have started.
+// Delay confirmation until the selected profile passes its startup checks.
 extern "C" bool verifyRollbackLater() { return true; }
 
 #define COCO_STR1(x) #x
@@ -23,6 +23,7 @@ constexpr uint32_t magic=0x43a7291b;
 RTC_NOINIT_ATTR static uint32_t nextMode;
 static bool active=false;
 static uint32_t held=0;
+static bool shortPress=false;
 static std::atomic<uint32_t> touched{0},rebootAt{0};
 static std::atomic<bool> writing{false};
 static char ssid[32],token[33];
@@ -75,6 +76,7 @@ static bool button() {
     return false;
   }
   bool requested=held && millis()-held>=3000;
+  shortPress=held && millis()-held>=80 && !requested;
   held=0;
   return requested;
 }
@@ -95,8 +97,8 @@ static esp_err_t page(httpd_req_t* r) {
 static esp_err_t status(httpd_req_t* r) {
   const auto* next=esp_ota_get_next_update_partition(nullptr);
   char body[240];
-  snprintf(body,sizeof(body),"{\"name\":\"%s\",\"slot\":\"%s\",\"release\":%u,\"max\":%u,\"token\":\"%s\"}",
-           ssid,esp_ota_get_running_partition()->label,COCO_RELEASE,next?next->size:0,token);
+  snprintf(body,sizeof(body),"{\"name\":\"%s\",\"version\":\"%s\",\"slot\":\"%s\",\"release\":%u,\"max\":%u,\"token\":\"%s\"}",
+           COCO_PRODUCT,COCO_VERSION,esp_ota_get_running_partition()->label,COCO_RELEASE,next?next->size:0,token);
   return reply(r,"200 OK",body,"application/json");
 }
 static bool readExact(httpd_req_t* r,uint8_t* dst,size_t n,uint32_t start) {

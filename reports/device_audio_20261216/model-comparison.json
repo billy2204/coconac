@@ -1,0 +1,342 @@
+[
+  {
+    "model": "Spatial8k",
+    "noisy": false,
+    "fruits": 109,
+    "class_counts": [
+      7,
+      31,
+      71
+    ],
+    "accuracy": 0.8165137614678899,
+    "macro_f1": 0.755388680294813,
+    "accepted": 73,
+    "accepted_errors": 4,
+    "per_class": [
+      {
+        "label": 0,
+        "total": 7,
+        "correct": 6,
+        "accepted": 1
+      },
+      {
+        "label": 1,
+        "total": 31,
+        "correct": 20,
+        "accepted": 16
+      },
+      {
+        "label": 2,
+        "total": 71,
+        "correct": 63,
+        "accepted": 56
+      }
+    ]
+  },
+  {
+    "model": "Spatial5k5",
+    "noisy": false,
+    "fruits": 109,
+    "class_counts": [
+      7,
+      31,
+      71
+    ],
+    "accuracy": 0.8165137614678899,
+    "macro_f1": 0.713192121887774,
+    "accepted": 78,
+    "accepted_errors": 5,
+    "per_class": [
+      {
+        "label": 0,
+        "total": 7,
+        "correct": 4,
+        "accepted": 2
+      },
+      {
+        "label": 1,
+        "total": 31,
+        "correct": 23,
+        "accepted": 17
+      },
+      {
+        "label": 2,
+        "total": 71,
+        "correct": 62,
+        "accepted": 59
+      }
+    ]
+  },
+  {
+    "model": "Hybrid8k",
+    "noisy": false,
+    "fruits": 109,
+    "class_counts": [
+      7,
+      31,
+      71
+    ],
+    "accuracy": 0.7614678899082569,
+    "macro_f1": 0.6430296756383713,
+    "accepted": 47,
+    "accepted_errors": 5,
+    "per_class": [
+      {
+        "label": 0,
+        "total": 7,
+        "correct": 5,
+        "accepted": 3
+      },
+      {
+        "label": 1,
+        "total": 31,
+        "correct": 18,
+        "accepted": 11
+      },
+      {
+        "label": 2,
+        "total": 71,
+        "correct": 60,
+        "accepted": 33
+      }
+    ]
+  },
+  {
+    "model": "DS8k",
+    "noisy": false,
+    "fruits": 109,
+    "class_counts": [
+      7,
+      31,
+      71
+    ],
+    "accuracy": 0.7889908256880734,
+    "macro_f1": 0.6918327574065279,
+    "accepted": 67,
+    "accepted_errors": 7,
+    "per_class": [
+      {
+        "label": 0,
+        "total": 7,
+        "correct": 4,
+        "accepted": 2
+      },
+      {
+        "label": 1,
+        "total": 31,
+        "correct": 19,
+        "accepted": 12
+      },
+      {
+        "label": 2,
+        "total": 71,
+        "correct": 63,
+        "accepted": 53
+      }
+    ]
+  },
+  {
+    "model": "equal_spatial_blend",
+    "noisy": false,
+    "fruits": 109,
+    "class_counts": [
+      7,
+      31,
+      71
+    ],
+    "accuracy": 0.8073394495412844,
+    "macro_f1": 0.7030606223864132,
+    "accepted": 77,
+    "accepted_errors": 4,
+    "per_class": [
+      {
+        "label": 0,
+        "total": 7,
+        "correct": 4,
+        "accepted": 2
+      },
+      {
+        "label": 1,
+        "total": 31,
+        "correct": 21,
+        "accepted": 18
+      },
+      {
+        "label": 2,
+        "total": 71,
+        "correct": 63,
+        "accepted": 57
+      }
+    ]
+  },
+  {
+    "model": "Spatial8k",
+    "noisy": true,
+    "fruits": 109,
+    "class_counts": [
+      7,
+      31,
+      71
+    ],
+    "accuracy": 0.7522935779816514,
+    "macro_f1": 0.7086691086691087,
+    "accepted": 58,
+    "accepted_errors": 7,
+    "per_class": [
+      {
+        "label": 0,
+        "total": 7,
+        "correct": 6,
+        "accepted": 3
+      },
+      {
+        "label": 1,
+        "total": 31,
+        "correct": 22,
+        "accepted": 13
+      },
+      {
+        "label": 2,
+        "total": 71,
+        "correct": 54,
+        "accepted": 42
+      }
+    ]
+  },
+  {
+    "model": "Spatial5k5",
+    "noisy": true,
+    "fruits": 109,
+    "class_counts": [
+      7,
+      31,
+      71
+    ],
+    "accuracy": 0.7889908256880734,
+    "macro_f1": 0.7613997113997114,
+    "accepted": 68,
+    "accepted_errors": 4,
+    "per_class": [
+      {
+        "label": 0,
+        "total": 7,
+        "correct": 6,
+        "accepted": 3
+      },
+      {
+        "label": 1,
+        "total": 31,
+        "correct": 24,
+        "accepted": 16
+      },
+      {
+        "label": 2,
+        "total": 71,
+        "correct": 56,
+        "accepted": 49
+      }
+    ]
+  },
+  {
+    "model": "Hybrid8k",
+    "noisy": true,
+    "fruits": 109,
+    "class_counts": [
+      7,
+      31,
+      71
+    ],
+    "accuracy": 0.6972477064220184,
+    "macro_f1": 0.6178141711229946,
+    "accepted": 47,
+    "accepted_errors": 9,
+    "per_class": [
+      {
+        "label": 0,
+        "total": 7,
+        "correct": 5,
+        "accepted": 3
+      },
+      {
+        "label": 1,
+        "total": 31,
+        "correct": 21,
+        "accepted": 12
+      },
+      {
+        "label": 2,
+        "total": 71,
+        "correct": 50,
+        "accepted": 32
+      }
+    ]
+  },
+  {
+    "model": "DS8k",
+    "noisy": true,
+    "fruits": 109,
+    "class_counts": [
+      7,
+      31,
+      71
+    ],
+    "accuracy": 0.7706422018348624,
+    "macro_f1": 0.724342663273961,
+    "accepted": 61,
+    "accepted_errors": 10,
+    "per_class": [
+      {
+        "label": 0,
+        "total": 7,
+        "correct": 4,
+        "accepted": 1
+      },
+      {
+        "label": 1,
+        "total": 31,
+        "correct": 25,
+        "accepted": 15
+      },
+      {
+        "label": 2,
+        "total": 71,
+        "correct": 55,
+        "accepted": 45
+      }
+    ]
+  },
+  {
+    "model": "equal_spatial_blend",
+    "noisy": true,
+    "fruits": 109,
+    "class_counts": [
+      7,
+      31,
+      71
+    ],
+    "accuracy": 0.7889908256880734,
+    "macro_f1": 0.7590722856306703,
+    "accepted": 63,
+    "accepted_errors": 5,
+    "per_class": [
+      {
+        "label": 0,
+        "total": 7,
+        "correct": 6,
+        "accepted": 4
+      },
+      {
+        "label": 1,
+        "total": 31,
+        "correct": 23,
+        "accepted": 17
+      },
+      {
+        "label": 2,
+        "total": 71,
+        "correct": 57,
+        "accepted": 42
+      }
+    ]
+  }
+]

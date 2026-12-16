@@ -1,0 +1,12 @@
+{
+  "tests": 17,
+  "result": "passed",
+  "commands": [
+    "pytest -q tests/test_live_session.py tests/test_audio_pcm_native.py tests/test_battery_native.py tests/test_ota_sign.py",
+    "pytest -q tests/test_resume_serial.py",
+    "python tests/check_monitor_loopback.py"
+  ],
+  "loopback": "PASS auth, PCM24, gap detection, corrupt tag, origin",
+  "expiry_regression": "Old implementation failed stale-outcome assertion; current implementation passes",
+  "mic_live_accuracy_claimed": false
+}

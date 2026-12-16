@@ -1,0 +1,29 @@
+{
+  "product": "CoCoNac",
+  "version": "0.1.1",
+  "release": 2026121702,
+  "chip": "ESP32-S3",
+  "app_bytes": 1720752,
+  "app_sha256": "51343d5534f02fc64d7bf75baf559e700abcefd33df6ca33fd75f9f0e18e62a3",
+  "ota_bytes": 1720880,
+  "ota_sha256": "1029cf9fb9774f3b77855da9ddb79d369294673bbbd7760c1ca4fb0d6b91b1ec",
+  "weights_changed": false,
+  "precision": "float32",
+  "device": "c878e48fcba4",
+  "device_ip_at_test": "[LAN IP]",
+  "cpu_mhz": 240,
+  "flash_bytes": 16777216,
+  "psram_bytes": 8388608,
+  "mic_rate": 16000,
+  "mic_pins": {
+    "bclk": 42,
+    "ws": 40,
+    "sd": 41
+  },
+  "inference_input_maturity_accuracy_claimed": false,
+  "production_raw_variation_threshold": 0.0009868792685368858,
+  "model_sha256": {
+    "spatial": "24655c7e088bb3d4a420255a1b98ae7324bacd4315918c9a95ba896fdaf1ae31",
+    "legacy": "44f73065c1051204211f5b8ceb00a27323da18be18eb585436cf9175f273f432"
+  }
+}
