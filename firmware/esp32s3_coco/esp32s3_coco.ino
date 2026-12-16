@@ -7,6 +7,7 @@
 // - USB-Serial/JTAG Hardware-In-The-Loop (HIL) Bit-Exact Verifier & Cycle-Accurate Benchmark
 
 #include <Arduino.h>
+#include <ESP_I2S.h>
 #include <Wire.h>
 #include <Update.h>
 #include <Adafruit_GFX.h>
@@ -105,9 +106,14 @@ static bool g_ota_reboot_pending = false;
 #define COCO_BUZZER_PIN 10
 #define COCO_BUZZER_PASSIVE 1
 
+// INMP441 (L/R tied to GND). Mic SD feeds the ESP32-S3 DIN pin.
+#define COCO_I2S_WS 40
+#define COCO_I2S_DIN 41
+#define COCO_I2S_BCLK 42
+static I2SClass g_mic;
+
 // 2S 18650 Battery Voltage Monitor on ADC1_CH2 (GPIO 3, Wi-Fi/BLE conflict-free)
 // Voltage divider: BAT(+) --[R1=220kΩ]--+--[R2=100kΩ]-- GND, tap to GPIO 3 (8.4V -> 2.625V)
-// (I2S Mic INMP441 reserved on GPIO 40, 41, 42)
 #define COCO_BATT_PIN 3
 #define COCO_BATT_R1_KOHM 220.0f
 #define COCO_BATT_R2_KOHM 100.0f
@@ -953,6 +959,7 @@ void setup() {
     g_cmd_buf = static_cast<char*>(malloc(kCmdBufSize));
   }
 
+  g_mic.setPins(COCO_I2S_BCLK, COCO_I2S_WS, -1, COCO_I2S_DIN, -1);
   init_battery_adc();
   read_battery_status();
   init_buzzer();
