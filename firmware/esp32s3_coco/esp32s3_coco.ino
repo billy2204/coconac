@@ -105,6 +105,54 @@ static bool g_ota_reboot_pending = false;
 #define COCO_BUZZER_PIN 10
 #define COCO_BUZZER_PASSIVE 1
 
+// 2S 18650 Battery Voltage Monitor on ADC1_CH0 (GPIO 1, Wi-Fi/BLE conflict-free)
+// Voltage divider: BAT(+) --[R1=220kΩ]--+--[R2=100kΩ]-- GND, tap to GPIO 1 (8.4V -> 2.625V)
+#define COCO_BATT_PIN 1
+#define COCO_BATT_R1_KOHM 220.0f
+#define COCO_BATT_R2_KOHM 100.0f
+#define COCO_BATT_DIV_RATIO ((COCO_BATT_R1_KOHM + COCO_BATT_R2_KOHM) / COCO_BATT_R2_KOHM)
+#define COCO_BATT_MIN_MV 6400   // 3.20V x 2 (0% safe cutoff for 2S 18650)
+#define COCO_BATT_MAX_MV 8400   // 4.20V x 2 (100% full charge)
+
+static uint16_t g_batt_mv = 0;
+static uint8_t g_batt_pct = 0;
+static bool g_batt_present = false;
+static uint32_t g_last_batt_ms = 0;
+
+static void init_battery_adc() {
+  analogReadResolution(12);
+  analogSetPinAttenuation(COCO_BATT_PIN, ADC_11db);
+}
+
+static void read_battery_status() {
+  uint32_t sum_mv = 0;
+  constexpr int kSamples = 16;
+  for (int i = 0; i < kSamples; ++i) {
+    sum_mv += analogReadMilliVolts(COCO_BATT_PIN);
+  }
+  float pin_mv = static_cast<float>(sum_mv) / static_cast<float>(kSamples);
+  float pack_mv = pin_mv * COCO_BATT_DIV_RATIO;
+
+  // If divider is not connected (running USB-only with pin pulled low / floating < 3.0V)
+  if (pack_mv < 3000.0f) {
+    g_batt_present = false;
+    g_batt_mv = 0;
+    g_batt_pct = 0;
+    return;
+  }
+
+  // Light EMA smoothing when already reading battery
+  if (g_batt_present && g_batt_mv > 0) {
+    pack_mv = 0.7f * static_cast<float>(g_batt_mv) + 0.3f * pack_mv;
+  }
+  g_batt_present = true;
+  g_batt_mv = static_cast<uint16_t>(lrintf(pack_mv));
+  int pct = static_cast<int>(lrintf(
+      (pack_mv - static_cast<float>(COCO_BATT_MIN_MV)) * 100.0f /
+      static_cast<float>(COCO_BATT_MAX_MV - COCO_BATT_MIN_MV)));
+  g_batt_pct = static_cast<uint8_t>(constrain(pct, 0, 100));
+}
+
 static void buzzer_tone(uint16_t freq_hz, uint16_t duration_ms) {
 #if COCO_BUZZER_PASSIVE
   tone(COCO_BUZZER_PIN, freq_hz, duration_ms);
@@ -243,11 +291,25 @@ static void init_oled() {
   g_oled.display();
 }
 
+static void oled_draw_battery_icon(int x, int y) {
+  if (!g_batt_present) return;
+  // Minimalist 14x7 battery icon + 2x3 positive cap
+  g_oled.drawRect(x, y, 13, 7, SSD1306_WHITE);
+  g_oled.fillRect(x + 13, y + 2, 2, 3, SSD1306_WHITE);
+  int fill_w = (static_cast<int>(g_batt_pct) * 9 + 50) / 100;
+  if (fill_w > 0) {
+    g_oled.fillRect(x + 2, y + 2, constrain(fill_w, 1, 9), 3, SSD1306_WHITE);
+  }
+}
+
 static void oled_show_boot_status() {
   if (!g_oled_ready) return;
   g_oled.clearDisplay();
-  coco_vn::draw_text(g_oled, 22, 3, "CoCoNắc", 2, SSD1306_WHITE);
-  if (g_lang_mode == COCO_LANG_VI) {
+  coco_vn::draw_text(g_oled, 16, 3, "CoCoNắc", 2, SSD1306_WHITE);
+  oled_draw_battery_icon(112, 2);
+  if (g_batt_present && g_batt_pct <= 15) {
+    coco_vn::draw_text(g_oled, 18, 23, g_lang_mode == COCO_LANG_EN ? "Low battery!" : "Pin yếu / Low", 1, SSD1306_WHITE);
+  } else if (g_lang_mode == COCO_LANG_VI) {
     coco_vn::draw_text(g_oled, 16, 23, "Sẵn sàng đo dừa", 1, SSD1306_WHITE);
   } else if (g_lang_mode == COCO_LANG_EN) {
     coco_vn::draw_text(g_oled, 28, 23, "Ready to tap", 1, SSD1306_WHITE);
@@ -327,8 +389,8 @@ class CocoBleServerCallbacks : public NimBLEServerCallbacks {
 static void update_ble_telemetry() {
   if (!g_tel_char) return;
   uint8_t pkt[8] = {0};
-  uint16_t batt_mv = 4120;
-  uint8_t batt_pct = 94;
+  uint16_t batt_mv = g_batt_present ? g_batt_mv : 0;
+  uint8_t batt_pct = g_batt_present ? g_batt_pct : 0;
   uint16_t arena_div16 = g_tflm_ready ? static_cast<uint16_t>((g_interpreter->arena_used_bytes() + 15) / 16) : 0;
   pkt[0] = static_cast<uint8_t>(batt_mv & 0xFF);
   pkt[1] = static_cast<uint8_t>((batt_mv >> 8) & 0xFF);
@@ -890,6 +952,8 @@ void setup() {
     g_cmd_buf = static_cast<char*>(malloc(kCmdBufSize));
   }
 
+  init_battery_adc();
+  read_battery_status();
   init_buzzer();
   init_oled();
   coco_dsp_init();
@@ -914,6 +978,11 @@ void loop() {
   if (g_bench_requested) {
     g_bench_requested = false;
     run_on_device_benchmark(50);
+  }
+  if (!g_ota_active && (millis() - g_last_batt_ms >= 5000)) {
+    g_last_batt_ms = millis();
+    read_battery_status();
+    update_ble_telemetry();
   }
   while (Serial.available() > 0 && g_cmd_buf != nullptr) {
     char c = static_cast<char>(Serial.read());
