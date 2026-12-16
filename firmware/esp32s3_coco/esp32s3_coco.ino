@@ -179,7 +179,7 @@ static void init_oled() {
   g_oled.setTextColor(SSD1306_BLACK, SSD1306_WHITE);
   g_oled.setTextSize(1);
   g_oled.setCursor(3, 1);
-  g_oled.print("CoCo-S3 TinyML v2");
+  g_oled.print("CoCoNac TinyML v2");
   g_oled.setTextColor(SSD1306_WHITE);
   g_oled.setCursor(2, 12);
   g_oled.print("DUA / COCONUT AI");
@@ -195,14 +195,14 @@ static void oled_show_boot_status() {
   g_oled.setTextColor(SSD1306_BLACK, SSD1306_WHITE);
   g_oled.setTextSize(1);
   g_oled.setCursor(3, 1);
-  g_oled.printf("CoCo-S3 %s %uMHz", g_tflm_ready ? "OK" : "ERR", ESP.getCpuFreqMHz());
+  g_oled.printf("CoCoNac %s %uMHz", g_tflm_ready ? "OK" : "ERR", ESP.getCpuFreqMHz());
   g_oled.setTextColor(SSD1306_WHITE);
   g_oled.setCursor(0, 11);
   g_oled.printf("Mod:%.1fKB Arn:%.1fKB",
                 g_coco_model_data_len / 1024.0f,
                 g_tflm_ready ? (g_interpreter->arena_used_bytes() / 1024.0f) : 0.0f);
   g_oled.setCursor(0, 21);
-  g_oled.print("BLE:CoCo-S3 | OTA OK");
+  g_oled.print("BLE:CoCoNac | OTA OK");
   g_oled.display();
 }
 
@@ -231,7 +231,7 @@ static void oled_show_result(
   g_oled.setTextColor(SSD1306_BLACK, SSD1306_WHITE);
   g_oled.setTextSize(1);
   g_oled.setCursor(2, 1);
-  g_oled.printf("CoCo-S3 %s %3dms", g_ble_connected ? "BLE*" : "BLE ", tot_ms);
+  g_oled.printf("CoCoNac %s %3dms", g_ble_connected ? "BLE*" : "BLE ", tot_ms);
 
   // Left hero badge (x=0..36, y=11..26, size 2)
   g_oled.setTextColor(SSD1306_WHITE);
@@ -358,7 +358,7 @@ static void oled_show_ota_progress(const char* status_msg) {
   g_oled.setTextColor(SSD1306_BLACK, SSD1306_WHITE);
   g_oled.setTextSize(1);
   g_oled.setCursor(2, 1);
-  g_oled.print("CoCo-S3 OTA / CAP NHAT");
+  g_oled.print("CoCoNac OTA/CAP NHAT");
   g_oled.setTextColor(SSD1306_WHITE);
   g_oled.setCursor(0, 11);
   g_oled.print(status_msg);
@@ -441,7 +441,7 @@ class CocoOtaDataCallbacks : public NimBLECharacteristicCallbacks {
 } g_ota_data_cb;
 
 static void init_ble() {
-  NimBLEDevice::init("CoCo-S3");
+  NimBLEDevice::init("CoCoNac");
   NimBLEDevice::setMTU(517);
   g_ble_server = NimBLEDevice::createServer();
   g_ble_server->setCallbacks(&g_ble_callbacks);
@@ -472,7 +472,7 @@ static void init_ble() {
   NimBLEAdvertising* adv = NimBLEDevice::getAdvertising();
   adv->addServiceUUID(kCocoServiceUuid);
   adv->enableScanResponse(true);
-  adv->setName("CoCo-S3");
+  adv->setName("CoCoNac");
   NimBLEDevice::startAdvertising();
 }
 
