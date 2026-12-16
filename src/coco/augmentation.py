@@ -113,3 +113,24 @@ def augment_waveform(
     gain_db = float(rng.uniform(-cfg.gain_db_range, cfg.gain_db_range))
     out = change_gain(out, gain_db=gain_db)
     return np.clip(out, -1.0, 1.0).astype(np.float32)
+
+
+def apply_spec_augment(
+    mel: np.ndarray,
+    rng: np.random.Generator,
+    max_f_mask: int = 4,
+    max_t_mask: int = 2,
+) -> np.ndarray:
+    """Apply SpecAugment frequency and time masking to a 2D log-mel spectrogram."""
+    out = mel.copy()
+    fill_val = float(np.min(out))
+    n_mels, n_frames = out.shape[:2]
+    f_w = int(rng.integers(0, max_f_mask + 1))
+    if f_w > 0:
+        f0 = int(rng.integers(0, max(1, n_mels - f_w + 1)))
+        out[f0 : f0 + f_w, :] = fill_val
+    t_w = int(rng.integers(0, max_t_mask + 1))
+    if t_w > 0:
+        t0 = int(rng.integers(0, max(1, n_frames - t_w + 1)))
+        out[:, t0 : t0 + t_w] = fill_val
+    return out

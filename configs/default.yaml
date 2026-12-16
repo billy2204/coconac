@@ -39,12 +39,12 @@ training:
   rf_n_estimators: 200
   svm_c: 1.0
   svm_gamma: scale
-  cnn_channels: [8, 16, 32]
-  dropout_rate: 0.15
+  cnn_channels: [16, 24, 32]
+  dropout_rate: 0.30
   learning_rate: 0.001
   batch_size: 32
   epochs: 80
-  early_stopping_patience: 15
+  early_stopping_patience: 18
   representative_samples: 200
   max_tflite_kb: 100.0
   max_quant_drop_pct: 2.0

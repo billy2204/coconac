@@ -22,11 +22,15 @@ def compute_balanced_class_weights(y: np.ndarray, num_classes: int) -> dict[int,
 def build_small_cnn(
     input_shape: tuple[int, int, int] = (40, 20, 1),
     num_classes: int = 3,
-    channels: tuple[int, int, int] = (8, 16, 32),
-    dropout_rate: float = 0.15,
+    channels: tuple[int, int, int] = (16, 24, 32),
+    dropout_rate: float = 0.30,
     learning_rate: float = 1e-3,
+    dense_units: int = 32,
+    l2_reg: float = 1e-4,
+    use_spatial_head: bool = True,
 ) -> tf.keras.Model:
-    """Build 3-block 2D CNN (Conv3x3 + BN + ReLU + MaxPool, 8-16-32, GAP, Dense)."""
+    """Build 3-block Spatial 2D CNN (Conv3x3 + BN + ReLU + MaxPool, static Reshape, Dense) for ESP32-S3."""
+    reg = tf.keras.regularizers.l2(l2_reg) if l2_reg > 0 else None
     inputs = tf.keras.Input(shape=input_shape, name="log_mel_input")
     x = inputs
     for idx, ch in enumerate(channels, start=1):
@@ -35,18 +39,35 @@ def build_small_cnn(
             kernel_size=(3, 3),
             padding="same",
             use_bias=False,
+            kernel_regularizer=reg,
             name=f"conv_{idx}",
         )(x)
         x = tf.keras.layers.BatchNormalization(name=f"bn_{idx}")(x)
         x = tf.keras.layers.ReLU(name=f"relu_{idx}")(x)
         x = tf.keras.layers.MaxPooling2D(pool_size=(2, 2), name=f"pool_{idx}")(x)
 
-    x = tf.keras.layers.GlobalAveragePooling2D(name="gap")(x)
-    if dropout_rate > 0:
-        x = tf.keras.layers.Dropout(dropout_rate, name="dropout")(x)
+    if use_spatial_head:
+        flat_dim = int(np.prod(x.shape[1:]))
+        # Static Reshape avoids SHAPE/STRIDED_SLICE/PACK ops in TFLite Micro
+        x = tf.keras.layers.Reshape((flat_dim,), name="flatten")(x)
+        if dropout_rate > 0:
+            x = tf.keras.layers.Dropout(dropout_rate, name="dropout_1")(x)
+        x = tf.keras.layers.Dense(
+            dense_units,
+            activation="relu",
+            kernel_regularizer=reg,
+            name="fc_1",
+        )(x)
+        if dropout_rate > 0:
+            x = tf.keras.layers.Dropout(dropout_rate * 0.5, name="dropout_2")(x)
+    else:
+        x = tf.keras.layers.GlobalAveragePooling2D(name="gap")(x)
+        if dropout_rate > 0:
+            x = tf.keras.layers.Dropout(dropout_rate, name="dropout")(x)
+
     outputs = tf.keras.layers.Dense(num_classes, activation="softmax", name="classifier")(x)
 
-    model = tf.keras.Model(inputs=inputs, outputs=outputs, name="coco_small_cnn")
+    model = tf.keras.Model(inputs=inputs, outputs=outputs, name="coco_spatial_cnn")
     model.compile(
         optimizer=tf.keras.optimizers.Adam(learning_rate=learning_rate),
         loss=tf.keras.losses.SparseCategoricalCrossentropy(),
@@ -129,6 +150,9 @@ def train_cnn(
     )
     class_weights = compute_balanced_class_weights(y_train, num_classes=num_classes)
     f1_cb = MacroF1EarlyStopping(X_val=X_val, y_val=y_val, patience=patience)
+    lr_cb = tf.keras.callbacks.ReduceLROnPlateau(
+        monitor="val_loss", factor=0.5, patience=max(4, patience // 3), min_lr=1e-4, verbose=0
+    )
 
     history = model.fit(
         X_train,
@@ -137,7 +161,7 @@ def train_cnn(
         batch_size=batch_size,
         epochs=epochs,
         class_weight=class_weights,
-        callbacks=[f1_cb],
+        callbacks=[f1_cb, lr_cb],
         verbose=0,
     )
 

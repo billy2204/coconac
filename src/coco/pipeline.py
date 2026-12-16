@@ -11,7 +11,7 @@ from typing import Any
 import numpy as np
 import pandas as pd
 
-from coco.augmentation import augment_waveform, load_noise_bank
+from coco.augmentation import apply_spec_augment, augment_waveform, load_noise_bank
 from coco.config import PipelineConfig
 from coco.data_sources import (
     download_caladcad_xlsx,
@@ -41,7 +41,7 @@ from coco.export_tflite import (
 from coco.features import extract_log_mel, extract_mfcc_features
 from coco.models.baselines import train_random_forest, train_svm_rbf
 from coco.models.cnn import train_cnn
-from coco.preprocessing import preprocess_file
+from coco.preprocessing import extract_multi_tap_windows, preprocess_file
 
 
 def _prepare_dataset(
@@ -123,34 +123,44 @@ def _extract_split_arrays(
     df: pd.DataFrame,
     cfg: PipelineConfig,
     save_processed_dir: Path | None = None,
-) -> tuple[list[np.ndarray], np.ndarray, np.ndarray, np.ndarray]:
+    multi_tap: bool = True,
+) -> tuple[list[np.ndarray], np.ndarray, np.ndarray, np.ndarray, np.ndarray, np.ndarray]:
     waveforms: list[np.ndarray] = []
     mfccs: list[np.ndarray] = []
     mels: list[np.ndarray] = []
+    labels: list[int] = []
+    mics: list[str] = []
+    coconut_ids: list[str] = []
 
     if save_processed_dir is not None:
         save_processed_dir.mkdir(parents=True, exist_ok=True)
 
     for _, row in df.iterrows():
-        w = preprocess_file(row["filepath"], cfg=cfg.audio)
-        mfcc = extract_mfcc_features(w, sr=cfg.audio.sample_rate, cfg=cfg.features)
-        mel = extract_log_mel(w, sr=cfg.audio.sample_rate, cfg=cfg.features)
+        wins = (
+            extract_multi_tap_windows(row["filepath"], cfg=cfg.audio, max_taps=4, min_sep_ms=320.0)
+            if multi_tap
+            else [preprocess_file(row["filepath"], cfg=cfg.audio)]
+        )
+        for sub_idx, w in enumerate(wins, start=1):
+            mfcc = extract_mfcc_features(w, sr=cfg.audio.sample_rate, cfg=cfg.features)
+            mel = extract_log_mel(w, sr=cfg.audio.sample_rate, cfg=cfg.features)
 
-        if save_processed_dir is not None:
-            npy_name = f"{row['coconut_id']}_{row['tap_idx']}.npy"
-            out_file = save_processed_dir / npy_name
-            if out_file.exists():
-                out_file = save_processed_dir / f"{row['coconut_id']}_{row['tap_idx']}_{row['mic']}.npy"
-            np.save(out_file, mel)
+            if save_processed_dir is not None:
+                suffix = f"_t{sub_idx}" if len(wins) > 1 else ""
+                npy_name = f"{row['coconut_id']}_{row['tap_idx']}_{row['mic']}{suffix}.npy"
+                np.save(save_processed_dir / npy_name, mel)
 
-        waveforms.append(w)
-        mfccs.append(mfcc)
-        mels.append(mel)
+            waveforms.append(w)
+            mfccs.append(mfcc)
+            mels.append(mel)
+            labels.append(int(row["label"]))
+            mics.append(str(row["mic"]))
+            coconut_ids.append(str(row["coconut_id"]))
 
     X_mfcc = np.stack(mfccs, axis=0).astype(np.float32)
     X_mel = np.stack(mels, axis=0)[..., np.newaxis].astype(np.float32)
-    y = df["label"].to_numpy(dtype=np.int64)
-    return waveforms, X_mfcc, X_mel, y
+    y = np.asarray(labels, dtype=np.int64)
+    return waveforms, X_mfcc, X_mel, y, np.asarray(mics, dtype=str), np.asarray(coconut_ids, dtype=str)
 
 
 def run_pipeline(
@@ -187,16 +197,16 @@ def run_pipeline(
     )
     plot_class_balance(train_df, val_df, test_df, class_names, reports_dir / "class_balance.png")
 
-    # 2. Preprocessing & feature extraction
-    print("[Features] Preprocessing audio and extracting 80-dim MFCC + 40x20 log-mel...")
-    train_waves, X_train_mfcc_clean, X_train_mel_clean, y_train_clean = _extract_split_arrays(
-        train_df, cfg, save_processed_dir=processed_dir
+    # 2. Preprocessing & feature extraction (multi-tap segmentation)
+    print("[Features] Preprocessing audio (multi-tap) and extracting 80-dim MFCC + 40x20 log-mel...")
+    train_waves, X_train_mfcc_clean, X_train_mel_clean, y_train_clean, _, _ = _extract_split_arrays(
+        train_df, cfg, save_processed_dir=processed_dir, multi_tap=True
     )
-    val_waves, X_val_mfcc, X_val_mel, y_val = _extract_split_arrays(
-        val_df, cfg, save_processed_dir=processed_dir
+    val_waves, X_val_mfcc, X_val_mel, y_val, _, _ = _extract_split_arrays(
+        val_df, cfg, save_processed_dir=processed_dir, multi_tap=True
     )
-    test_waves, X_test_mfcc, X_test_mel, y_test = _extract_split_arrays(
-        test_df, cfg, save_processed_dir=processed_dir
+    test_waves, X_test_mfcc, X_test_mel, y_test, test_mics, test_fruits = _extract_split_arrays(
+        test_df, cfg, save_processed_dir=processed_dir, multi_tap=True
     )
 
     # Save representative waveform & spectrogram plot (one per class from train)
@@ -217,38 +227,59 @@ def run_pipeline(
         out_path=reports_dir / "sample_spectrograms.png",
     )
 
-    # 3. Train-only augmentation
+    # 3. Train-only capped class-balanced augmentation + SpecAugment
     if cfg.augmentation.enabled and cfg.augmentation.copies_per_sample > 0:
         noise_bank = load_noise_bank(cfg.paths.esc50_dir, sr=cfg.audio.sample_rate)
-        print(
-            f"[Augment] Applying {cfg.augmentation.copies_per_sample}x train-only augmentations "
-            f"(ESC-50 clips loaded: {len(noise_bank)})..."
-        )
         rng = np.random.default_rng(cfg.training.seed)
         aug_mfccs = [X_train_mfcc_clean]
         aug_mels = [X_train_mel_clean]
         aug_labels = [y_train_clean]
 
-        for _ in range(cfg.augmentation.copies_per_sample):
+        counts = pd.Series(y_train_clean).value_counts().to_dict()
+        max_cnt = max(counts.values())
+        base_copies = int(cfg.augmentation.copies_per_sample)
+        max_copies = max(base_copies, 10)
+        target_total = max_cnt * (1 + base_copies)
+
+        print(
+            f"[Augment] Applying class-balanced train-only augmentation (base={base_copies}x, cap={max_copies}x, "
+            f"SpecAugment=True, ESC-50 clips={len(noise_bank)})..."
+        )
+        for cls_id, cnt in sorted(counts.items()):
+            cls_indices = np.where(y_train_clean == cls_id)[0]
+            raw_copies = int(round((target_total - cnt) / max(1, cnt)))
+            n_copies = max(base_copies, min(max_copies, raw_copies))
             copy_mfccs = []
             copy_mels = []
-            for w in train_waves:
-                w_aug = augment_waveform(
-                    w,
-                    cfg=cfg.augmentation,
-                    sr=cfg.audio.sample_rate,
-                    noise_bank=noise_bank,
-                    rng=rng,
-                )
-                copy_mfccs.append(extract_mfcc_features(w_aug, sr=cfg.audio.sample_rate, cfg=cfg.features))
-                copy_mels.append(extract_log_mel(w_aug, sr=cfg.audio.sample_rate, cfg=cfg.features))
-            aug_mfccs.append(np.stack(copy_mfccs, axis=0).astype(np.float32))
-            aug_mels.append(np.stack(copy_mels, axis=0)[..., np.newaxis].astype(np.float32))
-            aug_labels.append(y_train_clean)
+            copy_y = []
+            for idx in cls_indices:
+                w = train_waves[int(idx)]
+                for _ in range(n_copies):
+                    w_aug = augment_waveform(
+                        w,
+                        cfg=cfg.augmentation,
+                        sr=cfg.audio.sample_rate,
+                        noise_bank=noise_bank,
+                        rng=rng,
+                    )
+                    copy_mfccs.append(extract_mfcc_features(w_aug, sr=cfg.audio.sample_rate, cfg=cfg.features))
+                    m_aug = extract_log_mel(w_aug, sr=cfg.audio.sample_rate, cfg=cfg.features)
+                    if rng.random() < 0.55:
+                        m_aug = apply_spec_augment(m_aug, rng=rng, max_f_mask=4, max_t_mask=2)
+                    copy_mels.append(m_aug)
+                    copy_y.append(int(cls_id))
+            if copy_mfccs:
+                aug_mfccs.append(np.stack(copy_mfccs, axis=0).astype(np.float32))
+                aug_mels.append(np.stack(copy_mels, axis=0)[..., np.newaxis].astype(np.float32))
+                aug_labels.append(np.asarray(copy_y, dtype=np.int64))
 
         X_train_mfcc = np.concatenate(aug_mfccs, axis=0)
         X_train_mel = np.concatenate(aug_mels, axis=0)
         y_train = np.concatenate(aug_labels, axis=0)
+        perm = rng.permutation(len(y_train))
+        X_train_mfcc = X_train_mfcc[perm]
+        X_train_mel = X_train_mel[perm]
+        y_train = y_train[perm]
     else:
         X_train_mfcc = X_train_mfcc_clean
         X_train_mel = X_train_mel_clean
@@ -280,8 +311,8 @@ def run_pipeline(
     svm_probs = svm_model.predict_proba(X_test_mfcc)
     svm_preds = np.argmax(svm_probs, axis=1)
 
-    # 5. Small 2D CNN on 40x20 log-mel
-    print("[Models] Training Small 2D CNN (8-16-32, GAP, Dense) with val macro-F1 early stopping...")
+    # 5. Spatial 2D CNN on 40x20 log-mel
+    print("[Models] Training Spatial 2D CNN (16-24-32, Reshape, Dense-32) with val macro-F1 early stopping...")
     cnn_model, history = train_cnn(
         X_train=X_train_mel,
         y_train=y_train,
@@ -328,8 +359,6 @@ def run_pipeline(
     )
 
     # 7. Comprehensive metrics & checks
-    test_mics = test_df["mic"].to_numpy(dtype=str)
-    test_fruits = test_df["coconut_id"].to_numpy(dtype=str)
 
     rf_metrics = compute_metrics(y_test, rf_preds, class_names)
     svm_metrics = compute_metrics(y_test, svm_preds, class_names)

@@ -7,7 +7,7 @@ from pathlib import Path
 import librosa
 import numpy as np
 import soundfile as sf
-from scipy.signal import butter, sosfilt, sosfiltfilt
+from scipy.signal import butter, find_peaks, sosfilt, sosfiltfilt
 
 from coco.config import AudioConfig
 
@@ -208,3 +208,71 @@ def preprocess_file(path: str | Path, cfg: AudioConfig | None = None) -> np.ndar
     cfg = cfg or AudioConfig()
     audio, sr = load_audio(path, target_sr=cfg.sample_rate)
     return preprocess_waveform(audio, sr=sr, cfg=cfg)
+
+
+def extract_multi_tap_windows(
+    path: str | Path,
+    cfg: AudioConfig | None = None,
+    max_taps: int = 4,
+    min_sep_ms: float = 320.0,
+) -> list[np.ndarray]:
+    """Extract up to max_taps distinct 200 ms tap windows from a multi-tap recording."""
+    cfg = cfg or AudioConfig()
+    audio, sr = load_audio(path, target_sr=cfg.sample_rate)
+    filtered = highpass_filter(
+        audio,
+        sr=cfg.sample_rate,
+        cutoff_hz=cfg.highpass_hz,
+        order=cfg.highpass_order,
+    )
+    frame_len = max(16, int(round(0.005 * cfg.sample_rate)))
+    hop_len = max(8, int(round(0.001 * cfg.sample_rate)))
+    if filtered.size < frame_len:
+        return [extract_tap_window(filtered, sr=cfg.sample_rate, pre_ms=cfg.pre_onset_ms, post_ms=cfg.post_onset_ms)]
+
+    rms = _short_time_rms(filtered, frame_len=frame_len, hop_len=hop_len)
+    max_rms = float(np.max(rms))
+    if max_rms <= 1e-8:
+        return [np.zeros(cfg.window_samples, dtype=np.float32)]
+
+    min_dist_frames = max(1, int(round((min_sep_ms / 1000.0) * cfg.sample_rate / hop_len)))
+    peaks, _ = find_peaks(
+        rms,
+        height=0.25 * max_rms,
+        distance=min_dist_frames,
+        prominence=0.18 * max_rms,
+    )
+    if len(peaks) == 0:
+        return [
+            normalize_amplitude(
+                extract_tap_window(
+                    filtered,
+                    sr=cfg.sample_rate,
+                    pre_ms=cfg.pre_onset_ms,
+                    post_ms=cfg.post_onset_ms,
+                    method=cfg.onset_method,
+                    energy_threshold_ratio=cfg.energy_threshold_ratio,
+                )
+            )
+        ]
+    if len(peaks) > max_taps:
+        top_idx = np.argsort(rms[peaks])[::-1][:max_taps]
+        peaks = np.sort(peaks[top_idx])
+
+    windows: list[np.ndarray] = []
+    max_back = int(round(0.040 * cfg.sample_rate / hop_len))
+    for p in peaks:
+        p_int = int(p)
+        local_thresh = max(1e-7, float(rms[p_int]) * cfg.energy_threshold_ratio)
+        onset_frame = p_int
+        while onset_frame > max(0, p_int - max_back) and rms[onset_frame - 1] >= local_thresh:
+            onset_frame -= 1
+        win = extract_tap_window(
+            filtered,
+            sr=cfg.sample_rate,
+            pre_ms=cfg.pre_onset_ms,
+            post_ms=cfg.post_onset_ms,
+            onset_sample=onset_frame * hop_len,
+        )
+        windows.append(normalize_amplitude(win))
+    return windows
