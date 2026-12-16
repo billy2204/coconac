@@ -105,9 +105,10 @@ static bool g_ota_reboot_pending = false;
 #define COCO_BUZZER_PIN 10
 #define COCO_BUZZER_PASSIVE 1
 
-// 2S 18650 Battery Voltage Monitor on ADC1_CH0 (GPIO 1, Wi-Fi/BLE conflict-free)
-// Voltage divider: BAT(+) --[R1=220kΩ]--+--[R2=100kΩ]-- GND, tap to GPIO 1 (8.4V -> 2.625V)
-#define COCO_BATT_PIN 1
+// 2S 18650 Battery Voltage Monitor on ADC1_CH2 (GPIO 3, Wi-Fi/BLE conflict-free)
+// Voltage divider: BAT(+) --[R1=220kΩ]--+--[R2=100kΩ]-- GND, tap to GPIO 3 (8.4V -> 2.625V)
+// (I2S Mic INMP441 reserved on GPIO 40, 41, 42)
+#define COCO_BATT_PIN 3
 #define COCO_BATT_R1_KOHM 220.0f
 #define COCO_BATT_R2_KOHM 100.0f
 #define COCO_BATT_DIV_RATIO ((COCO_BATT_R1_KOHM + COCO_BATT_R2_KOHM) / COCO_BATT_R2_KOHM)
