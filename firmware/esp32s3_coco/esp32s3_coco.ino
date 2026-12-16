@@ -117,45 +117,45 @@ static float g_last_probs[4] = {0.0f, 0.0f, 0.0f, 0.0f};
 static float g_last_total_ms = 0.0f;
 static volatile bool g_bench_requested = false;
 
-static const char* coco_hero_code(uint8_t cls) {
+static const char* coco_hero_text(uint8_t cls) {
   if (g_num_classes == 2) {
-    if (g_lang_mode == COCO_LANG_EN) return (cls == 1) ? "OVR" : "YNG";
-    return (cls == 1) ? "GIA" : "CHU";
+    if (g_lang_mode == COCO_LANG_EN) return (cls == 1) ? "OLD" : "YOUNG";
+    return (cls == 1) ? "DUA GIA" : "CHUA GIA";
   }
   if (g_lang_mode == COCO_LANG_EN) {
     switch (cls) {
-      case 0: return "PRE";
-      case 1: return "MAT";
-      case 2: return "OVR";
-      default: return "---";
+      case 0: return "YOUNG";
+      case 1: return "MATURE";
+      case 2: return "OLD";
+      default: return "RETRY";
     }
   }
   switch (cls) {
-    case 0: return "NON";
-    case 1: return "VUA";
-    case 2: return "GIA";
-    default: return "---";
+    case 0: return "DUA NON";
+    case 1: return "DUA VUA";
+    case 2: return "DUA GIA";
+    default: return "GO LAI";
   }
 }
 
-static const char* coco_sub_label(uint8_t cls) {
+static const char* coco_sub_text(uint8_t cls) {
   if (g_num_classes == 2) {
-    if (g_lang_mode == COCO_LANG_VI) return (cls == 1) ? "DUA GIA" : "CHUA GIA";
-    return (cls == 1) ? "OVERMATURE" : "IMMATURE";
+    if (g_lang_mode == COCO_LANG_VI) return (cls == 1) ? "Com cung" : "Non / Vua";
+    return (cls == 1) ? "Overmature" : "Immature";
   }
   if (g_lang_mode == COCO_LANG_VI) {
     switch (cls) {
-      case 0: return "DUA NON";
-      case 1: return "DUA VUA";
-      case 2: return "DUA GIA";
-      default: return "CHUA RO";
+      case 0: return "Nhieu nuoc";
+      case 1: return "Com day";
+      case 2: return "Com cung";
+      default: return "Go lai";
     }
   }
   switch (cls) {
-    case 0: return "PREMATURE";
-    case 1: return "MATURE";
-    case 2: return "OVERMATURE";
-    default: return "UNKNOWN";
+    case 0: return "Premature";
+    case 1: return "Mature";
+    case 2: return "Overmature";
+    default: return "Tap again";
   }
 }
 
@@ -175,34 +175,32 @@ static void init_oled() {
   }
   if (!g_oled_ready) return;
   g_oled.clearDisplay();
-  g_oled.fillRect(0, 0, 128, 9, SSD1306_WHITE);
-  g_oled.setTextColor(SSD1306_BLACK, SSD1306_WHITE);
-  g_oled.setTextSize(1);
-  g_oled.setCursor(3, 1);
-  g_oled.print("CoCoNac TinyML v2");
   g_oled.setTextColor(SSD1306_WHITE);
-  g_oled.setCursor(2, 12);
-  g_oled.print("DUA / COCONUT AI");
-  g_oled.setCursor(2, 22);
-  g_oled.print("OLED 8,9 | Init...");
+  g_oled.setTextSize(2);
+  g_oled.setCursor(22, 2);
+  g_oled.print("CoCoNac");
+  g_oled.setTextSize(1);
+  g_oled.setCursor(16, 22);
+  g_oled.print("Khoi dong / Boot");
   g_oled.display();
 }
 
 static void oled_show_boot_status() {
   if (!g_oled_ready) return;
   g_oled.clearDisplay();
-  g_oled.fillRect(0, 0, 128, 9, SSD1306_WHITE);
-  g_oled.setTextColor(SSD1306_BLACK, SSD1306_WHITE);
-  g_oled.setTextSize(1);
-  g_oled.setCursor(3, 1);
-  g_oled.printf("CoCoNac %s %uMHz", g_tflm_ready ? "OK" : "ERR", ESP.getCpuFreqMHz());
   g_oled.setTextColor(SSD1306_WHITE);
-  g_oled.setCursor(0, 11);
-  g_oled.printf("Mod:%.1fKB Arn:%.1fKB",
-                g_coco_model_data_len / 1024.0f,
-                g_tflm_ready ? (g_interpreter->arena_used_bytes() / 1024.0f) : 0.0f);
-  g_oled.setCursor(0, 21);
-  g_oled.print("BLE:CoCoNac | OTA OK");
+  g_oled.setTextSize(2);
+  g_oled.setCursor(22, 2);
+  g_oled.print("CoCoNac");
+  g_oled.setTextSize(1);
+  g_oled.setCursor(16, 22);
+  if (g_lang_mode == COCO_LANG_VI) {
+    g_oled.print("San sang do dua");
+  } else if (g_lang_mode == COCO_LANG_EN) {
+    g_oled.print("Ready to tap");
+  } else {
+    g_oled.print("San sang / Ready");
+  }
   g_oled.display();
 }
 
@@ -221,56 +219,39 @@ static void oled_show_result(
 
   if (!g_oled_ready) return;
   int conf_pct = static_cast<int>(lrintf(probs[pred_class] * 100.0f));
-  int tot_ms = static_cast<int>(lrintf(dsp_ms + inf_ms));
 
   g_oled.clearDisplay();
   g_oled.setTextWrap(false);
-
-  // Inverted top status bar (y=0..8)
-  g_oled.fillRect(0, 0, 128, 9, SSD1306_WHITE);
-  g_oled.setTextColor(SSD1306_BLACK, SSD1306_WHITE);
-  g_oled.setTextSize(1);
-  g_oled.setCursor(2, 1);
-  g_oled.printf("CoCoNac %s %3dms", g_ble_connected ? "BLE*" : "BLE ", tot_ms);
-
-  // Left hero badge (x=0..36, y=11..26, size 2)
   g_oled.setTextColor(SSD1306_WHITE);
-  g_oled.setTextSize(2);
-  g_oled.setCursor(0, 11);
-  g_oled.print(coco_hero_code(pred_class));
 
-  // Thin vertical divider between hero code and details
-  g_oled.drawFastVLine(38, 10, 17, SSD1306_WHITE);
-
-  // Right column: Bilingual label + confidence % (y=10) & 3-class probs (y=19)
-  g_oled.setTextSize(1);
-  g_oled.setCursor(41, 10);
-  g_oled.printf("%-10s%3d%%", coco_sub_label(pred_class), conf_pct);
-
-  g_oled.setCursor(41, 19);
-  if (g_num_classes >= 3) {
-    if (g_lang_mode == COCO_LANG_EN) {
-      g_oled.printf("P:%2d M:%2d O:%2d",
-                    static_cast<int>(lrintf(probs[0] * 100.0f)),
-                    static_cast<int>(lrintf(probs[1] * 100.0f)),
-                    static_cast<int>(lrintf(probs[2] * 100.0f)));
-    } else {
-      g_oled.printf("N:%2d V:%2d G:%2d",
-                    static_cast<int>(lrintf(probs[0] * 100.0f)),
-                    static_cast<int>(lrintf(probs[1] * 100.0f)),
-                    static_cast<int>(lrintf(probs[2] * 100.0f)));
-    }
+  if (conf_pct < 60) {
+    g_oled.setTextSize(2);
+    g_oled.setCursor(0, 2);
+    g_oled.print(g_lang_mode == COCO_LANG_EN ? "TAP AGAIN" : "GO LAI");
+    g_oled.setTextSize(1);
+    g_oled.setCursor(0, 22);
+    g_oled.print(g_lang_mode == COCO_LANG_VI ? "Chua ro tieng go" : "Tap again");
   } else {
-    g_oled.printf("C0:%2d%%  C1:%2d%%",
-                  static_cast<int>(lrintf(probs[0] * 100.0f)),
-                  static_cast<int>(lrintf(probs[1] * 100.0f)));
-  }
+    // Main result: big & clear
+    g_oled.setTextSize(2);
+    g_oled.setCursor(0, 2);
+    g_oled.print(coco_hero_text(pred_class));
 
-  // Sleek full-width confidence bar at bottom (y=28..31)
-  g_oled.drawRect(0, 28, 128, 4, SSD1306_WHITE);
-  int fill_w = (constrain(conf_pct, 0, 100) * 126) / 100;
-  if (fill_w > 0) {
-    g_oled.fillRect(1, 29, fill_w, 2, SSD1306_WHITE);
+    // Confidence % on top right
+    g_oled.setTextSize(1);
+    g_oled.setCursor(98, 6);
+    g_oled.printf("%3d%%", conf_pct);
+
+    // Subtle divider
+    g_oled.drawFastHLine(0, 19, 128, SSD1306_WHITE);
+
+    // Bottom line: bilingual subtitle + simple BLE dot/tag
+    g_oled.setCursor(0, 23);
+    g_oled.print(coco_sub_text(pred_class));
+    if (g_ble_connected) {
+      g_oled.setCursor(104, 23);
+      g_oled.print("BLE*");
+    }
   }
   g_oled.display();
 }
@@ -354,20 +335,17 @@ static void notify_ble_inference(
 static void oled_show_ota_progress(const char* status_msg) {
   if (!g_oled_ready) return;
   g_oled.clearDisplay();
-  g_oled.fillRect(0, 0, 128, 9, SSD1306_WHITE);
-  g_oled.setTextColor(SSD1306_BLACK, SSD1306_WHITE);
-  g_oled.setTextSize(1);
-  g_oled.setCursor(2, 1);
-  g_oled.print("CoCoNac OTA/CAP NHAT");
   g_oled.setTextColor(SSD1306_WHITE);
-  g_oled.setCursor(0, 11);
-  g_oled.print(status_msg);
+  g_oled.setTextSize(1);
+  g_oled.setCursor(0, 2);
+  g_oled.print("Cap nhat / Update");
   int pct = (g_ota_total > 0) ? static_cast<int>((g_ota_written * 100ULL) / g_ota_total) : 0;
-  g_oled.setCursor(0, 20);
-  g_oled.printf("%uKB %3d%%", static_cast<unsigned>(g_ota_written / 1024), pct);
-  g_oled.drawRect(54, 21, 74, 6, SSD1306_WHITE);
-  int fw = (constrain(pct, 0, 100) * 72) / 100;
-  if (fw > 0) g_oled.fillRect(55, 22, fw, 4, SSD1306_WHITE);
+  g_oled.setCursor(100, 2);
+  g_oled.printf("%3d%%", pct);
+  g_oled.drawRect(0, 15, 128, 8, SSD1306_WHITE);
+  int fw = (constrain(pct, 0, 100) * 124) / 100;
+  if (fw > 0) g_oled.fillRect(2, 17, fw, 4, SSD1306_WHITE);
+  (void)status_msg;
   g_oled.display();
 }
 
