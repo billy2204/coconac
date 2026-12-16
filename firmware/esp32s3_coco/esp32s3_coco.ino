@@ -24,6 +24,7 @@
 #include "model_data.h"
 #include "dsp_tables.h"
 #include "coco_dsp.h"
+#include "coco_vn_font.h"
 #include "test_vectors.h"
 
 // NimBLE UUIDs matching coconac-web/src/services/bleService.ts
@@ -97,6 +98,66 @@ static bool g_ota_reboot_pending = false;
 #define COCO_OLED_SCL 9
 #define COCO_OLED_W 128
 #define COCO_OLED_H 32
+
+// 3V Buzzer on conflict-free GPIO 10 (set COCO_BUZZER_PASSIVE to 0 if using an Active 3V buzzer)
+#define COCO_BUZZER_PIN 10
+#define COCO_BUZZER_PASSIVE 1
+
+static void buzzer_tone(uint16_t freq_hz, uint16_t duration_ms) {
+#if COCO_BUZZER_PASSIVE
+  tone(COCO_BUZZER_PIN, freq_hz, duration_ms);
+  delay(duration_ms + 15);
+  noTone(COCO_BUZZER_PIN);
+#else
+  (void)freq_hz;
+  digitalWrite(COCO_BUZZER_PIN, HIGH);
+  delay(duration_ms);
+  digitalWrite(COCO_BUZZER_PIN, LOW);
+  delay(15);
+#endif
+}
+
+static void init_buzzer() {
+  pinMode(COCO_BUZZER_PIN, OUTPUT);
+  digitalWrite(COCO_BUZZER_PIN, LOW);
+}
+
+static void buzzer_beep_boot() {
+  buzzer_tone(2400, 60);
+}
+
+static void buzzer_beep_result(uint8_t cls, int conf_pct) {
+  if (conf_pct < 60) {
+    buzzer_tone(800, 60);
+    delay(40);
+    buzzer_tone(800, 60);
+    return;
+  }
+  if (g_num_classes == 2) {
+    if (cls == 1) {
+      buzzer_tone(1200, 180);
+    } else {
+      buzzer_tone(2400, 80);
+    }
+    return;
+  }
+  switch (cls) {
+    case 0:  // Dừa non: 1 tiếng bíp cao
+      buzzer_tone(2600, 90);
+      break;
+    case 1:  // Dừa vừa: 2 tiếng bíp vui
+      buzzer_tone(2000, 70);
+      delay(35);
+      buzzer_tone(2800, 110);
+      break;
+    case 2:  // Dừa già: 1 tiếng bíp trầm dài
+      buzzer_tone(1200, 200);
+      break;
+    default:
+      buzzer_tone(1000, 80);
+      break;
+  }
+}
 static Adafruit_SSD1306 g_oled(COCO_OLED_W, COCO_OLED_H, &Wire, -1);
 static bool g_oled_ready = false;
 static uint8_t g_oled_addr = 0x3C;
@@ -120,7 +181,7 @@ static volatile bool g_bench_requested = false;
 static const char* coco_hero_text(uint8_t cls) {
   if (g_num_classes == 2) {
     if (g_lang_mode == COCO_LANG_EN) return (cls == 1) ? "OLD" : "YOUNG";
-    return (cls == 1) ? "DUA GIA" : "CHUA GIA";
+    return (cls == 1) ? "DỪA GIÀ" : "CHƯA GIÀ";
   }
   if (g_lang_mode == COCO_LANG_EN) {
     switch (cls) {
@@ -131,24 +192,24 @@ static const char* coco_hero_text(uint8_t cls) {
     }
   }
   switch (cls) {
-    case 0: return "DUA NON";
-    case 1: return "DUA VUA";
-    case 2: return "DUA GIA";
-    default: return "GO LAI";
+    case 0: return "DỪA NON";
+    case 1: return "DỪA VỪA";
+    case 2: return "DỪA GIÀ";
+    default: return "GÕ LẠI";
   }
 }
 
 static const char* coco_sub_text(uint8_t cls) {
   if (g_num_classes == 2) {
-    if (g_lang_mode == COCO_LANG_VI) return (cls == 1) ? "Com cung" : "Non / Vua";
+    if (g_lang_mode == COCO_LANG_VI) return (cls == 1) ? "Cơm cứng" : "Non / Vừa";
     return (cls == 1) ? "Overmature" : "Immature";
   }
   if (g_lang_mode == COCO_LANG_VI) {
     switch (cls) {
-      case 0: return "Nhieu nuoc";
-      case 1: return "Com day";
-      case 2: return "Com cung";
-      default: return "Go lai";
+      case 0: return "Nhiều nước";
+      case 1: return "Cơm dày";
+      case 2: return "Cơm cứng";
+      default: return "Gõ lại";
     }
   }
   switch (cls) {
@@ -175,31 +236,21 @@ static void init_oled() {
   }
   if (!g_oled_ready) return;
   g_oled.clearDisplay();
-  g_oled.setTextColor(SSD1306_WHITE);
-  g_oled.setTextSize(2);
-  g_oled.setCursor(22, 2);
-  g_oled.print("CoCoNac");
-  g_oled.setTextSize(1);
-  g_oled.setCursor(16, 22);
-  g_oled.print("Khoi dong / Boot");
+  coco_vn::draw_text(g_oled, 22, 3, "CoCoNắc", 2, SSD1306_WHITE);
+  coco_vn::draw_text(g_oled, 14, 23, "Khởi động / Boot", 1, SSD1306_WHITE);
   g_oled.display();
 }
 
 static void oled_show_boot_status() {
   if (!g_oled_ready) return;
   g_oled.clearDisplay();
-  g_oled.setTextColor(SSD1306_WHITE);
-  g_oled.setTextSize(2);
-  g_oled.setCursor(22, 2);
-  g_oled.print("CoCoNac");
-  g_oled.setTextSize(1);
-  g_oled.setCursor(16, 22);
+  coco_vn::draw_text(g_oled, 22, 3, "CoCoNắc", 2, SSD1306_WHITE);
   if (g_lang_mode == COCO_LANG_VI) {
-    g_oled.print("San sang do dua");
+    coco_vn::draw_text(g_oled, 16, 23, "Sẵn sàng đo dừa", 1, SSD1306_WHITE);
   } else if (g_lang_mode == COCO_LANG_EN) {
-    g_oled.print("Ready to tap");
+    coco_vn::draw_text(g_oled, 28, 23, "Ready to tap", 1, SSD1306_WHITE);
   } else {
-    g_oled.print("San sang / Ready");
+    coco_vn::draw_text(g_oled, 16, 23, "Sẵn sàng / Ready", 1, SSD1306_WHITE);
   }
   g_oled.display();
 }
@@ -222,33 +273,28 @@ static void oled_show_result(
 
   g_oled.clearDisplay();
   g_oled.setTextWrap(false);
-  g_oled.setTextColor(SSD1306_WHITE);
 
   if (conf_pct < 60) {
-    g_oled.setTextSize(2);
-    g_oled.setCursor(0, 2);
-    g_oled.print(g_lang_mode == COCO_LANG_EN ? "TAP AGAIN" : "GO LAI");
-    g_oled.setTextSize(1);
-    g_oled.setCursor(0, 22);
-    g_oled.print(g_lang_mode == COCO_LANG_VI ? "Chua ro tieng go" : "Tap again");
+    coco_vn::draw_text(g_oled, 0, 3, g_lang_mode == COCO_LANG_EN ? "TAP AGAIN" : "GÕ LẠI", 2, SSD1306_WHITE);
+    coco_vn::draw_text(g_oled, 0, 23, g_lang_mode == COCO_LANG_VI ? "Chưa rõ tiếng gõ" : "Tap again", 1, SSD1306_WHITE);
   } else {
-    // Main result: big & clear
-    g_oled.setTextSize(2);
-    g_oled.setCursor(0, 2);
-    g_oled.print(coco_hero_text(pred_class));
+    // Main result: big & clear with Vietnamese diacritics (top margin 3px for accents)
+    coco_vn::draw_text(g_oled, 0, 3, coco_hero_text(pred_class), 2, SSD1306_WHITE);
 
     // Confidence % on top right
     g_oled.setTextSize(1);
-    g_oled.setCursor(98, 6);
+    g_oled.setTextColor(SSD1306_WHITE);
+    g_oled.setCursor(98, 7);
     g_oled.printf("%3d%%", conf_pct);
 
     // Subtle divider
-    g_oled.drawFastHLine(0, 19, 128, SSD1306_WHITE);
+    g_oled.drawFastHLine(0, 20, 128, SSD1306_WHITE);
 
-    // Bottom line: bilingual subtitle + simple BLE dot/tag
-    g_oled.setCursor(0, 23);
-    g_oled.print(coco_sub_text(pred_class));
+    // Bottom line: bilingual subtitle + BLE indicator
+    coco_vn::draw_text(g_oled, 0, 23, coco_sub_text(pred_class), 1, SSD1306_WHITE);
     if (g_ble_connected) {
+      g_oled.setTextSize(1);
+      g_oled.setTextColor(SSD1306_WHITE);
       g_oled.setCursor(104, 23);
       g_oled.print("BLE*");
     }
@@ -335,16 +381,15 @@ static void notify_ble_inference(
 static void oled_show_ota_progress(const char* status_msg) {
   if (!g_oled_ready) return;
   g_oled.clearDisplay();
-  g_oled.setTextColor(SSD1306_WHITE);
-  g_oled.setTextSize(1);
-  g_oled.setCursor(0, 2);
-  g_oled.print("Cap nhat / Update");
+  coco_vn::draw_text(g_oled, 0, 3, "Cập nhật / Update", 1, SSD1306_WHITE);
   int pct = (g_ota_total > 0) ? static_cast<int>((g_ota_written * 100ULL) / g_ota_total) : 0;
-  g_oled.setCursor(100, 2);
+  g_oled.setTextSize(1);
+  g_oled.setTextColor(SSD1306_WHITE);
+  g_oled.setCursor(100, 3);
   g_oled.printf("%3d%%", pct);
-  g_oled.drawRect(0, 15, 128, 8, SSD1306_WHITE);
+  g_oled.drawRect(0, 16, 128, 8, SSD1306_WHITE);
   int fw = (constrain(pct, 0, 100) * 124) / 100;
-  if (fw > 0) g_oled.fillRect(2, 17, fw, 4, SSD1306_WHITE);
+  if (fw > 0) g_oled.fillRect(2, 18, fw, 4, SSD1306_WHITE);
   (void)status_msg;
   g_oled.display();
 }
@@ -664,6 +709,7 @@ static void run_on_device_benchmark(int n_iters = 200) {
   uint16_t tot_ms_u16 = static_cast<uint16_t>(lrintf(total_us / 1000.0f));
   notify_ble_inference(e2e_pred, e2e_probs, qflag, dsp_ms_u16, inf_ms_u16, tot_ms_u16);
   oled_show_result("BNC", e2e_pred, e2e_probs, (pre_us + mel_us) / 1000.0f, inf_us / 1000.0f);
+  buzzer_beep_result(e2e_pred, static_cast<int>(lrintf(e2e_probs[e2e_pred] * 100.0f)));
 
   Serial.printf(
       "{\"cmd\":\"BENCH\",\"ok\":true,\"sample_id\":\"%s\",\"true_label\":%d,"
@@ -825,11 +871,13 @@ void setup() {
     g_cmd_buf = static_cast<char*>(malloc(kCmdBufSize));
   }
 
+  init_buzzer();
   init_oled();
   coco_dsp_init();
   g_tflm_ready = init_tflm();
   init_ble();
   oled_show_boot_status();
+  buzzer_beep_boot();
 
   print_info_json();
   run_on_device_benchmark(200);
