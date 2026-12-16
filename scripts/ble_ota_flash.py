@@ -15,7 +15,12 @@ CHAR_OTA_CONTROL_UUID = "beb5483e-36e1-4688-b7f5-ea07361b26ab"
 CHAR_OTA_DATA_UUID = "beb5483e-36e1-4688-b7f5-ea07361b26ac"
 
 
-async def ble_ota_flash(bin_path: Path, name_prefix: str = "CoCo", chunk_size: int = 240) -> None:
+async def ble_ota_flash(
+    bin_path: Path,
+    name_prefix: str = "CoCo",
+    chunk_size: int = 512,
+    window_chunks: int = 8,
+) -> None:
     data = bin_path.read_bytes()
     total = len(data)
     print(f"[OTA] Firmware: {bin_path} ({total:,} bytes)")
@@ -44,7 +49,10 @@ async def ble_ota_flash(bin_path: Path, name_prefix: str = "CoCo", chunk_size: i
         print(f"[OTA] Connected to {target.address} (MTU={getattr(client, 'mtu_size', '?')})")
         mtu = getattr(client, "mtu_size", 247) or 247
         eff_chunk = min(chunk_size, max(20, mtu - 3))
-        print(f"[OTA] Effective chunk size: {eff_chunk} bytes")
+        print(
+            f"[OTA] Turbo Windowed Mode: chunk={eff_chunk} B, "
+            f"ACK every {window_chunks} chunks ({eff_chunk * window_chunks:,} B)"
+        )
 
         # 1. Start OTA: [0x01, uint32_le total_size]
         start_pkt = struct.pack("<BI", 0x01, total)
@@ -53,24 +61,49 @@ async def ble_ota_flash(bin_path: Path, name_prefix: str = "CoCo", chunk_size: i
 
         t0 = time.perf_counter()
         last_print = -1
+        pkt_idx = 0
         for off in range(0, total, eff_chunk):
             chunk = data[off : off + eff_chunk]
-            await client.write_gatt_char(CHAR_OTA_DATA_UUID, chunk, response=False)
+            is_last = (off + len(chunk)) >= total
+            # Pipeline (window_chunks - 1) fast Write-Without-Response packets,
+            # then synchronize with 1 Write-With-Response ACK barrier every ~4 KB Flash sector.
+            need_ack = is_last or (window_chunks <= 1) or ((pkt_idx + 1) % window_chunks == 0)
+            await client.write_gatt_char(CHAR_OTA_DATA_UUID, chunk, response=need_ack)
+            pkt_idx += 1
+
             pct = int(((off + len(chunk)) * 100) / total)
-            if pct >= last_print + 10 or off + len(chunk) >= total:
+            if pct >= last_print + 10 or is_last:
                 elapsed = time.perf_counter() - t0
                 kbps = (off + len(chunk)) / 1024.0 / max(elapsed, 0.001)
                 print(f"[OTA] {pct:3d}% ({off + len(chunk):,}/{total:,} B) | {kbps:.1f} KB/s", flush=True)
                 last_print = pct
-            # Gentle pacing every 8 chunks so ESP32 Flash write doesn't drop BLE packets
-            if ((off // eff_chunk) & 7) == 7:
-                await asyncio.sleep(0.008)
 
         # 2. Finish OTA: [0x02]
-        await asyncio.sleep(0.05)
         await client.write_gatt_char(CHAR_OTA_CONTROL_UUID, bytes([0x02]), response=True)
         elapsed = time.perf_counter() - t0
-        print(f"[OTA] DONE! Sent END command in {elapsed:.1f}s. ESP32-S3 is rebooting into new firmware.")
+        avg_kbps = total / 1024.0 / max(elapsed, 0.001)
+
+        # 3. Verify byte-for-byte status if firmware supports readable OTA_CONTROL
+        try:
+            st = await client.read_gatt_char(CHAR_OTA_CONTROL_UUID)
+            if len(st) >= 5:
+                code, written = struct.unpack("<BI", st[:5])
+                if code == 0x02 and written == total:
+                    print(
+                        f"[OTA] VERIFIED 100% ({written:,}/{total:,} B) in {elapsed:.1f}s "
+                        f"({avg_kbps:.1f} KB/s). ESP32-S3 is rebooting!"
+                    )
+                else:
+                    raise RuntimeError(
+                        f"OTA verification failed on ESP32: status=0x{code:02x}, written={written:,}/{total:,}"
+                    )
+            else:
+                print(f"[OTA] DONE! Sent END in {elapsed:.1f}s ({avg_kbps:.1f} KB/s). Rebooting...")
+        except Exception as exc:
+            if "OTA verification failed" in str(exc):
+                raise
+            print(f"[OTA] DONE! Sent END in {elapsed:.1f}s ({avg_kbps:.1f} KB/s). Rebooting...")
+        await asyncio.sleep(1.0)
 
 
 def main() -> None:
@@ -82,9 +115,17 @@ def main() -> None:
         help="Path to compiled .bin firmware.",
     )
     parser.add_argument("--name", type=str, default="CoCo", help="BLE device name prefix.")
-    parser.add_argument("--chunk", type=int, default=240, help="Max BLE write chunk size.")
+    parser.add_argument("--chunk", type=int, default=512, help="Max BLE write chunk size.")
+    parser.add_argument("--window", type=int, default=8, help="Chunks per ACK barrier (8 = ~4KB sector).")
     args = parser.parse_args()
-    asyncio.run(ble_ota_flash(Path(args.bin), name_prefix=args.name, chunk_size=args.chunk))
+    asyncio.run(
+        ble_ota_flash(
+            Path(args.bin),
+            name_prefix=args.name,
+            chunk_size=args.chunk,
+            window_chunks=args.window,
+        )
+    )
 
 
 if __name__ == "__main__":

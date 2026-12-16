@@ -86,11 +86,13 @@ static int g_num_classes = 3;
 static NimBLEServer* g_ble_server = nullptr;
 static NimBLECharacteristic* g_inf_char = nullptr;
 static NimBLECharacteristic* g_tel_char = nullptr;
+static NimBLECharacteristic* g_ota_ctrl_char = nullptr;
 static uint16_t g_seq_id = 1;
 static bool g_ble_connected = false;
 static bool g_ota_active = false;
 static size_t g_ota_total = 0;
 static size_t g_ota_written = 0;
+static volatile bool g_ota_oled_dirty = false;
 static bool g_ota_reboot_pending = false;
 
 // 0.91" 128x32 I2C OLED (SSD1306) on conflict-free ESP32-S3 pins SDA=GPIO8, SCL=GPIO9
@@ -313,7 +315,8 @@ alignas(16) static int8_t g_qmel_buf[COCO_N_MELS * COCO_TARGET_FRAMES];
 class CocoBleServerCallbacks : public NimBLEServerCallbacks {
   void onConnect(NimBLEServer* pServer, NimBLEConnInfo& connInfo) override {
     g_ble_connected = true;
-    pServer->updateConnParams(connInfo.getConnHandle(), 12, 24, 0, 200);
+    // Request minimum BLE 5.0 connection interval (7.5ms - 15ms) for maximum OTA throughput
+    pServer->updateConnParams(connInfo.getConnHandle(), 6, 12, 0, 400);
   }
   void onDisconnect(NimBLEServer* pServer, NimBLEConnInfo& connInfo, int reason) override {
     g_ble_connected = false;
@@ -419,6 +422,18 @@ class CocoControlCallbacks : public NimBLECharacteristicCallbacks {
   }
 } g_ctrl_cb;
 
+static void update_ota_ctrl_status(uint8_t status_code) {
+  if (!g_ota_ctrl_char) return;
+  uint8_t st[5];
+  st[0] = status_code;
+  uint32_t w = static_cast<uint32_t>(g_ota_written);
+  st[1] = static_cast<uint8_t>(w & 0xFF);
+  st[2] = static_cast<uint8_t>((w >> 8) & 0xFF);
+  st[3] = static_cast<uint8_t>((w >> 16) & 0xFF);
+  st[4] = static_cast<uint8_t>((w >> 24) & 0xFF);
+  g_ota_ctrl_char->setValue(st, sizeof(st));
+}
+
 class CocoOtaCtrlCallbacks : public NimBLECharacteristicCallbacks {
   void onWrite(NimBLECharacteristic* pCharacteristic, NimBLEConnInfo& connInfo) override {
     std::string val = pCharacteristic->getValue();
@@ -434,18 +449,21 @@ class CocoOtaCtrlCallbacks : public NimBLECharacteristicCallbacks {
       }
       g_ota_written = 0;
       g_ota_active = Update.begin(g_ota_total);
-      oled_show_ota_progress(g_ota_active ? "Receiving firmware..." : "OTA begin failed!");
+      update_ota_ctrl_status(g_ota_active ? 0x01 : 0xFF);
+      g_ota_oled_dirty = true;
     } else if (op == 0x02 && g_ota_active) {
       bool ok = Update.end(true);
       g_ota_active = false;
-      oled_show_ota_progress(ok ? "OTA OK! Rebooting..." : "OTA end failed!");
+      update_ota_ctrl_status(ok ? 0x02 : 0xFE);
+      g_ota_oled_dirty = true;
       if (ok) {
         g_ota_reboot_pending = true;
       }
     } else if (op == 0x03 && g_ota_active) {
       Update.abort();
       g_ota_active = false;
-      oled_show_ota_progress("OTA aborted");
+      update_ota_ctrl_status(0x03);
+      g_ota_oled_dirty = true;
     }
   }
 } g_ota_ctrl_cb;
@@ -457,8 +475,9 @@ class CocoOtaDataCallbacks : public NimBLECharacteristicCallbacks {
     if (val.empty()) return;
     size_t w = Update.write(reinterpret_cast<uint8_t*>(&val[0]), val.size());
     g_ota_written += w;
-    if ((g_ota_written & 0x3FFF) < val.size()) {
-      oled_show_ota_progress("Receiving firmware...");
+    // Defer OLED redraw to loop() every 32 KB so BLE RX callback never stalls on I2C
+    if ((g_ota_written & 0x7FFF) < val.size()) {
+      g_ota_oled_dirty = true;
     }
   }
 } g_ota_data_cb;
@@ -480,10 +499,10 @@ static void init_ble() {
       kCharControlUuid,
       NIMBLE_PROPERTY::WRITE | NIMBLE_PROPERTY::WRITE_NR);
   ctrl_char->setCallbacks(&g_ctrl_cb);
-  NimBLECharacteristic* ota_ctrl = svc->createCharacteristic(
+  g_ota_ctrl_char = svc->createCharacteristic(
       kCharOtaControlUuid,
-      NIMBLE_PROPERTY::WRITE | NIMBLE_PROPERTY::WRITE_NR);
-  ota_ctrl->setCallbacks(&g_ota_ctrl_cb);
+      NIMBLE_PROPERTY::READ | NIMBLE_PROPERTY::WRITE | NIMBLE_PROPERTY::WRITE_NR);
+  g_ota_ctrl_char->setCallbacks(&g_ota_ctrl_cb);
   NimBLECharacteristic* ota_data = svc->createCharacteristic(
       kCharOtaDataUuid,
       NIMBLE_PROPERTY::WRITE | NIMBLE_PROPERTY::WRITE_NR);
@@ -884,6 +903,10 @@ void setup() {
 }
 
 void loop() {
+  if (g_ota_oled_dirty) {
+    g_ota_oled_dirty = false;
+    oled_show_ota_progress("");
+  }
   if (g_ota_reboot_pending) {
     delay(400);
     ESP.restart();
