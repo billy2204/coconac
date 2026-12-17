@@ -4,7 +4,7 @@
 // Only the loop on CPU1 may dispatch. The worker owns the original ensemble's
 // interpreter on CPU0. RX on CPU0 has higher priority. Jobs share no tensors.
 namespace dual {
-constexpr unsigned kLegacyArena=64*1024;
+constexpr unsigned kLegacyArena=48*1024;
 static tflite::MicroInterpreter* engine=nullptr;
 static TaskHandle_t worker=nullptr;
 static SemaphoreHandle_t completed=nullptr;
@@ -48,7 +48,7 @@ static bool setupWorker() {
   }
   auto* model=tflite::GetModel(bytes);
   if(model->version()!=TFLITE_SCHEMA_VERSION) return false;
-  auto* memory=(uint8_t*)heap_caps_aligned_alloc(16,kLegacyArena,capabilities(1));
+  auto* memory=(uint8_t*)heap_caps_aligned_alloc(16,kLegacyArena,capabilities(0));
   if(!memory) return false;
   engine=new(std::nothrow) tflite::MicroInterpreter(model,resolver,memory,kLegacyArena);
   if(!engine || engine->AllocateTensors()!=kTfLiteOk) return false;

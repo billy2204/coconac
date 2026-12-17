@@ -14,7 +14,7 @@
 #include "audio_input.h"
 #include "ota_service.h"
 using namespace coco_resume;
-constexpr unsigned kArena=96*1024;
+constexpr unsigned kArena=72*1024;
 static tflite::MicroMutableOpResolver<14> resolver;
 static tflite::MicroInterpreter* interpreter=nullptr;
 static uint8_t *weights=nullptr,*arena=nullptr;
@@ -61,6 +61,7 @@ static void micRead(unsigned ms){
  Serial.printf("AUDIO format=s32le rate=16000 payload_bits=24 shift=8 frames=%u first=%llu bytes=%u crc=%08x\n",n,(unsigned long long)first,bytes,crc32((const uint8_t*)buffer,bytes));unsigned sent=0;uint32_t begin=millis();
  while(sent<bytes&&millis()-begin<15000){unsigned chunk=std::min(1024u,bytes-sent);size_t wrote=Serial.write(((const uint8_t*)buffer)+sent,chunk);sent+=wrote;if(!wrote)delay(1);}heap_caps_free(buffer);Serial.write(uint8_t(10));Serial.printf("AUDIO_DONE sent=%u expected=%u\n",sent,bytes);
 }
+static bool g_self_test_ok=false;
 #include "panel.h"
 #include "dual_engine.h"
 #include "live_session.h"
@@ -68,20 +69,25 @@ static void micRead(unsigned ms){
 #if COCO_MIC_ONLY
 #include "local_recorder.h"
 #else
+#if COCO_WIFI_MONITOR
 #include "stream_audio.h"
+#endif
 #include "device_info.h"
+#if COCO_AUTO_TAP
+#include "auto_tap.h"
+#endif
 #endif
 void setup(){
  size_t rx=Serial.setRxBufferSize(8192),tx=Serial.setTxBufferSize(8192);Serial.begin(115200);Serial.setTimeout(1000);delay(1800);setCpuFrequencyMhz(240);if(!rx||!tx){Serial.println("ERR usb_buffer_alloc");return;}
- if(ota::boot())return;
+ if(ota::boot()){init_oled();oled_show_ota(ota::ssid);return;}
  init_battery_adc(); read_battery_status(); init_buzzer(); init_oled();
 #if COCO_MIC_ONLY
  local_recorder::start();
 #else
  raw=(RawWork*)heap_caps_malloc(sizeof(RawWork),capabilities(1));mel=(MelWork*)heap_caps_aligned_alloc(16,sizeof(MelWork),capabilities(0));window=(float*)heap_caps_malloc(12800,capabilities(1));features=(float*)heap_caps_malloc(3200,capabilities(1));transport=(uint8_t*)heap_caps_malloc(96000,capabilities(1));void* cache=heap_caps_malloc(sizeof(coco::FloatFruitSession),capabilities(1));if(!raw||!mel||!window||!features||!transport||!cache||!initDsp()){Serial.println("ERR startup_alloc_dsp");ota::confirm(false);return;}session=new(cache)coco::FloatFruitSession();
  resolver.AddMul();resolver.AddAdd();resolver.AddConv2D();resolver.AddDepthwiseConv2D();resolver.AddMaxPool2D();resolver.AddAveragePool2D();resolver.AddReshape();resolver.AddFullyConnected();resolver.AddSoftmax();resolver.AddMean();resolver.AddShape();resolver.AddStridedSlice();resolver.AddPack();resolver.AddRelu();
- // Leave 96 KiB of internal RAM available for Wi-Fi, BLE and DMA.
- if(!initialize(1,1))Serial.println("SPATIAL_UNAVAILABLE");
+ // Wi-Fi is disabled, so put both FP32 tensor arenas in fast Internal SRAM!
+ if(!initialize(1,0))Serial.println("SPATIAL_UNAVAILABLE");
  if(!dual::setupWorker())Serial.println("LEGACY_UNAVAILABLE");
  if(!microphone.start())Serial.println("MIC_UNAVAILABLE");
  {
@@ -92,13 +98,23 @@ void setup(){
   memset(features,0,3200);
   dual::Timing cost{};
   float a[3],b[3];
-  stream_audio::selfTest=ok && dual::infer(features,a,b,cost);
+  g_self_test_ok=ok && dual::infer(features,a,b,cost);
+#if COCO_WIFI_MONITOR
+  stream_audio::selfTest=g_self_test_ok;
   stream_audio::pairUs=cost.wall;
   bool wifi=stream_audio::start();
   if(!wifi)Serial.println("ERR monitor_wifi");
   bool ble=wifi && coco_info::start();
   if(!ble)Serial.println("ERR nrf_info");
   ota::confirm(stream_audio::selfTest && wifi && ble);
+#else
+  bool ble=coco_info::start();
+  if(!ble)Serial.println("ERR nrf_info");
+#if COCO_AUTO_TAP
+  if(!auto_tap::begin())Serial.println("ERR auto_tap_alloc");
+#endif
+  ota::confirm(g_self_test_ok && ble);
+#endif
  }
  oled_show_boot_status(); buzzer_beep_boot();
  info();Serial.println("READY");
@@ -110,7 +126,12 @@ void loop(){
 #else
  live::expire();
  if(ota::tick(live::state==live::State::Idle))return;
+#if COCO_WIFI_MONITOR
  stream_audio::tick();
+#endif
+#if COCO_AUTO_TAP
+ auto_tap::tick();
+#endif
  if(millis()-g_last_batt_ms>=5000) {
   g_last_batt_ms=millis(); read_battery_status(); coco_info::refresh();
  }
@@ -118,12 +139,22 @@ void loop(){
  live::expire();
  if(line=="OTA INFO"){ota::identity();return;}
  if(line=="OTA START"){
+#if COCO_WIFI_OTA
   if(live::state!=live::State::Idle){Serial.println("ERR live_busy");return;}
   Serial.println("OK OTA_RESTART");ota::restart(true);return;
+#else
+  Serial.println("ERR wifi_disabled");return;
+#endif
  }
  if(line=="MONITOR INFO"){
-  Serial.printf("COCO_MONITOR release=%u fp32=%d oled=%d rate=16000 bits=24 radio=wifi\n",
-                COCO_RELEASE,int(ready && dual::enabled),int(g_oled_ready));
+  Serial.printf("COCO_MONITOR release=%u fp32=%d oled=%d rate=16000 bits=24 radio=%s\n",
+                COCO_RELEASE,int(ready && dual::enabled),int(g_oled_ready),
+#if COCO_WIFI_MONITOR
+                "wifi"
+#else
+                "ble"
+#endif
+  );
   return;
  }
  if(line.startsWith("MONITOR ")){monitor::pull(line.substring(8));return;}

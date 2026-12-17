@@ -3,132 +3,121 @@
 #include "ota_release.h"
 #include "battery_reading.h"
 
-// Nordic UART accepts diagnostic queries only. No audio, settings or updates.
+// Pure Bluetooth LE service matching coconac-web (bleService.ts):
+// sends coconut tap inference results and battery telemetry to the app.
 namespace coco_info {
-static NimBLECharacteristic *level=nullptr, *status=nullptr, *voltage=nullptr, *network=nullptr;
-static bool running=false;
-static constexpr char nus[]="6e400001-b5a3-f393-e0a9-e50e24dcca9e";
-static NimBLECharacteristic* tx=nullptr;
-// Exchange one atomic snapshot between the ADC loop and NimBLE callbacks.
-static std::atomic<uint32_t> snapshot{0}, adc{0}, nominal{0};
+static constexpr char kCocoServiceUuid[] = "4fafc201-1fb5-459e-8fcc-c5c9c331914b";
+static constexpr char kCharInferUuid[]   = "beb5483e-36e1-4688-b7f5-ea07361b26a8";
+static constexpr char kCharTelemUuid[]   = "beb5483e-36e1-4688-b7f5-ea07361b26a9";
+static constexpr char kCharCtrlUuid[]    = "beb5483e-36e1-4688-b7f5-ea07361b26aa";
 
-static void respond(const std::string& query, uint16_t conn) {
-  char line[21]; // Fits the default ATT MTU.
-  const uint32_t state=snapshot.load(), mv=state&65535;
-  if(query=="VER") strcpy(line,COCO_VERSION);
-  else if(query=="INFO") strcpy(line,COCO_PRODUCT " " COCO_VERSION);
-  else if(query=="RAW") snprintf(line,sizeof line,"%u mV nominal",unsigned(nominal.load()));
-  else if(query=="ADC") {
-    const uint32_t v=adc.load();
-    snprintf(line,sizeof line,"%lu mV span %lu", (unsigned long)(v&65535),(unsigned long)(v>>16));
-  } else if(query=="BAT") {
-    if(!mv) strcpy(line,"BAT unavailable");
-    else snprintf(line,sizeof line,"%u mV %u%%%s",unsigned(mv),unsigned(state>>16),
-                  mv>coco_battery::kHigh?" HIGH":"");
-  } else strcpy(line,"INFO VER BAT ADC RAW");
-  tx->notify((const uint8_t*)line,strlen(line),conn);
-}
-class Queries final:public NimBLECharacteristicCallbacks {
-  void onWrite(NimBLECharacteristic* c,NimBLEConnInfo& peer) override {
-    auto v=c->getValue();
-    std::string query((const char*)v.data(),v.size());
-    while(!query.empty() && (query.back()==13 || query.back()==10))query.pop_back();
-    respond(query,peer.getConnHandle());
+static NimBLECharacteristic *infChar = nullptr;
+static NimBLECharacteristic *telChar = nullptr;
+static NimBLECharacteristic *battLevelChar = nullptr;
+static bool running = false;
+static uint16_t seqCounter = 0;
+
+class ControlCallbacks final : public NimBLECharacteristicCallbacks {
+  void onWrite(NimBLECharacteristic* c, NimBLEConnInfo&) override {
+    auto v = c->getValue();
+    std::string cmd((const char*)v.data(), v.size());
+    while (!cmd.empty() && (cmd.back() == 13 || cmd.back() == 10)) cmd.pop_back();
+    if (cmd == "LANG:VI") g_lang_mode = COCO_LANG_VI;
+    else if (cmd == "LANG:EN") g_lang_mode = COCO_LANG_EN;
+    else if (cmd == "LANG:BI") g_lang_mode = COCO_LANG_BI;
+    else return;
+    if (g_has_last_result) oled_show_result(g_last_src, g_last_pred, g_last_probs, 0, g_last_total_ms);
+    else oled_show_boot_status();
   }
 };
-static Queries queries;
+static ControlCallbacks ctrlCallbacks;
 
-static bool text(NimBLEService* svc, const char* id, const char* value) {
-  auto* c=svc->createCharacteristic(id,NIMBLE_PROPERTY::READ,48);
-  if (!c) return false;
-  c->setValue(value);
-  return true;
+static void writeLe16(uint8_t* dst, uint16_t v) {
+  dst[0] = uint8_t(v & 0xFF);
+  dst[1] = uint8_t((v >> 8) & 0xFF);
 }
 
-static NimBLECharacteristic* detail(NimBLEService* svc,const char* id,const char* label) {
-  auto* c=svc->createCharacteristic(id,NIMBLE_PROPERTY::READ,48);
-  if (!c) return nullptr;
-  auto* desc=c->createDescriptor("2901",NIMBLE_PROPERTY::READ,40);
-  if (!desc) return nullptr;
-  desc->setValue(label);
-  return c;
+static uint16_t probToU16(float p) {
+  if (!(p > 0.0f)) return 0;
+  if (p >= 1.0f) return 10000;
+  return uint16_t(lrintf(p * 10000.0f));
+}
+
+// Send 19-byte little-endian inference packet decoded by coconac-web/bleService.ts.
+static void sendInference(uint8_t predClass, const float probs[3], uint8_t qualityFlag,
+                          uint16_t dspMs, uint16_t inferMs, uint16_t totalMs) {
+  if (!running || !infChar) return;
+  uint8_t pkt[19] = {};
+  pkt[0] = 1; // proto_ver
+  writeLe16(pkt + 1, ++seqCounter);
+  pkt[3] = 3; // num_classes
+  pkt[4] = predClass;
+  writeLe16(pkt + 5, probToU16(probs[0]));
+  writeLe16(pkt + 7, probToU16(probs[1]));
+  writeLe16(pkt + 9, probToU16(probs[2]));
+  pkt[11] = 0; // mic_id: 0 = INMP441
+  pkt[12] = qualityFlag; // 0 = OK, 1 = NO_ONSET, 2 = LOW_SIGNAL, 3 = CLIPPING
+  writeLe16(pkt + 13, dspMs);
+  writeLe16(pkt + 15, inferMs);
+  writeLe16(pkt + 17, totalMs);
+  infChar->setValue(pkt, sizeof(pkt));
+  infChar->notify();
 }
 
 static void refresh() {
   if (!running) return;
-  static coco_battery::Reading last{};
-  static bool initial=true;
-  const coco_battery::Reading now{g_batt_mv,g_batt_pct,g_batt_present};
-  char label[48];
-  snapshot.store(uint32_t(now.mv)|(uint32_t(now.percent)<<16));
-  nominal.store(g_batch.packMv);
-  adc.store(uint32_t(g_batch.pinMv)|(uint32_t(g_batch.spreadMv)<<16));
-  if (now.present) snprintf(label,sizeof label,"%u mV (2S)%s",unsigned(now.mv),
-                           now.mv>coco_battery::kHigh?" HIGH":"");
-  else strcpy(label,"No valid battery reading");
-  voltage->setValue(label);
-  if (WiFi.status()==WL_CONNECTED)
-    snprintf(label,sizeof label,"WS %s:8788",WiFi.localIP().toString().c_str());
-  else strcpy(label,stream_audio::station ? "Connecting" : "Setup AP 192.168.4.1:8788");
-  network->setValue(label);
-  const bool changed=last.present!=now.present;
-  if (initial || changed) {
-    uint8_t flags[3];
-    coco_battery::encodeStatus(now,flags);
-    status->setValue(flags,sizeof flags);
-    if (!initial) status->notify();
+  uint8_t tel[8] = {};
+  writeLe16(tel + 0, g_batt_present ? g_batt_mv : 0);
+  tel[2] = g_batt_present ? g_batt_pct : 0;
+  uint16_t arena16 = interpreter ? uint16_t(interpreter->arena_used_bytes() / 16) : 0;
+  writeLe16(tel + 3, arena16);
+  tel[5] = 0; // activeMic = inmp441
+  tel[6] = 3; // numClasses = 3
+  tel[7] = g_self_test_ok ? 1 : 0;
+  if (telChar) telChar->setValue(tel, sizeof(tel));
+  if (battLevelChar && g_batt_present) {
+    battLevelChar->setValue(&g_batt_pct, 1);
   }
-  if (initial || last.percent!=now.percent) {
-    level->setValue(&now.percent,1);
-    if (!initial) level->notify();
-  }
-  if(!initial && (changed || last.percent!=now.percent ||
-     (last.mv>coco_battery::kHigh)!=(now.mv>coco_battery::kHigh)))
-    respond("BAT",BLE_HS_CONN_HANDLE_NONE);
-  initial=false;
-  last=now;
 }
 
 static bool start() {
-  constexpr char name[]=COCO_PRODUCT;
-  if (!NimBLEDevice::init(name)) return false;
-  auto* server=NimBLEDevice::createServer();
+  if (!NimBLEDevice::init(COCO_PRODUCT)) return false;
+  NimBLEDevice::setMTU(128);
+  auto* server = NimBLEDevice::createServer();
   if (!server) return false;
   server->advertiseOnDisconnect(true);
-  auto* dis=server->createService("180A");
-  auto* bas=server->createService("180F");
-  auto* extra=server->createService("acf01700-c074-4dcc-99f9-47ad98ad1852");
-  if (!dis || !bas || !extra) return false;
-  if (!text(dis,"2A29","CoCoNac") || !text(dis,"2A24",COCO_PRODUCT) ||
-      !text(dis,"2A27",ESP.getChipModel()) || !text(dis,"2A26",COCO_VERSION) ||
-      !text(dis,"2A28","Spatial8k + Legacy FP32")) return false;
-  constexpr auto props=NIMBLE_PROPERTY::READ|NIMBLE_PROPERTY::NOTIFY;
-  level=bas->createCharacteristic("2A19",props,1);
-  status=bas->createCharacteristic("2BED",props,3);
-  voltage=detail(extra,"acf01701-c074-4dcc-99f9-47ad98ad1852","Battery pack");
-  network=detail(extra,"acf01702-c074-4dcc-99f9-47ad98ad1852","Wi-Fi monitor");
-  auto* health=detail(extra,"acf01703-c074-4dcc-99f9-47ad98ad1852","Boot self-test");
-  if (!level || !status || !voltage || !network || !health) return false;
-  health->setValue(stream_audio::selfTest ? "FP32 pair + I2S OK" : "Self-test failed");
-  auto* uart=server->createService(nus);
-  if (!uart) return false;
-  tx=uart->createCharacteristic("6e400003-b5a3-f393-e0a9-e50e24dcca9e",NIMBLE_PROPERTY::NOTIFY,20);
-  auto* rx=uart->createCharacteristic("6e400002-b5a3-f393-e0a9-e50e24dcca9e",
-                                     NIMBLE_PROPERTY::WRITE|NIMBLE_PROPERTY::WRITE_NR,20);
-  if(!rx || !tx) return false;
-  rx->setCallbacks(&queries);
-  running=true;
+
+  auto* cocoSvc = server->createService(kCocoServiceUuid);
+  auto* dis = server->createService("180A");
+  auto* bas = server->createService("180F");
+  if (!cocoSvc || !dis || !bas) return false;
+
+  infChar = cocoSvc->createCharacteristic(kCharInferUuid, NIMBLE_PROPERTY::READ | NIMBLE_PROPERTY::NOTIFY, 20);
+  telChar = cocoSvc->createCharacteristic(kCharTelemUuid, NIMBLE_PROPERTY::READ | NIMBLE_PROPERTY::NOTIFY, 8);
+  auto* ctrlChar = cocoSvc->createCharacteristic(kCharCtrlUuid, NIMBLE_PROPERTY::WRITE | NIMBLE_PROPERTY::WRITE_NR, 32);
+  battLevelChar = bas->createCharacteristic("2A19", NIMBLE_PROPERTY::READ | NIMBLE_PROPERTY::NOTIFY, 1);
+  auto* mfg = dis->createCharacteristic("2A29", NIMBLE_PROPERTY::READ, 24);
+  auto* mdl = dis->createCharacteristic("2A24", NIMBLE_PROPERTY::READ, 24);
+  auto* fw  = dis->createCharacteristic("2A26", NIMBLE_PROPERTY::READ, 24);
+  if (!infChar || !telChar || !ctrlChar || !battLevelChar || !mfg || !mdl || !fw) return false;
+
+  mfg->setValue("CoCoNac");
+  mdl->setValue(COCO_PRODUCT);
+  fw->setValue(COCO_VERSION);
+  ctrlChar->setCallbacks(&ctrlCallbacks);
+
+  running = true;
   refresh();
-  if (!server->start()) return running=false;
-  auto* adv=NimBLEDevice::getAdvertising();
-  if (!adv) return running=false;
-  adv->setMinInterval(480);
-  adv->setMaxInterval(640);
-  // Primary packet carries name + DIS/BAS. Put the 128-bit UUID in scan response.
-  NimBLEAdvertisementData scan;
-  running=adv->setName(name) && adv->addServiceUUID("180A") && adv->addServiceUUID("180F");
+  if (!server->start()) return running = false;
+
+  auto* adv = NimBLEDevice::getAdvertising();
+  if (!adv) return running = false;
+  adv->setMinInterval(320);
+  adv->setMaxInterval(480);
+  adv->setName(COCO_PRODUCT);
+  adv->addServiceUUID(kCocoServiceUuid);
   adv->enableScanResponse(true);
-  running=running && scan.addServiceUUID(NimBLEUUID(nus)) && adv->setScanResponseData(scan) && adv->start();
+  running = adv->start();
   return running;
 }
 }

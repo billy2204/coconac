@@ -257,3 +257,35 @@ static void clearLiveDisplay() {
   const float uncertain[3]={0,0,0};
   oled_show_result("LIVE",0,uncertain,0,0);
 }
+
+static void oled_show_ota(const char* ap_ssid) {
+  if (!g_oled_ready) return;
+  g_oled.clearDisplay();
+  g_oled.setTextWrap(false);
+  g_oled.setTextColor(SSD1306_WHITE);
+  g_oled.setTextSize(1);
+  g_oled.setCursor(0, 2);
+  g_oled.printf("OTA %s", ap_ssid ? ap_ssid : "AP");
+  g_oled.setCursor(0, 14);
+  g_oled.print("http://192.168.4.1/");
+  g_oled.setCursor(0, 24);
+  g_oled.print("Hold BOOT 3s: exit");
+  g_oled.display();
+}
+
+static void oled_show_status(const char* hero, const char* sub) {
+  if (!g_oled_ready) return;
+  g_oled.clearDisplay();
+  g_oled.setTextWrap(false);
+  coco_vn::draw_text(g_oled, 0, 3, hero, 2, SSD1306_WHITE);
+  oled_draw_battery_icon(112, 2);
+  g_oled.drawFastHLine(0, 20, 128, SSD1306_WHITE);
+  coco_vn::draw_text(g_oled, 0, 23, sub, 1, SSD1306_WHITE);
+  g_oled.display();
+}
+
+static void oled_show_tap_progress(unsigned taps, unsigned target) {
+  char sub[32];
+  snprintf(sub, sizeof sub, "Đã nhận %u/%u cú gõ", taps, target);
+  oled_show_status("ĐANG ĐO", sub);
+}

@@ -16,10 +16,10 @@ button:disabled{background:#dce7df;color:#56715e;cursor:default}progress{width:1
 <header><b>CoCo</b><small id="device">Đang kết nối…</small></header>
 <h1>Cập nhật máy đo</h1>
 <p id="current">Đang đọc phiên bản từ máy đo…</p>
-<section><label for="file">Chọn gói cập nhật đã ký (.bin)</label>
-<input id="file" type="file"><button id="send" disabled>Cập nhật</button>
+<section><label for="file">Chọn tệp firmware (.bin)</label>
+<input id="file" type="file" accept=".bin"><button id="send" disabled>Cập nhật</button>
 <progress id="bar" value="0" max="100" hidden></progress>
-<p role="status" aria-live="polite" id="message">Chọn tệp CoCo đã lưu trên thiết bị.</p></section>
+<p role="status" aria-live="polite" id="message">Chọn tệp firmware ESP32-S3 (.bin).</p></section>
 <footer>Giữ nguồn điện ổn định, mở trang này và duy trì kết nối Wi‑Fi của máy đo. Không cần Internet. Máy tự thoát nếu không sử dụng trong 10 phút.</footer>
 </main><script>
 (function(){
@@ -42,13 +42,19 @@ function read(){
 function inspect(){
  var file=f.files[0],n=++revision;chosen=null;btn.disabled=true;bar.hidden=true;
  if(!file||!board)return;
- if(file.size<65664||file.size>board.max+128){note('Kích thước gói không hợp lệ.',true);return}
+ if(file.size<65536||file.size>board.max+128){note('Kích thước tệp không hợp lệ.',true);return}
  var r=new FileReader();
  r.onerror=function(){note('Không đọc được tệp. Hãy tải về máy trước.',true)};
  r.onload=function(){
   if(n!==revision)return;
   var v=new DataView(r.result),tag='';
   for(var i=0;i<8;i++)tag+=String.fromCharCode(v.getUint8(i));
+  if(board.unsigned){
+   if(tag!=='COCOS3V1'&&v.getUint8(0)!==0xE9){note('Tệp không phải firmware ESP32 (.bin).',true);return}
+   chosen=file;btn.disabled=false;btn.textContent='Nạp firmware ('+Math.ceil(file.size/1024)+' KB)';
+   note('Sẵn sàng nạp trực tiếp (OTA mở, không kiểm tra chữ ký).');
+   return;
+  }
   var build=v.getUint32(8,true);
   if(tag!=='COCOS3V1'||v.getUint32(12,true)+128!==file.size){note('Cần đúng gói CoCo đã ký cho ESP32-S3.',true);return}
   if(build<=board.release){note('Bản này đã cài hoặc cũ hơn. Hãy chọn bản mới hơn.',true);return}

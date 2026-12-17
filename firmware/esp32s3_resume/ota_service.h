@@ -1,4 +1,38 @@
 #pragma once
+#include "ota_release.h"
+#if !COCO_WIFI_OTA
+#include "esp_ota_ops.h"
+#define COCO_STR1(x) #x
+#define COCO_STR(x) COCO_STR1(x)
+namespace ota {
+constexpr char version[]="COCO-S3-BLE:" COCO_STR(COCO_RELEASE);
+static char ssid[32]="BLE-ONLY";
+static bool active=false;
+static bool shortPress=false;
+static bool pending() {
+  esp_ota_img_states_t s;
+  return esp_ota_get_state_partition(esp_ota_get_running_partition(),&s)==ESP_OK &&
+         s==ESP_OTA_IMG_PENDING_VERIFY;
+}
+static void confirm(bool healthy) {
+  if(!pending()) return;
+  if(healthy && esp_ota_mark_app_valid_cancel_rollback()==ESP_OK) {
+    Serial.println("OTA VALID");
+    return;
+  }
+  Serial.println("OTA HEALTH_FAILED"); Serial.flush();
+  esp_ota_mark_app_invalid_rollback_and_reboot();
+  ESP.restart();
+}
+static void identity() {
+  const auto* part=esp_ota_get_running_partition();
+  Serial.printf("OTA %s wifi=off slot=%s pending=%u\n",version,part->label,pending());
+}
+static void restart(bool) { ESP.restart(); }
+static bool boot() { return false; }
+static bool tick(bool) { return false; }
+}
+#else
 #include <WiFi.h>
 #include <Preferences.h>
 #include <esp_http_server.h>
@@ -6,7 +40,6 @@
 #include <mbedtls/pk.h>
 #include <atomic>
 #include "ota_public.h"
-#include "ota_release.h"
 #include "ota_page.h"
 
 #ifndef CONFIG_BOOTLOADER_APP_ROLLBACK_ENABLE
@@ -22,7 +55,7 @@ constexpr char version[]="COCO-S3-OTA:" COCO_STR(COCO_RELEASE);
 constexpr uint32_t magic=0x43a7291b;
 RTC_NOINIT_ATTR static uint32_t nextMode;
 static bool active=false;
-static uint32_t held=0;
+static uint32_t held=0,releasedAt=0;
 static bool shortPress=false;
 static std::atomic<uint32_t> touched{0},rebootAt{0};
 static std::atomic<bool> writing{false};
@@ -71,13 +104,20 @@ static void restart(bool updater) {
   ESP.restart();
 }
 static bool button() {
+  const uint32_t now=millis();
   if(digitalRead(0)==LOW) {
-    if(!held) held=millis();
+    if(!held) held=now?now:1;
+    releasedAt=0;
     return false;
   }
-  bool requested=held && millis()-held>=3000;
-  shortPress=held && millis()-held>=80 && !requested;
+  if(!held) return false;
+  if(!releasedAt) { releasedAt=now?now:1; return false; }
+  if(now-releasedAt<40) return false;
+  const uint32_t duration=releasedAt-held;
+  const bool requested=duration>=3000;
+  shortPress=duration>=80 && !requested;
   held=0;
+  releasedAt=0;
   return requested;
 }
 static esp_err_t reply(httpd_req_t* r,const char* status,const char* body,const char* type="text/plain; charset=utf-8") {
@@ -96,9 +136,15 @@ static esp_err_t page(httpd_req_t* r) {
 }
 static esp_err_t status(httpd_req_t* r) {
   const auto* next=esp_ota_get_next_update_partition(nullptr);
-  char body[240];
-  snprintf(body,sizeof(body),"{\"name\":\"%s\",\"version\":\"%s\",\"slot\":\"%s\",\"release\":%u,\"max\":%u,\"token\":\"%s\"}",
-           COCO_PRODUCT,COCO_VERSION,esp_ota_get_running_partition()->label,COCO_RELEASE,next?next->size:0,token);
+  char body[260];
+  snprintf(body,sizeof(body),"{\"name\":\"%s\",\"version\":\"%s\",\"slot\":\"%s\",\"release\":%u,\"max\":%u,\"token\":\"%s\",\"unsigned\":%s}",
+           COCO_PRODUCT,COCO_VERSION,esp_ota_get_running_partition()->label,COCO_RELEASE,next?next->size:0,token,
+#if COCO_OTA_UNSIGNED
+           "true"
+#else
+           "false"
+#endif
+  );
   return reply(r,"200 OK",body,"application/json");
 }
 static bool readExact(httpd_req_t* r,uint8_t* dst,size_t n,uint32_t start) {
@@ -140,19 +186,45 @@ struct Transfer {
   }
 };
 static esp_err_t upload(httpd_req_t* r) {
+#if !COCO_OTA_UNSIGNED
   char auth[40]={};
   if(httpd_req_get_hdr_value_str(r,"X-CoCo-Session",auth,sizeof(auth))!=ESP_OK ||
      strcmp(auth,token)!=0) return reply(r,"403 Forbidden","Phiên đã hết hạn. Tải lại trang.");
+#endif
   const auto* next=esp_ota_get_next_update_partition(nullptr);
   if(!next || next==esp_ota_get_running_partition() || rebootAt.load() || pending())
     return reply(r,"409 Conflict","Máy chưa sẵn sàng.");
-  if(r->content_len<65536+128 || r->content_len>next->size+128)
+  if(r->content_len<65536 || r->content_len>next->size+128)
     return reply(r,"413 Payload Too Large","Kích thước không hợp lệ.");
   Transfer tx;
   const uint32_t start=millis();
   touched=start;
   uint8_t h[128];
-  if(!readExact(r,h,sizeof(h),start) || !trusted(h) || le32(h+12)!=r->content_len-128)
+  if(!readExact(r,h,sizeof(h),start))
+    return reply(r,"408 Request Timeout","Tải lên bị ngắt.");
+#if COCO_OTA_UNSIGNED
+  const bool wrapped=(memcmp(h,"COCOS3V1",8)==0);
+  if(!wrapped && h[0]!=0xE9)
+    return reply(r,"400 Bad Request","Không phải tệp firmware ESP32 (.bin).");
+  const size_t totalApp=wrapped?(r->content_len-128):r->content_len;
+  if(totalApp<65536 || totalApp>next->size)
+    return reply(r,"413 Payload Too Large","Kích thước firmware không hợp lệ.");
+  if(esp_ota_begin(next,OTA_WITH_SEQUENTIAL_WRITES,&tx.handle)!=ESP_OK)
+    return reply(r,"500 Internal Server Error","Không mở được vùng cập nhật.");
+  tx.opened=true;
+  if(!wrapped && esp_ota_write(tx.handle,h,sizeof(h))!=ESP_OK)
+    return reply(r,"400 Bad Request","Không ghi được firmware.");
+  static uint8_t block[4096];
+  size_t left=r->content_len-sizeof(h);
+  while(left) {
+    size_t n=std::min(left,sizeof(block));
+    if(!readExact(r,block,n,start)) return reply(r,"408 Request Timeout","Tải lên bị ngắt.");
+    if(esp_ota_write(tx.handle,block,n)!=ESP_OK)
+      return reply(r,"400 Bad Request","Không ghi được firmware.");
+    left-=n;
+  }
+#else
+  if(!trusted(h) || le32(h+12)!=r->content_len-128)
     return reply(r,"400 Bad Request","Sai chữ ký hoặc kích thước gói.");
   if(le32(h+8)<=COCO_RELEASE) return reply(r,"409 Conflict","Cần phiên bản mới hơn.");
   if(mbedtls_sha256_starts(&tx.hash,0)!=0 ||
@@ -171,6 +243,7 @@ static esp_err_t upload(httpd_req_t* r) {
   uint8_t digest[32];
   if(mbedtls_sha256_finish(&tx.hash,digest)!=0 || memcmp(digest,h+16,32))
     return reply(r,"400 Bad Request","Tệp bị lỗi. Hãy tải lại gói.");
+#endif
   tx.opened=false; // esp_ota_end consumes the handle on both success and error.
   if(esp_ota_end(tx.handle)!=ESP_OK || esp_ota_set_boot_partition(next)!=ESP_OK)
     return reply(r,"500 Internal Server Error","Kiểm tra firmware thất bại.");
@@ -181,8 +254,12 @@ static esp_err_t upload(httpd_req_t* r) {
 static bool startServer() {
   WiFi.persistent(false);
   if(!WiFi.mode(WIFI_AP)) return false;
+#if COCO_OTA_UNSIGNED
+  if(!WiFi.softAP(ssid,nullptr,6,false,2)) return false;
+#else
   String pass=passphrase();
   if(pass.length()!=20 || !WiFi.softAP(ssid,pass.c_str(),6,false,2)) return false;
+#endif
   uint8_t nonce[16]; esp_fill_random(nonce,sizeof(nonce));
   for(unsigned i=0;i<16;++i) snprintf(token+2*i,3,"%02x",nonce[i]);
   httpd_config_t config=HTTPD_DEFAULT_CONFIG();
@@ -258,3 +335,4 @@ static bool tick(bool idle) {
   return true;
 }
 }
+#endif
