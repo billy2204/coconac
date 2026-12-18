@@ -1,24 +1,9 @@
-# Python / uv
-.venv/
-__pycache__/
-*.py[cod]
-*.egg-info/
-.pytest_cache/
-
-# Data (large raw/external datasets)
-data/raw/
-data/processed/
-data/external/
-data/metadata.csv
-
-# Large intermediate model binaries & local backups / build outputs
-*.pkl
-*.keras
-*.h5
-artifacts/caladcad_2class/
-artifacts/bench_tmp/
-artifacts/esp32/backup/
-firmware/**/build/
-
-# OS
 .DS_Store
+._*
+Thumbs.db
+*.log
+.env
+.env.*
+!.env.example
+*.key
+*.pem
