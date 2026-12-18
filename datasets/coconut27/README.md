@@ -28,10 +28,11 @@ Each matrix is float32 with shape 40 frequency bands by 20 time frames. The inpu
 Use Python with NumPy installed. From the repository root, run
 
 ```sh
-python3 scripts/build_coconut27.py
+cd training
+python3 -m scripts.build_coconut27
 ```
 
-The default seed is 20261218. Original groups retain all twenty original taps in order. Ten extra groups per class cycle through source coconuts of that class, then sample twenty taps from that coconut with replacement. This is bootstrap resampling, so rows may repeat and the diversity of the source collection is unchanged. `source_index` selects the original feature row for every output row.
+The output is written to `training/runs/coconut27/`. See the [training guide](../../training/README.md) for microphone checks and model fitting. The default seed is 20261218. Original groups retain all twenty original taps in order. Ten extra groups per class cycle through source coconuts of that class, then sample twenty taps from that coconut with replacement. This is bootstrap resampling, so rows may repeat and the diversity of the source collection is unchanged. `source_index` selects the original feature row for every output row.
 
 ## Training and evaluation
 

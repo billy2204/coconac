@@ -23,7 +23,7 @@ Device Information (180A) cung cấp hãng, model và phiên bản. Battery Leve
 
 ## Mac
 
-Từ thư mục gốc repo, dùng Python 3 có bleak và cryptography. Nếu Mac đã cài trình cập nhật thì lệnh theo dõi tự đọc định danh từ LaunchAgent.
+Từ thư mục `hardware/`, dùng Python 3 có bleak và cryptography. Nếu Mac đã cài trình cập nhật thì lệnh theo dõi tự đọc định danh từ LaunchAgent.
 
 ```sh
 python3 scripts/ble_monitor.py

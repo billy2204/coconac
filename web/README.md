@@ -4,7 +4,7 @@
 
 ## Chạy trên máy cá nhân
 
-Dùng Node.js 24 trở lên. Chạy các lệnh sau ở thư mục gốc của nhánh `web`.
+Dùng Node.js 24 trở lên. Chạy các lệnh sau trong thư mục `web/`.
 
 ```sh
 npm ci

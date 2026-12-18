@@ -4,8 +4,7 @@
 #define COCO_PRODUCT "CoCoNac"
 #define COCO_VERSION "0.1.1"
 
-// Signed OTA over BLE only. Boot into continuous coconut
-// detection (I2S Mic + Dual-Core FP32 AI + Buzzer/OLED + BLE results to app).
+// Continuous I2S capture and dual-core FP32 inference. Signed updates use BLE.
 #define COCO_MIC_ONLY 0
 #define COCO_BATCH_UPLOAD 0
 #define COCO_WIFI_MONITOR 0

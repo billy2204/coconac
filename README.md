@@ -5,7 +5,8 @@ CoCoNac phân loại độ chín của trái dừa từ âm thanh gõ vỏ. ESP3
 | Thư mục | Nội dung | Chạy lệnh từ |
 | --- | --- | --- |
 | [hardware](hardware/firmware/esp32s3_resume/README.md) | Firmware ESP32-S3 bản 2026121807, hai mô hình FP32, công cụ BLE và kiểm thử | `hardware/` |
-| [datasets/coconut27](datasets/coconut27/README.md) | 140 mẫu thật từ 7 trái, mở rộng bằng bootstrap thành 540 mẫu trong 27 nhóm. Còn 7 trái độc lập. | Gốc repository |
+| [training](training/README.md) | Thu và đối chiếu mic Mac và ESP32-S3, xử lý log-Mel, huấn luyện CNN và tinh chỉnh FP32 | `training/` |
+| [datasets/coconut27](datasets/coconut27/README.md) | 140 mẫu thật từ 7 trái, mở rộng bằng bootstrap thành 540 mẫu trong 27 nhóm. Còn 7 trái độc lập. | `training/` |
 | [web](web/README.md) | Giao diện React, kết nối Bluetooth, lịch sử đo và xuất CSV | `web/` |
 
 ## Tương thích Bluetooth
@@ -25,6 +26,14 @@ Chạy mỗi nhóm lệnh từ thư mục gốc của bản sao repo. Kiểm th�
 
 ```sh
 cd hardware
+python3 -m pytest -q
+```
+
+Để [kiểm tra dữ liệu và huấn luyện](training/README.md), dùng Python 3.12 trong môi trường riêng.
+
+```sh
+cd training
+python3 -m pip install -r requirements.txt
 python3 -m pytest -q
 ```
 
