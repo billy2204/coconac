@@ -1,0 +1,27 @@
+{
+  "schema_version": 1,
+  "seed": 20261218,
+  "method": "Within-class bootstrap with replacement",
+  "independent_measured_coconuts": 7,
+  "observed_taps": 140,
+  "bootstrap_groups": 20,
+  "bootstrap_rows": 400,
+  "total_groups": 27,
+  "total_rows": 540,
+  "group_counts": {
+    "young": 14,
+    "old": 13
+  },
+  "row_counts": {
+    "young": 280,
+    "old": 260
+  },
+  "original_group_key": "group",
+  "synthetic_display_group_key": "sample_group",
+  "input_sha256": {
+    "observed_logmel.npz": "293ab983de2f9ccd75cb3f82da66b2e12430be87153a2d0fe8955a4afe558b8c",
+    "observed_taps.csv": "9a81185eeb61302d96cbb9343ded5243af05bfe7773a5acb6edfa3fa6dad738b"
+  },
+  "validation": "Use only observed rows for evaluation and split by source_fruit_id. Generate bootstrap rows from training coconuts after each split.",
+  "performance_metrics": null
+}

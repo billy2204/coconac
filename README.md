@@ -5,6 +5,7 @@ CoCoNac phân loại độ chín của trái dừa từ âm thanh gõ vỏ. ESP3
 | Thư mục | Nội dung | Chạy lệnh từ |
 | --- | --- | --- |
 | [hardware](hardware/firmware/esp32s3_resume/README.md) | Firmware ESP32-S3 bản 2026121807, hai mô hình FP32, công cụ BLE và kiểm thử | `hardware/` |
+| [datasets/coconut27](datasets/coconut27/README.md) | 140 mẫu thật từ 7 trái, mở rộng bằng bootstrap thành 540 mẫu trong 27 nhóm. Còn 7 trái độc lập. | Gốc repository |
 | [web](web/README.md) | Giao diện React, kết nối Bluetooth, lịch sử đo và xuất CSV | `web/` |
 
 ## Tương thích Bluetooth

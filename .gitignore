@@ -7,3 +7,7 @@ Thumbs.db
 !.env.example
 *.key
 *.pem
+
+# Python dataset tools
+__pycache__/
+*.py[cod]
