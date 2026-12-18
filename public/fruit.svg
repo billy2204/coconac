@@ -1,0 +1,47 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 270" fill="none">
+  <defs>
+    <radialGradient id="husk" cx=".3" cy=".24" r=".8">
+      <stop stop-color="#f1f8a1"/><stop offset=".35" stop-color="#c3e55b"/><stop offset=".68" stop-color="#86c32e"/><stop offset=".92" stop-color="#559829"/><stop offset="1" stop-color="#376b25"/>
+    </radialGradient>
+    <linearGradient id="rim" x2=".2" y2="1"><stop stop-color="#e7f681"/><stop offset=".7" stop-color="#9ec93e"/><stop offset="1" stop-color="#4b8623"/></linearGradient>
+    <linearGradient id="milk" x2=".15" y2="1"><stop stop-color="#bea56c"/><stop offset=".2" stop-color="#e2d7a6"/><stop offset=".6" stop-color="#faf5df"/><stop offset="1" stop-color="#fffef4"/></linearGradient>
+    <linearGradient id="cap"><stop stop-color="#435b16"/><stop offset=".47" stop-color="#9eb53a"/><stop offset="1" stop-color="#567326"/></linearGradient>
+    <filter id="blur" x="-50%" y="-100%" width="200%" height="300%"><feGaussianBlur stdDeviation="6"/></filter>
+    <path id="fruit" d="M157 36C104 43 61 90 63 150c1 51 25 84 81 91 62 8 116-25 123-86 5-38-10-77-39-98-17-13-42-24-71-21Z"/>
+    <clipPath id="clip"><use href="#fruit"/></clipPath>
+    <filter id="grain" x="0%" y="0%" width="100%" height="100%"><feTurbulence type="fractalNoise" baseFrequency=".4 .17" numOctaves="3" stitchTiles="stitch"/></filter>
+  </defs>
+  <ellipse cx="205" cy="242" rx="140" ry="13" fill="#081f16" opacity=".48" filter="url(#blur)"/>
+  <g transform="rotate(-13 157 147)">
+    <use href="#fruit" fill="url(#husk)"/>
+    <g clip-path="url(#clip)">
+      <path d="M155 42C103 68 62 177 133 250H55V50Z" fill="#f3ff86" opacity=".2"/>
+      <path d="M159 38C112 80 97 190 151 243 119 184 122 94 159 38" fill="#f6ffba" opacity=".26"/>
+      <path d="M162 39C233 90 218 205 164 244l109-4 6-181Z" fill="#548d20" opacity=".22"/>
+      <path d="M169 47Q222 144 164 242M150 45C61 119 107 223 142 240M177 43Q302 133 188 238M140 47Q39 138 113 234" stroke="#314d0d" opacity=".18" stroke-width="1.7"/>
+      <path d="M140 64Q77 137 126 221M174 55Q217 124 178 210M158 57Q130 136 153 200M125 66Q58 142 108 212" stroke="#ffffb8" stroke-linecap="round" opacity=".4" stroke-width="2"/>
+      <path d="M77 139Q79 96 115 66" stroke="white" opacity=".38" stroke-width="10" filter="url(#blur)"/>
+      <path d="M93 103l-5 14m11-22 5-8m27 116 4 10m-23-58 2 9m3-54-2 5m19 22 1 6m28-49-1-5m-19 92-1-3m-45-30 2 8m74 57 4-10" stroke="#778226" opacity=".6" stroke-linecap="round" stroke-width="1.5"/>
+      <path d="M126 42Q139 57 164 50L202 57 191 40Z" fill="#5f7721" opacity=".4" filter="url(#blur)"/>
+      <path d="M60 30h211v220H60z" filter="url(#grain)" opacity=".16" style="mix-blend-mode:multiply"/>
+      <ellipse cx="247" cy="192" rx="64" ry="84" fill="#324411" opacity=".58" filter="url(#blur)"/>
+    </g>
+    <path d="M156 39Q150 18 160 8l11 4-6 24" fill="url(#cap)"/>
+    <path d="m160 8 12 3-5 6-11-4" fill="#d8c785"/>
+    <path d="M158 31Q137 22 108 47l28-3-7 13q23-3 35-15 16 10 38 12l-11-12 20 4q-22-19-44-15Z" fill="url(#cap)"/>
+    <path d="M135 51q14-14 23-14l7 3 8 7 1-8 19 9-20-15-12 1Z" fill="#b7c646"/>
+  </g>
+  <g transform="rotate(13 268 180)">
+    <path d="M177 165C180 227 223 254 273 249c54-5 82-39 83-86Z" fill="url(#rim)"/>
+    <path d="M180 170q16 65 86 74-62-23-63-59" fill="#e6f47d" opacity=".52"/>
+    <path d="M349 172q-28 68-88 76 78-6 94-74" fill="#3d7322" opacity=".5"/>
+    <path d="M187 186q20 42 58 50m75-32q-9 20-30 32m-82-33 5 8" stroke="#698526" stroke-linecap="round" opacity=".62" stroke-width="2"/>
+    <ellipse cx="266.5" cy="162" rx="89.5" ry="56" fill="#e2f289"/>
+    <ellipse cx="266.5" cy="160" rx="85" ry="53" fill="#fff5ce"/>
+    <ellipse cx="266.5" cy="160" rx="72" ry="44" fill="#c69d59"/>
+    <ellipse cx="266.5" cy="160" rx="69" ry="42" fill="#fffef6"/>
+    <ellipse cx="266.5" cy="160" rx="48" ry="28" fill="url(#milk)"/>
+    <path d="M213 145q30-35 91-17m-64 57q35 15 65-7" stroke="white" stroke-width="4" stroke-linecap="round"/>
+    <path d="m191 149 6 1m-4-11 5 3m10-12 2 3m13 61-3 5m99-75-3 4m12 60-3-3m13-12 8 3m-81 29-1 5m-9-5-1 4" stroke="#d5b975" stroke-width="1.5" stroke-linecap="round"/>
+  </g>
+</svg>
