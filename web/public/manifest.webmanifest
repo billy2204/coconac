@@ -1,0 +1,10 @@
+{
+  "name": "CoCo · Đo độ chín dừa",
+  "short_name": "CoCo",
+  "description": "Ứng dụng BLE xem kết quả phân loại độ chín trái dừa từ thiết bị CoCo ESP32-S3.",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#f7f8f2",
+  "theme_color": "#165632",
+  "lang": "vi"
+}
