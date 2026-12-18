@@ -69,7 +69,7 @@ def test_status_byte_order():
     assert base_mac('01:23:45:67:89:ab') == (0xab8967452301).to_bytes(8, 'little')[:6]
 
 
-def test_cached_mac_peripheral_when_advertisement_is_missing(monkeypatch):
+def test_mac_fallback_when_advertisement_is_missing(monkeypatch):
     import asyncio
     import sys
     from types import SimpleNamespace
@@ -77,6 +77,8 @@ def test_cached_mac_peripheral_when_advertisement_is_missing(monkeypatch):
 
     async def scan(*args, **kwargs):
         return None
+
+    monkeypatch.setattr(ble, "connected_mac_device", scan)
 
     monkeypatch.setitem(sys.modules, 'bleak', SimpleNamespace(
         BleakScanner=SimpleNamespace(find_device_by_filter=scan)))
@@ -113,3 +115,28 @@ def test_no_ota_writes_to_legacy_control(monkeypatch):
     monkeypatch.setattr(ble, 'verify', lambda package: 2026121805)
     with pytest.raises(ble.Refused, match='no BLE OTA receiver'):
         asyncio.run(ble.update(b'fixture', 'pinned', b'ABCDEF'))
+
+
+def test_ble_display(tmp_path):
+    exe = tmp_path / 'display'
+    subprocess.run(['g++', '-std=c++17', '-O2', '-I', 'firmware/esp32s3_resume',
+                    'tests/firmware/ble_display_test.cpp', '-o', str(exe)], check=True)
+    assert subprocess.check_output([str(exe)], text=True).strip() == 'PASS'
+
+
+def test_mac_reuses_connection_before_scan(monkeypatch):
+    import asyncio
+    import sys
+    from types import SimpleNamespace
+    from scripts import ble_update as ble
+
+    target = object()
+
+    async def cached(uid):
+        assert uid == "pinned"
+        return target
+
+    monkeypatch.setitem(sys.modules, "bleak", SimpleNamespace(BleakScanner=None))
+    monkeypatch.setattr(ble, "connected_mac_device", cached)
+    monkeypatch.setattr(sys, "platform", "darwin")
+    assert asyncio.run(ble.find("pinned")) is target

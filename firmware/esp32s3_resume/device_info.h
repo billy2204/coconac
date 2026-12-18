@@ -1,6 +1,7 @@
 #pragma once
 #include <NimBLEDevice.h>
 #include <atomic>
+#include "ble_display.h"
 #include "ota_release.h"
 #include "battery_reading.h"
 #if COCO_BLE_OTA
@@ -66,6 +67,55 @@ static void sendInference(uint8_t predClass, const float probs[3], uint8_t quali
   infChar->notify();
 }
 
+// Append the display service after OTA to keep the existing attribute order.
+static NimBLECharacteristic *progress=nullptr, *result=nullptr, *battery=nullptr;
+
+static NimBLECharacteristic* displayField(NimBLEService* service, const char* id,
+                                          const char* title, const char* initial) {
+  auto* field=service->createCharacteristic(id,NIMBLE_PROPERTY::READ|NIMBLE_PROPERTY::NOTIFY,20);
+  if (!field) return nullptr;
+  auto* desc=field->createDescriptor("2901",NIMBLE_PROPERTY::READ,32);
+  if (!desc) return nullptr;
+  desc->setValue(title);
+  field->setValue(initial);
+  return field;
+}
+
+static bool installDisplay(NimBLEServer* server) {
+  auto* svc=server->createService("93fc2200-77c9-4ed8-929b-0043434e4143");
+  if (!svc) return false;
+  progress=displayField(svc,"93fc2201-77c9-4ed8-929b-0043434e4143","Tap progress","SAN SANG");
+  result=displayField(svc,"93fc2202-77c9-4ed8-929b-0043434e4143","Last confirmed fruit","CHUA CO KET QUA");
+  battery=displayField(svc,"93fc2204-77c9-4ed8-929b-0043434e4143","Battery","PIN N/A");
+  auto* build=svc->createCharacteristic("93fc2203-77c9-4ed8-929b-0043434e4143",NIMBLE_PROPERTY::READ,24);
+  if (!progress || !result || !battery || !build) return false;
+  char version[25];
+  snprintf(version,sizeof version,"%s %u",COCO_VERSION,unsigned(COCO_RELEASE));
+  build->setValue(version);
+  return true;
+}
+
+static void publish(NimBLECharacteristic* field,const char* text) {
+  field->setValue(text);
+  field->notify();
+}
+
+static void idle() {
+  if (running) publish(progress,"SAN SANG");
+}
+
+static void report(const coco_auto::Session& fruit,const coco_auto::Decision& d,
+                   uint16_t dspMs,uint16_t inferMs) {
+  if (!running) return;
+  const auto message=coco_display::format(fruit,d);
+  if (message.finalResult) {
+    // Both result formats describe the OLED decision, never the last tap alone.
+    publish(result,message.text);
+    sendInference(d.label,d.mean,0,dspMs,inferMs,dspMs+inferMs);
+  }
+  publish(progress,message.text);
+}
+
 static void refresh() {
   if (!running) return;
   uint8_t tel[8] = {};
@@ -76,9 +126,17 @@ static void refresh() {
   tel[5] = 0; // activeMic = inmp441
   tel[6] = 3; // numClasses = 3
   tel[7] = g_self_test_ok ? 1 : 0;
-  if (telChar) telChar->setValue(tel, sizeof(tel));
-  if (battLevelChar && g_batt_present) {
-    battLevelChar->setValue(&g_batt_pct, 1);
+  telChar->setValue(tel, sizeof tel);
+  // Refresh the cached value even without subscribers. Do not retain stale charge.
+  battLevelChar->setValue(&g_batt_pct, g_batt_present ? 1 : 0);
+  char voltage[21]="PIN N/A";
+  if (g_batt_present)
+    snprintf(voltage,sizeof voltage,"%u mV %u%%",unsigned(g_batt_mv),unsigned(g_batt_pct));
+  battery->setValue(voltage);
+  if (NimBLEDevice::getServer()->getConnectedCount()) {
+    telChar->notify();
+    battery->notify();
+    if (g_batt_present) battLevelChar->notify();
   }
 }
 
@@ -111,6 +169,7 @@ static bool start() {
 #if COCO_BLE_OTA
   if(!coco_update::install(server)) return false;
 #endif
+  if (!installDisplay(server)) return false;
   running = true;
   refresh();
   if (!server->start()) return running = false;

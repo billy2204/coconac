@@ -1,3 +1,9 @@
+# CoCoNac · Firmware ESP32-S3
+
+Bản dùng trên thiết bị nằm trong [firmware/esp32s3_resume](firmware/esp32s3_resume/README.md). Dùng thư mục này để build OTA Bluetooth, xem pin, tiến độ và kết quả từng trái. Bản 1807 giữ hai mạng FP32 và ngưỡng nhận cú của 1806. Wi-Fi tắt.
+
+Phần bên dưới mô tả pipeline huấn luyện ban đầu. Thư mục esp32s3_coco và trình nạp BLE cũ thuộc phiên bản khác.
+
 # CoCo — Coconut Maturity Classification On-Device
 
 Pipeline ML & TinyML phân loại độ chín trái dừa (`premature`, `mature`, `overmature`) từ âm thanh gõ vỏ, hướng tới triển khai trực tiếp trên **ESP32-S3** với **TFLite Micro (int8)**.

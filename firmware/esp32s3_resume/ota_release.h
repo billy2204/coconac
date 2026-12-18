@@ -1,6 +1,6 @@
 #pragma once
 // Monotonic release counter independent of user-visible version.
-#define COCO_RELEASE 2026121806
+#define COCO_RELEASE 2026121807
 #define COCO_PRODUCT "CoCoNac"
 #define COCO_VERSION "0.1.1"
 

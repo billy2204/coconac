@@ -28,6 +28,7 @@ static void tick() {
   if(fruit.expire(millis(),st.samples)) {
     Serial.printf("AUTOTIMEOUT id=%u\n",fruit.id);
     oled_auto_idle();
+    coco_info::idle();
   }
   if(st.warmup_left || st.retained<kScanWindow || st.samples<nextScanSample) return;
   nextScanSample=st.samples+kScanStep;
@@ -64,7 +65,7 @@ static void tick() {
                   "mse=%.4f in_range=%u a=%.4f,%.4f,%.4f b=%.4f,%.4f,%.4f\n",
                   fruit.id,fruit.count,fruit.count<=5?5:7,coco_auto::top(avg),avg[0],avg[1],avg[2],
                   dspMs,inferMs,distance,unsigned(inRange),a[0],a[1],a[2],b[0],b[1],b[2]);
-    if(inRange) coco_info::sendInference(coco_auto::top(avg),avg,0,dspMs,inferMs,dspMs+inferMs);
+    coco_info::report(fruit,r,dspMs,inferMs);
     using coco_auto::State;
     const bool accepted=r.state==State::Result;
     if(fruit.count>=5)

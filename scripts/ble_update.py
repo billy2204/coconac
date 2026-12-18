@@ -71,13 +71,35 @@ async def read(client, mac):
     return s
 
 
+async def connected_mac_device(peripheral):
+    # Passing a UUID string to Bleak 3 on macOS starts a second scan. An
+    # already connected ESP32 may have stopped advertising altogether.
+    from CoreBluetooth import CBUUID
+    from bleak.backends.corebluetooth.CentralManagerDelegate import CentralManagerDelegate
+    from bleak.backends.device import BLEDevice
+
+    manager = CentralManagerDelegate()
+    await asyncio.wait_for(manager.did_update_state_event.wait(), 5)
+    cb = manager.central_manager
+    devices = cb.retrieveConnectedPeripheralsWithServices_([CBUUID.UUIDWithString_(PRODUCT)])
+    for device in devices:
+        if str(device.identifier().UUIDString()).upper() == peripheral.upper():
+            return BLEDevice(peripheral, device.name(), (device, manager))
+    return None
+
+
 async def find(peripheral):
     from bleak import BleakScanner
+    if sys.platform == 'darwin':
+        try:
+            cached = await connected_mac_device(peripheral)
+            if cached is not None:
+                return cached
+        except (ImportError, AttributeError, TypeError, asyncio.TimeoutError):
+            pass  # Older Bleak versions can still scan for the pinned board.
     d = await BleakScanner.find_device_by_filter(
         lambda d,a: d.address.upper()==peripheral.upper() and PRODUCT in a.service_uuids,
         timeout=9)
-    # CoreBluetooth can still resolve our pinned UUID while already connected.
-    # update() checks the service and the board MAC before the first write.
     if not d and sys.platform=='darwin':
         return peripheral
     if not d:
