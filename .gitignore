@@ -22,3 +22,11 @@ firmware/**/build/
 
 # OS
 .DS_Store
+
+# Local firmware builds and Mac signing environment
+*.ota.bin
+monitor_keys.h
+monitor.json
+firmware/**/build/
+*.pem
+.DS_Store
