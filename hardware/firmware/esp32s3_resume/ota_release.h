@@ -1,10 +1,11 @@
 #pragma once
 // Monotonic release counter independent of user-visible version.
-#define COCO_RELEASE 2026121807
+#define COCO_RELEASE 2026122105
 #define COCO_PRODUCT "CoCoNac"
 #define COCO_VERSION "0.1.1"
 
-// Continuous I2S capture and dual-core FP32 inference. Signed updates use BLE.
+// BLE OTA with signed Mac transfers and a local BOOT window for plain SMP. Boot into continuous coconut
+// detection (I2S Mic + Dual-Core FP32 AI + Buzzer/OLED + BLE results to app).
 #define COCO_MIC_ONLY 0
 #define COCO_BATCH_UPLOAD 0
 #define COCO_WIFI_MONITOR 0

@@ -132,6 +132,10 @@ void loop(){
  if(ota::tick(live::state==live::State::Idle))return;
 #if COCO_BLE_OTA
  if(coco_update::tick(live::state==live::State::Idle && !auto_tap::fruit.count))return;
+ if(coco_update::testedBuzzer) {
+  coco_update::testedBuzzer=false;
+  auto_tap::fruit.resumeAt=std::max(auto_tap::fruit.resumeAt,microphone.stats().samples+auto_tap::kTapMute);
+ }
 #endif
  int language=coco_info::pendingLanguage.exchange(-1);
  if(language>=0)oled_language_changed(language);

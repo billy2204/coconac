@@ -1,14 +1,34 @@
 #pragma once
 #include <cstdint>
 #include <cstring>
+#include <algorithm>
 
 namespace coco_update {
+inline bool newerImage(const uint8_t* app,size_t size,uint32_t running) {
+  const char prefix[]="COCO-S3-OTA:";
+  auto* end=app+size;
+  for(auto* p=app;p<end;) {
+    p=std::search(p,end,prefix,prefix+sizeof(prefix)-1);
+    if(p==end) break;
+    p+=sizeof(prefix)-1;
+    uint64_t number=0;
+    unsigned digits=0;
+    while(p<end && *p>='0' && *p<='9' && digits<10) {
+      number=number*10+(*p++-'0');
+      ++digits;
+    }
+    if(p<end && !*p && digits==10 && number<=UINT32_MAX && number>running) return true;
+  }
+  return false;
+}
+
 enum Phase : uint8_t { Idle, Header, Check, Receive, Complete, Flash, Reboot };
 struct Buffer {
   uint8_t header[128]={}, *app=nullptr;
   uint32_t received=0, total=0, touched=0;
   uint16_t owner=0xffff;
   Phase state=Idle;
+  bool smp=false, local=false;
   uint8_t error=0;
 
   void reset(uint8_t reason) {

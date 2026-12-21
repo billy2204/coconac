@@ -45,11 +45,14 @@ static void read_battery_status() {
   g_batt_pct=r.percent;
 }
 
+static bool buzzer_pwm_ok=false;
 static void buzzer_tone(uint16_t freq_hz, uint16_t duration_ms) {
 #if COCO_BUZZER_PASSIVE
-  tone(COCO_BUZZER_PIN, freq_hz, duration_ms);
-  delay(duration_ms + 15);
-  noTone(COCO_BUZZER_PIN);
+  // Direct LEDC feedback avoids a silent failure in the asynchronous tone task.
+  buzzer_pwm_ok=ledcWriteTone(COCO_BUZZER_PIN,freq_hz)>0;
+  delay(duration_ms);
+  buzzer_pwm_ok=ledcWrite(COCO_BUZZER_PIN,0) && buzzer_pwm_ok;
+  delay(15);
 #else
   (void)freq_hz;
   digitalWrite(COCO_BUZZER_PIN, HIGH);
@@ -60,12 +63,17 @@ static void buzzer_tone(uint16_t freq_hz, uint16_t duration_ms) {
 }
 
 static void init_buzzer() {
+#if COCO_BUZZER_PASSIVE
+  buzzer_pwm_ok=ledcAttach(COCO_BUZZER_PIN,2400,10);
+  if(!buzzer_pwm_ok) Serial.println("ERR buzzer_ledc");
+#else
   pinMode(COCO_BUZZER_PIN, OUTPUT);
   digitalWrite(COCO_BUZZER_PIN, LOW);
+#endif
 }
 
 static void buzzer_beep_boot() {
-  buzzer_tone(2400, 60);
+  buzzer_tone(2400, 180);
 }
 
 static void buzzer_beep_result(uint8_t cls, int conf_pct) {

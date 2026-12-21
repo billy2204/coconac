@@ -29,7 +29,8 @@ async def monitor(uid, mac, seconds):
         status = await ota.read(client, mac)
         if not client.services.get_characteristic(BUILD):
             raise SystemExit(f'Bản {status.release} chưa có dịch vụ hiển thị 2200.')
-        name = display(await client.read_gatt_char('2a24'))
+        model = display(await client.read_gatt_char('2a24'))
+        name = 'CoCoNac' if model == 'CoCoNac' else f'CoCoNac · {model}'
         version = display(await client.read_gatt_char(BUILD))
         print(f'{name} · Firmware {version} · app{status.slot} · BLE OTA sẵn sàng', flush=True)
         values = {}

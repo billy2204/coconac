@@ -1,6 +1,6 @@
 #pragma once
 #include "ble_ota_buffer.h"
-#include <NimBLEDevice.h>
+#include "ble_labels.h"
 
 #if COCO_OTA_UNSIGNED || COCO_WIFI_OTA || COCO_WIFI_MONITOR
 #error "CoCoNac BLE update requires a signed BLE-only profile"
@@ -21,14 +21,27 @@ struct Guard {
   ~Guard() { xSemaphoreGive(lock); }
 };
 
+// The callbacks only invalidate old connection state. The main task handles
+// parameter negotiation, UART commands, SMP requests and flash operations.
+static uint32_t generation=0,connectedAt=0;
+static uint16_t peer=0xffff;
+static void pollBridge(bool idle);
+static void finishSmp(uint8_t error);
 class ServerEvents final: public NimBLEServerCallbacks {
   void onConnect(NimBLEServer* s,NimBLEConnInfo& c) override {
     s->setDataLen(c.getConnHandle(),251);
-    s->updateConnParams(c.getConnHandle(),12,24,0,500);
+    Guard g;
+    ++generation;
+    peer=c.getConnHandle();
+    connectedAt=millis();
   }
   void onDisconnect(NimBLEServer*,NimBLEConnInfo& c,int) override {
     Guard g;
-    if(tx.owner==c.getConnHandle() && tx.state<Complete) disconnected=true;
+    if(c.getConnHandle()==peer) { ++generation; peer=0xffff; }
+    if(tx.owner==c.getConnHandle() && tx.state<Complete) {
+      if(tx.smp && !tx.local) tx.owner=0xffff;
+      else disconnected=true;
+    }
   }
 };
 
@@ -52,7 +65,7 @@ class Events final: public NimBLECharacteristicCallbacks {
     const auto v=c->getValue();
     if(v.size()<=4) return;
     Guard g;
-    if(readyForUpdate && !disconnected)
+    if(readyForUpdate && !disconnected && !tx.smp)
       tx.put(conn.getConnHandle(),ota::le32(v.data()),v.data()+4,v.size()-4,millis());
   }
 };
@@ -70,7 +83,8 @@ static bool install(NimBLEServer* server) {
   if(!service) return false;
   auto* status=service->createCharacteristic(statusId,NIMBLE_PROPERTY::READ,24);
   auto* data=service->createCharacteristic(uploadId,NIMBLE_PROPERTY::WRITE|NIMBLE_PROPERTY::WRITE_NR,244);
-  if(!data || !status) return false;
+  if(!coco_gatt::describe(status,"CoCoNac OTA status (binary)") ||
+     !coco_gatt::describe(data,"Signed OTA data (binary)")) return false;
   status->setCallbacks(&events);
   data->setCallbacks(&events);
   server->setCallbacks(&serverEvents,false);
@@ -93,12 +107,18 @@ static uint8_t commit() {
   const auto* app=tx.app;
   const uint32_t size=tx.total-128;
   uint8_t digest[32];
-  if(mbedtls_sha256(app,size,digest,0)!=0 || memcmp(digest,tx.header+16,32)) return 6;
+  if(!tx.local && (mbedtls_sha256(app,size,digest,0)!=0 || memcmp(digest,tx.header+16,32))) return 6;
+  if(mbedtls_sha256(app,size-32,digest,0)!=0 || memcmp(digest,app+size-32,32)) return 6;
   if(app[0]!=0xe9 || app[12]!=9 || app[13]!=0 || app[23]!=1) return 7;
   // A signed package from a different product profile must not strand the board.
+  if(tx.local) {
+    // The BOOT-authorized route has no signed manifest. Require a newer
+    // CoCoNac release marker and the BLE receiver in the application.
+    if(!newerImage(app,size,COCO_RELEASE)) return 7;
+  }
   char version[48];
   snprintf(version,sizeof version,"COCO-S3-OTA:%u",ota::le32(tx.header+8));
-  if(std::search(app,app+size,version,version+strlen(version)+1)==app+size ||
+  if((!tx.local && std::search(app,app+size,version,version+strlen(version)+1)==app+size) ||
      std::search(app,app+size,serviceId,serviceId+strlen(serviceId)+1)==app+size) return 7;
   esp_ota_handle_t handle;
   if(esp_ota_begin(slot,OTA_WITH_SEQUENTIAL_WRITES,&handle)!=ESP_OK) return 8;
@@ -117,6 +137,7 @@ static uint8_t commit() {
 // Only the Arduino loop verifies signatures, allocates PSRAM and writes flash.
 static bool tick(bool idle) {
   if(!lock) return false;
+  pollBridge(idle);
   static bool displaying=false;
   static int last=-1;
   Phase phase;
@@ -165,12 +186,14 @@ static bool tick(bool idle) {
     { Guard g; tx.state=Flash; }
     oled_show_status("BLE OTA","Verify / Flash");
     displaying=true;
+    const bool wasSmp=tx.smp;
     const uint8_t error=commit();
     {
       Guard g;
       if(error) clearLocked(error);
       else tx.state=Reboot;
     }
+    if(wasSmp) finishSmp(error);
     Serial.printf("BLE OTA status=%u\n",error);
     if(!error) {
       oled_show_status("BLE OTA","Restart");

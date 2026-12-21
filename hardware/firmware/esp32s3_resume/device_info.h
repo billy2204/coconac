@@ -1,5 +1,6 @@
 #pragma once
-#include <NimBLEDevice.h>
+#include "ble_labels.h"
+#include <esp_mac.h>
 #include <atomic>
 #include "ble_display.h"
 #include "ota_release.h"
@@ -23,6 +24,11 @@ static bool running = false;
 static uint16_t seqCounter = 0;
 
 static std::atomic<int> pendingLanguage{-1};
+}
+#if COCO_BLE_OTA
+#include "ble_bridge.h"
+#endif
+namespace coco_info {
 class ControlCallbacks final : public NimBLECharacteristicCallbacks {
   void onWrite(NimBLECharacteristic* c, NimBLEConnInfo&) override {
     auto v = c->getValue();
@@ -67,16 +73,16 @@ static void sendInference(uint8_t predClass, const float probs[3], uint8_t quali
   infChar->notify();
 }
 
-// Append the display service after OTA to keep the existing attribute order.
+// Human-readable values alongside the binary web protocol.
 static NimBLECharacteristic *progress=nullptr, *result=nullptr, *battery=nullptr;
+static NimBLECharacteristic *overview=nullptr;
+static char serial[18];
+static constexpr char hardware[]="ESP32-S3 N16R8";
 
 static NimBLECharacteristic* displayField(NimBLEService* service, const char* id,
                                           const char* title, const char* initial) {
   auto* field=service->createCharacteristic(id,NIMBLE_PROPERTY::READ|NIMBLE_PROPERTY::NOTIFY,20);
-  if (!field) return nullptr;
-  auto* desc=field->createDescriptor("2901",NIMBLE_PROPERTY::READ,32);
-  if (!desc) return nullptr;
-  desc->setValue(title);
+  if (!coco_gatt::describe(field,title,true)) return nullptr;
   field->setValue(initial);
   return field;
 }
@@ -84,14 +90,15 @@ static NimBLECharacteristic* displayField(NimBLEService* service, const char* id
 static bool installDisplay(NimBLEServer* server) {
   auto* svc=server->createService("93fc2200-77c9-4ed8-929b-0043434e4143");
   if (!svc) return false;
+  // Keep the field labels in the value for scanners that only show UUIDs.
+  overview=svc->createCharacteristic("93fc2205-77c9-4ed8-929b-0043434e4143",NIMBLE_PROPERTY::READ,144);
+  if (!coco_gatt::describe(overview,"CoCoNac device summary",true)) return false;
   progress=displayField(svc,"93fc2201-77c9-4ed8-929b-0043434e4143","Tap progress","SAN SANG");
   result=displayField(svc,"93fc2202-77c9-4ed8-929b-0043434e4143","Last confirmed fruit","CHUA CO KET QUA");
-  battery=displayField(svc,"93fc2204-77c9-4ed8-929b-0043434e4143","Battery","PIN N/A");
-  auto* build=svc->createCharacteristic("93fc2203-77c9-4ed8-929b-0043434e4143",NIMBLE_PROPERTY::READ,24);
-  if (!progress || !result || !battery || !build) return false;
-  char version[25];
-  snprintf(version,sizeof version,"%s %u",COCO_VERSION,unsigned(COCO_RELEASE));
-  build->setValue(version);
+  battery=displayField(svc,"93fc2204-77c9-4ed8-929b-0043434e4143","Battery voltage and level","PIN N/A");
+  auto* version=svc->createCharacteristic("93fc2203-77c9-4ed8-929b-0043434e4143",NIMBLE_PROPERTY::READ,24);
+  if (!progress || !result || !battery || !coco_gatt::describe(version,"Firmware version",true)) return false;
+  version->setValue(COCO_VERSION);
   return true;
 }
 
@@ -130,9 +137,16 @@ static void refresh() {
   // Refresh the cached value even without subscribers. Do not retain stale charge.
   battLevelChar->setValue(&g_batt_pct, g_batt_present ? 1 : 0);
   char voltage[21]="PIN N/A";
-  if (g_batt_present)
+  if (g_batt_present && g_batt_mv>coco_battery::kHigh)
+    snprintf(voltage,sizeof voltage,"%u mV CHECK ADC",unsigned(g_batt_mv));
+  else if (g_batt_present)
     snprintf(voltage,sizeof voltage,"%u mV %u%%",unsigned(g_batt_mv),unsigned(g_batt_pct));
   battery->setValue(voltage);
+  // Printable ASCII is also valid UTF-8. A single read works without a UUID database.
+  char summary[144];
+  snprintf(summary,sizeof summary,"Name: %s | Firmware: %s | Model MAC: %s | Hardware: %s | Battery: %s",
+           COCO_PRODUCT,COCO_VERSION,serial,hardware,voltage);
+  overview->setValue(summary);
   if (NimBLEDevice::getServer()->getConnectedCount()) {
     telChar->notify();
     battery->notify();
@@ -147,40 +161,66 @@ static bool start() {
   if (!server) return false;
   server->advertiseOnDisconnect(true);
 
-  auto* cocoSvc = server->createService(kCocoServiceUuid);
-  auto* dis = server->createService("180A");
-  auto* bas = server->createService("180F");
-  if (!cocoSvc || !dis || !bas) return false;
+  // Present standard services before proprietary services in GATT discovery.
+  auto* dis=server->createService(NimBLEUUID(uint16_t(0x180A)));
+  auto* bas=server->createService(NimBLEUUID(uint16_t(0x180F)));
+  if (!dis || !bas) return false;
+  uint8_t mac[6];
+  if (esp_read_mac(mac,ESP_MAC_EFUSE_FACTORY)!=ESP_OK) return false;
+  snprintf(serial,sizeof serial,"%02X:%02X:%02X:%02X:%02X:%02X",
+           mac[0],mac[1],mac[2],mac[3],mac[4],mac[5]);
+  auto info=[dis](uint16_t uuid,const char* label,const char* value) {
+    auto* c=dis->createCharacteristic(NimBLEUUID(uuid),NIMBLE_PROPERTY::READ,32);
+    if (!coco_gatt::describe(c,label,true)) return false;
+    c->setValue(value);
+    return true;
+  };
+  if (!info(0x2A29,"Manufacturer Name",COCO_PRODUCT) ||
+      !info(0x2A24,"Model Number (factory MAC)",serial) ||
+      !info(0x2A25,"Serial Number",serial) ||
+      !info(0x2A26,"Firmware Revision",COCO_VERSION) ||
+      !info(0x2A27,"Hardware Revision",hardware) ||
+      !info(0x2A28,"Software Revision",COCO_VERSION)) return false;
+  battLevelChar=bas->createCharacteristic(NimBLEUUID(uint16_t(0x2A19)),NIMBLE_PROPERTY::READ | NIMBLE_PROPERTY::NOTIFY,1);
+  if (!coco_gatt::describe(battLevelChar,"Battery Level (%)")) return false;
 
+#if COCO_BLE_OTA
+  if(!coco_update::installBridge(server)) return false;
+#endif
+  if (!installDisplay(server)) return false;
+  auto* cocoSvc = server->createService(kCocoServiceUuid);
+  if (!cocoSvc) return false;
   infChar = cocoSvc->createCharacteristic(kCharInferUuid, NIMBLE_PROPERTY::READ | NIMBLE_PROPERTY::NOTIFY, 20);
   telChar = cocoSvc->createCharacteristic(kCharTelemUuid, NIMBLE_PROPERTY::READ | NIMBLE_PROPERTY::NOTIFY, 8);
   auto* ctrlChar = cocoSvc->createCharacteristic(kCharCtrlUuid, NIMBLE_PROPERTY::WRITE | NIMBLE_PROPERTY::WRITE_NR, 32);
-  battLevelChar = bas->createCharacteristic("2A19", NIMBLE_PROPERTY::READ | NIMBLE_PROPERTY::NOTIFY, 1);
-  auto* mfg = dis->createCharacteristic("2A29", NIMBLE_PROPERTY::READ, 24);
-  auto* mdl = dis->createCharacteristic("2A24", NIMBLE_PROPERTY::READ, 24);
-  auto* fw  = dis->createCharacteristic("2A26", NIMBLE_PROPERTY::READ, 24);
-  if (!infChar || !telChar || !ctrlChar || !battLevelChar || !mfg || !mdl || !fw) return false;
-
-  mfg->setValue("CoCoNac");
-  mdl->setValue(COCO_PRODUCT);
-  fw->setValue(COCO_VERSION);
+  if (!coco_gatt::describe(infChar,"Fruit classification (binary)") ||
+      !coco_gatt::describe(telChar,"Device telemetry (binary)") ||
+      !coco_gatt::describe(ctrlChar,"OLED language",true)) return false;
   ctrlChar->setCallbacks(&ctrlCallbacks);
-
 #if COCO_BLE_OTA
-  if(!coco_update::install(server)) return false;
+  if (!coco_update::install(server)) return false;
 #endif
-  if (!installDisplay(server)) return false;
   running = true;
   refresh();
   if (!server->start()) return running = false;
 
+  // Mark the new attribute layout for subscribed bonded clients after OTA.
+  if (ota::pending()) server->sendServiceChangedIndication();
   auto* adv = NimBLEDevice::getAdvertising();
   if (!adv) return running = false;
-  adv->setMinInterval(320);
-  adv->setMaxInterval(480);
-  adv->setName(COCO_PRODUCT);
-  adv->addServiceUUID(kCocoServiceUuid);
+  NimBLEAdvertisementData primary,scan;
+  primary.setFlags(BLE_HS_ADV_F_DISC_GEN|BLE_HS_ADV_F_BREDR_UNSUP);
+  primary.setName(COCO_PRODUCT);
+  primary.addServiceUUID(kCocoServiceUuid);
+#if COCO_BLE_OTA
+  scan.addServiceUUID(coco_update::nusId);
+#endif
+  if (!scan.setCompleteServices16({NimBLEUUID(uint16_t(0x180A)),NimBLEUUID(uint16_t(0x180F))})) return running=false;
+  scan.addTxPower();
   adv->enableScanResponse(true);
+  if(!adv->setAdvertisementData(primary) || !adv->setScanResponseData(scan)) return running=false;
+  adv->setMinInterval(32);
+  adv->setMaxInterval(64);
   running = adv->start();
   return running;
 }
