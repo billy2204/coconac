@@ -59,9 +59,9 @@ function Scores({ taps }: { taps: TapReading[] }) {
             {t(title[id])}
           </span>
           <div className="rail">
-            <div style={{ width: scores[i] + "%" }} />
+          <div style={{ width: Math.min(99, scores[i]) + "%" }} />
           </div>
-          <b>{taps.length ? Math.round(scores[i]) + "%" : "—"}</b>
+          <b>{taps.length ? Math.min(99, Math.round(scores[i])) + "%" : "—"}</b>
         </div>
       ))}
     </div>
@@ -93,7 +93,7 @@ function RecordRow({
           <i />
           {t(title[row.finalClass])}
         </span>
-        <b>{row.finalClass === "uncertain" ? "—" : row.finalConfidence + "%"}</b>
+        <b>{row.finalClass === "uncertain" ? "—" : Math.min(99, row.finalConfidence) + "%"}</b>
         <Icon name="arrow" size={16} />
       </summary>
       <section className="detail">
@@ -583,7 +583,7 @@ export default function App() {
             <div aria-live="polite">
               <h3>
                 {heading}
-                {done && <strong>{result.finalConfidence}%</strong>}
+                {done && <strong>{Math.min(99, result.finalConfidence)}%</strong>}
               </h3>
               <p>{hint}</p>
             </div>
