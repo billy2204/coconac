@@ -1,8 +1,8 @@
-# CoCoNac 0.1.2 · 2026122108
+# CoCoNac 0.1.2 · 2026122109
 
 ESP32-S3 N16R8 có 16 MiB flash và 8 MiB OPI PSRAM. Thiết bị phân loại tại chỗ bằng hai mạng FP32 Spatial8k và DS8k như bản 1807. Bluetooth LE truyền trạng thái, kết quả và bản cập nhật. Wi-Fi tắt.
 
-[Cập nhật bằng web](../../../web/README.md) dùng gói OTA đã ký qua Bluetooth. Build 2026122108 tự chuyển ID sau khi chốt kết quả. Ví dụ, OLED hiển thị kết quả của ID 1 cùng ID kế tiếp, rồi hiện ID 2 với 0/5 sau 3 giây. Bluetooth báo `#2 READY` trên 2201 và giữ kết quả của ID 1 trên 2202. Gõ lại hoặc hết thời gian không tăng ID. Máy hoạt động độc lập khi web ngắt kết nối. ID bắt đầu từ 1 sau khi khởi động lại.
+[Cập nhật bằng web](../../../web/README.md) dùng gói OTA đã ký qua Bluetooth. Build 2026122109 tự chuyển ID sau khi chốt kết quả. Ví dụ, OLED hiển thị kết quả của ID 1 cùng ID kế tiếp, rồi hiện ID 2 với 0/5 sau 3 giây. Bluetooth báo `#2 READY` trên 2201 và giữ kết quả của ID 1 trên 2202. Gõ lại hoặc hết thời gian không tăng ID. Máy hoạt động độc lập khi web ngắt kết nối. ID bắt đầu từ 1 sau khi khởi động lại.
 
 ## Nạp file ứng dụng trực tiếp từ Mac
 
@@ -80,6 +80,8 @@ Tăng COCO_RELEASE trong ota_release.h cho bản mới. Khóa P-256 tại ~/.loc
 
 Dịch vụ 93fc2100 chỉ nhận gói .ota.bin đã ký. SMP nhận trực tiếp file .bin. Thiết bị hiện dùng hai slot 3 MiB. Bảng partitions.csv đi kèm dùng cấu hình 4 MiB khác với board đang chạy, không nạp bảng đó, bootloader hoặc ảnh merged. Mac kiểm tra gói và gửi vào slot còn lại. Lần khởi động tiếp theo kiểm tra I2S, hai mạng FP32, bộ đếm tự động và BLE trước khi xác nhận.
 
-## Bản thử nghiệm 2026122108
+## Bản thử nghiệm 2026122109
 
 Lượt có kết quả hợp lệ luôn hiện và gửi `DUA GIA`, dù nhãn model gốc khác. Log `AUTOFRUIT` giữ nhãn model và `AUTOOVERRIDE` ghi nhãn đã hiển thị. Điều này chỉ phục vụ thử giao diện. Có thể yêu cầu `ROLLBACK` qua Bluetooth và bấm BOOT trong 20 giây để quay về phân vùng trước đã xác nhận. Ba lần reset do lỗi trong cửa sổ 30 giây cũng thử quay về bản trước.
+
+Build 2026122109 thay điểm hiển thị 100% bằng mức tin cậy của nhãn model gốc, giới hạn 99%. Điểm này không phải xác suất của dừa già hay độ chính xác của hệ thống.

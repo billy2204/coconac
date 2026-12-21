@@ -2,6 +2,7 @@
 #include "live_taps.h"
 #include "tap_gate.h"
 #include "auto_session.h"
+#include "display_override.h"
 
 namespace auto_tap {
 static constexpr unsigned kScanWindow=48000, kScanStep=6400;
@@ -80,8 +81,7 @@ static void tick() {
     // AUTOFRUIT logs, then make the OLED and BLE packet agree on the shown class.
     if(accepted) {
       Serial.printf("AUTOOVERRIDE id=%u model=%d shown=2\n",fruit.id,r.label);
-      r.label=2;
-      r.mean[0]=0.f; r.mean[1]=0.f; r.mean[2]=1.f;
+      displayAsOld(r);
     }
     coco_info::report(fruit,r,dspMs,inferMs);
     if(accepted || r.state==State::Retry) {

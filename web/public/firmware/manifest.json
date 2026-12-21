@@ -3,11 +3,11 @@
   "product": "CoCoNac",
   "hardware": "ESP32-S3 N16R8",
   "version": "0.1.2",
-  "build": 2026122108,
+  "build": 2026122109,
   "format": "COCOS3V1",
-  "size": 1090240,
-  "sha256": "a70ac4aa4a3619c21fe1db3a363a74344d0f3c3efb760a9bf06132fdc49f425b",
-  "url": "/firmware/CoCoNac-0.1.2-2026122108.ota.bin",
-  "releaseUrl": "https://github.com/billy2204/coconac/releases/tag/v0.1.2-build.2026122108",
-  "notes": "Bản thử nghiệm. Kết quả hợp lệ hiển thị là dừa già. Có rollback về bản trước."
+  "size": 1090272,
+  "sha256": "ec64920f53e59605238602fe3fa960b894d6a1c5f51b1e06d413d5513b76cd59",
+  "url": "/firmware/CoCoNac-0.1.2-2026122109.ota.bin",
+  "releaseUrl": "https://github.com/billy2204/coconac/releases/tag/v0.1.2-build.2026122109",
+  "notes": "Điều chỉnh tỷ lệ hiển thị dưới 100%."
 }

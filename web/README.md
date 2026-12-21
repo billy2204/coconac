@@ -32,7 +32,7 @@ Luôn tăng số build, giữ hoặc tăng phiên bản trong `ota_release.h`. T
 
 ```sh
 bash scripts/build_ble_ota.sh /tmp/coconac-release
-python3 scripts/web_release.py /tmp/coconac-release/CoCoNac-2026122108.ota.bin "Bản thử nghiệm ghi đè kết quả hợp lệ thành dừa già và thêm rollback."
+python3 scripts/web_release.py /tmp/coconac-release/CoCoNac-2026122109.ota.bin "Bản thử nghiệm ghi đè kết quả hợp lệ thành dừa già và thêm rollback."
 ```
 
 Chạy lại kiểm thử và build web. Triển khai cả thư mục `dist/` để manifest và gói OTA có cùng nguồn với trang web. Chỉ công bố gói và manifest đã xác minh. Giữ khóa ký và chứng chỉ máy chủ ngoài repo.
@@ -41,8 +41,10 @@ Chạy lại kiểm thử và build web. Triển khai cả thư mục `dist/` đ
 
 Chọn **VI** hoặc **EN** bên cạnh **Lịch sử** và **Hướng dẫn** để đổi ngôn ngữ web. Trình duyệt nhớ lựa chọn này. Cài đặt OLED trong bảng thiết bị điều khiển riêng ngôn ngữ trên máy đo.
 
-## Bản thử nghiệm 0.1.2 build 2026122108
+## Bản thử nghiệm 0.1.2 build 2026122109
 
 Mọi kết quả hợp lệ được hiển thị và lưu là dừa già theo yêu cầu. Log UART vẫn ghi nhãn dự đoán gốc trong `AUTOFRUIT`, sau đó ghi `AUTOOVERRIDE`. Kết quả trên OLED và web ở bản này không dùng để đánh giá độ chính xác của model.
 
 Nút **Quay về bản trước** trên web gửi yêu cầu qua Bluetooth. Bấm BOOT trên máy trong 20 giây để xác nhận. Chỉ dùng khi phân vùng trước đã được xác nhận hợp lệ. OTA tiếp tục được sau khi Bluetooth đứt trong 30 giây nếu trang còn mở và máy không mất nguồn. Nếu mất nguồn, hãy nạp lại từ đầu.
+
+Build 2026122109 giới hạn tỷ lệ hiển thị dưới 100%. Giá trị dùng mức tin cậy của nhãn model gốc với trần 99%, sau đó phân bố phần dư cho hai lớp còn lại. Đây là điểm hiển thị của bản ghi đè, không phải độ chính xác đo thực tế.
