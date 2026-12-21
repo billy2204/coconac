@@ -24,23 +24,36 @@ const MIME_TYPES = {
 
 function requestHandler(req, res) {
   const urlPath = (req.url || "/").split("?")[0];
+  const firmware = urlPath.startsWith("/firmware/");
+  if (
+    firmware &&
+    !/^\/firmware\/(manifest\.json|CoCoNac-[0-9.]+-[0-9]+\.ota\.bin)$/.test(urlPath)
+  ) {
+    res.writeHead(404).end();
+    return;
+  }
   const safePath = path.normalize(urlPath).replace(/^(\.\.[/\\])+/, "");
   let filePath = path.join(DIST_DIR, safePath === "/" ? "index.html" : safePath);
 
   if (!fs.existsSync(filePath) || fs.statSync(filePath).isDirectory()) {
+    if (firmware) {
+      res.writeHead(404).end();
+      return;
+    }
     filePath = path.join(DIST_DIR, "index.html");
   }
 
   const ext = path.extname(filePath).toLowerCase();
   res.writeHead(200, {
     "Content-Type": MIME_TYPES[ext] || "application/octet-stream",
-    "Cache-Control": ext === ".html" ? "no-cache" : "public, max-age=86400",
+    "Cache-Control": firmware ? "no-store" : ext === ".html" ? "no-cache" : "public, max-age=86400",
   });
   fs.createReadStream(filePath).pipe(res);
 }
 
-const keyPath = path.join(__dirname, "certs", "localhost-key.pem");
-const certPath = path.join(__dirname, "certs", "localhost-cert.pem");
+const certDir = process.env.COCO_CERT_DIR || path.join(__dirname, "certs");
+const keyPath = path.join(certDir, "localhost-key.pem");
+const certPath = path.join(certDir, "localhost-cert.pem");
 
 if (!FORCE_HTTP && fs.existsSync(keyPath) && fs.existsSync(certPath)) {
   const options = {

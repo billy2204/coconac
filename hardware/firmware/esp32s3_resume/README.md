@@ -1,6 +1,8 @@
-# CoCoNac 0.1.1 · 2026122105
+# CoCoNac 0.1.2 · 2026122106
 
 ESP32-S3 N16R8 có 16 MiB flash và 8 MiB OPI PSRAM. Thiết bị phân loại tại chỗ bằng hai mạng FP32 Spatial8k và DS8k như bản 1807. Bluetooth LE truyền trạng thái, kết quả và bản cập nhật. Wi-Fi tắt.
+
+[Cập nhật bằng web](../../../web/README.md) dùng gói OTA đã ký qua Bluetooth. Bản 0.1.2 chỉ tăng phiên bản và số build so với 0.1.1 (2026122105).
 
 ## Nạp file ứng dụng trực tiếp từ Mac
 
@@ -29,7 +31,7 @@ Trong nRF Connect, bật Notify ở TX `6e400003` rồi gửi văn bản UTF-8 t
 Để đọc nhanh, mở **CoCoNac**, chọn dịch vụ `93fc2200` và nhấn Read ở `93fc2205`. Chuỗi ASCII chứa cả nhãn và giá trị của tên, firmware, MAC gốc, phần cứng và pin. Đọc lại để cập nhật mức pin. Khi ứng dụng hiện hai cột, đọc cột ASCII bên phải. Cột ByteArray bên trái biểu diễn cùng các byte ở hệ thập lục phân.
 
 1. Tìm **CoCoNac**, chọn Connect rồi mở **Device Information** (`180A`). Nếu Mac đang giữ kết nối, ngắt ở Mac trước.
-2. Nhấn Read trên **Model Number String** (`2A24`) để xem MAC gốc của ESP32-S3 đọc từ eFuse, dạng `XX:XX:XX:XX:XX:XX`. **Serial Number String** (`2A25`) dùng cùng địa chỉ. Tên Bluetooth vẫn là `CoCoNac`. **Firmware Revision String** (`2A26`) và **Software Revision String** (`2A28`) đều trả về `0.1.1`. Số build dùng riêng cho OTA và lệnh STATUS.
+2. Nhấn Read trên **Model Number String** (`2A24`) để xem MAC gốc của ESP32-S3 đọc từ eFuse, dạng `XX:XX:XX:XX:XX:XX`. **Serial Number String** (`2A25`) dùng cùng địa chỉ. Tên Bluetooth vẫn là `CoCoNac`. **Firmware Revision String** (`2A26`) và **Software Revision String** (`2A28`) đều trả về `0.1.2`. Số build dùng riêng cho OTA và lệnh STATUS.
 3. Mở **Battery Service** (`180F`) để đọc mức pin tại `2A19`.
 4. Mở dịch vụ bắt đầu bằng `93fc2200` để xem kết quả. nRF Connect có thể ghi Unknown Service với UUID riêng. Xem mô tả ở descriptor `2901` bên trong từng đặc tính. Chọn UTF-8 khi đọc các trường văn bản. Bật Notify ở 2201 và 2202 để theo dõi lượt mới.
 5. Gõ trên cùng một trái. Chờ đến khi có kết quả hoặc yêu cầu gõ lại trước khi đổi trái. Sau mỗi lượt máy nghỉ 3 giây.
@@ -41,7 +43,7 @@ Các UUID bên dưới có đuôi chung `-77c9-4ed8-929b-0043434e4143`.
 | 93fc2205 | Read | Tóm tắt thiết bị bằng chữ, gồm tên trường và giá trị. |
 | 93fc2201 | Read, Notify | Trạng thái hiện tại. Ví dụ `#1 3/5`, `#1 5/7`, `#1 DUA NON` hoặc `#1 GO LAI`. |
 | 93fc2202 | Read, Notify | Kết quả đã chốt gần nhất, gồm ID và DUA NON, DUA VUA hoặc DUA GIA. Giữ qua ngắt kết nối. |
-| 93fc2203 | Read | Phiên bản firmware `0.1.1`. |
+| 93fc2203 | Read | Phiên bản firmware `0.1.2`. |
 | 93fc2204 | Read, Notify | Điện áp và phần trăm pin mỗi 5 giây. PIN N/A khi ADC chưa cho số đo hợp lệ. |
 
 ID bắt đầu từ 1 và chỉ tăng sau khi chốt nhãn. Sau 10 giây không có cú tiếp theo, tiến độ hết hạn. Khi thử lại hoặc hết hạn, 2202 vẫn giữ kết quả đã chốt trước đó. Khởi động lại xóa trạng thái và ID trong RAM.

@@ -18,6 +18,7 @@ export interface TapReading {
 }
 
 export interface FruitRecord {
+  fromDevice?: boolean;
   id: string;
   coconutId: string;
   taps: TapReading[];
@@ -41,3 +42,15 @@ export interface ChipTelemetry {
   numClasses: 2 | 3;
   selfTestOk: boolean;
 }
+
+export type DeviceInfo = Partial<ChipTelemetry> & {
+  firmware?: string;
+  hardware?: string;
+  mac?: string;
+  build?: number;
+  slot?: number;
+  ready?: boolean;
+  fruitMode?: boolean;
+  progress?: string;
+  hasOta?: boolean;
+};

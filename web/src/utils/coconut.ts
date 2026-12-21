@@ -57,6 +57,7 @@ export function exportFruitsToCsv(records: FruitRecord[]): string {
     "latency_total_ms",
     "fruit_estimate",
     "fruit_score_pct",
+    "source",
   ].join(",");
 
   const rows: string[] = [header];
@@ -74,12 +75,13 @@ export function exportFruitsToCsv(records: FruitRecord[]): string {
           tap.mic,
           fruit.environment,
           dateStr,
-          String(tap.tapIdx),
+          fruit.fromDevice ? "" : String(tap.tapIdx),
           tap.classId,
           String(tap.confidence),
           String(tap.latencyTotalMs),
           fruit.finalClass,
           String(fruit.finalConfidence),
+          fruit.fromDevice ? "device" : "web",
         ].join(","),
       );
     }

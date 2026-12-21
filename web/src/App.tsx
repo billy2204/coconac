@@ -4,9 +4,11 @@ import {
   isWebBluetoothSupported,
   type BleConnectionHandle,
 } from "./services/bleService";
-import type { ChipTelemetry, FruitRecord, MaturityClass, TapReading } from "./types";
+import type { DeviceInfo, FruitRecord, MaturityClass, TapReading } from "./types";
 import { aggregateFruit, CLASS_META, exportFruitsToCsv, qualityWarningText } from "./utils/coconut";
 import { emptySession, IDLE_MS, receive, type Session } from "./session";
+import { DevicePanel } from "./DevicePanel";
+import { latestRelease, type Release } from "./services/firmware";
 import { Icon } from "./Icon";
 
 const STORE = "coconac_ble_history_v2";
@@ -92,7 +94,8 @@ function RecordRow({
       </summary>
       <section className="detail">
         <b>
-          {row.taps.length} cú gõ · {date.toLocaleDateString("vi-VN")}
+          {row.fromDevice ? "Kết quả từ máy" : row.taps.length + " cú gõ"} ·{" "}
+          {date.toLocaleDateString("vi-VN")}
         </b>
         <Scores taps={row.taps} />
         <div className="fields">
@@ -146,7 +149,13 @@ export default function App() {
   const [savingError, setSavingError] = useState(false);
   const [session, setSession] = useState(emptySession);
   const [scanning, setScanning] = useState(false);
-  const [device, setDevice] = useState<Partial<ChipTelemetry> | null>(null);
+  const [device, setDevice] = useState<DeviceInfo | null>(null);
+  const [release, setRelease] = useState<Release | null>(null);
+  const [checking, setChecking] = useState(false);
+  const [busy, setBusy] = useState(false);
+  const [notice, setNotice] = useState("");
+  const [percent, setPercent] = useState(0);
+  const request = useRef(0);
   const [message, setMessage] = useState("");
   const [panel, setPanel] = useState<"help" | "history" | "clear">("help");
   const dialog = useRef<HTMLDialogElement>(null);
@@ -156,8 +165,9 @@ export default function App() {
   const timer = useRef<number>();
   const generation = useRef(0);
   const { taps, result } = session;
-  const count = taps.length;
-  const target = count > 5 || (count === 5 && !result) ? 7 : 5;
+  const progress = device?.progress?.match(/^#(\d+) (\d)\/([57])$/);
+  const count = device?.fruitMode ? Number(progress?.[2] ?? 0) : taps.length;
+  const target = progress ? Number(progress[3]) : count > 5 || (count === 5 && !result) ? 7 : 5;
   const done = result && result.finalClass !== "uncertain";
   const connected = !!device;
 
@@ -184,7 +194,73 @@ export default function App() {
     setSession(next);
     setMessage(warning);
   }
-  function tap(reading: TapReading) {
+  async function checkRelease() {
+    const key = ++request.current;
+    setChecking(true);
+    try {
+      const next = await latestRelease();
+      if (key === request.current) setRelease(next);
+    } catch {
+      if (key === request.current) setRelease(null);
+    } finally {
+      if (key === request.current) setChecking(false);
+    }
+  }
+  async function install() {
+    const ble = handle.current;
+    if (!ble || !release || busy) return;
+    setBusy(true);
+    setPercent(0);
+    setNotice("Đang tải và xác minh firmware…");
+    const prevent = (event: BeforeUnloadEvent) => {
+      event.preventDefault();
+      event.returnValue = true;
+    };
+    window.addEventListener("beforeunload", prevent);
+    const lock = await navigator.wakeLock?.request("screen").catch(() => null);
+    try {
+      await ble.update(release, (phase, pct) => {
+        setPercent(pct);
+        setNotice(
+          phase === "download"
+            ? "Đang tải và xác minh firmware…"
+            : phase === "send"
+              ? "Đang nạp qua Bluetooth · " + pct + "%"
+              : "Đã truyền đủ. Đang kiểm tra máy sau khởi động…",
+        );
+      });
+      setDevice(ble.info);
+      update(emptySession);
+      setNotice("Đã xác nhận firmware " + ble.info.firmware + " trên máy đo.");
+    } catch (e) {
+      setMessage("");
+      setNotice(e instanceof Error ? e.message : "Cập nhật bị gián đoạn. Kết nối lại để kiểm tra.");
+    } finally {
+      window.removeEventListener("beforeunload", prevent);
+      setBusy(false);
+      await lock?.release().catch(() => {});
+    }
+  }
+  function tap(reading: TapReading, fruit = false) {
+    if (fruit && reading.qualityFlag === "OK") {
+      if (current.current.lastSeq === reading.seqId) return;
+      const summary = {
+        ...aggregateFruit([reading]),
+        finalClass: reading.classId,
+        finalConfidence: reading.confidence,
+      };
+      update({ taps: [reading], lastAt: Date.now(), lastSeq: reading.seqId, result: summary });
+      const record = {
+        id: crypto.randomUUID(),
+        taps: [reading],
+        fromDevice: true,
+        finalClass: reading.classId,
+        finalConfidence: reading.confidence,
+        createdAt: new Date().toISOString(),
+      };
+      setHistory((prev) => [{ ...record, coconutId: code(prev.length + 1) }, ...prev]);
+      return;
+    }
     if (current.current.result) return;
     if (reading.qualityFlag !== "OK") return setMessage(qualityWarningText(reading.qualityFlag));
     const next = receive(current.current, reading, Date.now());
@@ -208,6 +284,9 @@ export default function App() {
     setHistory((prev) => [{ ...record, coconutId: code(prev.length + 1) }, ...prev]);
   }
   function disconnect(warning = "") {
+    request.current++;
+    setRelease(null);
+    setChecking(false);
     generation.current++;
     handle.current?.disconnect();
     handle.current = null;
@@ -217,7 +296,8 @@ export default function App() {
     update(emptySession, warning);
   }
   async function connect() {
-    if (connecting.current || handle.current) return;
+    if (connecting.current || handle.current || busy) return;
+    setNotice("");
     if (!isWebBluetoothSupported()) {
       setMessage(
         "Trình duyệt này chưa hỗ trợ Web Bluetooth. Hãy dùng Chrome hoặc Edge trên máy tính hay Chrome trên Android.",
@@ -230,8 +310,8 @@ export default function App() {
     setMessage("");
     try {
       const ble = await connectCoCoBle(
-        (reading) => {
-          if (generation.current === id) tap(reading);
+        (reading, fruit) => {
+          if (generation.current === id) tap(reading, fruit);
         },
         () => {
           if (generation.current === id)
@@ -240,14 +320,23 @@ export default function App() {
         () => {
           if (generation.current === id) setMessage("Gói dữ liệu không hợp lệ. Hãy gõ lại.");
         },
+        (info) => {
+          if (generation.current !== id || !handle.current) return;
+          setDevice(info);
+          if (
+            info.fruitMode &&
+            (/^#\d+ \d\/[57]$/.test(info.progress ?? "") || info.progress?.includes("GO LAI")) &&
+            current.current.result
+          )
+            update(emptySession);
+        },
       );
       if (id !== generation.current) return ble.disconnect();
       handle.current = ble;
-      setDevice({ deviceName: ble.deviceName });
+      setDevice(ble.info);
+      void checkRelease();
       setScanning(false);
       connecting.current = false;
-      const info = await ble.readTelemetry().catch(() => ({}));
-      if (id === generation.current) setDevice({ deviceName: ble.deviceName, ...info });
     } catch (err) {
       if (id === generation.current)
         disconnect(
@@ -278,24 +367,36 @@ export default function App() {
     </div>
   );
   const status = scanning ? "Đang tìm máy" : connected ? device.deviceName : "Chưa kết nối";
-  const heading = result
-    ? title[result.finalClass]
-    : !count
-      ? connected
-        ? "Sẵn sàng đo"
-        : "Chờ dữ liệu"
-      : count >= 5
-        ? "Cần gõ thêm"
-        : "Đang đo…";
-  const hint = result
-    ? done
-      ? "Ước tính từ " + count + " cú gõ hợp lệ."
-      : "Các cú gõ chưa đồng nhất. Hãy đo lại."
-    : connected
-      ? count >= 5
-        ? "Gõ thêm từng cú, tối đa 7 cú cho trái này."
-        : "Đặt máy sát vỏ dừa và gõ đều quanh trái."
-      : "Kết nối máy đo để bắt đầu.";
+  const retry = device?.progress?.includes("GO LAI");
+  const heading =
+    !result && retry
+      ? "Gõ lại"
+      : result
+        ? title[result.finalClass]
+        : !count
+          ? connected
+            ? "Sẵn sàng đo"
+            : "Chờ dữ liệu"
+          : count >= 5
+            ? "Cần gõ thêm"
+            : "Đang đo…";
+  const hint = device?.fruitMode
+    ? result
+      ? "Kết quả do máy đo xác nhận. Chờ 3 giây trước khi đổi trái."
+      : retry
+        ? "Máy chưa đủ dữ liệu. Hãy gõ lại trên cùng một trái."
+        : count
+          ? "Gõ thêm từng cú, chờ kết quả trên máy."
+          : "Gõ đều quanh cùng một trái dừa."
+    : result
+      ? done
+        ? "Ước tính từ " + count + " cú gõ hợp lệ."
+        : "Các cú gõ chưa đồng nhất. Hãy đo lại."
+      : connected
+        ? count >= 5
+          ? "Gõ thêm từng cú, tối đa 7 cú cho trái này."
+          : "Đặt máy sát vỏ dừa và gõ đều quanh trái."
+        : "Kết nối máy đo để bắt đầu.";
   return (
     <>
       <header>
@@ -325,6 +426,31 @@ export default function App() {
             {!!device?.batteryMv && <span> · {device.batteryPct}% pin</span>}
           </span>
         </div>
+        {device && (
+          <DevicePanel
+            info={device}
+            release={release}
+            checking={checking}
+            busy={busy}
+            check={checkRelease}
+            install={install}
+            language={async (mode) => {
+              try {
+                await handle.current!.language(mode);
+                setMessage("");
+              } catch (e) {
+                setMessage("Không thể đổi ngôn ngữ OLED.");
+                throw e;
+              }
+            }}
+          />
+        )}
+        {notice && (
+          <div className="update-note" role="status">
+            {notice}
+            {busy && <progress value={percent} max="100" aria-label="Tiến độ cập nhật" />}
+          </div>
+        )}
         {(message || device?.selfTestOk === false) && (
           <p role="alert">
             {message || "Máy đo chưa vượt qua bước tự kiểm tra. Hãy kiểm tra lại thiết bị."}
@@ -334,16 +460,35 @@ export default function App() {
           <section className="measure">
             <div className="meta">
               <span>Trái {code(history.length + (result ? 0 : 1))}</span>
-              {connected && <button onClick={() => disconnect()}>Ngắt kết nối</button>}
+              {connected && (
+                <button disabled={busy} onClick={() => disconnect()}>
+                  Ngắt kết nối
+                </button>
+              )}
             </div>
             <div className="art">
               <div className="rings" />
               <img src="/fruit.svg" alt="" />
             </div>
-            {!connected ? (
+            {busy ? (
+              <button className="primary" disabled>
+                Đang cập nhật máy đo
+              </button>
+            ) : !connected ? (
               <button className="primary" disabled={scanning} onClick={connect}>
                 <Icon name="bluetooth" size={23} />
                 {scanning ? "Đang tìm máy…" : "Kết nối máy đo"}
+              </button>
+            ) : device.fruitMode ? (
+              <button className="primary" disabled>
+                <Icon name="wave" />
+                {result
+                  ? "Đã lưu kết quả"
+                  : retry
+                    ? "Chờ gõ lại"
+                    : count
+                      ? "Đang nhận cú gõ"
+                      : "Đang chờ cú gõ"}
               </button>
             ) : result ? (
               <button className="primary" onClick={() => update(emptySession)}>
@@ -377,21 +522,25 @@ export default function App() {
               </h3>
               <p>{hint}</p>
             </div>
-            <div className="progress">
-              <div className="between">
-                <span>Cú gõ hợp lệ</span>
-                <b>
-                  {count} / {target}
-                </b>
+            {!(device?.fruitMode && result) && (
+              <div className="progress">
+                <div className="between">
+                  <span>Cú gõ hợp lệ</span>
+                  <b>
+                    {count} / {target}
+                  </b>
+                </div>
+                <div className="steps">
+                  {Array.from({ length: target }, (_, i) => (
+                    <span key={i} className={i < count ? "active" : ""} />
+                  ))}
+                </div>
               </div>
-              <div className="steps">
-                {Array.from({ length: target }, (_, i) => (
-                  <span key={i} className={i < count ? "active" : ""} />
-                ))}
-              </div>
-            </div>
+            )}
             <Scores taps={taps} />
-            {count > 0 && <small>Điểm trung bình trên web có thể khác kết luận của máy đo.</small>}
+            {!device?.fruitMode && count > 0 && (
+              <small>Điểm trung bình trên web có thể khác kết luận của máy đo.</small>
+            )}
           </section>
         </div>
         <section className="recent">
@@ -438,14 +587,13 @@ export default function App() {
                 giây. Nếu cần, gõ thêm tối đa 2 lần.
               </li>
               <li>
-                Chờ máy sẵn sàng rồi chọn <b>Đo trái tiếp theo</b>. Nếu ngừng gõ 10 giây khi đang
-                đo, web sẽ bắt đầu lại.
+                Chờ kết quả trên máy. Với bản 0.1.1 và 0.1.2, máy tự chuyển lượt sau 3 giây. Nếu bản
+                cũ hiện nút Đo trái tiếp theo, hãy nhấn nút đó.
               </li>
             </ol>
             <p>
-              Web chỉ nhận điểm từng cú gõ qua Bluetooth. Điểm phần trăm là trung bình của các cú
-              máy gửi. Máy có thêm dữ liệu để kết luận. Nếu hai kết quả khác nhau, hãy xem màn hình
-              trên máy.
+              Máy gửi tiến độ và kết quả từng trái qua Bluetooth. Với firmware cũ chỉ gửi từng cú,
+              web sẽ ước tính kết quả. Khi cập nhật, không gõ và giữ trang mở.
             </p>
             {(["premature", "mature", "overmature"] as const).map((id) => (
               <p className={id} key={id}>

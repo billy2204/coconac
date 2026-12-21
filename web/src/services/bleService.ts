@@ -1,13 +1,28 @@
-import type { ChipTelemetry, MaturityClass, QualityFlag, TapReading } from "../types";
+import type { DeviceInfo, MaturityClass, QualityFlag, TapReading } from "../types";
 
 // Custom 128-bit UUIDs matching ESP32-S3 NimBLE GATT Specification (RQ v3.1)
 export const COCO_SERVICE_UUID = "4fafc201-1fb5-459e-8fcc-c5c9c331914b";
 export const CHAR_INFERENCE_UUID = "beb5483e-36e1-4688-b7f5-ea07361b26a8";
 export const CHAR_TELEMETRY_UUID = "beb5483e-36e1-4688-b7f5-ea07361b26a9";
 export const CHAR_CONTROL_UUID = "beb5483e-36e1-4688-b7f5-ea07361b26aa";
-export const CHAR_OTA_CONTROL_UUID = "beb5483e-36e1-4688-b7f5-ea07361b26ab";
-export const CHAR_OTA_DATA_UUID = "beb5483e-36e1-4688-b7f5-ea07361b26ac";
-
+import {
+  OTA,
+  STATUS,
+  UPLOAD,
+  confirmed,
+  decodeStatus,
+  downloadPackage,
+  isNewer,
+  transfer,
+  wait,
+  type Board,
+  type Progress,
+  type Release,
+} from "./firmware.ts";
+const DISPLAY = "93fc2200-77c9-4ed8-929b-0043434e4143";
+const PROGRESS = DISPLAY.replace("2200", "2201");
+const DIS = 0x180a,
+  BAS = 0x180f;
 export function isWebBluetoothSupported(): boolean {
   return (
     typeof navigator !== "undefined" &&
@@ -75,77 +90,218 @@ export function decodeInferencePacket(view: DataView): TapReading | null {
 }
 
 export interface BleConnectionHandle {
-  deviceName: string;
   disconnect: () => void;
-  readTelemetry: () => Promise<Partial<ChipTelemetry>>;
+  update: (release: Release, onProgress: Progress) => Promise<void>;
+  language: (mode: "VI" | "EN" | "BI") => Promise<void>;
+  info: DeviceInfo;
 }
-
+export function decodeTelemetry(dv: DataView): DeviceInfo {
+  if (dv.byteLength !== 8) return {};
+  const mv = dv.getUint16(0, true);
+  return {
+    batteryMv: mv || undefined,
+    batteryPct: mv && dv.getUint8(2) <= 100 ? dv.getUint8(2) : undefined,
+    arenaUsedBytes: dv.getUint16(3, true) * 16,
+    activeMic: dv.getUint8(5) === 1 ? "piezo" : "inmp441",
+    numClasses: dv.getUint8(6) === 2 ? 2 : 3,
+    selfTestOk: dv.getUint8(7) === 1,
+  };
+}
+const text = (dv: DataView) => new TextDecoder().decode(dv).replace(/\0+$/, "").trim();
+const optional = async <T>(request: () => Promise<T>) => {
+  try {
+    return await request();
+  } catch {
+    return undefined;
+  }
+};
 export async function connectCoCoBle(
-  onInference: (reading: TapReading) => void,
+  onInference: (reading: TapReading, fruit: boolean) => void,
   onDisconnect: () => void,
   onInvalidPacket: () => void,
+  onInfo: (info: DeviceInfo) => void,
 ): Promise<BleConnectionHandle> {
-  if (!isWebBluetoothSupported()) {
-    throw new Error("WEB_BLE_UNSUPPORTED");
-  }
-
-  // eslint-disable-next-line @typescript-eslint/no-explicit-any
-  const nav = navigator as any;
-  const device = await nav.bluetooth.requestDevice({
+  if (!isWebBluetoothSupported()) throw Error("WEB_BLE_UNSUPPORTED");
+  const device = await (navigator as any).bluetooth.requestDevice({
     filters: [{ services: [COCO_SERVICE_UUID] }, { namePrefix: "CoCo" }],
-    optionalServices: [COCO_SERVICE_UUID],
+    optionalServices: [COCO_SERVICE_UUID, DIS, BAS, DISPLAY, OTA],
   });
-
-  let active = true;
-  let infChar: any;
-  const notify = (event: Event) => {
-    if (!active) return;
-    const value = (event.target as EventTarget & { value?: DataView })?.value;
-    const tap = value && decodeInferencePacket(value);
-    if (tap) onInference(tap);
-    else onInvalidPacket();
-  };
-  function cleanup() {
-    active = false;
-    device.removeEventListener("gattserverdisconnected", lost);
-    infChar?.removeEventListener("characteristicvaluechanged", notify);
+  let active = true,
+    flashing = false;
+  let board: Board | undefined;
+  let status: any, upload: any, ctrl: any, tel: any;
+  let info: DeviceInfo = {};
+  const listeners: Array<() => void> = [];
+  function publish(patch: DeviceInfo) {
+    info = { ...info, ...patch };
+    if (active) onInfo(info);
+  }
+  async function watch(ch: any, fn: (dv: DataView) => void) {
+    const handler = (e: any) => {
+      if (active && !flashing && e.target.value) fn(e.target.value);
+    };
+    ch.addEventListener("characteristicvaluechanged", handler);
+    listeners.push(() => ch.removeEventListener("characteristicvaluechanged", handler));
+    await ch.startNotifications();
+  }
+  function detach() {
+    for (const remove of listeners.splice(0)) remove();
   }
   function lost() {
-    cleanup();
-    onDisconnect();
+    detach();
+    if (active && !flashing) {
+      disconnect();
+      onDisconnect();
+    }
   }
   function disconnect() {
-    cleanup();
+    active = false;
+    detach();
+    device.removeEventListener("gattserverdisconnected", lost);
     if (device.gatt?.connected) device.gatt.disconnect();
+  }
+  async function bind() {
+    detach();
+    const server = await device.gatt.connect();
+    const primary = await server.getPrimaryService(COCO_SERVICE_UUID);
+    const dis = await optional<any>(() => server.getPrimaryService(DIS));
+    const field = (uuid: number) =>
+      optional(async () => text(await (await dis.getCharacteristic(uuid)).readValue()));
+    const firmware = await field(0x2a26),
+      hardware = await field(0x2a27),
+      serial = await field(0x2a25);
+    const ota = await optional<any>(() => server.getPrimaryService(OTA));
+    status = await optional(() => ota.getCharacteristic(STATUS));
+    upload = await optional(() => ota.getCharacteristic(UPLOAD));
+    board = await optional(async () => decodeStatus(await status.readValue()));
+    const display = await optional<any>(() => server.getPrimaryService(DISPLAY));
+    const progress = await optional<any>(() => display.getCharacteristic(PROGRESS));
+    info = {
+      deviceName: device.name || "CoCoNac",
+      hardware,
+      firmware,
+      mac: board?.mac || serial,
+      build: board?.build,
+      slot: board?.slot,
+      ready: board?.healthy,
+      fruitMode: !!display || (board?.build ?? 0) >= 2026121807,
+      hasOta: !!(
+        board &&
+        upload &&
+        firmware &&
+        hardware &&
+        (!serial || serial.toUpperCase() === board.mac)
+      ),
+    };
+    ctrl = await optional(() => primary.getCharacteristic(CHAR_CONTROL_UUID));
+    tel = await optional(() => primary.getCharacteristic(CHAR_TELEMETRY_UUID));
+    if (tel) {
+      info = { ...info, ...(await optional(async () => decodeTelemetry(await tel.readValue()))) };
+      await optional(() => watch(tel, (dv) => publish(decodeTelemetry(dv))));
+    }
+    if (info.batteryPct == null) {
+      const battery = await optional<any>(async () =>
+        (await server.getPrimaryService(BAS)).getCharacteristic(0x2a19),
+      );
+      if (battery) {
+        const read = (dv: DataView) =>
+          dv.byteLength === 1 && dv.getUint8(0) <= 100 ? dv.getUint8(0) : undefined;
+        info.batteryPct = await optional(async () => read(await battery.readValue()));
+        await optional(() => watch(battery, (dv) => publish({ batteryPct: read(dv) })));
+      }
+    }
+    if (progress) {
+      info.progress = await optional(async () => text(await progress.readValue()));
+      await optional(() => watch(progress, (dv) => publish({ progress: text(dv) })));
+    }
+    const inference = await primary.getCharacteristic(CHAR_INFERENCE_UUID);
+    await watch(inference, (dv) => {
+      const reading = decodeInferencePacket(dv);
+      if (reading) onInference(reading, !!info.fruitMode);
+      else onInvalidPacket();
+    });
+    if (!active || !device.gatt.connected) throw Error("Mất kết nối Bluetooth.");
+  }
+  async function update(r: Release, onProgress: Progress) {
+    const old = board;
+    if (
+      !active ||
+      flashing ||
+      !old ||
+      !info.hasOta ||
+      !info.firmware ||
+      info.hardware !== r.hardware ||
+      !isNewer(r, info.firmware, old.build)
+    )
+      throw Error("Bản cập nhật không phù hợp với máy.");
+    flashing = true;
+    let started = false;
+    try {
+      onProgress("download", 0);
+      const data = await downloadPackage(r);
+      const fresh = decodeTelemetry(await tel.readValue());
+      if (
+        !fresh.selfTestOk ||
+        fresh.batteryPct == null ||
+        fresh.batteryPct < 30 ||
+        (fresh.batteryMv ?? 0) > 8400
+      )
+        throw Error("Kiểm tra nguồn và sạc pin đến ít nhất 30% trước khi cập nhật.");
+      if (!active || !device.gatt.connected || /[0-9]\/[57]/.test(info.progress ?? ""))
+        throw Error("Đang đo hoặc mất kết nối. Hãy thử lại khi máy sẵn sàng.");
+      started = true;
+      await transfer(status, upload, data, old, onProgress);
+      // The final offset only acknowledges staging in PSRAM. Verify the new boot separately.
+      for (let i = 0; i < 70 && device.gatt.connected; i++) {
+        await wait(500);
+        if (!device.gatt.connected) break;
+        const state = await optional(async () => decodeStatus(await status.readValue()));
+        if (state?.phase === 0 && state.error)
+          throw Error("Máy báo lỗi ghi firmware (" + state.error + ").");
+      }
+      if (device.gatt.connected)
+        throw Error("Chưa xác nhận khởi động lại. Kết nối lại để kiểm tra.");
+      for (let i = 0; i < 7 && active; i++) {
+        await wait(i === 0 ? 4500 : 2200);
+        try {
+          await bind();
+        } catch {
+          continue;
+        }
+        if (board && confirmed(old, board, r, info.firmware ?? "")) {
+          publish({});
+          return;
+        }
+        if (board?.healthy) break;
+      }
+      throw Error("Chưa xác nhận phiên bản mới. Kết nối lại để kiểm tra.");
+    } catch (err) {
+      if (started || !device.gatt.connected) {
+        disconnect();
+        onDisconnect();
+      }
+      throw err;
+    } finally {
+      flashing = false;
+    }
   }
   device.addEventListener("gattserverdisconnected", lost);
   try {
-    const server = await device.gatt.connect();
-    const service = await server.getPrimaryService(COCO_SERVICE_UUID);
-    infChar = await service.getCharacteristic(CHAR_INFERENCE_UUID);
-    if (!active) throw new Error("Disconnected");
-    infChar.addEventListener("characteristicvaluechanged", notify);
-    await infChar.startNotifications();
-    if (!active) throw new Error("Disconnected");
+    await bind();
     return {
-      deviceName: device.name || "CoCoNac",
       disconnect,
-      readTelemetry: async () => {
-        const tel = await service.getCharacteristic(CHAR_TELEMETRY_UUID);
-        const dv: DataView = await tel.readValue();
-        if (dv.byteLength < 8) return {};
-        return {
-          batteryMv: dv.getUint16(0, true),
-          batteryPct: dv.getUint8(2),
-          arenaUsedBytes: dv.getUint16(3, true) * 16,
-          activeMic: dv.getUint8(5) === 1 ? "piezo" : "inmp441",
-          numClasses: dv.getUint8(6) === 2 ? 2 : 3,
-          selfTestOk: dv.getUint8(7) === 1,
-        };
+      update,
+      get info() {
+        return info;
+      },
+      async language(mode) {
+        if (!active || flashing || !ctrl) throw Error("Không thể đổi ngôn ngữ.");
+        const bytes = new TextEncoder().encode("LANG:" + mode);
+        await (ctrl.writeValueWithResponse ?? ctrl.writeValue).call(ctrl, bytes);
       },
     };
-  } catch (error) {
+  } catch (e) {
     disconnect();
-    throw error;
+    throw e;
   }
 }

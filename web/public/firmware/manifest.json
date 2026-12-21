@@ -1,0 +1,13 @@
+{
+  "schema": 1,
+  "product": "CoCoNac",
+  "hardware": "ESP32-S3 N16R8",
+  "version": "0.1.2",
+  "build": 2026122106,
+  "format": "COCOS3V1",
+  "size": 1087808,
+  "sha256": "f54466a88ca6fad66e2454703be3ffee1c2d6a9b3bd9a3127122ee9c85992fc7",
+  "url": "/firmware/CoCoNac-0.1.2-2026122106.ota.bin",
+  "releaseUrl": "https://github.com/billy2204/coconac/releases/tag/v0.1.2",
+  "notes": "Chỉ đổi phiên bản. Giữ nguyên mô hình và cách nhận diện."
+}
