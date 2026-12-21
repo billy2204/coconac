@@ -36,9 +36,11 @@ test("Release file, pinned P-256 signature and application digest", async () => 
   assert.throws(() => validateRelease({ ...release, url: "https://invalid.local/firmware.bin" }));
   assert.throws(() => validateRelease({ ...release, hardware: "ESP32" }));
 });
-test("Both version and build must advance. A successful update requires the same board on the new slot", () => {
+test("A newer build can patch the same version but cannot downgrade it. A successful update requires the same board on the new slot", () => {
   assert.equal(isNewer(release, "0.1.1", before.build), true);
-  assert.equal(isNewer(release, release.version, before.build), false);
+  assert.equal(isNewer(release, release.version, release.build-1), true);
+  assert.equal(isNewer(release, release.version, release.build), false);
+  assert.equal(isNewer(release, release.version, release.build+1), false);
   assert.equal(isNewer(release, "0.1.1", release.build), false);
   assert.equal(isNewer(release, "0.1.10", before.build), false);
   assert.equal(isNewer(release, "unknown", before.build), false);

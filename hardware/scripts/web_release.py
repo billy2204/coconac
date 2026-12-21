@@ -18,7 +18,7 @@ name = f"CoCoNac-{version}-{release}.ota.bin"
 manifest = dict(schema=1,product="CoCoNac", hardware="ESP32-S3 N16R8",version=version,
                 build=release, format="COCOS3V1", size=len(package),
                 sha256=hashlib.sha256(package).hexdigest(), url="/firmware/"+name,
-                releaseUrl=f"https://github.com/billy2204/coconac/releases/tag/v{version}",
+                releaseUrl=f"https://github.com/billy2204/coconac/releases/tag/v{version}-build.{release}",
                 notes=sys.argv[2])
 directory.mkdir(parents=True,exist_ok=True)
 (directory/name).write_bytes(package)

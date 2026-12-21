@@ -49,7 +49,7 @@ export function isNewer(r: Release, version: string, build: number) {
   const local = semver(version),
     latest = semver(r.version);
   const delta = latest.map((n, i) => n - local[i]).find((n) => n !== 0) ?? 0;
-  return delta > 0 && r.build > build;
+  return delta >= 0 && r.build > build;
 }
 export async function latestRelease() {
   const res = await fetch(MANIFEST, {

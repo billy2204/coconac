@@ -101,7 +101,7 @@ export function DevicePanel({ info, release, checking, busy, check, install, lan
             {available && release ? (
               <>
                 <b>
-                  {t("Có bản mới")} {release.version}
+                  {t("Có bản mới")} {release.version} · Build {release.build}
                 </b>
                 <p>{t(release.notes)}</p>
                 {reason && <p>{reason}</p>}

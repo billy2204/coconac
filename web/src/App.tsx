@@ -1,3 +1,4 @@
+import { acceptedId, activeFruit, fruitProgress } from "./fruitId";
 import { useLocale } from "./Locale";
 import { useEffect, useRef, useState } from "react";
 import {
@@ -172,9 +173,10 @@ export default function App() {
   const timer = useRef<number>();
   const generation = useRef(0);
   const { taps, result } = session;
-  const progress = device?.progress?.match(/^#(\d+) (\d)\/([57])$/);
-  const count = device?.fruitMode ? Number(progress?.[2] ?? 0) : taps.length;
-  const target = progress ? Number(progress[3]) : count > 5 || (count === 5 && !result) ? 7 : 5;
+  const lastFruit = useRef(0);
+  const active = activeFruit(device?.progress, lastFruit.current);
+  const count = device?.fruitMode ? active.count : taps.length;
+  const target = device?.fruitMode ? active.target : count > 5 || (count === 5 && !result) ? 7 : 5;
   const done = result && result.finalClass !== "uncertain";
   const connected = !!device;
 
@@ -236,6 +238,7 @@ export default function App() {
               : "Đã truyền đủ. Đang kiểm tra máy sau khởi động…",
         );
       });
+      lastFruit.current = 0;
       setDevice(ble.info);
       update(emptySession);
       setNotice("verified");
@@ -250,7 +253,9 @@ export default function App() {
   }
   function tap(reading: TapReading, fruit = false) {
     if (fruit && reading.qualityFlag === "OK") {
-      if (current.current.lastSeq === reading.seqId) return;
+      const id = acceptedId(reading.seqId, handle.current?.info.progress, lastFruit.current);
+      if (id == null) return;
+      lastFruit.current = id;
       const summary = {
         ...aggregateFruit([reading]),
         finalClass: reading.classId,
@@ -265,7 +270,9 @@ export default function App() {
         finalConfidence: reading.confidence,
         createdAt: new Date().toISOString(),
       };
-      setHistory((prev) => [{ ...record, coconutId: code(prev.length + 1) }, ...prev]);
+      setHistory((prev) => [{ ...record, coconutId: code(id) }, ...prev]);
+      // Older firmware and clients that miss READY still leave the result view.
+      timer.current = window.setTimeout(() => update(emptySession), 3000);
       return;
     }
     if (current.current.result) return;
@@ -298,6 +305,7 @@ export default function App() {
     generation.current++;
     handle.current?.disconnect();
     handle.current = null;
+    lastFruit.current = 0;
     setDevice(null);
     setScanning(false);
     connecting.current = false;
@@ -331,10 +339,13 @@ export default function App() {
         (info) => {
           if (generation.current !== id || !handle.current) return;
           setDevice(info);
+          const progress = fruitProgress(info.progress);
           if (
             info.fruitMode &&
-            (/^#\d+ \d\/[57]$/.test(info.progress ?? "") || info.progress?.includes("GO LAI")) &&
-            current.current.result
+            current.current.result &&
+            progress &&
+            progress.id > lastFruit.current &&
+            !progress.final
           )
             update(emptySession);
         },
@@ -375,7 +386,7 @@ export default function App() {
     </div>
   );
   const status = scanning ? t("Đang tìm máy") : connected ? device.deviceName : t("Chưa kết nối");
-  const retry = device?.progress?.includes("GO LAI");
+  const retry = active.retry;
   const heading =
     !result && retry
       ? t("Gõ lại")
@@ -502,7 +513,8 @@ export default function App() {
           <section className="measure">
             <div className="meta">
               <span>
-                {locale === "vi" ? "Trái" : "Coconut"} {code(history.length + (result ? 0 : 1))}
+                {locale === "vi" ? "Trái" : "Coconut"}{" "}
+                {code(device?.fruitMode ? active.id : history.length + (result ? 0 : 1))}
               </span>
               {connected && (
                 <button disabled={busy} onClick={() => disconnect()}>
@@ -527,7 +539,7 @@ export default function App() {
               <button className="primary" disabled>
                 <Icon name="wave" />
                 {result
-                  ? t("Đã lưu kết quả")
+                  ? t("Chờ đo trái tiếp theo")
                   : retry
                     ? t("Chờ gõ lại")
                     : count
@@ -551,6 +563,7 @@ export default function App() {
               <h2>
                 <Icon name="wave" size={22} />
                 {t("Kết quả đo")}
+                {device?.fruitMode && result ? " · " + code(lastFruit.current) : ""}
               </h2>
               {result && (
                 <span className="saved">

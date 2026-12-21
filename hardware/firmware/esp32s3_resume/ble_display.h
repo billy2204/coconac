@@ -9,6 +9,12 @@ struct Message {
   bool finalResult = false;
 };
 
+inline Message ready(unsigned id) {
+  Message m;
+  snprintf(m.text,sizeof m.text,"#%u READY",id);
+  return m;
+}
+
 inline Message format(const coco_auto::Session& fruit, const coco_auto::Decision& d) {
   Message m;
   using coco_auto::State;

@@ -18,6 +18,9 @@ int main() {
   auto m=coco_display::format(fruit,d);
   assert(m.finalResult && !strcmp(m.text,"#1 DUA NON") && d.mean[0]>.79f);
   fruit.finish(d,90000);
+  assert(fruit.takeNextReady(138000));
+  assert(!strcmp(coco_display::ready(fruit.id).text,"#2 READY"));
+  assert(!strcmp(m.text,"#1 DUA NON"));
   for(unsigned i=1;i<=7;i++) {
     d=fruit.add(young,old,true,10+i);
     m=coco_display::format(fruit,d);

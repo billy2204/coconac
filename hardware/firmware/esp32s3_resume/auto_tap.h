@@ -27,8 +27,12 @@ static void tick() {
   const auto st=microphone.stats();
   if(fruit.expire(millis(),st.samples)) {
     Serial.printf("AUTOTIMEOUT id=%u\n",fruit.id);
-    oled_auto_idle();
-    coco_info::idle();
+    oled_auto_idle(fruit.id);
+    coco_info::idle(fruit.id);
+  }
+  if(fruit.takeNextReady(st.samples)) {
+    oled_auto_idle(fruit.id);
+    coco_info::idle(fruit.id);
   }
   if(st.warmup_left || st.retained<kScanWindow || st.samples<nextScanSample) return;
   nextScanSample=st.samples+kScanStep;
@@ -78,7 +82,7 @@ static void tick() {
       buzzer_beep_result(accepted?r.label:0,accepted?100:0);
       fruit.finish(r,microphone.stats().samples);
     } else {
-      oled_show_tap_progress(fruit.count,fruit.target());
+      oled_show_tap_progress(fruit.id,fruit.count,fruit.target());
       buzzer_tone(fruit.count<5?2400:2000,45);
       fruit.resumeAt=microphone.stats().samples+kTapMute;
     }

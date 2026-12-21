@@ -304,27 +304,34 @@ static void oled_auto_redraw() {
   char sub[24];
   switch(screen) {
     case AutoScreen::Progress:
-      snprintf(sub,sizeof sub,"%u / %u",screenCount,screenTarget);
+      snprintf(sub,sizeof sub,"ID:%u  %u / %u",screenId,screenCount,screenTarget);
       oled_show_status(en?"MEASURING":"ĐANG ĐO",sub);
       break;
     case AutoScreen::Result:
-      snprintf(sub,sizeof sub,"ID: %u",screenId);
+      snprintf(sub,sizeof sub,"ID:%u > %u",screenId,screenId+1);
       oled_show_status(coco_hero_text(screenClass),sub);
       break;
     case AutoScreen::Retry:
-      oled_show_status(en?"TAP AGAIN":"GÕ LẠI",en?"New measurement":"Đo lại");
+      snprintf(sub,sizeof sub,"ID: %u",screenId);
+      oled_show_status(en?"TAP AGAIN":"GÕ LẠI",sub);
       break;
     case AutoScreen::Idle:
-      oled_show_boot_status();
+      if(!screenId) oled_show_boot_status();
+      else {
+        snprintf(sub,sizeof sub,"ID:%u  0 / 5",screenId);
+        oled_show_status(en?"READY":"SẴN SÀNG",sub);
+      }
       break;
   }
 }
-static void oled_auto_idle() {
+static void oled_auto_idle(unsigned id) {
+  screenId=id;
   screen=AutoScreen::Idle;
   g_has_last_result=false;
   oled_auto_redraw();
 }
-static void oled_show_tap_progress(unsigned taps,unsigned target) {
+static void oled_show_tap_progress(unsigned id,unsigned taps,unsigned target) {
+  screenId=id;
   screen=AutoScreen::Progress;
   screenCount=taps;
   screenTarget=target;

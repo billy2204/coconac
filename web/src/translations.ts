@@ -47,7 +47,7 @@ const english: Record<string, string> = {
   "Đang cập nhật máy đo": "Updating device",
   "Đang tìm máy…": "Looking for device…",
   "Kết nối máy đo": "Connect device",
-  "Đã lưu kết quả": "Result saved",
+  "Chờ đo trái tiếp theo": "Waiting for the next coconut",
   "Chờ gõ lại": "Waiting for another tap",
   "Đang nhận cú gõ": "Recording taps",
   "Đang chờ cú gõ": "Waiting for taps",
@@ -99,6 +99,8 @@ const english: Record<string, string> = {
   "Cần kiểm tra máy": "Check device",
   "Ngôn ngữ": "Language",
   "Song ngữ": "Bilingual",
+  "Tự chuyển ID sau kết quả hợp lệ. Gõ lại vẫn giữ cùng ID.":
+    "After a valid result, the device moves to the next ID. Retries keep the same ID.",
   "Có bản mới": "Update available",
   "Giữ máy bật, ngừng gõ và giữ trang này mở cho tới khi máy khởi động lại.":
     "Keep the device on, stop tapping and leave this page open until the device restarts.",

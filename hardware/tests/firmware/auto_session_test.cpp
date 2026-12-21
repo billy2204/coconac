@@ -22,13 +22,16 @@ int main() {
   assert(r.state==State::Result && r.label==0 && s.count==5);
   s.finish(r,100000);
   assert(s.id==2 && !s.count && !s.eligible(147999) && s.eligible(148000));
+  s.finish(r,101000); // A duplicate completion cannot advance the ID twice.
+  assert(s.id==2 && !s.takeNextReady(147999));
+  assert(s.takeNextReady(148000) && !s.takeNextReady(160000));
   for(unsigned i=1;i<=7;i++){
     r=s.add(a,b,true,5000+i);
     if(i==5 || i==6)assert(r.state==State::More && s.target()==7);
   }
   assert(r.state==State::Retry && r.label==-1);
   s.finish(r,200000);
-  assert(s.id==2 && !s.count);
+  assert(s.id==2 && !s.count && !s.takeNextReady(248000));
   for(int i=0;i<7;i++)r=s.add(b,b,false,20000+i);
   assert(r.state==State::Retry && r.supported==0);
   s.finish(r,300000);
@@ -39,7 +42,7 @@ int main() {
   r=s.add(b,b,true,27000);
   assert(r.label==2 && r.state==State::Result && r.supported==5);
   s.finish(r,400000);
-  assert(s.id==3);
+  assert(s.id==3 && s.takeNextReady(448000));
   s.add(b,b,true,0xffffff00u);
   assert(!s.expire(9743,500000));
   assert(s.expire(9744,500000) && !s.count && s.id==3);

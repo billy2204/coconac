@@ -93,7 +93,7 @@ static bool installDisplay(NimBLEServer* server) {
   // Keep the field labels in the value for scanners that only show UUIDs.
   overview=svc->createCharacteristic("93fc2205-77c9-4ed8-929b-0043434e4143",NIMBLE_PROPERTY::READ,144);
   if (!coco_gatt::describe(overview,"CoCoNac device summary",true)) return false;
-  progress=displayField(svc,"93fc2201-77c9-4ed8-929b-0043434e4143","Tap progress","SAN SANG");
+  progress=displayField(svc,"93fc2201-77c9-4ed8-929b-0043434e4143","Tap progress","#1 READY");
   result=displayField(svc,"93fc2202-77c9-4ed8-929b-0043434e4143","Last confirmed fruit","CHUA CO KET QUA");
   battery=displayField(svc,"93fc2204-77c9-4ed8-929b-0043434e4143","Battery voltage and level","PIN N/A");
   auto* version=svc->createCharacteristic("93fc2203-77c9-4ed8-929b-0043434e4143",NIMBLE_PROPERTY::READ,24);
@@ -107,8 +107,8 @@ static void publish(NimBLECharacteristic* field,const char* text) {
   field->notify();
 }
 
-static void idle() {
-  if (running) publish(progress,"SAN SANG");
+static void idle(unsigned id) {
+  if (running) publish(progress,coco_display::ready(id).text);
 }
 
 static void report(const coco_auto::Session& fruit,const coco_auto::Decision& d,

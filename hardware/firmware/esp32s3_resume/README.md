@@ -1,8 +1,8 @@
-# CoCoNac 0.1.2 · 2026122106
+# CoCoNac 0.1.2 · 2026122107
 
 ESP32-S3 N16R8 có 16 MiB flash và 8 MiB OPI PSRAM. Thiết bị phân loại tại chỗ bằng hai mạng FP32 Spatial8k và DS8k như bản 1807. Bluetooth LE truyền trạng thái, kết quả và bản cập nhật. Wi-Fi tắt.
 
-[Cập nhật bằng web](../../../web/README.md) dùng gói OTA đã ký qua Bluetooth. Bản 0.1.2 chỉ tăng phiên bản và số build so với 0.1.1 (2026122105).
+[Cập nhật bằng web](../../../web/README.md) dùng gói OTA đã ký qua Bluetooth. Build 2026122107 tự chuyển ID sau khi chốt kết quả. Ví dụ, OLED hiển thị kết quả của ID 1 cùng ID kế tiếp, rồi hiện ID 2 với 0/5 sau 3 giây. Bluetooth báo `#2 READY` trên 2201 và giữ kết quả của ID 1 trên 2202. Gõ lại hoặc hết thời gian không tăng ID. Máy hoạt động độc lập khi web ngắt kết nối. ID bắt đầu từ 1 sau khi khởi động lại.
 
 ## Nạp file ứng dụng trực tiếp từ Mac
 

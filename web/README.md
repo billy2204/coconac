@@ -22,17 +22,17 @@ Biến môi trường `COCO_CERT_DIR` cho phép dùng thư mục chứng chỉ s
 ## Đo dừa và cập nhật
 
 1. Mở [CoCoNac](https://coconac.billyisreal.site) bằng trình duyệt hỗ trợ Web Bluetooth. Ngắt kết nối ứng dụng BLE khác, chọn **Kết nối máy đo** và chọn CoCoNac.
-2. Xem pin, điện áp, mic, trạng thái tự kiểm tra, MAC, phiên bản và số build. Từ bản 1807, mỗi kết luận của máy tương ứng với một trái. Chờ kết quả trên OLED trước khi đổi trái. Bản 1806 vẫn dùng cách tổng hợp từng cú gõ trên web.
+2. Xem pin, điện áp, mic, trạng thái tự kiểm tra, MAC, phiên bản và số build. Từ bản 1807, mỗi kết luận của máy tương ứng với một trái. Web dùng ID do máy cấp. Khi máy chốt kết quả, web lưu ID vừa đo và chuyển sang ID tiếp theo. Chờ OLED hiện 0/5 trước khi gõ trái mới. Khởi động lại máy đưa ID về 1, lịch sử trong trình duyệt vẫn được giữ. Bản 1806 vẫn dùng cách tổng hợp từng cú gõ trên web.
 3. Web kiểm tra `/firmware/manifest.json` khi kết nối. Khi có bản mới phù hợp, chọn **Cập nhật** rồi **Xác nhận nạp**. Giữ nguồn, pin ít nhất 30%, ngừng gõ và để trang mở gần thiết bị. Gói đã ký dùng dịch vụ BLE `93fc2100`, không cần giữ BOOT.
 4. Trình duyệt kiểm tra SHA-256 và chữ ký trước khi gửi. Tiến độ dựa vào số byte máy xác nhận. Sau khi máy khởi động lại, web kiểm tra MAC, phiên bản, số build, phân vùng và trạng thái máy. Nếu chưa xác nhận được, kết nối lại để đọc phiên bản trước khi thử tiếp.
 
 ## Phát hành phiên bản mới
 
-Tăng cả phiên bản và số build trong `ota_release.h`. Trên máy có khóa ký, chạy từ thư mục `hardware/` với tên tệp đúng số build.
+Luôn tăng số build, giữ hoặc tăng phiên bản trong `ota_release.h`. Trên máy có khóa ký, chạy từ thư mục `hardware/` với tên tệp đúng số build.
 
 ```sh
 bash scripts/build_ble_ota.sh /tmp/coconac-release
-python3 scripts/web_release.py /tmp/coconac-release/CoCoNac-2026122106.ota.bin "Chỉ đổi phiên bản. Giữ nguyên mô hình và cách nhận diện."
+python3 scripts/web_release.py /tmp/coconac-release/CoCoNac-2026122107.ota.bin "Tự chuyển ID sau kết quả hợp lệ. Gõ lại vẫn giữ cùng ID."
 ```
 
 Chạy lại kiểm thử và build web. Triển khai cả thư mục `dist/` để manifest và gói OTA có cùng nguồn với trang web. Chỉ công bố gói và manifest đã xác minh. Giữ khóa ký và chứng chỉ máy chủ ngoài repo.

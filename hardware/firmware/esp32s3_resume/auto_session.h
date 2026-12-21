@@ -44,6 +44,7 @@ struct Session {
   unsigned id=1, count=0;
   uint32_t lastMs=0;
   uint64_t resumeAt=0;
+  bool showNextPending=false;
   float sumA[3]={}, sumB[3]={};
   unsigned votes[3]={}, supported=0;
 
@@ -51,6 +52,7 @@ struct Session {
   bool eligible(uint64_t onset) const { return onset>=resumeAt; }
 
   void clear(uint64_t first) {
+    showNextPending=false;
     count=supported=lastMs=0;
     resumeAt=first;
     for(unsigned c=0;c<3;c++) { sumA[c]=sumB[c]=0; votes[c]=0; }
@@ -61,8 +63,18 @@ struct Session {
     return true;
   }
   void finish(const Decision& d,uint64_t sample) {
-    if(d.state==State::Result) ++id;
+    if(!count || (d.state!=State::Result && d.state!=State::Retry)) return;
     clear(sample+3*16000);
+    if(d.state==State::Result && d.label>=0 && d.label<3) {
+      ++id;
+      showNextPending=true;
+    }
+  }
+  // Use the existing post-result mute interval, even without a subsequent tap.
+  bool takeNextReady(uint64_t sample) {
+    if(!showNextPending || sample<resumeAt) return false;
+    showNextPending=false;
+    return true;
   }
 
   Decision add(const float a[3],const float b[3],bool inRange,uint32_t now) {
