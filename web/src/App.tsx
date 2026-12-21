@@ -1,3 +1,4 @@
+import { useLocale } from "./Locale";
 import { useEffect, useRef, useState } from "react";
 import {
   connectCoCoBle,
@@ -46,6 +47,7 @@ function download(rows: FruitRecord[], name = "CoCoNac.csv") {
 }
 
 function Scores({ taps }: { taps: TapReading[] }) {
+  const { t } = useLocale();
   const { ids, scores } = aggregateFruit(taps);
   return (
     <div className="scores">
@@ -53,7 +55,7 @@ function Scores({ taps }: { taps: TapReading[] }) {
         <div key={id} className={id}>
           <span>
             <i />
-            {title[id]}
+            {t(title[id])}
           </span>
           <div className="rail">
             <div style={{ width: scores[i] + "%" }} />
@@ -72,13 +74,14 @@ function RecordRow({
   row: FruitRecord;
   change: (data: Partial<FruitRecord>) => void;
 }) {
+  const { locale, t } = useLocale();
   const date = new Date(row.createdAt);
   return (
     <details>
       <summary>
         <b>{row.coconutId}</b>
         <time>
-          {date.toLocaleString("vi-VN", {
+          {date.toLocaleString(locale === "vi" ? "vi-VN" : "en-GB", {
             hour: "2-digit",
             minute: "2-digit",
             day: "2-digit",
@@ -87,54 +90,57 @@ function RecordRow({
         </time>
         <span className={row.finalClass}>
           <i />
-          {title[row.finalClass]}
+          {t(title[row.finalClass])}
         </span>
         <b>{row.finalClass === "uncertain" ? "—" : row.finalConfidence + "%"}</b>
         <Icon name="arrow" size={16} />
       </summary>
       <section className="detail">
         <b>
-          {row.fromDevice ? "Kết quả từ máy" : row.taps.length + " cú gõ"} ·{" "}
-          {date.toLocaleDateString("vi-VN")}
+          {row.fromDevice
+            ? t("Kết quả từ máy")
+            : row.taps.length +
+              (locale === "vi" ? " cú gõ" : row.taps.length === 1 ? " tap" : " taps")}{" "}
+          · {date.toLocaleDateString(locale === "vi" ? "vi-VN" : "en-GB")}
         </b>
         <Scores taps={row.taps} />
         <div className="fields">
           <label>
-            Giống dừa
+            {t("Giống dừa")}
             <select
               value={row.variety ?? ""}
               onChange={(e) =>
                 change({ variety: (e.target.value as FruitRecord["variety"]) || undefined })
               }
             >
-              <option value="">Chưa chọn</option>
+              <option value="">{t("Chưa chọn")}</option>
               <option value="xiem">Xiêm</option>
               <option value="ta">Ta</option>
             </select>
           </label>
           <label>
-            Môi trường
+            {t("Môi trường")}
             <select
               value={row.environment ?? ""}
               onChange={(e) =>
                 change({ environment: (e.target.value as FruitRecord["environment"]) || undefined })
               }
             >
-              <option value="">Chưa chọn</option>
-              <option value="field">Ngoài vườn</option>
-              <option value="indoor">Trong nhà</option>
+              <option value="">{t("Chưa chọn")}</option>
+              <option value="field">{t("Ngoài vườn")}</option>
+              <option value="indoor">{t("Trong nhà")}</option>
             </select>
           </label>
           <label>
-            Sau khi bổ
+            {t("Sau khi bổ")}
             <select
               value={row.groundTruth ?? ""}
               onChange={(e) => change({ groundTruth: e.target.value })}
             >
-              <option value="">Chưa rõ</option>
-              <option value="0">Non</option>
-              <option value="1">Vừa</option>
-              <option value="2">Già</option>
+              <option value="">{t("Chưa rõ")}</option>
+              <option value="0">{t("Non")}</option>
+              <option value="1">{t("Vừa")}</option>
+              <option value="2">{t("Già")}</option>
             </select>
           </label>
         </div>
@@ -144,6 +150,7 @@ function RecordRow({
 }
 
 export default function App() {
+  const { locale, setLocale, t } = useLocale();
   const [history, setHistory] = useState(() => loadHistory());
   const [legacy] = useState(() => loadHistory("coco_fruit_history_v1"));
   const [savingError, setSavingError] = useState(false);
@@ -225,13 +232,13 @@ export default function App() {
           phase === "download"
             ? "Đang tải và xác minh firmware…"
             : phase === "send"
-              ? "Đang nạp qua Bluetooth · " + pct + "%"
+              ? "sending"
               : "Đã truyền đủ. Đang kiểm tra máy sau khởi động…",
         );
       });
       setDevice(ble.info);
       update(emptySession);
-      setNotice("Đã xác nhận firmware " + ble.info.firmware + " trên máy đo.");
+      setNotice("verified");
     } catch (e) {
       setMessage("");
       setNotice(e instanceof Error ? e.message : "Cập nhật bị gián đoạn. Kết nối lại để kiểm tra.");
@@ -285,6 +292,7 @@ export default function App() {
   }
   function disconnect(warning = "") {
     request.current++;
+    setNotice("");
     setRelease(null);
     setChecking(false);
     generation.current++;
@@ -363,40 +371,42 @@ export default function App() {
   const empty = (
     <div className="empty">
       <Icon name="list" />
-      Chưa có lượt đo nào
+      {t("Chưa có lượt đo nào")}
     </div>
   );
-  const status = scanning ? "Đang tìm máy" : connected ? device.deviceName : "Chưa kết nối";
+  const status = scanning ? t("Đang tìm máy") : connected ? device.deviceName : t("Chưa kết nối");
   const retry = device?.progress?.includes("GO LAI");
   const heading =
     !result && retry
-      ? "Gõ lại"
+      ? t("Gõ lại")
       : result
-        ? title[result.finalClass]
+        ? t(title[result.finalClass])
         : !count
           ? connected
-            ? "Sẵn sàng đo"
-            : "Chờ dữ liệu"
+            ? t("Sẵn sàng đo")
+            : t("Chờ dữ liệu")
           : count >= 5
-            ? "Cần gõ thêm"
-            : "Đang đo…";
+            ? t("Cần gõ thêm")
+            : t("Đang đo…");
   const hint = device?.fruitMode
     ? result
-      ? "Kết quả do máy đo xác nhận. Chờ 3 giây trước khi đổi trái."
+      ? t("Kết quả do máy đo xác nhận. Chờ 3 giây trước khi đổi trái.")
       : retry
-        ? "Máy chưa đủ dữ liệu. Hãy gõ lại trên cùng một trái."
+        ? t("Máy chưa đủ dữ liệu. Hãy gõ lại trên cùng một trái.")
         : count
-          ? "Gõ thêm từng cú, chờ kết quả trên máy."
-          : "Gõ đều quanh cùng một trái dừa."
+          ? t("Gõ thêm từng cú, chờ kết quả trên máy.")
+          : t("Gõ đều quanh cùng một trái dừa.")
     : result
       ? done
-        ? "Ước tính từ " + count + " cú gõ hợp lệ."
-        : "Các cú gõ chưa đồng nhất. Hãy đo lại."
+        ? locale === "vi"
+          ? "Ước tính từ " + count + " cú gõ hợp lệ."
+          : "Estimate based on " + count + " valid taps."
+        : t("Các cú gõ chưa đồng nhất. Hãy đo lại.")
       : connected
         ? count >= 5
-          ? "Gõ thêm từng cú, tối đa 7 cú cho trái này."
-          : "Đặt máy sát vỏ dừa và gõ đều quanh trái."
-        : "Kết nối máy đo để bắt đầu.";
+          ? t("Gõ thêm từng cú, tối đa 7 cú cho trái này.")
+          : t("Đặt máy sát vỏ dừa và gõ đều quanh trái.")
+        : t("Kết nối máy đo để bắt đầu.");
   return (
     <>
       <header>
@@ -408,22 +418,45 @@ export default function App() {
           <nav>
             <button onClick={() => open("history")}>
               <Icon name="history" />
-              Lịch sử
+              {t("Lịch sử")}
             </button>
             <button onClick={() => open("help")}>
               <Icon name="help" />
-              Hướng dẫn
+              {t("Hướng dẫn")}
             </button>
+            <div
+              className="languages"
+              role="group"
+              aria-label={locale === "vi" ? "Ngôn ngữ web" : "Website language"}
+            >
+              {(["vi", "en"] as const).map((code) => (
+                <button
+                  key={code}
+                  type="button"
+                  lang={code}
+                  title={code === "vi" ? "Tiếng Việt" : "English"}
+                  aria-pressed={locale === code}
+                  onClick={() => setLocale(code)}
+                >
+                  {code.toUpperCase()}
+                </button>
+              ))}
+            </div>
           </nav>
         </div>
       </header>
       <main className="wrap">
         <div className="pageTitle">
-          <h1>Đo độ chín dừa</h1>
+          <h1>{t("Đo độ chín dừa")}</h1>
           <span className={"status " + (connected ? "online" : "")}>
             <i />
             {status}
-            {!!device?.batteryMv && <span> · {device.batteryPct}% pin</span>}
+            {device?.batteryPct != null && (
+              <span>
+                {" "}
+                · {device.batteryPct}% {locale === "vi" ? "pin" : "battery"}
+              </span>
+            )}
           </span>
         </div>
         {device && (
@@ -447,22 +480,33 @@ export default function App() {
         )}
         {notice && (
           <div className="update-note" role="status">
-            {notice}
-            {busy && <progress value={percent} max="100" aria-label="Tiến độ cập nhật" />}
+            {notice === "sending"
+              ? (locale === "vi" ? "Đang nạp qua Bluetooth" : "Updating over Bluetooth") +
+                " · " +
+                percent +
+                "%"
+              : notice === "verified"
+                ? locale === "vi"
+                  ? `Đã xác nhận firmware ${device?.firmware} trên máy đo.`
+                  : `Firmware ${device?.firmware} verified on the device.`
+                : t(notice)}
+            {busy && <progress value={percent} max="100" aria-label={t("Tiến độ cập nhật")} />}
           </div>
         )}
         {(message || device?.selfTestOk === false) && (
           <p role="alert">
-            {message || "Máy đo chưa vượt qua bước tự kiểm tra. Hãy kiểm tra lại thiết bị."}
+            {t(message) || t("Máy đo chưa vượt qua bước tự kiểm tra. Hãy kiểm tra lại thiết bị.")}
           </p>
         )}
         <div className="grid">
           <section className="measure">
             <div className="meta">
-              <span>Trái {code(history.length + (result ? 0 : 1))}</span>
+              <span>
+                {locale === "vi" ? "Trái" : "Coconut"} {code(history.length + (result ? 0 : 1))}
+              </span>
               {connected && (
                 <button disabled={busy} onClick={() => disconnect()}>
-                  Ngắt kết nối
+                  {t("Ngắt kết nối")}
                 </button>
               )}
             </div>
@@ -472,33 +516,33 @@ export default function App() {
             </div>
             {busy ? (
               <button className="primary" disabled>
-                Đang cập nhật máy đo
+                {t("Đang cập nhật máy đo")}
               </button>
             ) : !connected ? (
               <button className="primary" disabled={scanning} onClick={connect}>
                 <Icon name="bluetooth" size={23} />
-                {scanning ? "Đang tìm máy…" : "Kết nối máy đo"}
+                {scanning ? t("Đang tìm máy…") : t("Kết nối máy đo")}
               </button>
             ) : device.fruitMode ? (
               <button className="primary" disabled>
                 <Icon name="wave" />
                 {result
-                  ? "Đã lưu kết quả"
+                  ? t("Đã lưu kết quả")
                   : retry
-                    ? "Chờ gõ lại"
+                    ? t("Chờ gõ lại")
                     : count
-                      ? "Đang nhận cú gõ"
-                      : "Đang chờ cú gõ"}
+                      ? t("Đang nhận cú gõ")
+                      : t("Đang chờ cú gõ")}
               </button>
             ) : result ? (
               <button className="primary" onClick={() => update(emptySession)}>
                 <Icon name={done ? "arrow" : "restart"} />
-                {done ? "Đo trái tiếp theo" : "Đo lại"}
+                {done ? t("Đo trái tiếp theo") : t("Đo lại")}
               </button>
             ) : (
               <button className="primary" disabled={!count} onClick={() => update(emptySession)}>
                 <Icon name={count ? "restart" : "wave"} />
-                {count ? "Đo lại từ đầu" : "Đang chờ cú gõ"}
+                {count ? t("Đo lại từ đầu") : t("Đang chờ cú gõ")}
               </button>
             )}
           </section>
@@ -506,12 +550,12 @@ export default function App() {
             <div className="between">
               <h2>
                 <Icon name="wave" size={22} />
-                Kết quả đo
+                {t("Kết quả đo")}
               </h2>
               {result && (
                 <span className="saved">
                   <Icon name="check" size={16} />
-                  {savingError ? "Trong phiên" : "Đã lưu"}
+                  {savingError ? t("Trong phiên") : t("Đã lưu")}
                 </span>
               )}
             </div>
@@ -525,7 +569,7 @@ export default function App() {
             {!(device?.fruitMode && result) && (
               <div className="progress">
                 <div className="between">
-                  <span>Cú gõ hợp lệ</span>
+                  <span>{t("Cú gõ hợp lệ")}</span>
                   <b>
                     {count} / {target}
                   </b>
@@ -539,7 +583,7 @@ export default function App() {
             )}
             <Scores taps={taps} />
             {!device?.fruitMode && count > 0 && (
-              <small>Điểm trung bình trên web có thể khác kết luận của máy đo.</small>
+              <small>{t("Điểm trung bình trên web có thể khác kết luận của máy đo.")}</small>
             )}
           </section>
         </div>
@@ -547,11 +591,11 @@ export default function App() {
           <div className="between">
             <h2>
               <Icon name="history" size={22} />
-              Lần đo gần đây
+              {t("Lần đo gần đây")}
             </h2>
             {history.length > 0 && (
               <button onClick={() => open("history")}>
-                Xem tất cả <Icon name="arrow" size={16} />
+                {t("Xem tất cả")} <Icon name="arrow" size={16} />
               </button>
             )}
           </div>
@@ -559,7 +603,7 @@ export default function App() {
         </section>
         {savingError && (
           <p role="alert">
-            Không lưu được trên trình duyệt này. Hãy xuất CSV trước khi đóng trang.
+            {t("Không lưu được trên trình duyệt này. Hãy xuất CSV trước khi đóng trang.")}
           </p>
         )}
       </main>
@@ -567,12 +611,12 @@ export default function App() {
         <div className="between">
           <h2 id="modal-title">
             {panel === "help"
-              ? "Cách đo dừa"
+              ? t("Cách đo dừa")
               : panel === "clear"
-                ? "Xóa lịch sử đo?"
-                : "Lịch sử đo"}
+                ? t("Xóa lịch sử đo?")
+                : t("Lịch sử đo")}
           </h2>
-          <button aria-label="Đóng" onClick={() => dialog.current?.close()}>
+          <button aria-label={t("Đóng")} onClick={() => dialog.current?.close()}>
             <Icon name="close" />
           </button>
         </div>
@@ -580,38 +624,42 @@ export default function App() {
           <>
             <ol>
               <li>
-                Bật máy CoCoNac và Bluetooth. Nhấn <b>Kết nối máy đo</b> rồi chọn CoCoNac.
+                {t("Bật máy CoCoNac và Bluetooth. Nhấn")} <b>{t("Kết nối máy đo")}</b>{" "}
+                {t("rồi chọn CoCoNac.")}
               </li>
               <li>
-                Giữ máy cách vỏ khoảng 3–5 cm. Gõ 5 lần quanh cùng một trái, cách nhau khoảng 1
-                giây. Nếu cần, gõ thêm tối đa 2 lần.
+                {t(
+                  "Giữ máy cách vỏ khoảng 3–5 cm. Gõ 5 lần quanh cùng một trái, cách nhau khoảng 1 giây. Nếu cần, gõ thêm tối đa 2 lần.",
+                )}
               </li>
               <li>
-                Chờ kết quả trên máy. Với bản 0.1.1 và 0.1.2, máy tự chuyển lượt sau 3 giây. Nếu bản
-                cũ hiện nút Đo trái tiếp theo, hãy nhấn nút đó.
+                {t(
+                  "Chờ kết quả trên máy. Với bản 0.1.1 và 0.1.2, máy tự chuyển lượt sau 3 giây. Nếu bản cũ hiện nút Đo trái tiếp theo, hãy nhấn nút đó.",
+                )}
               </li>
             </ol>
             <p>
-              Máy gửi tiến độ và kết quả từng trái qua Bluetooth. Với firmware cũ chỉ gửi từng cú,
-              web sẽ ước tính kết quả. Khi cập nhật, không gõ và giữ trang mở.
+              {t(
+                "Máy gửi tiến độ và kết quả từng trái qua Bluetooth. Với firmware cũ chỉ gửi từng cú, web sẽ ước tính kết quả. Khi cập nhật, không gõ và giữ trang mở.",
+              )}
             </p>
             {(["premature", "mature", "overmature"] as const).map((id) => (
               <p className={id} key={id}>
                 <i />
-                <b>{title[id]}</b> · {CLASS_META[id].desc}
+                <b>{t(title[id])}</b> · {t(CLASS_META[id].desc)}
               </p>
             ))}
           </>
         ) : panel === "history" ? (
           <>
-            <p>Lưu trên trình duyệt này. Chọn một lượt đo để xem chi tiết.</p>
+            <p>{t("Lưu trên trình duyệt này. Chọn một lượt đo để xem chi tiết.")}</p>
             {legacy.length > 0 && (
               <p>
                 <button onClick={() => download(legacy, "CoCoNac-v1.csv")}>
-                  Xuất CSV bản cũ ({legacy.length})
+                  {t("Xuất CSV bản cũ")} ({legacy.length})
                 </button>
                 <br />
-                Dữ liệu cũ có thể gồm lượt đo thử.
+                {t("Dữ liệu cũ có thể gồm lượt đo thử.")}
               </p>
             )}
             {history.length ? (
@@ -619,11 +667,11 @@ export default function App() {
                 {records(history)}
                 <div className="between actions">
                   <button className="danger" onClick={() => open("clear")}>
-                    Xóa lịch sử
+                    {t("Xóa lịch sử")}
                   </button>
                   <button onClick={() => download(history)}>
                     <Icon name="download" />
-                    Xuất CSV
+                    {t("Xuất CSV")}
                   </button>
                 </div>
               </>
@@ -633,9 +681,13 @@ export default function App() {
           </>
         ) : (
           <>
-            <p>Bạn sẽ xóa {history.length} lượt đo đã lưu trên trình duyệt này.</p>
+            <p>
+              {locale === "vi"
+                ? `Bạn sẽ xóa ${history.length} lượt đo đã lưu trên trình duyệt này.`
+                : `This will delete ${history.length} saved measurement${history.length === 1 ? "" : "s"} from this browser.`}
+            </p>
             <div className="between actions">
-              <button onClick={() => open("history")}>Hủy</button>
+              <button onClick={() => open("history")}>{t("Hủy")}</button>
               <button
                 className="danger"
                 onClick={() => {
@@ -644,7 +696,7 @@ export default function App() {
                   dialog.current?.close();
                 }}
               >
-                Xóa tất cả
+                {t("Xóa tất cả")}
               </button>
             </div>
           </>

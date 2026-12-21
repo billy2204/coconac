@@ -36,3 +36,7 @@ python3 scripts/web_release.py /tmp/coconac-release/CoCoNac-2026122106.ota.bin "
 ```
 
 Chạy lại kiểm thử và build web. Triển khai cả thư mục `dist/` để manifest và gói OTA có cùng nguồn với trang web. Chỉ công bố gói và manifest đã xác minh. Giữ khóa ký và chứng chỉ máy chủ ngoài repo.
+
+## Ngôn ngữ
+
+Chọn **VI** hoặc **EN** bên cạnh **Lịch sử** và **Hướng dẫn** để đổi ngôn ngữ web. Trình duyệt nhớ lựa chọn này. Cài đặt OLED trong bảng thiết bị điều khiển riêng ngôn ngữ trên máy đo.

@@ -1,3 +1,4 @@
+import { useLocale } from "./Locale";
 import { useState } from "react";
 import type { DeviceInfo } from "./types";
 import { isNewer, type Release } from "./services/firmware";
@@ -12,6 +13,7 @@ type Props = {
   language: (mode: "VI" | "EN" | "BI") => Promise<void>;
 };
 export function DevicePanel({ info, release, checking, busy, check, install, language }: Props) {
+  const { t } = useLocale();
   const [lang, setLang] = useState("");
   const [confirm, setConfirm] = useState(false);
   const available =
@@ -24,27 +26,27 @@ export function DevicePanel({ info, release, checking, busy, check, install, lan
   const mv = info.batteryMv;
   const power =
     mv && mv > 8400
-      ? "Kiểm tra điện áp"
+      ? t("Kiểm tra điện áp")
       : info.batteryPct == null
-        ? "Chưa đọc được pin"
+        ? t("Chưa đọc được pin")
         : info.batteryPct + "%";
   const reason =
     !info.ready || info.selfTestOk !== true
-      ? "Máy chưa hoàn tất tự kiểm tra."
+      ? t("Máy chưa hoàn tất tự kiểm tra.")
       : !mv || mv > 8400 || info.batteryPct == null || info.batteryPct < 30
-        ? "Kiểm tra nguồn và sạc đến ít nhất 30%."
+        ? t("Kiểm tra nguồn và sạc đến ít nhất 30%.")
         : /\d\/[57]/.test(info.progress ?? "")
-          ? "Chờ máy đo xong."
+          ? t("Chờ máy đo xong.")
           : "";
   return (
-    <section className="device-panel" aria-label="Máy đo">
+    <section className="device-panel" aria-label={t("Máy đo")}>
       <div className="device-head">
         <div>
           <h2>{info.deviceName}</h2>
-          <span>{info.hardware || "Máy đo độ chín dừa"}</span>
+          <span>{info.hardware || t("Máy đo độ chín dừa")}</span>
         </div>
         <div>
-          <span>Pin</span>
+          <span>{t("Pin")}</span>
           <strong>
             {power}
             {mv ? " · " + (mv / 1000).toFixed(2) + " V" : ""}
@@ -52,10 +54,10 @@ export function DevicePanel({ info, release, checking, busy, check, install, lan
         </div>
         <div>
           <span>Firmware</span>
-          <strong>{info.firmware || "Chưa đọc được"}</strong>
+          <strong>{info.firmware || t("Chưa đọc được")}</strong>
         </div>
         <div>
-          <span>MAC máy đo</span>
+          <span>{t("MAC máy đo")}</span>
           <strong>{info.mac || "—"}</strong>
         </div>
       </div>
@@ -63,10 +65,10 @@ export function DevicePanel({ info, release, checking, busy, check, install, lan
         <span>
           {info.activeMic === "inmp441" ? "INMP441" : (info.activeMic ?? "Mic")} ·{" "}
           {info.selfTestOk == null
-            ? "Chưa có trạng thái"
+            ? t("Chưa có trạng thái")
             : info.selfTestOk
-              ? "Tự kiểm tra đạt"
-              : "Cần kiểm tra máy"}
+              ? t("Tự kiểm tra đạt")
+              : t("Cần kiểm tra máy")}
           {info.build ? " · Build " + info.build : ""}
         </span>
         <label>
@@ -85,11 +87,11 @@ export function DevicePanel({ info, release, checking, busy, check, install, lan
             }}
           >
             <option value="" disabled>
-              Ngôn ngữ
+              {t("Ngôn ngữ")}
             </option>
             <option value="VI">Tiếng Việt</option>
             <option value="EN">English</option>
-            <option value="BI">Song ngữ</option>
+            <option value="BI">{t("Song ngữ")}</option>
           </select>
         </label>
       </div>
@@ -98,28 +100,32 @@ export function DevicePanel({ info, release, checking, busy, check, install, lan
           <div>
             {available && release ? (
               <>
-                <b>Có bản mới {release.version}</b>
-                <p>{release.notes}</p>
+                <b>
+                  {t("Có bản mới")} {release.version}
+                </b>
+                <p>{t(release.notes)}</p>
                 {reason && <p>{reason}</p>}
                 {confirm && (
-                  <p>Giữ máy bật, ngừng gõ và giữ trang này mở cho tới khi máy khởi động lại.</p>
+                  <p>
+                    {t("Giữ máy bật, ngừng gõ và giữ trang này mở cho tới khi máy khởi động lại.")}
+                  </p>
                 )}
               </>
             ) : checking ? (
-              "Đang kiểm tra bản mới…"
+              t("Đang kiểm tra bản mới…")
             ) : !release ? (
-              "Không tải được thông tin cập nhật."
+              t("Không tải được thông tin cập nhật.")
             ) : !info.hasOta || info.hardware !== release.hardware ? (
-              "Máy chưa hỗ trợ cập nhật qua web."
+              t("Máy chưa hỗ trợ cập nhật qua web.")
             ) : release.version === info.firmware ? (
-              "Đang dùng phiên bản mới nhất."
+              t("Đang dùng phiên bản mới nhất.")
             ) : (
-              "Không có bản cập nhật phù hợp."
+              t("Không có bản cập nhật phù hợp.")
             )}
           </div>
           {available ? (
             <div className="release-buttons">
-              {confirm && <button onClick={() => setConfirm(false)}>Để sau</button>}
+              {confirm && <button onClick={() => setConfirm(false)}>{t("Để sau")}</button>}
               <button
                 className="upgrade"
                 disabled={!!reason}
@@ -131,12 +137,12 @@ export function DevicePanel({ info, release, checking, busy, check, install, lan
                   }
                 }}
               >
-                {confirm ? "Xác nhận nạp" : "Cập nhật"}
+                {confirm ? t("Xác nhận nạp") : t("Cập nhật")}
               </button>
             </div>
           ) : (
             <button disabled={checking} onClick={check}>
-              Kiểm tra lại
+              {t("Kiểm tra lại")}
             </button>
           )}
         </div>
