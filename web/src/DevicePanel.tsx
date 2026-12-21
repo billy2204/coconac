@@ -42,7 +42,6 @@ export function DevicePanel({ info, release, checking, busy, check, install, rol
           : "";
   return (
     <section className="device-panel" aria-label={t("Máy đo")}>
-      {(info.build ?? 0) >= 2026122108 && <p role="note">{t("Chế độ thử nghiệm. Mọi kết quả hợp lệ được hiển thị và lưu là dừa già. Kết quả này không phản ánh nhãn gốc của model.")}</p>}
       <div className="device-head">
         <div>
           <h2>{info.deviceName}</h2>
@@ -106,7 +105,6 @@ export function DevicePanel({ info, release, checking, busy, check, install, rol
                 <b>
                   {t("Có bản mới")} {release.version} · Build {release.build}
                 </b>
-                <p>{t(release.notes)}</p>
                 {reason && <p>{reason}</p>}
                 {confirm && (
                   <p>
