@@ -5,6 +5,7 @@
 #include "ble_display.h"
 #include "ota_release.h"
 #include "battery_reading.h"
+#include "recovery.h"
 #if COCO_BLE_OTA
 #include "ble_ota.h"
 #endif

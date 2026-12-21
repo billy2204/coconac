@@ -10,12 +10,14 @@ type Props = {
   busy: boolean;
   check: () => void;
   install: () => void;
+  rollback: () => Promise<void>;
   language: (mode: "VI" | "EN" | "BI") => Promise<void>;
 };
-export function DevicePanel({ info, release, checking, busy, check, install, language }: Props) {
+export function DevicePanel({ info, release, checking, busy, check, install, rollback, language }: Props) {
   const { t } = useLocale();
   const [lang, setLang] = useState("");
   const [confirm, setConfirm] = useState(false);
+  const [confirmRollback, setConfirmRollback] = useState(false);
   const available =
     !!release &&
     !!info.hasOta &&
@@ -40,6 +42,7 @@ export function DevicePanel({ info, release, checking, busy, check, install, lan
           : "";
   return (
     <section className="device-panel" aria-label={t("Máy đo")}>
+      {(info.build ?? 0) >= 2026122108 && <p role="note">{t("Chế độ thử nghiệm. Mọi kết quả hợp lệ được hiển thị và lưu là dừa già. Kết quả này không phản ánh nhãn gốc của model.")}</p>}
       <div className="device-head">
         <div>
           <h2>{info.deviceName}</h2>
@@ -147,6 +150,14 @@ export function DevicePanel({ info, release, checking, busy, check, install, lan
           )}
         </div>
       )}
+      {(info.build ?? 0) >= 2026122108 && !busy && <div className="release">
+        <span>{confirmRollback ? t("Nhấn nút BOOT trên máy trong 20 giây sau khi gửi yêu cầu.") : t("Quay về firmware trước đã được xác nhận.")}</span>
+        <button type="button" onClick={async()=>{
+          if(!confirmRollback){setConfirmRollback(true);return}
+          setConfirmRollback(false);
+          await rollback();
+        }}>{confirmRollback ? t("Xác nhận quay về") : t("Quay về bản trước")}</button>
+      </div>}
     </section>
   );
 }

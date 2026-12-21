@@ -1,6 +1,12 @@
 export type Locale = "vi" | "en";
 export const LOCALE_KEY = "coconac_web_language";
 const english: Record<string, string> = {
+  "Chế độ thử nghiệm. Mọi kết quả hợp lệ được hiển thị và lưu là dừa già. Kết quả này không phản ánh nhãn gốc của model.": "Test mode. Every valid result is shown and saved as mature. This does not reflect the model's original prediction.",
+  "Nhấn nút BOOT trên máy trong 20 giây sau khi gửi yêu cầu.": "Press BOOT on the device within 20 seconds after sending the request.",
+  "Quay về firmware trước đã được xác nhận.": "Return to the previously verified firmware.",
+  "Xác nhận quay về": "Confirm rollback",
+  "Quay về bản trước": "Roll back",
+  "Nhấn BOOT trên máy để quay về bản trước.": "Press BOOT on the device to roll back.",
   "Dừa non": "Young",
   "Dừa vừa": "Mid-stage",
   "Dừa già": "Mature",

@@ -13,6 +13,9 @@
 #include "fruit_session.h"
 #include "audio_input.h"
 #include "ota_service.h"
+#if COCO_BLE_OTA
+#include "recovery.h"
+#endif
 using namespace coco_resume;
 constexpr unsigned kArena=72*1024;
 static tflite::MicroMutableOpResolver<14> resolver;
@@ -79,6 +82,9 @@ static bool g_self_test_ok=false;
 #endif
 #endif
 void setup(){
+#if COCO_BLE_OTA
+ recovery::begin();
+#endif
  size_t rx=Serial.setRxBufferSize(8192),tx=Serial.setTxBufferSize(8192);Serial.begin(115200);Serial.setTimeout(1000);delay(1800);setCpuFrequencyMhz(240);if(!rx||!tx){Serial.println("ERR usb_buffer_alloc");return;}
  if(ota::boot()){init_oled();oled_show_ota(ota::ssid);return;}
  init_battery_adc(); read_battery_status(); init_buzzer(); init_oled();
@@ -125,6 +131,9 @@ void setup(){
 #endif
 }
 void loop(){
+#if COCO_BLE_OTA
+ recovery::tick(live::state==live::State::Idle && !auto_tap::fruit.count && coco_update::tx.state==coco_update::Idle);
+#endif
 #if COCO_MIC_ONLY
  if(!ota::tick(true))local_recorder::tick();
 #else

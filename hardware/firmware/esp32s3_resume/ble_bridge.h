@@ -58,6 +58,7 @@ static void localWindow(bool idle) {
   }
   if(digitalRead(0)!=LOW) { pressed=0; armed=false; return; }
   if(!idle) { pressed=0; return; }
+  if(recovery::confirmation.armed) { pressed=0; armed=false; return; }
   if(armed) return;
   if(!pressed) pressed=now;
   if(now-pressed>=3000) {
@@ -161,6 +162,8 @@ static void command(uint16_t conn,const std::string& cmd,bool idle) {
              unsigned(buzzer_pwm_ok),unsigned(phase),unsigned(localUntil!=0),
              unsigned(g_batt_present && g_batt_mv>coco_battery::kHigh));
     answer=status;
+  } else if(cmd=="ROLLBACK") {
+    answer=recovery::request(idle)?"PRESS BOOT 20s":"ERR NO VALID PREVIOUS";
   } else if(cmd=="BEEP" || cmd=="BEEP:1") {
     if(idle && (!nextBeep || int32_t(millis()-nextBeep)>=0)) {
       nextBeep=millis()+3000;

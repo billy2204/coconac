@@ -140,3 +140,10 @@ def test_mac_reuses_connection_before_scan(monkeypatch):
     monkeypatch.setattr(ble, "connected_mac_device", cached)
     monkeypatch.setattr(sys, "platform", "darwin")
     assert asyncio.run(ble.find("pinned")) is target
+
+
+def test_recovery_policy(tmp_path):
+    exe=tmp_path/'recovery'
+    subprocess.run(['g++','-std=c++17','-O2','-I','firmware/esp32s3_resume',
+                    'tests/firmware/recovery_test.cpp','-o',str(exe)],check=True)
+    assert subprocess.check_output([str(exe)],text=True).strip()=='PASS'

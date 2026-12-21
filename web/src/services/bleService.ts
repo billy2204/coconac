@@ -23,6 +23,7 @@ const DISPLAY = "93fc2200-77c9-4ed8-929b-0043434e4143";
 const PROGRESS = DISPLAY.replace("2200", "2201");
 const DIS = 0x180a,
   BAS = 0x180f;
+const NUS = "6e400001-b5a3-f393-e0a9-e50e24dcca9e";
 export function isWebBluetoothSupported(): boolean {
   return (
     typeof navigator !== "undefined" &&
@@ -93,6 +94,7 @@ export interface BleConnectionHandle {
   disconnect: () => void;
   update: (release: Release, onProgress: Progress) => Promise<void>;
   language: (mode: "VI" | "EN" | "BI") => Promise<void>;
+  requestRollback: () => Promise<void>;
   info: DeviceInfo;
 }
 export function decodeTelemetry(dv: DataView): DeviceInfo {
@@ -124,12 +126,12 @@ export async function connectCoCoBle(
   if (!isWebBluetoothSupported()) throw Error("WEB_BLE_UNSUPPORTED");
   const device = await (navigator as any).bluetooth.requestDevice({
     filters: [{ services: [COCO_SERVICE_UUID] }, { namePrefix: "CoCo" }],
-    optionalServices: [COCO_SERVICE_UUID, DIS, BAS, DISPLAY, OTA],
+    optionalServices: [COCO_SERVICE_UUID, DIS, BAS, DISPLAY, OTA, NUS],
   });
   let active = true,
     flashing = false;
   let board: Board | undefined;
-  let status: any, upload: any, ctrl: any, tel: any;
+  let status: any, upload: any, ctrl: any, tel: any, rollbackRx: any, rollbackTx: any;
   let info: DeviceInfo = {};
   const listeners: Array<() => void> = [];
   function publish(patch: DeviceInfo) {
@@ -171,6 +173,9 @@ export async function connectCoCoBle(
       hardware = await field(0x2a27),
       serial = await field(0x2a25);
     const ota = await optional<any>(() => server.getPrimaryService(OTA));
+    const nus = await optional<any>(() => server.getPrimaryService(NUS));
+    rollbackRx = await optional(() => nus.getCharacteristic("6e400002-b5a3-f393-e0a9-e50e24dcca9e"));
+    rollbackTx = await optional(() => nus.getCharacteristic("6e400003-b5a3-f393-e0a9-e50e24dcca9e"));
     status = await optional(() => ota.getCharacteristic(STATUS));
     upload = await optional(() => ota.getCharacteristic(UPLOAD));
     board = await optional(async () => decodeStatus(await status.readValue()));
@@ -298,6 +303,25 @@ export async function connectCoCoBle(
         if (!active || flashing || !ctrl) throw Error("Không thể đổi ngôn ngữ.");
         const bytes = new TextEncoder().encode("LANG:" + mode);
         await (ctrl.writeValueWithResponse ?? ctrl.writeValue).call(ctrl, bytes);
+      },
+      async requestRollback() {
+        if (!active || flashing || !rollbackRx || !rollbackTx) throw Error("Rollback unavailable.");
+        await rollbackTx.startNotifications();
+        let listener: (event: any) => void = () => {};
+        const reply = new Promise<string>((resolve, reject) => {
+          const timer = window.setTimeout(() => {
+            rollbackTx.removeEventListener("characteristicvaluechanged", listener);
+            reject(Error("Rollback timed out."));
+          }, 5000);
+          listener = (event: any) => {
+            clearTimeout(timer);
+            rollbackTx.removeEventListener("characteristicvaluechanged", listener);
+            resolve(text(event.target.value));
+          };
+          rollbackTx.addEventListener("characteristicvaluechanged", listener);
+        });
+        await (rollbackRx.writeValueWithResponse ?? rollbackRx.writeValue).call(rollbackRx, new TextEncoder().encode("ROLLBACK"));
+        if (await reply !== "PRESS BOOT 20s") throw Error("No verified previous firmware is available.");
       },
     };
   } catch (e) {

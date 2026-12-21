@@ -478,6 +478,14 @@ export default function App() {
             busy={busy}
             check={checkRelease}
             install={install}
+            rollback={async()=>{
+              try {
+                await handle.current?.requestRollback();
+                setNotice("Nhấn BOOT trên máy để quay về bản trước.");
+              } catch(e) {
+                setNotice(e instanceof Error ? e.message : "Rollback unavailable.");
+              }
+            }}
             language={async (mode) => {
               try {
                 await handle.current!.language(mode);

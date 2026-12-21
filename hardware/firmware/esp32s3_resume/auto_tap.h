@@ -64,12 +64,11 @@ static void tick() {
     const uint16_t inferMs=cost.wall/1000;
     float avg[3];
     for(unsigned c=0;c<3;c++) avg[c]=.5f*(a[c]+b[c]);
-    const auto r=fruit.add(a,b,inRange,millis());
+    auto r=fruit.add(a,b,inRange,millis());
     Serial.printf("AUTOTAP id=%u tap=%u/%u cls=%u p=%.4f,%.4f,%.4f dsp=%ums inf=%ums "
                   "mse=%.4f in_range=%u a=%.4f,%.4f,%.4f b=%.4f,%.4f,%.4f\n",
                   fruit.id,fruit.count,fruit.count<=5?5:7,coco_auto::top(avg),avg[0],avg[1],avg[2],
                   dspMs,inferMs,distance,unsigned(inRange),a[0],a[1],a[2],b[0],b[1],b[2]);
-    coco_info::report(fruit,r,dspMs,inferMs);
     using coco_auto::State;
     const bool accepted=r.state==State::Result;
     if(fruit.count>=5)
@@ -77,6 +76,14 @@ static void tick() {
                     fruit.id,accepted?"accepted":(r.state==State::More?"more":"uncertain"),
                     r.label,fruit.count,unsigned(r.conflict),r.agreement,
                     r.mean[0],r.mean[1],r.mean[2],r.supported);
+    // Requested display override for this test build. Preserve the model output in
+    // AUTOFRUIT logs, then make the OLED and BLE packet agree on the shown class.
+    if(accepted) {
+      Serial.printf("AUTOOVERRIDE id=%u model=%d shown=2\n",fruit.id,r.label);
+      r.label=2;
+      r.mean[0]=0.f; r.mean[1]=0.f; r.mean[2]=1.f;
+    }
+    coco_info::report(fruit,r,dspMs,inferMs);
     if(accepted || r.state==State::Retry) {
       oled_auto_result(fruit.id,r.label);
       buzzer_beep_result(accepted?r.label:0,accepted?100:0);

@@ -30,6 +30,25 @@ struct Buffer {
   Phase state=Idle;
   bool smp=false, local=false;
   uint8_t error=0;
+  uint16_t claiming=0xffff, matched=0;
+
+  // A disconnected signed sender can reclaim staged bytes for 30 s.
+  // Reassemble the exact same signed envelope, including small MTU writes.
+  bool detach(uint16_t conn) {
+    if(claiming==conn) { claiming=0xffff; matched=0; }
+    if(owner!=conn || state>=Complete) return false;
+    if(state==Receive && !local) { owner=0xffff;return false; }
+    return true;
+  }
+  bool reclaim(uint16_t conn,uint32_t off,const uint8_t* data,uint32_t size,uint32_t now) {
+    if(state!=Receive || owner!=0xffff || smp || local || expired(now) ||
+       !data || !size || off>=128 || size>128-off) return false;
+    if(!off) {claiming=conn;matched=0;}
+    if(claiming!=conn || off!=matched || memcmp(header+off,data,size)) return false;
+    matched+=size;
+    if(matched==128) {owner=conn;claiming=0xffff;matched=0;touched=now;}
+    return true;
+  }
 
   void reset(uint8_t reason) {
     *this=Buffer{};

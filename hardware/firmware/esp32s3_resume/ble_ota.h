@@ -38,10 +38,7 @@ class ServerEvents final: public NimBLEServerCallbacks {
   void onDisconnect(NimBLEServer*,NimBLEConnInfo& c,int) override {
     Guard g;
     if(c.getConnHandle()==peer) { ++generation; peer=0xffff; }
-    if(tx.owner==c.getConnHandle() && tx.state<Complete) {
-      if(tx.smp && !tx.local) tx.owner=0xffff;
-      else disconnected=true;
-    }
+    if(tx.detach(c.getConnHandle())) disconnected=true;
   }
 };
 
@@ -65,8 +62,11 @@ class Events final: public NimBLECharacteristicCallbacks {
     const auto v=c->getValue();
     if(v.size()<=4) return;
     Guard g;
-    if(readyForUpdate && !disconnected && !tx.smp)
-      tx.put(conn.getConnHandle(),ota::le32(v.data()),v.data()+4,v.size()-4,millis());
+    if(!readyForUpdate || disconnected || tx.smp) return;
+    const uint32_t off=ota::le32(v.data());
+    if(tx.state==Receive && tx.owner==0xffff)
+      tx.reclaim(conn.getConnHandle(),off,v.data()+4,v.size()-4,millis());
+    else tx.put(conn.getConnHandle(),off,v.data()+4,v.size()-4,millis());
   }
 };
 static ServerEvents serverEvents;
@@ -172,9 +172,13 @@ static bool tick(bool idle) {
     return true;
   }
   if(phase==Receive) {
+    bool paused;
+    { Guard guard; paused=tx.owner==0xffff; }
+    if(paused) percent=-2;
     if(last!=percent) {
       char detail[22];
-      snprintf(detail,sizeof detail,"%d%%",percent);
+      if(paused) strcpy(detail,"BLE paused");
+      else snprintf(detail,sizeof detail,"%d%%",percent);
       oled_show_status("BLE OTA",detail);
       displaying=true;
       last=percent;
