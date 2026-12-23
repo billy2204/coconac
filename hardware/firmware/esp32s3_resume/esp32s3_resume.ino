@@ -70,13 +70,13 @@ static bool g_self_test_ok=false;
 #include "dual_engine.h"
 #include "live_session.h"
 #include "monitor.h"
+#include "device_info.h"
 #if COCO_MIC_ONLY
 #include "local_recorder.h"
 #else
 #if COCO_WIFI_MONITOR
 #include "stream_audio.h"
 #endif
-#include "device_info.h"
 #if COCO_AUTO_TAP
 #include "auto_tap.h"
 #endif
@@ -127,20 +127,30 @@ void setup(){
 #endif
  }
  oled_show_boot_status(); buzzer_beep_boot();
+#if COCO_AUTO_TAP
+ auto_tap::fruit.resumeAt=microphone.stats().samples+8000;
+#endif
  info();Serial.println("READY");
 #endif
 }
 void loop(){
 #if COCO_BLE_OTA
- recovery::tick(live::state==live::State::Idle && !auto_tap::fruit.count && coco_update::tx.state==coco_update::Idle);
+#if COCO_MIC_ONLY
+ recovery::tick(coco_update::tx.state==coco_update::Idle);
+#else
+ recovery::tick(live::state==live::State::Idle && !auto_tap::fruit.count && !auto_tap::bufCount && coco_update::tx.state==coco_update::Idle);
+#endif
 #endif
 #if COCO_MIC_ONLY
+#if COCO_BATCH_UPLOAD && COCO_BLE_OTA
+ if(mic_batch::otaMode){coco_update::tick(true);return;}
+#endif
  if(!ota::tick(true))local_recorder::tick();
 #else
  live::expire();
  if(ota::tick(live::state==live::State::Idle))return;
 #if COCO_BLE_OTA
- if(coco_update::tick(live::state==live::State::Idle && !auto_tap::fruit.count))return;
+ if(coco_update::tick(live::state==live::State::Idle && !auto_tap::fruit.count && !auto_tap::bufCount))return;
  if(coco_update::testedBuzzer) {
   coco_update::testedBuzzer=false;
   auto_tap::fruit.resumeAt=std::max(auto_tap::fruit.resumeAt,microphone.stats().samples+auto_tap::kTapMute);

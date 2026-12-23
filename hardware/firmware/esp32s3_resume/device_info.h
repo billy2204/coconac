@@ -112,6 +112,13 @@ static void idle(unsigned id) {
   if (running) publish(progress,coco_display::ready(id).text);
 }
 
+static void progressStep(unsigned id,unsigned count,unsigned target) {
+  if (!running) return;
+  char text[21]={};
+  snprintf(text,sizeof text,"#%u %u/%u",id,count,target);
+  publish(progress,text);
+}
+
 static void report(const coco_auto::Session& fruit,const coco_auto::Decision& d,
                    uint16_t dspMs,uint16_t inferMs) {
   if (!running) return;

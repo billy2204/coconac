@@ -4,7 +4,7 @@
 #include <NimBLEDevice.h>
 
 namespace mic_batch {
-constexpr unsigned count=160000, payloadBytes=480000;
+constexpr unsigned count=448000, payloadBytes=1344000;
 struct __attribute__((packed)) Header {
   uint64_t device;
   uint32_t release, sequence, rate, frames;
@@ -16,7 +16,7 @@ constexpr unsigned bytes=sizeof(Header)+payloadBytes;
 static uint8_t *plain=nullptr,*wire=nullptr;
 static uint64_t first=0;
 static uint32_t errors=0,overflows=0,sequence=0,readyAt=0;
-static bool enabled=false,pending=false;
+static bool enabled=false,pending=false,otaMode=false,enterOta=false,enterRollback=false;
 static const char* state="LOCAL";
 static uint32_t seconds=0;
 
@@ -33,8 +33,9 @@ static void arm() {
 static void begin() {
   plain=(uint8_t*)heap_caps_malloc(bytes,MALLOC_CAP_SPIRAM|MALLOC_CAP_8BIT);
   wire=(uint8_t*)heap_caps_malloc(bytes+28,MALLOC_CAP_SPIRAM|MALLOC_CAP_8BIT);
-  enabled=plain && wire;
-  if(enabled)arm();else state="NO RAM";
+  enabled=false;
+  pending=false;
+  state=(plain && wire)?"IDLE":"NO RAM";
 }
 
 static bool snapshot() {
@@ -80,8 +81,18 @@ static bool exchange(NimBLEServer* server,NimBLECharacteristic* tx,
   unsigned budget=0;
   uint8_t packet[512];
   bool proof=false;
-  while(millis()-started<120000 && millis()-last<(proof?12000:45000)){
-    if(digitalRead(0)==LOW)return false;
+  uint32_t bootDown=0;
+  while(true){
+    if(digitalRead(0)==LOW){
+      if(!bootDown)bootDown=millis();
+      else if(millis()-bootDown>=1500 && recovery::available()){
+        oled_show_status("ROLLBACK","Restoring prior");
+        delay(300);
+        recovery::revert();
+      }
+    }else bootDown=0;
+    // Only time out mid-transfer, never while waiting for the Mac in IDLE/TX.
+    if(proof && millis()-last>15000)return false;
     Write w;
     if(xQueueReceive(commands,&w,0)==pdTRUE && (!proof || peer==w.peer)){
       if(w.len==29){
@@ -89,14 +100,36 @@ static bool exchange(NimBLEServer* server,NimBLECharacteristic* tx,
         if(mbedtls_gcm_auth_decrypt(&gcm,1,w.data,12,aad,proof?44:20,
                                     w.data+13,16,w.data+12,&ctrl))continue;
         if(proof){
-          if(pos==wireBytes && (ctrl=='S' || ctrl=='N')){
+          if(pos==wireBytes && (ctrl=='S' || ctrl=='N' || ctrl=='O' || ctrl=='X')){
             enabled=ctrl=='N';
+            enterOta=ctrl=='O';
+            enterRollback=ctrl=='X';
             delay(120);
             return true;
           }
           continue;
         }
-        if(ctrl!='R')continue;
+        if(ctrl=='G'){
+          enabled=true;
+          pending=false;
+          delay(80);
+          return true;
+        }
+        if(ctrl=='O'){
+          enterOta=true;
+          enabled=false;
+          pending=false;
+          delay(80);
+          return true;
+        }
+        if(ctrl=='X'){
+          enterRollback=true;
+          enabled=false;
+          pending=false;
+          delay(80);
+          return true;
+        }
+        if(ctrl!='R' || !pending)continue;
         peer=w.peer;
         unsigned mtu=server->getPeerMTU(peer);
         if(mtu<33)return false;
@@ -179,31 +212,59 @@ static bool upload() {
 }
 
 static void tick(bool pressed,void (*display)()) {
-  if(pressed && plain && wire){
-    enabled=!enabled;
-    if(enabled)arm();else state="LOCAL";
+  if(!plain || !wire)return;
+  if(pressed && !enabled){
+    enabled=true;
+    pending=false;
+    arm();
+    display();
+    return;
   }
-  if(!enabled)return;
-  auto s=microphone.stats();
-  if(!pending){
-    if(!s.active || millis()-readyAt>15000 || s.read_errors!=errors || s.dma_overflows!=overflows) {
-      enabled=false;state="DMA ERR";return;
+  if(enabled && !pending){
+    auto s=microphone.stats();
+    if(!s.active || millis()-readyAt>40000 || s.read_errors!=errors || s.dma_overflows!=overflows) {
+      enabled=false;state="DMA ERR";display();return;
     }
     if(s.samples<first)return;
     seconds=(s.samples-first)/16000;
     if(s.samples-first<count)return;
-    if(!snapshot()){enabled=false;state="COPY ERR";return;}
+    if(!snapshot()){enabled=false;state="COPY ERR";display();return;}
     pending=true;
   }
-  state="BLE TX";seconds=10;
+  // Always advertise BLE when IDLE (waiting for 'G'/'O'/'X') or TX (clip ready for 'R').
+  state=pending?"BLE TX":"IDLE";
+  seconds=pending?28:0;
   display();
   bool ok=upload();
   if(ok){
     pending=false;
-    if(enabled)arm();else state="SAVED";
+    if(enterRollback){
+      enterRollback=false;
+      enabled=false;
+      microphone.stop();
+      if(recovery::available()){
+        oled_show_status("ROLLBACK","Restoring prior");
+        delay(300);
+        recovery::revert();
+      }
+      state="NO ROLLBK";
+    }else if(enterOta){
+      enterOta=false;
+      enabled=false;
+      microphone.stop();
+      if(coco_info::start()){
+        coco_update::enable();
+        otaMode=true;
+        oled_show_status("BLE OTA","Ready for update");
+        return;
+      }
+      state="OTA ERR";
+    }else if(enabled)arm();
+    else state="IDLE";
+  }else if(pending){
+    state="BLE TX";
   }else{
-    enabled=false;
-    state="RETRY";
+    state="IDLE";
   }
   display();
 }

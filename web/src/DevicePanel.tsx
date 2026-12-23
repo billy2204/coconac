@@ -56,7 +56,7 @@ export function DevicePanel({ info, release, checking, busy, check, install, rol
         </div>
         <div>
           <span>Firmware</span>
-          <strong>{info.firmware || t("Chưa đọc được")}</strong>
+          <strong>{info.firmware ? "v" + info.firmware : t("Chưa đọc được")}</strong>
         </div>
         <div>
           <span>{t("MAC máy đo")}</span>
@@ -103,7 +103,7 @@ export function DevicePanel({ info, release, checking, busy, check, install, rol
             {available && release ? (
               <>
                 <b>
-                  {t("Có bản mới")} {release.version} · Build {release.build}
+                  {t("Có bản mới")} v{release.version} · Build {release.build}
                 </b>
                 {reason && <p>{reason}</p>}
                 {confirm && (

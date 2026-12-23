@@ -78,8 +78,8 @@ const english: Record<string, string> = {
   "rồi chọn CoCoNac.": "and choose CoCoNac.",
   "Giữ máy cách vỏ khoảng 3–5 cm. Gõ 5 lần quanh cùng một trái, cách nhau khoảng 1 giây. Nếu cần, gõ thêm tối đa 2 lần.":
     "Hold the device 3 to 5 cm from the shell. Tap around the same coconut 5 times, about a second apart. Add up to 2 more taps if needed.",
-  "Chờ kết quả trên máy. Với bản 0.1.1 và 0.1.2, máy tự chuyển lượt sau 3 giây. Nếu bản cũ hiện nút Đo trái tiếp theo, hãy nhấn nút đó.":
-    "Wait for the result on the device. Versions 0.1.1 and 0.1.2 start a new measurement automatically after 3 seconds. On older versions, select Next coconut if prompted.",
+  "Chờ kết quả trên máy. Với bản 0.1.1, 0.1.2 và 0.1.3, máy tự chuyển lượt sau khi chốt kết quả. Nếu bản cũ hiện nút Đo trái tiếp theo, hãy nhấn nút đó.":
+    "Wait for the result on the device. Versions 0.1.1, 0.1.2, and 0.1.3 start a new measurement automatically after confirming. On older versions, select Next coconut if prompted.",
   "Máy gửi tiến độ và kết quả từng trái qua Bluetooth. Với firmware cũ chỉ gửi từng cú, web sẽ ước tính kết quả. Khi cập nhật, không gõ và giữ trang mở.":
     "The device sends progress and results over Bluetooth. With older firmware that sends individual taps, the website estimates the result. During updates, stop tapping and keep this page open.",
   "Lưu trên trình duyệt này. Chọn một lượt đo để xem chi tiết.":

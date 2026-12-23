@@ -447,7 +447,12 @@ export default function App() {
                   lang={code}
                   title={code === "vi" ? "Tiếng Việt" : "English"}
                   aria-pressed={locale === code}
-                  onClick={() => setLocale(code)}
+                  onClick={() => {
+                    setLocale(code);
+                    if (connected && handle.current) {
+                      handle.current.language(code === "en" ? "EN" : "VI").catch(() => {});
+                    }
+                  }}
                 >
                   {code.toUpperCase()}
                 </button>
@@ -655,7 +660,7 @@ export default function App() {
               </li>
               <li>
                 {t(
-                  "Chờ kết quả trên máy. Với bản 0.1.1 và 0.1.2, máy tự chuyển lượt sau 3 giây. Nếu bản cũ hiện nút Đo trái tiếp theo, hãy nhấn nút đó.",
+                  "Chờ kết quả trên máy. Với bản 0.1.1, 0.1.2 và 0.1.3, máy tự chuyển lượt sau khi chốt kết quả. Nếu bản cũ hiện nút Đo trái tiếp theo, hãy nhấn nút đó.",
                 )}
               </li>
             </ol>

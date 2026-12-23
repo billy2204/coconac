@@ -4,7 +4,7 @@
 #include "mic_batch.h"
 #endif
 namespace local_recorder {
-static uint32_t lastDisplay=0;
+static uint32_t lastDisplay=0,bootHeldSince=0;
 static uint64_t lastSamples=0;
 static bool stalled=false;
 
@@ -43,7 +43,7 @@ static void start() {
       second.samples>first.samples && !second.read_errors && !second.dma_overflows;
 #if COCO_BATCH_UPLOAD
   if(healthy)mic_batch::begin();
-  ota::confirm(healthy && mic_batch::enabled);
+  ota::confirm(healthy && mic_batch::plain && mic_batch::wire);
 #else
   ota::confirm(healthy);
 #endif
@@ -53,6 +53,16 @@ static void start() {
 }
 
 static void tick() {
+#if COCO_BLE_OTA
+  if(digitalRead(0)==LOW){
+    if(!bootHeldSince)bootHeldSince=millis();
+    else if(millis()-bootHeldSince>=1500 && recovery::available()){
+      oled_show_status("ROLLBACK","Restoring prior");
+      delay(300);
+      recovery::revert();
+    }
+  }else bootHeldSince=0;
+#endif
 #if COCO_BATCH_UPLOAD
   mic_batch::tick(ota::shortPress, display);
   ota::shortPress=false;

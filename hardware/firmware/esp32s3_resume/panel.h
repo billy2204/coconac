@@ -72,8 +72,42 @@ static void init_buzzer() {
 #endif
 }
 
+static void buzzer_note(uint16_t freq_hz, uint16_t duration_ms, uint16_t gap_ms, uint32_t duty=220) {
+#if COCO_BUZZER_PASSIVE
+  if (freq_hz > 0) {
+    buzzer_pwm_ok = ledcChangeFrequency(COCO_BUZZER_PIN, freq_hz, 10) && ledcWrite(COCO_BUZZER_PIN, duty);
+  } else {
+    ledcWrite(COCO_BUZZER_PIN, 0);
+  }
+  delay(duration_ms);
+  ledcWrite(COCO_BUZZER_PIN, 0);
+  if (gap_ms) delay(gap_ms);
+#else
+  (void)freq_hz; (void)duty;
+  if (freq_hz > 0) digitalWrite(COCO_BUZZER_PIN, HIGH);
+  delay(duration_ms);
+  digitalWrite(COCO_BUZZER_PIN, LOW);
+  if (gap_ms) delay(gap_ms);
+#endif
+}
+
 static void buzzer_beep_boot() {
-  buzzer_tone(2400, 180);
+  // Cheerful ~2.0s soft startup melody (C5-E5-G5-C6-A5-G5-E5-G5-C6)
+  static constexpr uint16_t notes[][3] = {
+    {523, 130, 35},   // C5
+    {659, 130, 35},   // E5
+    {784, 130, 35},   // G5
+    {1047, 190, 50},  // C6
+    {880, 120, 30},   // A5
+    {784, 130, 40},   // G5
+    {659, 120, 30},   // E5
+    {784, 140, 35},   // G5
+    {1047, 260, 40},  // C6
+    {1319, 320, 30},  // E6
+  };
+  for (const auto& n : notes) {
+    buzzer_note(n[0], n[1], n[2], 220);
+  }
 }
 
 static void buzzer_beep_result(uint8_t cls, int conf_pct) {
@@ -92,19 +126,23 @@ static void buzzer_beep_result(uint8_t cls, int conf_pct) {
     return;
   }
   switch (cls) {
-    case 0:  // Dừa non: 1 tiếng bíp cao
-      buzzer_tone(2600, 90);
+    case 0:  // Dừa non: 2 tiếng bíp cao rõ ràng
+      buzzer_tone(2400, 180);
+      delay(90);
+      buzzer_tone(2400, 180);
       break;
-    case 1:  // Dừa vừa: 2 tiếng bíp vui
-      buzzer_tone(2000, 70);
-      delay(35);
-      buzzer_tone(2800, 110);
+    case 1:  // Dừa vừa: 2 tiếng bíp rõ
+      buzzer_tone(2000, 160);
+      delay(80);
+      buzzer_tone(2600, 180);
       break;
-    case 2:  // Dừa già: 1 tiếng bíp trầm dài
-      buzzer_tone(1200, 200);
+    case 2:  // Dừa già: 2 tiếng bíp trầm lớn rõ ràng
+      buzzer_tone(1400, 220);
+      delay(90);
+      buzzer_tone(1400, 220);
       break;
     default:
-      buzzer_tone(1000, 80);
+      buzzer_tone(1000, 120);
       break;
   }
 }
@@ -171,6 +209,12 @@ static const char* coco_sub_text(uint8_t cls) {
 }
 
 static void init_oled() {
+  Preferences p;
+  if (p.begin("coco-ui", true)) {
+    uint8_t saved = p.getUChar("lang", COCO_LANG_BI);
+    if (saved <= COCO_LANG_EN) g_lang_mode = saved;
+    p.end();
+  }
   Wire.begin(COCO_OLED_SDA, COCO_OLED_SCL, 400000);
   delay(80);
   uint8_t addrs[2] = {0x3C, 0x3D};
@@ -345,10 +389,17 @@ static void oled_auto_result(unsigned id,int label) {
   g_has_last_result=false;
   oled_auto_redraw();
 }
+#else
+static void oled_auto_redraw() { oled_show_status("BLE OTA", "Ready for update"); }
 #endif
 
 static void oled_language_changed(uint8_t mode) {
   g_lang_mode=mode;
+  Preferences p;
+  if (p.begin("coco-ui", false)) {
+    p.putUChar("lang", mode);
+    p.end();
+  }
   if(g_has_last_result) oled_show_result(g_last_src,g_last_pred,g_last_probs,0,g_last_total_ms);
 #if COCO_AUTO_TAP
   else oled_auto_redraw();

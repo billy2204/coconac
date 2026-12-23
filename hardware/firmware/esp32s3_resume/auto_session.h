@@ -47,6 +47,7 @@ struct Session {
   bool showNextPending=false;
   float sumA[3]={}, sumB[3]={};
   unsigned votes[3]={}, supported=0;
+  uint32_t sumDspMs=0, sumInferMs=0;
 
   unsigned target() const { return count<5?5:7; }
   bool eligible(uint64_t onset) const { return onset>=resumeAt; }
@@ -54,6 +55,7 @@ struct Session {
   void clear(uint64_t first) {
     showNextPending=false;
     count=supported=lastMs=0;
+    sumDspMs=sumInferMs=0;
     resumeAt=first;
     for(unsigned c=0;c<3;c++) { sumA[c]=sumB[c]=0; votes[c]=0; }
   }
@@ -64,7 +66,7 @@ struct Session {
   }
   void finish(const Decision& d,uint64_t sample) {
     if(!count || (d.state!=State::Result && d.state!=State::Retry)) return;
-    clear(sample+3*16000);
+    clear(sample+24000);
     if(d.state==State::Result && d.label>=0 && d.label<3) {
       ++id;
       showNextPending=true;
