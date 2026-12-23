@@ -2,12 +2,12 @@
   "schema": 1,
   "product": "CoCoNac",
   "hardware": "ESP32-S3 N16R8",
-  "version": "0.1.2",
-  "build": 2026122315,
+  "version": "0.1.3",
+  "build": 2026122316,
   "format": "COCOS3V1",
   "size": 1093152,
-  "sha256": "8548ec3688c125c8bf5b0d58021709d91a27dedf8234d59e360324d2b0498e0a",
-  "url": "/firmware/CoCoNac-0.1.2-2026122315.ota.bin",
-  "releaseUrl": "https://github.com/billy2204/coconac/releases/tag/v0.1.2-build.2026122315",
-  "notes": "Thêm thanh tiến trình cập nhật firmware trên OLED 0.91 inch, model 200 mẫu (99,5% CV), gom buffer 5 cú + TTA ~1,2s, còi 2 tiếng lớn cho cả dừa non và dừa già."
+  "sha256": "959453cd2cae65514b5932fbe097bfa7675a24bb4662c549a61716dfdf0c7f65",
+  "url": "/firmware/CoCoNac-0.1.3-2026122316.ota.bin",
+  "releaseUrl": "https://github.com/billy2204/coconac/releases/tag/v0.1.3-build.2026122316",
+  "notes": "Bản demo v0.1.3: model Dual-Core FP32 200 mẫu (99,5% CV), gom buffer 5 cú + TTA ~1,2s, thanh tiến trình OTA trên OLED 0.91 inch, còi 2 tiếng lớn cho cả dừa non & dừa già, đồng bộ ngôn ngữ Web ↔ OLED."
 }
