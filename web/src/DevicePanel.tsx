@@ -27,7 +27,7 @@ export function DevicePanel({ info, release, checking, busy, check, install, rol
     isNewer(release, info.firmware, info.build);
   const mv = info.batteryMv;
   const power =
-    mv && mv > 8400
+    mv && mv > 9600
       ? t("Kiểm tra điện áp")
       : info.batteryPct == null
         ? t("Chưa đọc được pin")
@@ -35,7 +35,7 @@ export function DevicePanel({ info, release, checking, busy, check, install, rol
   const reason =
     !info.ready || info.selfTestOk !== true
       ? t("Máy chưa hoàn tất tự kiểm tra.")
-      : !mv || mv > 8400 || info.batteryPct == null || info.batteryPct < 30
+      : !mv || mv > 9600 || info.batteryPct == null || info.batteryPct < 30
         ? t("Kiểm tra nguồn và sạc đến ít nhất 30%.")
         : /\d\/[57]/.test(info.progress ?? "")
           ? t("Chờ máy đo xong.")

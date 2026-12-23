@@ -199,7 +199,11 @@ export async function transfer(
     new DataView(data.buffer, data.byteOffset).getUint32(8, true) <= initial.build
   )
     throw Error("Máy đang bận hoặc đã có phiên bản mới hơn.");
-  let chunk = 180;
+  // Match Mac ble_update.py: 240-byte payload chunks in 32-packet unacknowledged bursts,
+  // bounded by one STATUS read per burst, with graceful step-down if adapter MTU is smaller.
+  const steps = [240, 180, 120, 16];
+  let stepIdx = 0;
+  let chunk = steps[stepIdx];
   async function send(offset: number, end: number, ack: boolean) {
     const packet = new Uint8Array(4 + end - offset);
     new DataView(packet.buffer).setUint32(0, offset, true);
@@ -214,6 +218,7 @@ export async function transfer(
     await send(0, 128, true);
   } catch (e) {
     if ((await read()).received !== 0) throw e;
+    stepIdx = steps.length - 1;
     chunk = 16;
     for (let i = 0; i < 128; i += 16) await send(i, i + 16, true);
   }
@@ -234,13 +239,16 @@ export async function transfer(
     stalls = 0,
     previous = -1;
   while (offset < data.length) {
-    const end = Math.min(offset + chunk * 20, data.length);
+    const end = Math.min(offset + chunk * 32, data.length);
     try {
-      for (let i = offset; i < end; i += chunk)
-        await send(i, Math.min(i + chunk, end), i + chunk >= end);
+      let sentInBurst = 0;
+      for (let i = offset; i < end; i += chunk) {
+        await send(i, Math.min(i + chunk, end), false);
+        if (++sentInBurst % 6 === 0) await wait(6);
+      }
     } catch (e) {
-      if (chunk === 16) throw e;
-      chunk = 16;
+      if (stepIdx >= steps.length - 1) throw e;
+      chunk = steps[++stepIdx];
     }
     s = await read();
     if (
@@ -253,7 +261,7 @@ export async function transfer(
       throw Error("Máy dừng nhận firmware (" + s.error + ").");
     if (s.received === offset) {
       if (++stalls > 6) throw Error("Máy không xác nhận dữ liệu.");
-      if (stalls >= 2) chunk = 16;
+      if (stalls >= 2 && stepIdx < steps.length - 1) chunk = steps[++stepIdx];
     } else stalls = 0;
     offset = s.received;
     const pct = Math.min(99, Math.floor((100 * offset) / data.length));
