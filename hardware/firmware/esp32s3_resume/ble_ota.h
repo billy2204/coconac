@@ -176,10 +176,7 @@ static bool tick(bool idle) {
     { Guard guard; paused=tx.owner==0xffff; }
     if(paused) percent=-2;
     if(last!=percent) {
-      char detail[22];
-      if(paused) strcpy(detail,"BLE paused");
-      else snprintf(detail,sizeof detail,"%d%%",percent);
-      oled_show_status("BLE OTA",detail);
+      oled_show_ota_progress(paused?0:percent,false,paused);
       displaying=true;
       last=percent;
     }
@@ -188,7 +185,7 @@ static bool tick(bool idle) {
   }
   if(phase==Complete) {
     { Guard g; tx.state=Flash; }
-    oled_show_status("BLE OTA","Verify / Flash");
+    oled_show_ota_progress(100,true,false);
     displaying=true;
     const bool wasSmp=tx.smp;
     const uint8_t error=commit();

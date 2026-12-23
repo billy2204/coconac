@@ -336,6 +336,27 @@ static void oled_show_status(const char* hero, const char* sub) {
   g_oled.display();
 }
 
+static void oled_show_ota_progress(int percent, bool flashing = false, bool paused = false) {
+  if (!g_oled_ready) return;
+  g_oled.clearDisplay();
+  g_oled.setTextWrap(false);
+  const char* title = (g_lang_mode == COCO_LANG_EN) ? "Update firmware" : "Cập nhật firmware";
+  coco_vn::draw_text(g_oled, 0, 2, title, 1, SSD1306_WHITE);
+  const int p = percent < 0 ? 0 : (percent > 100 ? 100 : percent);
+  g_oled.drawRect(0, 16, 98, 13, SSD1306_WHITE);
+  const int fillW = (94 * p) / 100;
+  if (fillW > 0) g_oled.fillRect(2, 18, fillW, 9, SSD1306_WHITE);
+  char label[8];
+  if (flashing) strcpy(label, "OK");
+  else if (paused) strcpy(label, "||");
+  else snprintf(label, sizeof label, "%d%%", p);
+  g_oled.setTextColor(SSD1306_WHITE);
+  g_oled.setTextSize(1);
+  g_oled.setCursor(102, 19);
+  g_oled.print(label);
+  g_oled.display();
+}
+
 
 #if COCO_AUTO_TAP
 enum class AutoScreen { Idle, Progress, Result, Retry };
